@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945048;
-	b=JhSh+/ltyxTYd/PUBRNM8l3OgoCNQWVaYkwkX5EbHq0oPT7ESsmDu/cONMvmb2QZhC8s
-	 T37hSaCgtRz81c6Lk6ovQMFfdGWOdfATYoduKH6QubfUQ7SroEVepn6/9n4l3OMi1T28L
-	 Z35y6w8XkUYjQDWm4zd/hw3PGXeiZtyX32X3BkRqjmeVFDouAY0QknFtCRaF0tShRNoc7
-	 R/Ys2oAU1VH6gCBW/umkZHKb+C9Di/VUb20wX0XqtZygcKmPokv0hoh5a9T2uJanml3t7
-	 UgQJ05aMjY0l7pbu9naRgCjAUXUUWKyaPKsfsGV1tsjCKmzhzmscQshrhVERL9r5V0Q==
+	t=1795945819;
+	b=ePbesqRdGDY7/kJaxFdSchvN3fpBpWlSg0IYSuDOCcQv171GXwkznQNGecgObekjcFbE
+	 wx485uKncdytITdh7nh8cRm5MN3359B9aLv2cmNN5gHCGIRSj60r4Dbwehf4IMW6ailQy
+	 QNGXNcNKP/GgYdO6oQxqqUbwovazUmd+Nfx1ANI7hXexFXOKzcEwEr50m8dq2RhvUTkBU
+	 QY8oGWvLG3BGOkgOkofLcVRQWeFt8BlziNbjTQECmJI0dKVbbQ3R0uMmq82oxP9OGKqbj
+	 i8sADxnejUBCSg5B758FxyLth1Zw9mFyAaxfzzX39ukjLm1ZmI3skbI3hoiE/JoFM3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945048;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
-	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=tzP3Yb4lZNhuNT9uMeo3qPvk9e6woz9MP+LCBJKriRo=;
-	b=w3ZpAf0e0mOMD1ElOImynNAB4k2FetIlgU5IUPP8Zyg4brhIsZUyErnnd7EHY+BVVfZV
-	 9jHtC6fbZxYjHQ3yEJOlXv9IHLWgpz0DTEp86nvn/J/94G8y8yltts40O3vM3DvgYeRIb
-	 qOr2PEyQN2NaN+5zliXsUlQ+dMxEDO+Kcal+ahTmUc88I6nvWHEvNeTKPrB/fKtpXeWNm
-	 SWn97qVlDyf7jJGNiFnCdASF2gzA0XLhrlrUbvIOlODHffb+gtGJHGxnFEZhxrUzY+uJi
-	 x3pql1udOtQw0NjeA6JspBXDTFo4ufKKSshFZmaT/p4n9gh/XkpAJztHidiRbSrU1wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945819;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ovqmbxzor5UIRkLMJDEFACLddXjQTE4r2dxXIDdDQXg=;
+	b=pY3QLiJC+gR6RjrH+NuB8QvZyyQnvfL5l+f+K3vzLs2EwcuX1yYTzW7LAw7zbGs5rqqt
+	 zGACVW7kEwN97k9NqBfLy/Xm9+fJ169NF9UQbwrrRLCBF9Ph27sqbm7vhC4ickYzaUnhy
+	 51DiMwyUmch8foAdoSFw4MgjcZtz9Urq/NJG1swozaFnXVErd+ZkOBYoc2WNOIeC/kp7V
+	 ImmjqsS4hs8hwxjVElL73Fwo3sqeAmlvStiRnvd68WH4/TNqjdxgUN93hRw6mSsE167/O
+	 zWg6V6jchKq2z4LsRUNjhiP45C4BI8+vtP85XiOXbr0pSEMyqRTWXQJmWtq0C73/vEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=AyE8XQJA;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhvHfIi5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96A6606A31C
-	for <sched-ext@lists.linux.dev>; Sun, 29 Nov 2026 09:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96A6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84DA606A32D
+	for <sched-ext@lists.linux.dev>; Sun, 29 Nov 2026 09:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=AyE8XQJA
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id C131182F65;
-	Sun, 29 Nov 2026 10:37:18 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NbBTpi6TetFC; Sun, 29 Nov 2026 10:37:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1795945037; bh=L5TP1D7qxKIOju455kd+Ow50IhqyeYmiyVdvCIeRr1w=;
-	h=From:To:Cc:Subject:Date;
-	b=AyE8XQJAuuEHykUuBDkmhmYAvrJVqREgZ4ZqWb9FLoqC0ataMSLmtPXbLXZAdKERT
-	 DZQyML4tYlW3nmsYMLn/7XeFIGxoV5XUuaAW8ekRIWqAupB749cnmHc+cLiEV54Uoi
-	 yuhD04K0WAA/qudAUDiDMiKiSYIeJgeF/fR7p2xyk666pUld8+5N+9EqZmRckcpwhp
-	 72A7qn9zauBCJOPzlUK6naMVRyTK2UkztnuiFIduWMRvQhy6H0pXsYvpAqNx7C96B0
-	 hBlkDlu4mMDoCFkF/10UggwDD/74171AsnbbgVZhqipA7XNSympB6ARzLslMq5fmk8
-	 Te5Z3d39fSc2A==
-From: Masoud Aghasi <maghasi@disroot.org>
-To: sched-ext@lists.linux.dev
-Cc: tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com,
-	linux-kernel@vger.kernel.org,
-	Masoud Aghasi <maghasi@disroot.org>
-Subject: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
-Date: Sun, 29 Nov 2026 09:35:55 +0000
-Message-ID: <20261129093555.3890002-1-maghasi@disroot.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhvHfIi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A5F1F00926;
+	Sun, 29 Nov 2026 09:50:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795945819;
+	bh=ovqmbxzor5UIRkLMJDEFACLddXjQTE4r2dxXIDdDQXg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=NhvHfIi5dwojYBnbzPkVcgg3cSmnLwU71Vv+dGD4duOrO/6eppFQhX8hJdSN5mAzA
+	 24fVtXQBJbIIJ7/Oj+kvJAnU1axodYQQa2QFblQBeNwpj2wNNcaY1aanuNT4fP8K/q
+	 1vGNULilc3fS2bnQ9qru5LGI07ZCKRAaKHsBqyHc0vxHy9m68sJmpZbd4lgQ74JbBO
+	 vd40MncQRPuHdDIAmY4rcKwPPbzWplhAo3BwqaLvXY1dRLigI4YoDjVIG1HF/jH732
+	 0zwHZNYuYFYAFpPEPRVcdnVYsaRfOSzVIIy4mem/0U3lug3QEv+SMBmUYiRsusphb+
+	 jWYEYtBPkwgFA==
+Message-ID: <sashiko-outbox-239473@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix kernel OOB
+ memory read in scx_bpf_x_bstr kfuncs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Masoud Aghasi" <maghasi@disroot.org>, sched-ext@lists.linux.dev
+In-Reply-To: <20261129093555.3890002-1-maghasi@disroot.org>
+References: <20261129093555.3890002-1-maghasi@disroot.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 09:50:17 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -67,186 +58,115 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-For scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr()
-and scx_bpf_sub_kill_bstr() kfuncs, fmt parameter is defined as a
-dynamic string pointer which could be of any length. This causes a
-kernel out-of-bound memory read inside the bpf_bprintf_prepare()
-for loop, when passing strings with lengths higher than INT_MAX.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] sched_ext: non-const ___fmt in scx_bpf_bstr_preamble() fails
+  __str verifier check
+- [Low] sched_ext: kernel-doc @fmt mismatch after fmt__str rename in
+  *_bstr() kfuncs
+--
 
-This patch fixes the bug by adding the __str suffix to the fmt
-parameter definition so the verifier could reject invalid strings.
+commit 2b70c95fa8aff160dd9f3bf21e32e37b0b12fac5
+Author: Masoud Aghasi <maghasi@disroot.org>
 
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Signed-off-by: Masoud Aghasi <maghasi@disroot.org>
----
- kernel/sched/ext/ext.c                   | 20 ++++++++++----------
- kernel/sched/ext/internal.h              |  2 +-
- kernel/sched/ext/sub.c                   |  6 +++---
- tools/sched_ext/include/scx/common.bpf.h |  8 ++++----
- 4 files changed, 18 insertions(+), 18 deletions(-)
+sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index a4a93ed97f7b..e1e0e73b6c1b 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -11357,7 +11357,7 @@ __bpf_kfunc_end_defs();
- 
- __printf(5, 0)
- static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
--			 size_t line_size, char *fmt, unsigned long long *data,
-+			 size_t line_size, const char *fmt, unsigned long long *data,
- 			 u32 data__sz)
- {
- 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
-@@ -11375,7 +11375,7 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
- 		return ret;
- 	}
- 
--	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
-+	ret = bpf_bprintf_prepare(fmt, INT_MAX, data_buf, data__sz / 8,
- 				  &bprintf_data);
- 	if (ret < 0) {
- 		scx_error(sch, "format preparation failed (%d)", ret);
-@@ -11405,7 +11405,7 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
-  */
- __printf(5, 0)
- bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
--		   s64 exit_code, struct scx_sched *fmt_blame, char *fmt,
-+		   s64 exit_code, struct scx_sched *fmt_blame, const char *fmt,
- 		   unsigned long long *data, u32 data__sz)
- {
- 	struct scx_exit_info *ei = sch->exit_info;
-@@ -11441,7 +11441,7 @@ __bpf_kfunc_start_defs();
-  * disabling.
-  */
- __printf(2, 0)
--__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
-+__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str,
- 				   unsigned long long *data, u32 data__sz,
- 				   const struct bpf_prog_aux *aux)
- {
-@@ -11451,7 +11451,7 @@ __bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
- 
- 	sch = scx_prog_sched(aux);
- 	if (likely(sch))
--		scx_exit_bstr(sch, SCX_EXIT_UNREG_BPF, exit_code, sch, fmt,
-+		scx_exit_bstr(sch, SCX_EXIT_UNREG_BPF, exit_code, sch, fmt__str,
- 			      data, data__sz);
- }
- 
-@@ -11466,7 +11466,7 @@ __bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
-  * disabling.
-  */
- __printf(1, 0)
--__bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
-+__bpf_kfunc void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data,
- 				    u32 data__sz, const struct bpf_prog_aux *aux)
- {
- 	struct scx_sched *sch;
-@@ -11475,7 +11475,7 @@ __bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
- 
- 	sch = scx_prog_sched(aux);
- 	if (likely(sch))
--		scx_exit_bstr(sch, SCX_EXIT_ERROR_BPF, 0, sch, fmt, data,
-+		scx_exit_bstr(sch, SCX_EXIT_ERROR_BPF, 0, sch, fmt__str, data,
- 			      data__sz);
- }
- 
-@@ -11493,7 +11493,7 @@ __bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
-  * multiple calls. The last line is automatically terminated.
-  */
- __printf(1, 0)
--__bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
-+__bpf_kfunc void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data,
- 				   u32 data__sz, const struct bpf_prog_aux *aux)
- {
- 	struct scx_sched *sch;
-@@ -11514,10 +11514,10 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 
- 	/* append the formatted string to the line buf */
- 	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
--			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
-+			    sizeof(buf->line) - dd->cursor, fmt__str, data, data__sz);
- 	if (ret < 0) {
- 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
--			      dd->prefix, fmt, data, data__sz, ret);
-+			      dd->prefix, fmt__str, data, data__sz, ret);
- 		return;
- 	}
- 
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index c77f62cd7bc9..bdc968b71f1d 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -2349,7 +2349,7 @@ int scx_sched_sysfs_add(struct scx_sched *sch);
- bool scx_is_descendant(struct scx_sched *sch, struct scx_sched *ancestor);
- __printf(5, 0) bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
- 				  s64 exit_code, struct scx_sched *fmt_blame,
--				  char *fmt, unsigned long long *data, u32 data__sz);
-+				  const char *fmt, unsigned long long *data, u32 data__sz);
- 
- extern raw_spinlock_t scx_sched_lock;
- extern struct mutex scx_enable_mutex;
-diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-index 7c069a289766..0deef348c176 100644
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -3180,7 +3180,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
-  * Naming a sched that exists but is not a direct child aborts the parent.
-  */
- __printf(2, 0)
--__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
-+__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str,
- 				      unsigned long long *data, u32 data__sz,
- 				      const struct bpf_prog_aux *aux)
- {
-@@ -3207,7 +3207,7 @@ __bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
- 		return -EINVAL;
- 	}
- 
--	scx_exit_bstr(child, SCX_EXIT_PARENT_KILL, 0, parent, fmt, data, data__sz);
-+	scx_exit_bstr(child, SCX_EXIT_PARENT_KILL, 0, parent, fmt__str, data, data__sz);
- 	return 0;
- }
- 
-@@ -3237,7 +3237,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
- 	return -EOPNOTSUPP;
- }
- 
--__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
-+__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str,
- 				      unsigned long long *data, u32 data__sz,
- 				      const struct bpf_prog_aux *aux)
- {
-diff --git a/tools/sched_ext/include/scx/common.bpf.h b/tools/sched_ext/include/scx/common.bpf.h
-index 6194484d4d9a..648188ce6606 100644
---- a/tools/sched_ext/include/scx/common.bpf.h
-+++ b/tools/sched_ext/include/scx/common.bpf.h
-@@ -74,9 +74,9 @@ int bpf_iter_scx_dsq_new(struct bpf_iter_scx_dsq *it, u64 dsq_id, u64 flags) __k
- struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *it) __ksym __weak;
- void bpf_iter_scx_dsq_destroy(struct bpf_iter_scx_dsq *it) __ksym __weak;
- bool scx_bpf_dsq_reenq_task(struct bpf_iter_scx_dsq *it, struct task_struct *p) __ksym __weak;
--void scx_bpf_exit_bstr(s64 exit_code, char *fmt, unsigned long long *data, u32 data__sz) __ksym __weak;
--void scx_bpf_error_bstr(char *fmt, unsigned long long *data, u32 data_len) __ksym;
--void scx_bpf_dump_bstr(char *fmt, unsigned long long *data, u32 data_len) __ksym __weak;
-+void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str, unsigned long long *data, u32 data__sz) __ksym __weak;
-+void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data, u32 data_len) __ksym;
-+void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data, u32 data_len) __ksym __weak;
- u32 scx_bpf_cpuperf_cap(s32 cpu) __ksym __weak;
- u32 scx_bpf_cpuperf_cur(s32 cpu) __ksym __weak;
- void scx_bpf_cpuperf_set(s32 cpu, u32 perf) __ksym __weak;
-@@ -123,7 +123,7 @@ u32 scx_bpf_cidperf_cur(s32 cid) __ksym __weak;
- s32 scx_bpf_sub_grant(u64 cgroup_id, u64 caps, const struct scx_cmask __arena *cmask__arena, struct scx_cmask __arena *denied_out__arena__nullable) __ksym __weak;
- void scx_bpf_sub_revoke(u64 cgroup_id, u64 caps, const struct scx_cmask __arena *cmask__arena) __ksym __weak;
- s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask __arena *out__arena) __ksym __weak;
--s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt, unsigned long long *data, u32 data__sz) __ksym __weak;
-+s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str, unsigned long long *data, u32 data__sz) __ksym __weak;
- 
- /*
-  * Use the following as @it__iter when calling scx_bpf_dsq_move[_vtime]() from
--- 
-2.47.3
+This commit adds the __str verifier suffix to the format string parameter
+of scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr(), and
+scx_bpf_sub_kill_bstr(), and lowers the bpf_bprintf_prepare() length limit
+in __bstr_format() from UINT_MAX to INT_MAX.
 
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> index a9e36b5bb0386..b633d6c5843b2 100644
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
+[ ... ]
+> @@ -11369,7 +11369,7 @@ __bpf_kfunc_start_defs();
+>   * disabling.
+>   */
+>  __printf(2, 0)
+> -__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
+> +__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str,
+>  				   unsigned long long *data, u32 data__sz,
+>  				   const struct bpf_prog_aux *aux)
+>  {
+
+[Severity: Low]
+Since the parameter was renamed to fmt__str, the kernel-doc comments for
+scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr(), and
+scx_bpf_sub_kill_bstr() still document @fmt: instead of @fmt__str:, which
+triggers kernel-doc warnings under W=3D1 builds.
+
+> diff --git a/tools/sched_ext/include/scx/common.bpf.h b/tools/sched_ext/i=
+nclude/scx/common.bpf.h
+> index 6194484d4d9a9..648188ce66066 100644
+> --- a/tools/sched_ext/include/scx/common.bpf.h
+> +++ b/tools/sched_ext/include/scx/common.bpf.h
+> @@ -74,9 +74,9 @@ int bpf_iter_scx_dsq_new(struct bpf_iter_scx_dsq *it, u=
+64 dsq_id, u64 flags) __k
+>  struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *it) _=
+_ksym __weak;
+>  void bpf_iter_scx_dsq_destroy(struct bpf_iter_scx_dsq *it) __ksym __weak;
+>  bool scx_bpf_dsq_reenq_task(struct bpf_iter_scx_dsq *it, struct task_str=
+uct *p) __ksym __weak;
+> -void scx_bpf_exit_bstr(s64 exit_code, char *fmt, unsigned long long *dat=
+a, u32 data__sz) __ksym __weak;
+> -void scx_bpf_error_bstr(char *fmt, unsigned long long *data, u32 data_le=
+n) __ksym;
+> -void scx_bpf_dump_bstr(char *fmt, unsigned long long *data, u32 data_len=
+) __ksym __weak;
+> +void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str, unsigned lon=
+g long *data, u32 data__sz) __ksym __weak;
+> +void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data, =
+u32 data_len) __ksym;
+> +void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data, u=
+32 data_len) __ksym __weak;
+>  u32 scx_bpf_cpuperf_cap(s32 cpu) __ksym __weak;
+>  u32 scx_bpf_cpuperf_cur(s32 cpu) __ksym __weak;
+>  void scx_bpf_cpuperf_set(s32 cpu, u32 perf) __ksym __weak;
+> @@ -123,7 +123,7 @@ u32 scx_bpf_cidperf_cur(s32 cid) __ksym __weak;
+>  s32 scx_bpf_sub_grant(u64 cgroup_id, u64 caps, const struct scx_cmask __=
+arena *cmask__arena, struct scx_cmask __arena *denied_out__arena__nullable)=
+ __ksym __weak;
+>  void scx_bpf_sub_revoke(u64 cgroup_id, u64 caps, const struct scx_cmask =
+__arena *cmask__arena) __ksym __weak;
+>  s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask __arena *=
+out__arena) __ksym __weak;
+> -s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt, unsigned long long *=
+data, u32 data__sz) __ksym __weak;
+> +s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str, unsigned =
+long long *data, u32 data__sz) __ksym __weak;
+> =20
+>  /*
+>   * Use the following as @it__iter when calling scx_bpf_dsq_move[_vtime](=
+) from
+
+[Severity: High]
+Does adding the __str suffix without making ___fmt const in
+scx_bpf_bstr_preamble() cause the verifier to reject every BPF program
+calling scx_bpf_exit(), scx_bpf_error(), scx_bpf_dump(), or
+scx_bpf_sub_kill()?
+
+With fmt__str, the verifier classifies the argument as
+ARG_PTR_TO_CONST_STR and checks bpf_map_is_rdonly() in
+check_arg_const_str(), requiring the format string to live in a frozen
+read-only map (.rodata).  However, scx_bpf_bstr_preamble() in the same
+header still declares ___fmt without const:
+
+tools/sched_ext/include/scx/common.bpf.h:
+#define scx_bpf_bstr_preamble(fmt, args...)					\
+	static char ___fmt[] =3D fmt;						\
+
+Because ___fmt is non-const, the compiler places it in the writable .data
+map instead of .rodata, causing check_arg_const_str() to fail verification
+with -EACCES ("fmt__str does not point to a readonly map").  In addition,
+existing pre-compiled sched_ext BPF binaries built with non-const ___fmt
+will also fail verification at load time.
+
+Declaring static const char ___fmt[] =3D fmt; in scx_bpf_bstr_preamble()
+places the format string in .rodata for newly compiled programs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129093555.3890=
+002-1-maghasi@disroot.org?part=3D1
