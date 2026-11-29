@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970869;
-	b=oZUxklpfhsrZv0ngD1tvBSkCayAX15IhZl8qs3AvCEuyOo0C9VHpLHk4Oz8j/dM0cFEx
-	 rIVZsfCRMZ0XghHiHOgOWGlXp9EjsKM+MZCgJZ7nJUd2Mp+qtvF/+XKxcJxrZ7N+HdgYT
-	 xsOWgn+NPxL9qopSkv9ZPb/c5X+wuJjOOkGNE1q/3Y3Us/3Z88+zuqlmnbejfwkQZxyhY
-	 JKHcISoUj6KpBl1dUiHQEJA/aDzNp5Z9yy5lVASHLpOnHSxthAG8lp+EdvwEEMEgkoykt
-	 60D+wbSN2ICKs8GHE70OWGdGBhA7FuvQIYtVKzdt6PGyiv2Eq9NGfvqPvTWo6/j7+0w==
+	t=1795971591;
+	b=z0GpB1QKIcW828QlADJBcYFmEGeSP48pBVrMZMCfPz4QW6nSJLrU1PoZ+XAT3cwyuTN4
+	 W6+YZpbKN6gRYEp7JCmki+pnYAqtx7Cd2vPcfnDahu+OFHR/5xk5DJtYi/0Bk4oOLGveL
+	 lCOH9jhMBShMYlMwGb/kNLpNqfEJhMpf1nus4jWCf/S/kUyRQyz2f2VPAqXFZMAaavMkC
+	 Ew/UFYCNZrMMuW2HQaVt202D59YnFhyEXSoY8ZKRuf5X9hAqSdoAluROtXihPL1HH4syY
+	 1N6BikvjfXsMFe6GUIeOC6mxeBNq535Ss0F41F0NZL1RhxDtaF+6koLFo1j32AAhtHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970869;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nRkY8F65T5MYBuR0rE1cWVkdC08/yC6oLq4L6Q6//U4=;
-	b=aOSS/9IICTbeSJxpWsHnaXdqNmDNo66o5DQdd2i0Lf5jKHHOdhjuTsKxO5T+EkUR7880
-	 vsgyKFicY238XNDcTpTTzslD+k1kJgRU02CirD+4N+G90rDtnyJN8atDVtMvm1DFUZu88
-	 XlvfEFE7swL6OKMm0EEvtsWpQ6bkZTb5kDMXtgLvg2Uxi/5DZF0kOgzQePXEIM4dkAgbp
-	 n1Gm8Parwt04kjtGUjTdqlY2l2PUoqBj0nZUXSwBKtLFakA+JXWeBnO0P2ElspxE7ElvE
-	 Cb/bMUM5x7HW8WXk3wwVOB1DXXv8H0xNDOoxQQp/2/mF78dkTfWq/oTaMiza2Uah5rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971591;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ysAVKq9uQY9S+e6E17NB+z4ihElDWjQThyL3ehyA5wA=;
+	b=IT53wZMfNuXDgB7gNLR62zQMk92pVZGd0m/1cp7T+vFzgwcxidAhl5F8WCASLEhcBicf
+	 IH4iq6ULHE19JsGPni3uNtCG+SLL5TeOhwKcqkBP+zZe6OBRzKRq9A0IF0nAVWdHN0uh3
+	 ni6xCl5JuJ/z2/QDqcJGXLTPk8bXdm5iLVoNxBWqvEsQWa9rAF0BPzPHS/ftOKX2I1jx7
+	 2Hebu/hsZwK64iGd1npD4P8VmVPo97CsgH69hA1Q1ThmTsg7DA45PDWBYRjJGSTaqbq4L
+	 d1NEAORSu0KplBnm1tloL+WaxbeSXd7T4ftN82QbpwGOgUqD+L64IqyFu1DHFrP2cQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFL6pr7j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkyXKqtp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA770606A31C
-	for <sched-ext@lists.linux.dev>; Sun, 29 Nov 2026 16:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0251606A323
+	for <sched-ext@lists.linux.dev>; Sun, 29 Nov 2026 16:59:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFL6pr7j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79F521F00897;
-	Sun, 29 Nov 2026 16:47:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkyXKqtp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291781F000C1;
+	Sun, 29 Nov 2026 16:59:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795970868;
-	bh=nRkY8F65T5MYBuR0rE1cWVkdC08/yC6oLq4L6Q6//U4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iFL6pr7jvLCKcP/V3HG1DbT4EqvCU6ErvjRJS7eq4lTAG+sx07cmPBRmNloxzTKZY
-	 xSJNw6+C0m7aLmZljSKLojLmpiWX0ajm20Oz4ZTGf6uKMZMwRfjT2wHT8pPlHsgNyu
-	 GAoXudw6hPFB/PiTOubA6IUm+pwVdihc3DjKcfaLVkQZjpKxHarKEzOcZbsF1z6bpX
-	 1cmDtQMkyxavy8lcQPTR42Z6HwQKlRVL3rqlvqQ3AgEZFq90UH+u2E7VQ4lXK7+g6P
-	 /CjyAU/tWmHdugqN7zohbwXpMww3leVBCe0RX6OSJSMRZBrMDVtoLV4SaKRti+fLDx
-	 f97n5iIOHl5Wg==
-Message-ID: <sashiko-outbox-239803@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH sched_ext/for-7.5] sched_ext/idle: Skip nodes without
- CPUs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cheng-Yang Chou" <yphbchou0911@gmail.com>, sched-ext@lists.linux.dev
+	s=k20260515; t=1795971591;
+	bh=ysAVKq9uQY9S+e6E17NB+z4ihElDWjQThyL3ehyA5wA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=kkyXKqtpFmDAb8awIR3DM/hGUbBVkstLdE5HPDnv1CIubOowkj1Y5NhH2sjfREWjW
+	 XqPlctuEFj0ubHr2sowTTNui/v9reacZUuzzrEdYx60jKdGUN1N5phf5CQ40S8vW+X
+	 vvv/yu5CHXP9M+x+4IUUYgnTOzTS0cLbrKpZoIasAb7zCknkhubwV8N5chHLiaqaV7
+	 W+3uQZcYQEs37dAJ/BO+QqcNIuplMuqLDq3PdwZISt2cPES01EOPIcrD0X0euJLMQS
+	 ruRMtvPc6KblTjPvPuBZzwoxvi0iEGWcZScqs73B4FN0800vnwrzztBEvWfP1vlQf7
+	 hEi6imQpfKdbg==
+Date: Sun, 29 Nov 2026 06:59:50 -1000
+Message-ID: <e89bc79ed200cc40699ad62bb3d762b7@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Cc: sched-ext@lists.linux.dev, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, chengyang.chou@mediatek.com
+Subject: Re: [PATCH sched_ext/for-7.5] sched_ext/idle: Skip nodes without CPUs
 In-Reply-To: <20261129163536.15478-1-yphbchou0911@gmail.com>
 References: <20261129163536.15478-1-yphbchou0911@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 16:47:48 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -58,85 +56,28 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched_ext: missed update_idle_cpu_nodes() on hotplug during
-  enable
+Hello, Cheng-Yang.
+
+On Mon, Nov 30, 2026 at 12:35:20AM +0800, Cheng-Yang Chou wrote:
+> On a Raspberry Pi 5, the firmware adds numa=fake=8. That gives eight
+> online nodes, but cpu_to_node() puts every CPU in node 0, so a search
+> that leaves node 0 visits seven nodes that can't have an idle CPU.
+
+AFAICS, with numa=fake, cpu_to_node() puts every CPU on node 0 but
+numa_add_cpu() also sets the CPU in cpumask_of_node() of every emulated
+node, so all eight nodes claim the same CPUs and have N_CPU set. No real
+topology looks like that and it doesn't make sense for a testing feature
+to break that. That looks like a bug in the NUMA emulation to me.
+
+rpi5 seems to be the only real user of fake NUMA. How about fixing the
+NUMA emulation and then switching sched_ext to walk node_states[N_CPU]
+instead of N_ONLINE?
+
+Thanks.
+
 --
-
-commit 49bd96c9c4b1ca8a5782568b9a5893b41d485588
-Author: Cheng-Yang Chou <yphbchou0911@gmail.com>
-
-sched_ext/idle: Skip nodes without CPUs
-
-This commit maintains a nodemask of NUMA nodes that have at least one
-active CPU (scx_idle_cpu_nodes) and restricts cross-node idle CPU
-searches in pick_idle_cpu_from_online_nodes() to those nodes instead of
-all online nodes.
-
-> diff --git a/kernel/sched/ext/idle.c b/kernel/sched/ext/idle.c
-> index 922fbc3065ccf..73af83231f747 100644
-> --- a/kernel/sched/ext/idle.c
-> +++ b/kernel/sched/ext/idle.c
-[ ... ]
-> @@ -414,6 +434,8 @@ void scx_idle_update_selcpu_topology(struct sched_ext=
-_ops *ops)
->  		static_branch_enable_cpuslocked(&scx_selcpu_topo_numa);
->  	else
->  		static_branch_disable_cpuslocked(&scx_selcpu_topo_numa);
-> +
-> +	update_idle_cpu_nodes();
->  }
-> =20
->  /*
-
-[Severity: Medium]
-Can scx_idle_cpu_nodes become stale if a CPU hotplug event occurs while
-a scheduler is being enabled?
-
-scx_root_enable_workfn() calls scx_idle_update_selcpu_topology() right
-before cpus_read_unlock(), well before enabling __scx_enabled:
-
-kernel/sched/ext/ext.c:scx_root_enable_workfn() {
-    ...
-	for (i =3D SCX_OPI_CPU_HOTPLUG_BEGIN; i < SCX_OPI_CPU_HOTPLUG_END; i++)
-		if (((void (**)(void))ops)[i])
-			set_bit(i, sch->has_op);
-
-	ret =3D check_hotplug_seq(sch, ops);
-	if (ret) {
-		cpus_read_unlock();
-		goto err_disable;
-	}
-	scx_idle_update_selcpu_topology(ops);
-
-	cpus_read_unlock();
-    ...
-}
-
-If a CPU comes online or goes offline after cpus_read_unlock() and
-before static_branch_enable(&__scx_enabled) (while tasks are being
-initialized), handle_hotplug() skips scx_idle_update_selcpu_topology()
-because scx_enabled() is still false:
-
-kernel/sched/ext/ext.c:handle_hotplug() {
-    ...
-	if (unlikely(!sch))
-		return;
-
-	if (scx_enabled())
-		scx_idle_update_selcpu_topology(&sch->ops);
-    ...
-}
-
-When the scheduler has ops.cpu_online or ops.cpu_offline defined, the
-hotplug transition is accepted without aborting enablement, leaving
-scx_idle_cpu_nodes out of sync with cpu_active_mask once the scheduler
-goes live. If the first active CPU on a node came online during that
-window, pick_idle_cpu_from_online_nodes() will skip that node until the
-next hotplug event.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129163536.1547=
-8-1-yphbchou0911@gmail.com?part=3D1
+tejun
