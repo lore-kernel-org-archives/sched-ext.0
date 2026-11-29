@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795960509;
-	b=xLY5zVb5zF0yi+0+P5tF+1Y66qjH88LefbAiGcIz3wdRQGFTwYrfLzoVDF5FUtVstiNt
-	 ykBH2cR21xVGQNfYLdggI6GKWE5X7X9EfA7QZxFiC+2BIblkx8D+CnEraAKtspITDln9p
-	 u1jlu9JnLeczV0kzE3TgMTojKns/OWCMPAJsquQlpY3rUg5X7695n4gobgIkDQQnPNF0Q
-	 LNboUu+MD9nppmGkXudC1b6UEm9rEnAipqydyKRy7IJ5rx5lEcfLgdLxhoszDAmU3jvcl
-	 Rt8AyqRULGKPNZz8ZeVUGr+fwAuKcSkNBkyZit+mqDbCGBjFkgAZvXa3lA+2AWU5mLA==
+	t=1795961508;
+	b=YMIlvpfVsdYHHWSlvfRQSnqe+99wMKvi7uAf7Ykl6oRVVprn58rOcYmcKOYEZCDywXtg
+	 Pxw9sAxOIyBam6Y8LFLxTAU0sOZtSiWUzTodjmsgYgj0Fe6WSzBdki2tQnkYh4HJAzUau
+	 1yGk6FqFNLvYNHUcVVfI9CuxuoiV2oKvft8TOB+ILI+GrHj+xq7PAt5ukS1YrJBII8lgp
+	 +wHvcYVP+rh5oGl8mNY73AzzheXETl/IreOkYcdpA4GDG08CEH/SVL51G2G4a+0hywwqq
+	 KYATbRfETgMndZlWB9cKHaYGmUMgyhMVawmOlXyA3eOmJHtDtZBsgU8torPktGnPVcw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961508;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,72 +24,68 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=p4WjKG5oZ99IX6Z2sjbc1SR3oojGRyDtZKEUtoBjAdc=;
-	b=DhmCTD/OiwDyg82hHA8kAbIs5jcCx8k4aXbhx4ZlTE4Ky4KKKOTZ/0+Nbh48O5T/UlX9
-	 qmYamr9PAf8WtL7ayTWxRAdCgWa0TGIGgNyQ/WWLpOq49efD4/ijh79qZTOGaHBsFp4fa
-	 Lh7d7y6px8bYPjwQ4LQKkBO36vJU/efpo4H788uXjDgjfk+ps9YPOAuwGe9NIDus65LDN
-	 11aFDzGOsU8OS8qC8WIODdkkDwvvmCeO5l3+l7YR3w4Pl4WCR0ZOcPlMyGys1GTJsF+Ss
-	 Tdwh7KTbDBBL5J/2JhK16m2bWR6Ud3q2veZwirSOuKaZOdxlHoySMduuPOBZ4btfT6Q==
+	bh=AQzJdO9O1pXWC//v4zrFA9qFgOJgL8w7bi/RKzb88Vc=;
+	b=Oqqui2EasBy+6SM8Yrw+WXie5NvRgq58tkOAFcIySqhfn+KTFwxrREMNU1naqRJquJj0
+	 MWa9HEjJ0EZE/S7SVNT8CMD6QuIAqCORooOMNpAMGPHdCWgqqkHJ5R1Q3tMPmPx9zuYXh
+	 0MDQ8zoxlWks9/WuLBTkgTzo+gfXjdmwq087loHISdsBZxXQinSaCndlYAj/4sC/pz0G4
+	 qc49fzz+EAesq70CIG46DDe7lSnd8SRw4441w8RM5r6ODb2lrgrO9fttmdQ3g78Ws1vwn
+	 qnVaWINTFnpLbapRp0Oabz7CQ8OtnEWBSI6Fo4DxIGvTDvtShWes5yEnDsaVXWXHFuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fxYDv3Sh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.19
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010019.outbound.protection.outlook.com [52.101.193.19])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="N5E8OHD/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.13
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012013.outbound.protection.outlook.com [52.101.53.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1AF6606A31C
-	for <sched-ext@lists.linux.dev>; Sun, 29 Nov 2026 13:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1AF6606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC78606A330
+	for <sched-ext@lists.linux.dev>; Sun, 29 Nov 2026 14:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AC78606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fxYDv3Sh
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N5E8OHD/
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qDTWhUkds3Gi5Ld+mAODzZzHqaVOIM9fPBXC2z/DA/tFEhFXxEmfMqr5tCD2sr0p9ORbVLUd/i8jAVDI8rx5XHcXWmJp0PIYnDuTs9y9pLPs9r7HPJK0Tdf6WyfBu1zJKGhs4TziPdlzLacFpyW14X/jlcOgb7NsUHFrAwo1IekuJYDhPc6I9L6KO+Us2HJu7+GVc1nldsZWQ9zw41hzkHn8Ho8DH1vUbVr0BSMA88oknv96i/2syi5mt997B1PkcNO380f8NJFsr/B2S3K5Fkq9rCewThUwab6kTan15PAIduYdSxi4FXmT9l5PAq1hEhcr6aMvX5kMXpEIPuiTcg==
+ b=wwSNMQKIJisaRuAXzyj/W5Txzdq/6TjJdCtrHipHRltAl36nexjaj0bIlL81KhnF2yF3a3wfSdRMRDJk79w4gu1exSBLoRl5b8QPARL7IVNoAPxsNRxxNOD0FS4diyouGTGbCy1nxxlvRTHDRTMi5gcG5Cd+kcbRxPZmljJV1SQekk0lOvJf73NgvSF1JReVxwWDMplzOqRETvr6YjS/8qFua0ZU4qOrlff4gFvNlMMYGmIacd9RyONM9kYoTZMl283ippwcQr8MpTKv/Zq3oPemDCFGSBbIPXioMpikPGqRb5CVhWvYwn6FKpOPGtlaV3mMjdqgGo17XrN14oSXTg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p4WjKG5oZ99IX6Z2sjbc1SR3oojGRyDtZKEUtoBjAdc=;
- b=P3CvXug3Gy3X3BkPx8Dg6Ri3VyIQtDYxNeOywANBsFU/8nqOS1i/+YZKrr6MhyyjBC9apU2g52qiQ40FnAsRjkBsQW9+/Nitu2kXAeGV9a+SPibTVsDtMdKrYuHSG7T6vMdg3/nkdnhwyW2ItYomhgRq9U1bHj51n/kdIR95I5sYYOTU4omaJnPrOdCwCaDKUd3fi7VSJ8gJgi+p86xUE08kn+89JB0eHm9ZHVdL408LGqyZTqWRc/GQN2RpjsHUZuNvOJHQKYxTAvFU1P87virVWQrrLyiX/tz3RZAeyGGh0wdTnNYu9kiE/j3qGhN3w/CW7ClbSiCgQWEwZ9BQew==
+ bh=AQzJdO9O1pXWC//v4zrFA9qFgOJgL8w7bi/RKzb88Vc=;
+ b=XnivRiovUMQXnECAu3uH8G+hHYzu8E4y76BhXetKOvkGVWffUPZhRNTMaPMoo84h6f0QUyFn2ozwXd7kYpb+6OfFpbG09+YT6aGs3EZy0pAOduqcHnMT511IhEFpFDh0P9V0pIDdrMa4ZV5I5t4fXEPzUy15KhxikExadOxYu1b+LoqWMWSHWEtTqjZJxdmX6Wh+/YQaDw6TORxRPWhk2jDaSi6seHZeeltNYJ+YNzHelLyoFYmVCHEcgmAAMP8E792JqHbefRa8yC0rtOiLFiM1QDrp7mdP2/fSCAWYT+F0AwfGMi8r6qVCuahkz8LS7LXjZp0Sp/qPDZSHdlHGYA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p4WjKG5oZ99IX6Z2sjbc1SR3oojGRyDtZKEUtoBjAdc=;
- b=fxYDv3ShMU5m7aS82/60PuF3C3hSBTICslkgaUX1IFVOs3A2n9NWNGYMCL21JecHHaRK8UVoKpTQxuX+w3STQBNw9LJmIdrRDYnZH2Ph/t2eyCC2Mz/W4vkt6J3tScWJKCAPvVEIAcD5flYGDCV0jPvZyjszJaxsVZxkwVemZDOxXJyn6yjHq2BrR1I9sVQA8Hy4pooMto0qVV4IDQUHFn9y8SI5zLfSl43TE+DVNFPuny4sNerAmil3UllpcfK9scy/51AK8LlaPoeJSvGpK+E4xADxNAflPpS07bISdLQuF8t53jba3x5JmfHBzMOPBeAY2+8rI3gPbVjgy+eQkw==
+ bh=AQzJdO9O1pXWC//v4zrFA9qFgOJgL8w7bi/RKzb88Vc=;
+ b=N5E8OHD/J2rHuqzkETiiVOBz6rVN9uiJBW6eqiFmp9NA/h63xaG6mjV3iLJIvWZX7kO9jq2is9T16kXxv1otmJO6EW8joUIxyFbUmQ94eJyz+bPS8VLQYTR+/wTsA9LD6+8b/WmRE5v2RkHpAC51LvbiqFf+Cpp49wIZI2msZ8DwKiWpWPXKHDT4UzRVKZQJjBj2lO7wBLCDSR1EGMxOBD7E5Nb226W2LbXb1UbHdtuj2ACopDtCkD8emw5cpIE6eygk/HgPMXFNlcZOfKjeA3fLDo5NgNDPYzhUcHyCfJDVIbPEt+HrNaEJvE2RpagiIxjNPTHQZu2jaz2S1fxoiw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS7PR12MB6021.namprd12.prod.outlook.com (2603:10b6:8:87::5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.7; Sun, 29 Nov 2026 13:55:04 +0000
+ by SN7PR12MB7299.namprd12.prod.outlook.com (2603:10b6:806:2af::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 14:11:43 +0000
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 13:55:04 +0000
-Date: Sun, 29 Nov 2026 14:54:52 +0100
+ 14:11:43 +0000
+Date: Sun, 29 Nov 2026 15:11:36 +0100
 From: Andrea Righi <arighi@nvidia.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>, Sasha Levin <sashal@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	fangqiurong <fangqiurong@kylinos.cn>,
-	Rahad Bhuiya <rahadbhuiya2021@gmail.com>, sched-ext@lists.linux.dev
-Subject: Re: [PATCH 7.1.y 0/8] sched_ext: Backport dispatch and task-state
- fixes
-Message-ID: <awwurFP9mJLaEyd-@gpd4>
-References: <20261128102535.655465-1-arighi@nvidia.com>
- <2026112913-sizzling-predict-0c02@gregkh>
+To: Masoud Aghasi <maghasi@disroot.org>
+Cc: sched-ext@lists.linux.dev, tj@kernel.org, void@manifault.com,
+	changwoo@igalia.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix kernel OOB memory
+ read in scx_bpf_x_bstr kfuncs
+Message-ID: <awwymLdpQ105Xw5O@gpd4>
+References: <20261129093555.3890002-1-maghasi@disroot.org>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2026112913-sizzling-predict-0c02@gregkh>
-X-ClientProxiedBy: MI2PEPF00000B7F.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::413) To BL1PR12MB5174.namprd12.prod.outlook.com
+In-Reply-To: <20261129093555.3890002-1-maghasi@disroot.org>
+X-ClientProxiedBy: MI1P293CA0005.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:290:2::12) To BL1PR12MB5174.namprd12.prod.outlook.com
  (2603:10b6:208:31c::19)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -101,74 +97,252 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS7PR12MB6021:EE_
-X-MS-Office365-Filtering-Correlation-Id: cd99a3d3-25a4-497c-494f-08df4e205e46
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|SN7PR12MB7299:EE_
+X-MS-Office365-Filtering-Correlation-Id: f0b62b0a-8d74-4f87-9a38-08df4e22b1ec
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|7416014|23010399003|1800799024|11063799006|56012099006|5023799004|4143699003|10067099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021121427099003|18002099003|22082099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261022115727099003|261022113327099003|261021123027099003|261021121427099003|261102125427099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	K9RRjkjF5X0wy3irFEX9jTrRsDy6E8/pENy8Ahy67TW/7RkRaiB5vA73El5d+m30Sh/o/vtlqOMacVFQZ7f2ESOAs7vpv9ypyJo7UpCAW3irKTOiqy5PaYUA/AiYOOL3EpHmEZ28qnOX6vfLBNvXnHU/2Pv9eRT7/tNbNfizQqeFoKf6Z+VZHN8a0Aer97+3cLgtTcNZ26NlMEhblCckzy/LoL9K4+B+anWvjuDBwIPUsP+8l/6mBteamgt4RE55EwcxLkhyV1M0W49GnBOxYXO9AkgqQub6gPruMj1ftpxEHc7PexRCzByXFqlNEO99SXZ9Mug3wnsS0YR41gqgTiHU91xI4tO9/k7Rf41LbY3e3ghbKhb9IKec3qh8shewvStyLgsrx8HzcyJmfEC/z9+K4ovVKGCOxJOjeVLLj4haXPmIMbjZOa20JpRXAT5dfPr1TeJrVG3y6SGeaz8Nv2Ny4bf+Wjllvet8AL253/mQJKtJzUCZFMn8hAeAYRVdun6Oy9ZmZ1/CSNJMdnXaJyRI9hiEaluj7dTnOW1UTTRKyzt9U5Wjk0cdYp+/AnixB2yxUcXC4nAP3oZxlis9fIIMM5WJ/nKgCMXtLrdNPF5Gubg3bSRU5dh2y7MpKoAqJNAYl6YO5OFhLbUv73lU0N4EGwpMkp4gHQND1G5WEgg=
+	GlElQU0k9pdhVRsZNXchIJXenKFicWvn0nK/KEQn50+qdNH02dIvT28QviQ+bmHg6zc3RHO9Qc1okREXgaxaIOyR5kqVR/VOQuztp5NvpFAYsHtIawhw+UAlEBQIGM5m/ZNSbm0SOUdQo97yUMEu4rawys30e5/0CtRnI3pOISckY6BdCyJx5FS+GXa2OumJX/Xq3a0ZTSo0380HAhG9SvvPL0oh1YZQIOAdcffVaDqOQVLrNl7WMiWTawrDPAO4p5X8dIH0wS/rM3pZQ82EAQ0EpAoBu6Cw/5HYtmfYAcby+3wlTpFW4ZhL7aAKlbkLeVAmkBJ3XSt7dgTECEQSPVqu3/2pWEcazhnbjbIiGYnGDb8zPQVW2qRJfPYPBXVEzdFIje7wGr4MMsfsb8wAlwvMBFz28fyHNCsZjprhuv1gTCyn3hyvX48X2sapl1ztekDAbtfNImCwMlOQJOCGiHKeljyxd1BpyxJDpJIEjkNP14WDY59b4r9s2GbzoXUZxqAiznqEvCOsXCTkkPUzCMTSBYAL0nfl45e7QdIiRkD63g/PFNmv7O5zIp5CfbdpRy3qy43AXwzjg55ImNBUgCHBDhxgLPw+RmSG2KV8C2/BSk/bGVre5Bx5rlrIIs0GEti9UMuQwnBkgvUXZ8g3F/oTfj/+g0KWWSQ8ejgVTnk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(7416014)(23010399003)(1800799024)(11063799006)(56012099006)(5023799004)(4143699003)(10067099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021121427099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022115727099003)(261022113327099003)(261021123027099003)(261021121427099003)(261102125427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?58Vi25q/r2GI0f/aoKyvW6llAvj/4ljoe6asBV5563beeypDcDRRAyQo0D1X?=
- =?us-ascii?Q?zvHRTvUekRWc9WaiWCwTsf0JwR+AVp3JchZIDtvccTy1fnZ2V5MfCeEeXPzO?=
- =?us-ascii?Q?pGyAqsR90LEcu7TgI1/2oKMRsosr16+nHv8m44T+aSz0v9FmBFmCOt5QJC8X?=
- =?us-ascii?Q?iTePzK8c7U+atwnOqAesFg73hW97F0PcmvmOTX2Aalf8t2Ti1CpSJmPwoAbF?=
- =?us-ascii?Q?GfffID6yx+ZH8ZV6v91E1sfJYh/b/x3NEiXQYf/rTe7hijmOzeiQNwSA8OW4?=
- =?us-ascii?Q?bOkxdlkFHFzSwhyoeQ0aaMwIudAXcUgDHdJTuAmcJR7ETGb9YaQsAsvIl+yQ?=
- =?us-ascii?Q?vfh34hhAqNuuySpihWy21I8L3eu6DhEnyS5U06b0kCS9nKYd84xDaKUXrGIn?=
- =?us-ascii?Q?+CaFS4szjUbwJD2jgcAJBO6oHf2SkfL5petwhzlNOkUnZ1P644La4R2OgH1r?=
- =?us-ascii?Q?tv0y8zY7qgdIN+XNI/9YQAWofpnuMtZk2jsENnzbNiJDY04EYOHtwZp/Yg6p?=
- =?us-ascii?Q?kjtZJ8sSYUn8wqdiAuTo1PZW8tAwBjvygkJ5oiUz4c04bKooxSoxZ/g7lpYo?=
- =?us-ascii?Q?bj9arCY3ZWds9+NPr2MluaTXxTn9rCNbkeWxNPg/hQCIUP70SkLAZaHweGU9?=
- =?us-ascii?Q?jwS/TpXctsWi/UwZLJRkxMm9DqZbdlA8yrAH8LG+XEvH3vj+ZkTBTCjPi8sW?=
- =?us-ascii?Q?iqzuYyteWhFrqAn6cv5ZnrLB2LlEiS2VNQHJKYF9wPmQA4N4QLlKtem+k0mZ?=
- =?us-ascii?Q?hpckQAW7BVecmlrXI72t9a/hJfc85JMadIAWdOIG9lleJ6l8Y89qzp6xCGAC?=
- =?us-ascii?Q?rGqb0x7w3Hpbnut5XqqH1t4/lYYuFN7eofi2VcnVkw/pFagw/sn3Dnp/12so?=
- =?us-ascii?Q?E+FUu3glcN5qkl9WQuFQOIjwNZ9hm0HnzvKnqdG9NUevP8tLqyAn69Xf34vd?=
- =?us-ascii?Q?dkdmpkgKTrmSIRrwf5XSHb1HJcYIP331Is4DgGzIsEsKvvco1pZm/6u1kw/I?=
- =?us-ascii?Q?2CihZVNyGrxDVl5VkOhZ/BHY7SuJR1JKj3RGQoPiPRuBR0XxNO3z1dcpp/cm?=
- =?us-ascii?Q?9HWyeY+P59KDHUnTjacGHCdzLLZOOrTi9pCFflTWmqQEi57VTkIT78M82vb8?=
- =?us-ascii?Q?G4L50NXy9GwpWdYdycivjKSlGsHdmn5THT1TdBHFiV5jpN9LtCZKvqW3nBVs?=
- =?us-ascii?Q?Y92gdVFucjhOay0oFMdGBdAH3doIK0Igj2wo3qFJSXRObTJBPeLDBtIZtDmy?=
- =?us-ascii?Q?yAsaMuT6wRXQkUgaL7EB6XqYzglfwvGqC383XNWRG0Qz+ZeSNQwilb9oPfXx?=
- =?us-ascii?Q?RWti6gVgLYqiztIwbF7MmpZWSuX5P2AmllgxzcZ2eVblbwjj4IZkeoiDtTv7?=
- =?us-ascii?Q?BG8l2VCrNC9wck5V/2CUFjMNlpzY5FDGLALyTfYA0knTCjJ6ieeAW7TDT1tp?=
- =?us-ascii?Q?tU29fX/Eh3FyIZ1nfs42d0WibcNGmKI7S5EvCQ/BIJVCv8VsXTWxWEmgX2K0?=
- =?us-ascii?Q?nbkLxlMARorqHMHjWHmy1ZMhsI1GkCh5tBQb57mUZ3lYZsyJoDapkS/DqF5X?=
- =?us-ascii?Q?4qhjMymoiO4LtY81EpBMpu7ua/Trepmib5F40bymAs3NvIq/j20NW+8yRbM2?=
- =?us-ascii?Q?8mCSLlfxNGee7TCUuWc9UAhbTdMJvDpWhWyDd2EZVuunyKXlVGHENIvgBY7c?=
- =?us-ascii?Q?i9tS8ZBbR042/7VgwWlvAjODkYf1JCbwvFIS6JestVHndHZh?=
+	=?us-ascii?Q?W/kcwAkz7yxpq1EGiWf/nlHKmPjaa0RldrpPwiD1H8UW5ZNQFpKF0FLmir3h?=
+ =?us-ascii?Q?u3gophKU+QYpaxQA9IkyIre8kWbXzbj8NmbaIjJbBtIUJMYnlWby5EBD9+cA?=
+ =?us-ascii?Q?vS26l29Emis4PPy8M0L9P9fNisIfZwQJY5iBjs+TjnShX7m2GJcBh7dWgDg9?=
+ =?us-ascii?Q?L1hHaSgD4QojrJz+2Ye/pr9FiI75bATIcuSDBHpSrek/3dUX9CAGgcpDY72o?=
+ =?us-ascii?Q?rM/e+Fnb/lL0MXYB8T7o4OdeF1L803+PuIyQqFwN4ETsAMFXBvy/s4RI2UIp?=
+ =?us-ascii?Q?1qDc4zm86gfGpJEvdtFcs46gh978FzBV2ASuKbN1+tRNrmK0/3b3dCwShxdS?=
+ =?us-ascii?Q?+SZUNV/q69UBNFEEaeILbBYp6+QqllzzNSpjZDDUc0FU6oDukh/ojQT+1Xxv?=
+ =?us-ascii?Q?Mzw7eFti7B1ssYhHmv9zCRpErskfv46REr5rnU6TA7MeqWzZEeAbAK9GWfWe?=
+ =?us-ascii?Q?+39Y8PZlyU617FBFn2x+MHcirh7y/cbYdtdSZYZpYQs32pwKhB98rXshmE3Q?=
+ =?us-ascii?Q?mk15eHx1KcASAuiZRha6KsTtIn2MqTitAEjiYvBbTqWBIz7L7Xv2YrXZlzjE?=
+ =?us-ascii?Q?CEIBEisgIhZDvYwJUqttzt/OO3SGnTuNqen4XqYHddfsTNyZrLnSegFIuzvs?=
+ =?us-ascii?Q?EMtdJoN754eN7Wbh7xg3OaC5AIH0CHh58OrDEaJoHuiMkovr/KsLu7lh+vFk?=
+ =?us-ascii?Q?g1mVDwajBOCml+O+PLf6K78lbAcdC0Dzo0CzaYTolRlbqcBOz6LyhBWcc5Pf?=
+ =?us-ascii?Q?nPQqpN/Z5M+oh8+HAtcFYq4dfg32/2ykrQFAzsLOo/0SJq4+nfRhKMwrINWM?=
+ =?us-ascii?Q?HBqh0aJZi9ONuFkZ7xl0zdmiZQUKRYhAZzJTTdMZ7UJKtI4WvyUaf3WDeZj8?=
+ =?us-ascii?Q?qL2qUOzY7Tm517yAu89HZtoie5IIkcbYY/kHkGcN3OPlAMwKwYeGPdPSp8PD?=
+ =?us-ascii?Q?iovmqJZl9g+QKTHLiB+GZqZaomrsRcdVpcc8I+xXu5IWXsW2kxiv2fPEoXD/?=
+ =?us-ascii?Q?sAm7TeNC1nNMir4FaZFP22GKnhtjD66N5UN3ZRbCWoGL2vl3NCMqh93vmNQX?=
+ =?us-ascii?Q?pl4Wrga2D8k1oBE3V8ln7j3ZS7QebXUTOXwBIQB9m0Ims71y/XXQkzT+sqRF?=
+ =?us-ascii?Q?9FLFrHY9HfcpOdkOxbx6dVi1XDgBkCdpJCXztxLDeNKCM1/+hKEuVozTpiKQ?=
+ =?us-ascii?Q?q4XNf8PQLtD9BP+lKoh2BHGMVR6OM2+7lzSbleH6lKn3D0o2Y7rqkDT2UUOr?=
+ =?us-ascii?Q?kiNnk0dbr45ic9sKxgJBHwfwj+OwuLtNxlPGymZONH5TA9Fhg/wcnSg/E/uq?=
+ =?us-ascii?Q?HmSjBAi2/PyCBGqdh9amlob3+gbeVh/ewKmurXTZZes5ivSQuScvwB6nwsQZ?=
+ =?us-ascii?Q?iWKWQTOBwzqcE4IJ8wTUunpb87UuaalqQ6iAb2J9gSVnJe0Fgy3s1P06lzQA?=
+ =?us-ascii?Q?23e2FfgDzihPsCQb7BTHs5sYEOpAq42C7OsHuR7oMcrnISxENc6B9aQ0mLPz?=
+ =?us-ascii?Q?ApX5F1JMQEx/z+Qvw/zfzwxxkkJwhpKzHTwBze5BwpOiASEoMWnlw+b2lUfX?=
+ =?us-ascii?Q?VwWJF9IO1pK25Ydv1rPuirNgfDeASsBonywtLKC9/OUUCeYgIt3OymKMPQvr?=
+ =?us-ascii?Q?pdt5MHWA7b1niq85EKNoEaw+rkq/sWg71M28T2mbTMkcOcP6TuR0U/iiyHaP?=
+ =?us-ascii?Q?q9oiVl95VCQA/XGbQXDMoS6dV9Jk8Yg2HxVOU4WoHj029HTV?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd99a3d3-25a4-497c-494f-08df4e205e46
+X-MS-Exchange-CrossTenant-Network-Message-Id: f0b62b0a-8d74-4f87-9a38-08df4e22b1ec
 X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:55:03.9069
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 14:11:43.2168
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +VnY6YIKaWUSEOQr1FHiUKwzDluNfjb8kJHFcfZTn0Is+5UwRllCc/KrykOLQ4yizwEWJ35DeBWltACHAT7OPg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6021
+X-MS-Exchange-CrossTenant-UserPrincipalName: xbQrwpP0LYzESjr9G1CPU0Oevvvw0AjQaitP8zQEFRyhIKgN37e1ER2TleAK82CBvjYuPEyDxpx8WKtlNZP0sA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7299
 
-Hi Greg,
+Hi Masoud,
 
-On Sun, Nov 29, 2026 at 01:21:16PM +0100, Greg Kroah-Hartman wrote:
-> On Sat, Nov 28, 2026 at 11:23:43AM +0100, Andrea Righi wrote:
-> > Backport sched_ext ops.dequeue() and stale task state fixes.
-> 
-> 7.1 has been end-of-life since September 2, 2026.  There's nothing we
-> can do here with these, why did you backport them at all?  Why are you
-> still using this obsolete and insecure kernel tree?
-> 
-> confused,
+On Sun, Nov 29, 2026 at 09:35:55AM +0000, Masoud Aghasi wrote:
+> For scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr()
+> and scx_bpf_sub_kill_bstr() kfuncs, fmt parameter is defined as a
+> dynamic string pointer which could be of any length. This causes a
+> kernel out-of-bound memory read inside the bpf_bprintf_prepare()
+> for loop, when passing strings with lengths higher than INT_MAX.
 
-Ouch, for some reason I had it in my head that 7.1.y was still
-maintained.
+Actually I think the OOB doesn't require a string longer than INT_MAX,
+the verifier only checks one byte of fmt, so an unterminated buffer can
+also overrun in the initial strnchr(), before reaching the loop. We
+should probably clarify this in the description.
 
-Please ignore this series and sorry for the noise.
+And, as reported by Sashiko, ___fmt needs to be const, otherwise the
+existing wrappers fail verification. Please also fix the kernel-doc
+parameter names.
 
+Thanks,
 -Andrea
+
+> 
+> This patch fixes the bug by adding the __str suffix to the fmt
+> parameter definition so the verifier could reject invalid strings.
+> 
+> Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+> Signed-off-by: Masoud Aghasi <maghasi@disroot.org>
+> ---
+>  kernel/sched/ext/ext.c                   | 20 ++++++++++----------
+>  kernel/sched/ext/internal.h              |  2 +-
+>  kernel/sched/ext/sub.c                   |  6 +++---
+>  tools/sched_ext/include/scx/common.bpf.h |  8 ++++----
+>  4 files changed, 18 insertions(+), 18 deletions(-)
+> 
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> index a4a93ed97f7b..e1e0e73b6c1b 100644
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
+> @@ -11357,7 +11357,7 @@ __bpf_kfunc_end_defs();
+>  
+>  __printf(5, 0)
+>  static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+> -			 size_t line_size, char *fmt, unsigned long long *data,
+> +			 size_t line_size, const char *fmt, unsigned long long *data,
+>  			 u32 data__sz)
+>  {
+>  	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
+> @@ -11375,7 +11375,7 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+>  		return ret;
+>  	}
+>  
+> -	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
+> +	ret = bpf_bprintf_prepare(fmt, INT_MAX, data_buf, data__sz / 8,
+>  				  &bprintf_data);
+>  	if (ret < 0) {
+>  		scx_error(sch, "format preparation failed (%d)", ret);
+> @@ -11405,7 +11405,7 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+>   */
+>  __printf(5, 0)
+>  bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
+> -		   s64 exit_code, struct scx_sched *fmt_blame, char *fmt,
+> +		   s64 exit_code, struct scx_sched *fmt_blame, const char *fmt,
+>  		   unsigned long long *data, u32 data__sz)
+>  {
+>  	struct scx_exit_info *ei = sch->exit_info;
+> @@ -11441,7 +11441,7 @@ __bpf_kfunc_start_defs();
+>   * disabling.
+>   */
+>  __printf(2, 0)
+> -__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
+> +__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str,
+>  				   unsigned long long *data, u32 data__sz,
+>  				   const struct bpf_prog_aux *aux)
+>  {
+> @@ -11451,7 +11451,7 @@ __bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
+>  
+>  	sch = scx_prog_sched(aux);
+>  	if (likely(sch))
+> -		scx_exit_bstr(sch, SCX_EXIT_UNREG_BPF, exit_code, sch, fmt,
+> +		scx_exit_bstr(sch, SCX_EXIT_UNREG_BPF, exit_code, sch, fmt__str,
+>  			      data, data__sz);
+>  }
+>  
+> @@ -11466,7 +11466,7 @@ __bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
+>   * disabling.
+>   */
+>  __printf(1, 0)
+> -__bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
+> +__bpf_kfunc void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data,
+>  				    u32 data__sz, const struct bpf_prog_aux *aux)
+>  {
+>  	struct scx_sched *sch;
+> @@ -11475,7 +11475,7 @@ __bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
+>  
+>  	sch = scx_prog_sched(aux);
+>  	if (likely(sch))
+> -		scx_exit_bstr(sch, SCX_EXIT_ERROR_BPF, 0, sch, fmt, data,
+> +		scx_exit_bstr(sch, SCX_EXIT_ERROR_BPF, 0, sch, fmt__str, data,
+>  			      data__sz);
+>  }
+>  
+> @@ -11493,7 +11493,7 @@ __bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
+>   * multiple calls. The last line is automatically terminated.
+>   */
+>  __printf(1, 0)
+> -__bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+> +__bpf_kfunc void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data,
+>  				   u32 data__sz, const struct bpf_prog_aux *aux)
+>  {
+>  	struct scx_sched *sch;
+> @@ -11514,10 +11514,10 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+>  
+>  	/* append the formatted string to the line buf */
+>  	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
+> -			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
+> +			    sizeof(buf->line) - dd->cursor, fmt__str, data, data__sz);
+>  	if (ret < 0) {
+>  		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
+> -			      dd->prefix, fmt, data, data__sz, ret);
+> +			      dd->prefix, fmt__str, data, data__sz, ret);
+>  		return;
+>  	}
+>  
+> diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+> index c77f62cd7bc9..bdc968b71f1d 100644
+> --- a/kernel/sched/ext/internal.h
+> +++ b/kernel/sched/ext/internal.h
+> @@ -2349,7 +2349,7 @@ int scx_sched_sysfs_add(struct scx_sched *sch);
+>  bool scx_is_descendant(struct scx_sched *sch, struct scx_sched *ancestor);
+>  __printf(5, 0) bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
+>  				  s64 exit_code, struct scx_sched *fmt_blame,
+> -				  char *fmt, unsigned long long *data, u32 data__sz);
+> +				  const char *fmt, unsigned long long *data, u32 data__sz);
+>  
+>  extern raw_spinlock_t scx_sched_lock;
+>  extern struct mutex scx_enable_mutex;
+> diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+> index 7c069a289766..0deef348c176 100644
+> --- a/kernel/sched/ext/sub.c
+> +++ b/kernel/sched/ext/sub.c
+> @@ -3180,7 +3180,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
+>   * Naming a sched that exists but is not a direct child aborts the parent.
+>   */
+>  __printf(2, 0)
+> -__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
+> +__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str,
+>  				      unsigned long long *data, u32 data__sz,
+>  				      const struct bpf_prog_aux *aux)
+>  {
+> @@ -3207,7 +3207,7 @@ __bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
+>  		return -EINVAL;
+>  	}
+>  
+> -	scx_exit_bstr(child, SCX_EXIT_PARENT_KILL, 0, parent, fmt, data, data__sz);
+> +	scx_exit_bstr(child, SCX_EXIT_PARENT_KILL, 0, parent, fmt__str, data, data__sz);
+>  	return 0;
+>  }
+>  
+> @@ -3237,7 +3237,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
+>  	return -EOPNOTSUPP;
+>  }
+>  
+> -__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
+> +__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str,
+>  				      unsigned long long *data, u32 data__sz,
+>  				      const struct bpf_prog_aux *aux)
+>  {
+> diff --git a/tools/sched_ext/include/scx/common.bpf.h b/tools/sched_ext/include/scx/common.bpf.h
+> index 6194484d4d9a..648188ce6606 100644
+> --- a/tools/sched_ext/include/scx/common.bpf.h
+> +++ b/tools/sched_ext/include/scx/common.bpf.h
+> @@ -74,9 +74,9 @@ int bpf_iter_scx_dsq_new(struct bpf_iter_scx_dsq *it, u64 dsq_id, u64 flags) __k
+>  struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *it) __ksym __weak;
+>  void bpf_iter_scx_dsq_destroy(struct bpf_iter_scx_dsq *it) __ksym __weak;
+>  bool scx_bpf_dsq_reenq_task(struct bpf_iter_scx_dsq *it, struct task_struct *p) __ksym __weak;
+> -void scx_bpf_exit_bstr(s64 exit_code, char *fmt, unsigned long long *data, u32 data__sz) __ksym __weak;
+> -void scx_bpf_error_bstr(char *fmt, unsigned long long *data, u32 data_len) __ksym;
+> -void scx_bpf_dump_bstr(char *fmt, unsigned long long *data, u32 data_len) __ksym __weak;
+> +void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str, unsigned long long *data, u32 data__sz) __ksym __weak;
+> +void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data, u32 data_len) __ksym;
+> +void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data, u32 data_len) __ksym __weak;
+>  u32 scx_bpf_cpuperf_cap(s32 cpu) __ksym __weak;
+>  u32 scx_bpf_cpuperf_cur(s32 cpu) __ksym __weak;
+>  void scx_bpf_cpuperf_set(s32 cpu, u32 perf) __ksym __weak;
+> @@ -123,7 +123,7 @@ u32 scx_bpf_cidperf_cur(s32 cid) __ksym __weak;
+>  s32 scx_bpf_sub_grant(u64 cgroup_id, u64 caps, const struct scx_cmask __arena *cmask__arena, struct scx_cmask __arena *denied_out__arena__nullable) __ksym __weak;
+>  void scx_bpf_sub_revoke(u64 cgroup_id, u64 caps, const struct scx_cmask __arena *cmask__arena) __ksym __weak;
+>  s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask __arena *out__arena) __ksym __weak;
+> -s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt, unsigned long long *data, u32 data__sz) __ksym __weak;
+> +s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str, unsigned long long *data, u32 data__sz) __ksym __weak;
+>  
+>  /*
+>   * Use the following as @it__iter when calling scx_bpf_dsq_move[_vtime]() from
+> -- 
+> 2.47.3
+> 
