@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054001;
-	b=VtT7OA9S9zyzO/uHFunCY8aVXSsZgH9Tmnv7FBIzrep+IwQUg11Lqi6TfFHcjGs5AX4S
-	 vAVZVyJSCPash3Ed7PJBPCIpJF3bZJ1IcLo/lMwDZSjj5GDYf8vWT1W2AkKMaotKsVFnX
-	 +X5ktiO4mt/qsfQFifacVxmUeXpuN9yb2mxytpRKyezR1YKx/SLVAt+kFtLek5fdc2d7Y
-	 D7XEIIeEvLel9kFGhxGH9rrXLeoRDIE0DpcNYfjC0ADyMNwVyYgZ443hR3wgyt0qy+gxg
-	 zP4F3MF1sCDPDWQ/w2JDAJ5DOpnxfZG52PvAYK71UJo2UhYhUcEqnxi1eZ7q0b36W3w==
+	t=1796054002;
+	b=tIGl+dG+g19T5KKqSvUxSeKkS2K11J5gfjZACP2bXtDSZqjcKwa+7XEOMTODtFoOWqqq
+	 PxxKIQZem2rT9rXA9egUIvEE2shh26x+pm/NRf6Y9iYT9sFOp3A8I1QOO2AT+t2PR5qZ1
+	 H0XS/YqmS+ZmKBICO08R2ASyKT6EcRBAMjOp/Y+aH+/TENycgJKxzxT1jkbnso6JCbVbX
+	 QF3HYq/loPi1xNupXgmw421+yBHLnNjiPYgkE/FieZM2xqtrffpeQlxH2LYriBOiYUT21
+	 MFfr0JIH6F2ELLmgEQ5LHlGt4azybrPpHE9tF7qYjkfoVMjLNBAcykON4qGcbmYd+KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054002;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=BUjEw+VVkhIwrzm5LZiFRRxYwaL5T5ijrD6lskN4kMM=;
-	b=g9KcK8JgQx50EC7i2UnITs303jxGr1Z06Xx5E8OxrWI1xgcBPuf6osbreUyCMARLM/z3
-	 fVp+X6uzI2Od7pCQy6rcQJsIQk/7Mg8bsLAzxZyq8yiQAnHmPLgGlysTZuQq44B2pF2/J
-	 VS3jW5mOsoAsKMbBvx5NPu3m6Qj8UNeSc/Gz8Dpc5LKOaWSUuvALDeVGcoFIs5Hg22H2e
-	 mIhm/KthLh1waBQzwDm39xgvm92EKJ3jElN7DG+7e7xIHGDdUveOB0PjyVKFEieZ/q40F
-	 lhxQWIBJ6oKKSjrazZNZITgsSLH+A48yPSWPDw22gMkPqp/jQZyvSg+Kczc8MzLlkXA==
+	bh=XMDvjemEHzp2M+VJI1NwV6WM1QyUs/Mgvn3yVJxT9z4=;
+	b=SaIUb7qStzFKBHpVMZ+/sCA+pu66IrwTdXVc/StHLhTgpZH7ANpvjNirNDrjnwRBheJo
+	 tJ/5ekMyoDv9Fun7kHsd4CKciS75VHaXeCyoqyjx3f9KD0j6PN6Mfr1LRQ6QA9PdaICFl
+	 kqBiO+N373uuMcLRlwxdiKHM3Eyv/dfgMzMJdOSsDAJw7w9qq8IYG15NwlfDbgU5GJoTN
+	 qTCN5QDAED2xyTysMEC1Q97rAS8ogexQDjK6Hkv/cmRkzocE5INaFszkCewNiIJkixbDX
+	 lbA2l+DeW3tFWPWw0ojLrUPDF2IG6b+SU0CV1YTL9gxTU+tSNUhv0E4kUe/a5cC9bgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TeDPvZuB;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PkqWsGp0;
 	arc=none smtp.remote-ip=209.85.221.70
 Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E582606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE03606A682
 	for <sched-ext@lists.linux.dev>; Mon, 30 Nov 2026 15:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E582606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE03606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TeDPvZuB
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so4199905f8f.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PkqWsGp0
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4aae099f5baso5308460f8f.1
         for <sched-ext@lists.linux.dev>; Mon, 30 Nov 2026 07:53:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796054000; x=1796658800; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BUjEw+VVkhIwrzm5LZiFRRxYwaL5T5ijrD6lskN4kMM=;
-        b=TeDPvZuBfaw8ZNJbOcF4NY5MrqkfSwt4P0wsQzD13TM4BvB9BtyaxExAhhbIuwS6fZ
-         uqAzp0ruRbaN81ho0+bQTx3SLiASeqLvcVpwjeF/PkTAsyI/JbCT1KJURwp0D9/UlCPO
-         WfhYDx6CHegZoLVUDqGTFjZ5G5hB5DzAkdw77xnK/zQ4FVmCSVSLrz1kD/U9VKyd5r8c
-         RMV2nHuqukxWiskzyjml3blNAJjjekDxzVxZtMmS3vZQ4jo1Kkh0Awo4trFkBGaat5Vq
-         bATuJJRGL5j6iWHq1IQ3Opz3EOWFX96XOiXG22rbh2u2dOhcRgd4ug+dVPQxbC3nLOOE
-         VFpw==
+        bh=XMDvjemEHzp2M+VJI1NwV6WM1QyUs/Mgvn3yVJxT9z4=;
+        b=PkqWsGp03esNMa+AILZXYKbXcbacp8Lj7Tho3RDYAJiBDgNv1ISZ8m1yTGd/X2Akgp
+         cwGsI+SHBJ24/2aDzOfs4i9ufi6GR7oRa2a3B8GPGObMwOBiTqcw32gT5ovs9UD8q7eZ
+         y0p049nPPEabhGO5jZkWUudhoSFO4IjjHESedIW7oOzuzGedQ0GTdR8G7QsgMebNWdI+
+         g8GfNI4GpN43FLyqOzLquaRr9cymfVh6X3EaMMThmKFARAT1avOXylxF/gSWuuy7KLIe
+         gNvIErgEqeXattlRuKYKo0UZx0oa+OB4b1ccFafMiWK8Vit8wUIWbERs1Eub72ySy1KO
+         LTKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796054000; x=1796658800;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BUjEw+VVkhIwrzm5LZiFRRxYwaL5T5ijrD6lskN4kMM=;
-        b=u7WYjshi/+G3fOGkDnnov3Xb4jtC5XUuWkYj15x5SO1xyTGJ+UjRwc/vN/iJX3uUOI
-         P7qy90a6np7pYn3oZHzxG5SzTlC1+PT1MqYeSPXK6CywJfHTRhT0jdRfHIo+F3JNhW0n
-         Z0d/dC/nzxPui1E4y/kj9ipAlDV2qxeOBFr3X6wfJ1nIVcGz+iu7me8Jo/q2am3Up6g5
-         fjmAmEOc+4+5aOLYTrqX7vfB9whNE2+wpRplLTfsvvbdXBFL+IyCpnksE1FLSejEC88l
-         2tblKWSa4u/gQZzXE220k5qMtKGE0pWMVGKZd9KUNqumX+WERwztLB65kmLYTSIhF2LT
-         ot4A==
-X-Forwarded-Encrypted: i=1; AL+hErE/3hY1+iwx7IgcR9Xj1rHVrAiQf3cTKxZf6JnmWMRkg4dPfdenjLZUX3SUEJDQN/S73mgcPtrQ1VQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/5NuzY//L+KKqjY30TNhK3qtKtHZU3DPszze4xoRvcSdEFFz97
-	6LdXHWEvraSTglAmk/bFUgLfwj6vj0jxp1LW10NkgyRr607AmLCC8GzdesG4da2G102hRaswXRl
-	3635pJmm8BP3uDw==
-X-Received: from wmpr22.prod.google.com ([2002:a05:600c:3216:b0:4a1:e780:89af])
+        bh=XMDvjemEHzp2M+VJI1NwV6WM1QyUs/Mgvn3yVJxT9z4=;
+        b=SLtpfs0/zDTgritkIXPWkJbQYc4XMjaKoZ6ii3/jPrQVGjgkMbKKWBNLPaSwMbvM8b
+         +G0RRwdlAX/FRB0UhzIPIrQyGYl08uCRiV74tMu0hALJQnCI+Pr1xL6OGKq9ImbvmtKE
+         37FPUefEVfMRlmRMUUpXzjc9Kjy1ZHLm6Yt+KziWdePFmK6TOUE2mCUeOHap2ee/aF2A
+         j77Ir/n0UOv9s4ag7wLZ+9WPGWOd7SttQCqLFBpBzmv1n7BZxR3drVP3jgOsDMQUY7du
+         LUN9xEH8p6PsDSXPbNO0Gq644dTGfIjsopeeXKT0XsBZoLedGh2hFNrdCyXvW107bhWk
+         M6tg==
+X-Forwarded-Encrypted: i=1; AL+hErF+cCeIx1MQa00ZzUKZofglj4rnFZyn29G4yrudTKCpnXSk/vKCVPeE9i+AN28mztwdB+49EH3k4f0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z83YXEeEpfkeumBCqF0m0G725I0Riv9TaXAUYyM2kq9jf3RrLs2
+	l3dfxH0aMv0hs91MwThgWKVcEkbG5y6bbcW1SPepdWdT629TDwl50uYF6yHsY4zb2dPmBtoamxh
+	CGCXIDo01gHHL1w==
+X-Received: from wmcn11.prod.google.com ([2002:a05:600c:c0cb:b0:4a1:d8be:ba51])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4f4a:b0:4bb:6752:8413 with SMTP id 5b1f17b1804b1-4bb8880015bmr771119375e9.8.1796053999176;
- Mon, 30 Nov 2026 07:53:19 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:53:15 +0000
+ 2002:a05:600c:a11:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bb888120famr692569545e9.16.1796054000314;
+ Mon, 30 Nov 2026 07:53:20 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:53:16 +0000
 In-Reply-To: <20261130155148.2948874-1-jpiecuch@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130155148.2948874-1-jpiecuch@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130155148.2948874-2-jpiecuch@google.com>
-Subject: [PATCH 1/2] sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
+Message-ID: <20261130155148.2948874-3-jpiecuch@google.com>
+Subject: [PATCH 2/2] selftests/sched_ext: Add sub_caps_kfunc test
 From: Kuba Piecuch <jpiecuch@google.com>
 To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
 	Changwoo Min <changwoo@igalia.com>
@@ -90,107 +90,345 @@ Cc: Kuba Piecuch <jpiecuch@google.com>, sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-scx_bpf_sub_grant() and scx_bpf_sub_revoke() deliver ops.sub_caps_updated()
-synchronously with locked_rq = NULL, while scx_sub_seed_caps() invokes it
-unlocked. ops.sub_caps_updated() therefore either runs unlocked or inherits
-the parent's rq lock or dump state, rather than providing a known locking
-context.
+Add the sub_caps_kfunc selftest to verify BPF verifier restrictions on
+ops.sub_caps_updated().
 
-ops.sub_caps_updated() currently permits every kfunc in scx_kfunc_ids_any.
-As discussed on the list, ops.sub_caps_updated() is only for tracking held
-caps and propagating grants and revokes to children, whereas acting on caps
-belongs in ops.sub_ecaps_updated().
+A positive cid-form scheduler verifies that ops.sub_caps_updated() can
+still call sub-scheduler cap and context-free kfuncs (scx_bpf_sub_caps(),
+scx_bpf_sub_grant(), scx_bpf_sub_revoke(), scx_bpf_sub_kill(),
+scx_bpf_nr_cids(), scx_bpf_kick_cid(), scx_bpf_dsq_peek(),
+scx_bpf_task_set_slice(), and scx_bpf_destroy_dsq()) and that
+ops.sub_ecaps_updated() can still call scx_bpf_cidperf_set().
 
-Add scx_kfunc_ids_no_sub_caps and reject kfuncs that depend on being called
-from an rq-holding or dump context from ops.sub_caps_updated() at BPF load
-time in scx_kfunc_context_filter().
+Seven negative test cases verify that the verifier rejects
+scx_bpf_cidperf_set(), scx_bpf_locked_rq(), scx_bpf_dsq_nr_queued(),
+scx_bpf_dsq_reenq(), scx_bpf_reenqueue_local___v2(),
+bpf_for_each(scx_dsq, ...), and scx_bpf_dump() from ops.sub_caps_updated()
+with -EACCES.
 
-Fixes: 5f2a9a4c2e6c ("sched_ext: Add coalescing sub_caps_updated() notifier for sub-schedulers")
-Cc: stable@vger.kernel.org # v7.3+
-Link: https://lore.kernel.org/all/aw2KiAUML23tN-L3@slm.duckdns.org/
 Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
- kernel/sched/ext/ext.c | 49 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/sub_caps_kfunc.bpf.c  |  66 +++++++++++
+ .../selftests/sched_ext/sub_caps_kfunc.c      | 107 +++++++++++++++++
+ .../sched_ext/sub_caps_kfunc_fail.bpf.c       | 109 ++++++++++++++++++
+ 4 files changed, 283 insertions(+)
+ create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index a4a93ed97f7b..b8e5251edd2b 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -12280,6 +12280,42 @@ BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
- BTF_KFUNCS_END(scx_kfunc_ids_no_tracing)
- 
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index fac8b26c4d70..47dafa4c08c4 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -197,6 +197,7 @@ auto-test-targets :=			\
+ 	select_cpu_dispatch_dbl_dsp	\
+ 	select_cpu_vtime		\
+ 	rt_stall			\
++	sub_caps_kfunc			\
+ 	sub_core_caps			\
+ 	test_example			\
+ 	total_bw			\
+diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
+new file mode 100644
+index 000000000000..05c590c63738
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
+@@ -0,0 +1,66 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Kfuncs forbidden from ops.sub_caps_updated().
++ * A cid-form scheduler that calls allowed kfuncs from ops.sub_caps_updated()
++ * and calls scx_bpf_cidperf_set() from ops.sub_ecaps_updated().
 + *
-+ * ops.sub_caps_updated() runs synchronously from the parent's
-+ * scx_bpf_sub_grant() / scx_bpf_sub_revoke() (inheriting whatever rq lock or
-+ * dump state the parent holds) or unlocked from scx_sub_seed_caps(). It is
-+ * meant only for tracking held caps and propagating grants/revokes to
-+ * children; acting on caps belongs in ops.sub_ecaps_updated().
-+ *
-+ * - scx_bpf_cidperf_set() consults scx_locked_rq() and aborts when it points
-+ *   to another CPU's rq, or acquires the target rq lock when unlocked.
-+ *   (scx_bpf_cpuperf_set() is already rejected because ops.sub_caps_updated()
-+ *   only attaches on cid-form schedulers, where scx_kfunc_ids_cpu_only forbids
-+ *   it.)
-+ * - scx_bpf_locked_rq() aborts when unlocked and exposes the parent's rq when
-+ *   locked.
-+ * - scx_bpf_dsq_nr_queued(), scx_bpf_dsq_reenq(),
-+ *   scx_bpf_reenqueue_local___v2(), and bpf_iter_scx_dsq_destroy() consult
-+ *   scx_locked_rq(). Excluding bpf_iter_scx_dsq_destroy() also rejects
-+ *   bpf_for_each(scx_dsq, ...) loops.
-+ * - scx_bpf_dump_bstr() checks scx_dump_data.cpu, aborting outside dump
-+ *   contexts and writing into the parent's dump when called from ops.dump*().
-+ *
-+ * Members must stay in scx_kfunc_ids_any and carry matching KF_* flags (see
-+ * the flag-intersection comment below).
++ * Copyright (c) 2026 Google LLC.
 + */
-+BTF_KFUNCS_START(scx_kfunc_ids_no_sub_caps)
-+BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_dsq_reenq, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_reenqueue_local___v2, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
-+BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_cidperf_set, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_locked_rq, KF_IMPLICIT_ARGS | KF_RET_NULL)
-+BTF_KFUNCS_END(scx_kfunc_ids_no_sub_caps)
 +
- /*
-  * cpu-form kfuncs that are forbidden from cid-form schedulers
-  * (bpf_sched_ext_ops_cid). Programs targeting the cid struct_ops type must
-@@ -12393,6 +12429,7 @@ int scx_kfunc_context_filter(const struct bpf_prog *prog, u32 kfunc_id)
- 	bool in_cpu_only = btf_id_set8_contains(&scx_kfunc_ids_cpu_only, kfunc_id);
- 	bool in_cid = btf_id_set8_contains(&scx_kfunc_ids_cid, kfunc_id);
- 	bool in_no_tracing = btf_id_set8_contains(&scx_kfunc_ids_no_tracing, kfunc_id);
-+	bool in_no_sub_caps = btf_id_set8_contains(&scx_kfunc_ids_no_sub_caps, kfunc_id);
- 	u32 moff, flags;
- 
- 	/* Not an SCX kfunc - allow. */
-@@ -12439,11 +12476,21 @@ int scx_kfunc_context_filter(const struct bpf_prog *prog, u32 kfunc_id)
- 	if (prog->aux->st_ops == &bpf_sched_ext_ops_cid && in_cpu_only)
- 		return -EACCES;
- 
-+	moff = prog->aux->attach_st_ops_member_off;
++#include <scx/common.bpf.h>
 +
++#define SHARED_DSQ	0
++#define MAX_CIDS	1024
++
++char _license[] SEC("license") = "GPL";
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 1 << 4);
++} arena SEC(".maps");
++
++struct sub_caps_kfunc_cmask {
++	union {
++		struct scx_cmask mask;
++		u64 words[CMASK_NR_WORDS(MAX_CIDS) + 2];
++	};
++};
++
++struct sub_caps_kfunc_cmask __arena_global caps_mask;
++
++void BPF_STRUCT_OPS(sub_caps_kfunc_sub_caps_updated, const struct scx_cmask *cmask, u64 caps)
++{
++	struct task_struct *p;
++
++	/* @cmask is an arena pointer, associate the arena */
++	asm volatile("" :: "r"(&arena));
++
++	if (scx_bpf_nr_cids() > MAX_CIDS) {
++		scx_bpf_error("too many cids");
++		return;
++	}
++
++	scx_bpf_sub_caps(0, SCX_CAP_ENQ, &caps_mask.mask);
++	scx_bpf_sub_grant(0, SCX_CAP_ENQ, &caps_mask.mask, NULL);
++	scx_bpf_sub_revoke(0, SCX_CAP_ENQ, &caps_mask.mask);
++	scx_bpf_sub_kill(0, "sub_caps_kfunc");
++	scx_bpf_kick_cid(0, 0);
++
++	bpf_rcu_read_lock();
++	p = scx_bpf_dsq_peek(SHARED_DSQ);
++	if (p)
++		scx_bpf_task_set_slice(p, SCX_SLICE_DFL);
++	bpf_rcu_read_unlock();
++
++	scx_bpf_destroy_dsq(SHARED_DSQ);
++}
++
++void BPF_STRUCT_OPS(sub_caps_kfunc_sub_ecaps_updated, s32 cid, u64 before, u64 after)
++{
++	scx_bpf_cidperf_set(cid, SCX_CPUPERF_ONE);
++}
++
++SCX_OPS_CID_DEFINE(sub_caps_kfunc_ops,
++		   .sub_caps_updated	= (void *)sub_caps_kfunc_sub_caps_updated,
++		   .sub_ecaps_updated	= (void *)sub_caps_kfunc_sub_ecaps_updated,
++		   .name		= "sub_caps_kfunc");
+diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc.c
+new file mode 100644
+index 000000000000..c689538d8594
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc.c
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Verify that the BPF verifier rejects rq-lock-sensitive and dump kfuncs from
++ * ops.sub_caps_updated(), while still allowing sub-scheduler cap propagation
++ * and context-free kfuncs there (and scx_bpf_cidperf_set() from
++ * ops.sub_ecaps_updated()).
++ *
++ * Copyright (c) 2026 Google LLC.
++ */
++#include <bpf/bpf.h>
++#include <errno.h>
++#include <scx/common.h>
++#include "scx_test.h"
++
++/* opaque to userspace, must match the size in sub_caps_kfunc.bpf.c */
++#define MAX_CIDS	1024
++struct sub_caps_kfunc_cmask {
++	__u64 words[(MAX_CIDS + 63) / 64 + 1 + 2];
++};
++
++#include "sub_caps_kfunc.bpf.skel.h"
++#include "sub_caps_kfunc_fail.bpf.skel.h"
++
++struct fail_case {
++	const char *name;
++	size_t map_off;
++	size_t prog_off;
++};
++
++#define FAIL_CASE(id) {							\
++	.name = #id,							\
++	.map_off = offsetof(struct sub_caps_kfunc_fail, maps.id##_ops),	\
++	.prog_off = offsetof(struct sub_caps_kfunc_fail, progs.id##_cb), \
++}
++
++static const struct fail_case fail_cases[] = {
++	FAIL_CASE(fail_cidperf),
++	FAIL_CASE(fail_locked_rq),
++	FAIL_CASE(fail_dsq_nr_queued),
++	FAIL_CASE(fail_dsq_reenq),
++	FAIL_CASE(fail_reenq_local),
++	FAIL_CASE(fail_dsq_iter),
++	FAIL_CASE(fail_dump),
++	{},
++};
++
++static struct bpf_map *case_map(struct sub_caps_kfunc_fail *skel, size_t off)
++{
++	return *(struct bpf_map **)((char *)skel + off);
++}
++
++static struct bpf_program *case_prog(struct sub_caps_kfunc_fail *skel, size_t off)
++{
++	return *(struct bpf_program **)((char *)skel + off);
++}
++
++static enum scx_test_status run(void *ctx)
++{
++	struct sub_caps_kfunc *skel;
++	int err, i, j;
++
++	if (!__COMPAT_struct_has_field("sched_ext_ops_cid", "sub_caps_updated") ||
++	    !__COMPAT_has_ksym("scx_bpf_sub_grant"))
++		return SCX_TEST_SKIP;
++
++	skel = sub_caps_kfunc__open();
++	SCX_FAIL_IF(!skel, "Failed to open sub_caps_kfunc");
++	SCX_ENUM_INIT(skel);
++	err = sub_caps_kfunc__load(skel);
++	sub_caps_kfunc__destroy(skel);
++	SCX_FAIL_IF(err, "Failed to load sub_caps_kfunc (%d)", err);
++
++	for (i = 0; fail_cases[i].name; i++) {
++		struct sub_caps_kfunc_fail *fail_skel;
++
++		fail_skel = sub_caps_kfunc_fail__open();
++		SCX_FAIL_IF(!fail_skel, "Failed to open %s", fail_cases[i].name);
++		SCX_ENUM_INIT(fail_skel);
++
++		for (j = 0; fail_cases[j].name; j++) {
++			if (j == i)
++				continue;
++			bpf_map__set_autocreate(case_map(fail_skel, fail_cases[j].map_off),
++						false);
++			bpf_program__set_autoload(case_prog(fail_skel, fail_cases[j].prog_off),
++						  false);
++		}
++
++		err = sub_caps_kfunc_fail__load(fail_skel);
++		sub_caps_kfunc_fail__destroy(fail_skel);
++		SCX_FAIL_IF(!err, "%s loaded when it should have been rejected",
++			    fail_cases[i].name);
++		SCX_FAIL_IF(err != -EACCES,
++			    "Expected -EACCES loading %s, got %d",
++			    fail_cases[i].name, err);
++	}
++
++	return SCX_TEST_PASS;
++}
++
++struct scx_test sub_caps_kfunc = {
++	.name = "sub_caps_kfunc",
++	.description = "Verify verifier kfunc restrictions on ops.sub_caps_updated()",
++	.run = run,
++};
++
++REGISTER_SCX_TEST(&sub_caps_kfunc)
+diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+new file mode 100644
+index 000000000000..c33e030c62df
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+@@ -0,0 +1,109 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Verify that the BPF verifier rejects rq-lock-sensitive and dump kfuncs from
++ * ops.sub_caps_updated().
++ *
++ * Copyright (c) 2026 Google LLC.
++ */
++
++#include <scx/common.bpf.h>
++#include <scx/compat.bpf.h>
++
++char _license[] SEC("license") = "GPL";
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 1 << 4);
++} arena SEC(".maps");
++
++static __always_inline void assoc_arena(void)
++{
 +	/*
-+	 * ops.sub_caps_updated() inherits the caller's locking and dump state
-+	 * or runs unlocked. Reject kfuncs that depend on scx_locked_rq() or
-+	 * scx_dump_data.
++	 * ops.sub_caps_updated() takes an arena pointer (@cmask), so
++	 * check_attach_btf_id() rejects the program with -EINVAL before
++	 * scx_kfunc_context_filter() runs unless an arena map is associated.
++	 * Reference the arena so verification reaches the kfunc context check
++	 * and fails with -EACCES.
 +	 */
-+	if (moff == offsetof(struct sched_ext_ops, sub_caps_updated) &&
-+	    in_no_sub_caps)
-+		return -EACCES;
++	asm volatile("" :: "r"(&arena));
++}
 +
- 	/* SCX struct_ops: check the per-op allow list. */
- 	if (in_any || in_idle || in_cid)
- 		return 0;
- 
--	moff = prog->aux->attach_st_ops_member_off;
- 	flags = scx_kf_allow_flags[SCX_MOFF_IDX(moff)];
- 
- 	if ((flags & SCX_KF_ALLOW_UNLOCKED) && in_unlocked)
++void BPF_STRUCT_OPS(fail_cidperf_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	assoc_arena();
++	scx_bpf_cidperf_set(0, SCX_CPUPERF_ONE);
++}
++
++SCX_OPS_CID_DEFINE(fail_cidperf_ops,
++		   .sub_caps_updated	= (void *)fail_cidperf_cb,
++		   .name		= "sub_caps_fail_cidperf");
++
++void BPF_STRUCT_OPS(fail_locked_rq_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	assoc_arena();
++	if (scx_bpf_locked_rq())
++		bpf_printk("locked rq\n");
++}
++
++SCX_OPS_CID_DEFINE(fail_locked_rq_ops,
++		   .sub_caps_updated	= (void *)fail_locked_rq_cb,
++		   .name		= "sub_caps_fail_locked_rq");
++
++void BPF_STRUCT_OPS(fail_dsq_nr_queued_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	assoc_arena();
++	if (scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL) > 0)
++		bpf_printk("queued\n");
++}
++
++SCX_OPS_CID_DEFINE(fail_dsq_nr_queued_ops,
++		   .sub_caps_updated	= (void *)fail_dsq_nr_queued_cb,
++		   .name		= "sub_caps_fail_dsq_nr_queued");
++
++void BPF_STRUCT_OPS(fail_dsq_reenq_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	assoc_arena();
++	scx_bpf_dsq_reenq(SCX_DSQ_LOCAL, 0);
++}
++
++SCX_OPS_CID_DEFINE(fail_dsq_reenq_ops,
++		   .sub_caps_updated	= (void *)fail_dsq_reenq_cb,
++		   .name		= "sub_caps_fail_dsq_reenq");
++
++void BPF_STRUCT_OPS(fail_reenq_local_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	assoc_arena();
++	scx_bpf_reenqueue_local___v2___compat();
++}
++
++SCX_OPS_CID_DEFINE(fail_reenq_local_ops,
++		   .sub_caps_updated	= (void *)fail_reenq_local_cb,
++		   .name		= "sub_caps_fail_reenq_local");
++
++void BPF_STRUCT_OPS(fail_dsq_iter_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	struct task_struct *p;
++
++	assoc_arena();
++	bpf_rcu_read_lock();
++	bpf_for_each(scx_dsq, p, 0, 0) {
++		if (p)
++			break;
++	}
++	bpf_rcu_read_unlock();
++}
++
++SCX_OPS_CID_DEFINE(fail_dsq_iter_ops,
++		   .sub_caps_updated	= (void *)fail_dsq_iter_cb,
++		   .name		= "sub_caps_fail_dsq_iter");
++
++void BPF_STRUCT_OPS(fail_dump_cb, const struct scx_cmask *cmask, u64 caps)
++{
++	assoc_arena();
++	scx_bpf_dump("caps=0x%llx\n", caps);
++}
++
++SCX_OPS_CID_DEFINE(fail_dump_ops,
++		   .sub_caps_updated	= (void *)fail_dump_cb,
++		   .name		= "sub_caps_fail_dump");
 -- 
 2.56.1.839.g22a8290db9-goog
 
