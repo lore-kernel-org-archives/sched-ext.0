@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057736;
-	b=OLq92NcB4W9kztt+Dw78VFnWaBFW/UeBs/o3HtNU1yEp/uw/jW1fe/JWrjbCQQISrnBT
-	 xJZltv9KtHNmGq+bfS1LqJWA73hh0r30AI+k2sNhNFLmWkgVnoFVf3cjlTu3lbdRGMUTt
-	 f1SpTBZhJPevX2Rl5pklrI18+UPcfwhsgRn/fxupOS+YtNi+Fq4gpJtTBNjvYiIssqOXK
-	 w4RpDivRrHAYddHiZBBZUN4sZK5t70fF2blE6Wx3jSPvy/NvSq6l3QOsVwb/VLlpwRV2D
-	 GJM90h5YF5puxrrUCUlGKdGT3LAMqgVU5MuLCtPe1JAh1d8JSylfnEDoQ+s4qABOg+g==
+	t=1796057957;
+	b=0l9vs+TtGU9Yv5fswFJKwmM1OV7z3SYJ3EuMsPyzeufDYlf3JzX3kRQJXBfTZaN85/uo
+	 sQQqmZlDdyaXb8cLHms8sthvNs8B3hYL/EE47dhOk3Z9BHBoituikmUblEnSDJCMcBw1P
+	 UWECTExkUlcFP8Nnp6mR+1ZMcKE4dzDAAEO9kHRaqkTxjhLseGDoCvmkP5t6ZvJkWCq7P
+	 wVVOMrRXL/qprvqY51fKUyoJFQmAusuupORRz67LCw530U2KKoZTv2d7izjM0l83IwxmM
+	 qcC/pnh6V437aDIxU9Cj9l+HKdjejXQJN1I1RIzyv6X3/gu4927eVxUuzJlePb1H0CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057736;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LCC+hVgDy34wy5CpAcTUTkGP6nGC5QQLS0d4mMTU3uE=;
-	b=JqtSYpgK0iQX83veWLWYm9QCRqURTwDa5HIrNqrpB1nzgL7pcBCsuFPNBHn1aUS5FaYa
-	 IgDva10Ghcr8zH0qeJpfr8NYEgrWkWlhnt2Q8/jDjqIEOm75Zb5q+FRGzPn9DTnF5er/s
-	 aHC0sUZ57cj1wkzl5Fs79EKql/rhWzAwBNavb1QybvGJeCxJhCvM0qPNMuyiKsaLzZyKU
-	 6ZET9KnsGn3AeBIngHjBMXze64+sYBPsAARpZKgDV75jYYTKqpG2nSl539J3UqnEZ+cjx
-	 pJ0T2FugFWRY25LCX/LjBkICOEjH7f3qSD+lzayJgRSI70QS8mNUY8Et4YC8/z/m5nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057957;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4yxSRtrI95aIHul9JFCkriuvirrQh9O0Gu9mZho++lk=;
+	b=lp2gA2PUEI6MBSdPSucQqpSGM5irJhjUzoYYYZGC6JyOXXmNsum3zyUrG5a4eOMeusNL
+	 fDwYtFWYwZOn88zizzW//S7mZevv2Gni9liFvqM0C8QyCUVwisYPmrcr32UUP2XFUv5bM
+	 5AX8qilsangQhPmNO+jlcECYbjks/bAPdACV2wrVXqtiZ5EBSJt3uLVLO/gSa1FoPxf6n
+	 IiLWpWjV9q7wkCPptnNZjBtwu4AgI6z6H+LSifsKYO57mbDrI8QzldI50aHXKjpGKFgUf
+	 8nYyc1b02FC+L0wIIlYMFDbR7l2J+0lcnmu5WSL7Q3A7Q8FSQZ8o/aXMNY7ELnUbPsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5LUpKBl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKIW0z9j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12FD606A332;
-	Mon, 30 Nov 2026 16:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3746606A320;
+	Mon, 30 Nov 2026 16:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5LUpKBl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E97D1F0092F;
-	Mon, 30 Nov 2026 16:55:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKIW0z9j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239351F0089C;
+	Mon, 30 Nov 2026 16:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057735;
-	bh=LCC+hVgDy34wy5CpAcTUTkGP6nGC5QQLS0d4mMTU3uE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M5LUpKBlde9Q80KRdTXsHLVNMYapFFDh+eFij8O0zy8FVCvkzeagS3hYA4iOGPu8b
-	 97G34t/iAGzK8pK+QC4AyFVmFvpDRSwB2FhXTfpyNXSt9rm+EFnkQEeCbYELkymuva
-	 /gjyC8yx25ud7+Hra+0kwEVly/mAqIZEXCH2P86d7GommDbCUAKG+PWcKbub9fYYIG
-	 f2URpaxJvZ5cbzk5OoLEU578ma3XwC25HTyVNT/6jwxicJxpR387jJVzj0mpAki94R
-	 wzzldmgcAVtMDB3XFHDzfaAH1IYEt3R93Yrxwf4kNxxhzRI2/mCeFgD5M6rgr2jCq6
-	 LE3bieTtdVHZQ==
-Date: Mon, 30 Nov 2026 06:55:34 -1000
+	s=k20260515; t=1796057957;
+	bh=4yxSRtrI95aIHul9JFCkriuvirrQh9O0Gu9mZho++lk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PKIW0z9jxWckhgdQ3tXrqZyPBxycsGKRe772ihhAtCf56xQjmzVyx6bFEaWJzuWkx
+	 0aZru+u8lXoA8ufyHrnYuPWfonT9G5nzgg93HDvJentqoeL+F/EFPAWN72WN8YrRFK
+	 lnPouxeNvJYfrhf9pp4fcxv1uZw1ZmFD5F/TE9EPsDPTPBJZUuMGA8LwsYL8RamDP1
+	 Y5rBB91ewK3AJzLQv2CtZ+Yt2WhDgzMarskR9tdUCr2pZCqb2FQVBuzhx+f3eVDpSo
+	 +oDFVRe1Lnd+TdI2tLnooInJ0hEUwznDvECJq6miXl8mNRa6NEiw0/yltGeohZhku8
+	 U6zJY6Docgy4A==
+Date: Mon, 30 Nov 2026 06:59:16 -1000
+Message-ID: <a42d3cd8429def15460dfdfc6f456d9a@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Kuba Piecuch <jpiecuch@google.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued
- wakeups
-Message-ID: <aw2qhkq7hgv6fsP6@slm.duckdns.org>
-References: <20261130130447.2225810-1-jpiecuch@google.com>
- <20261130130447.2225810-2-jpiecuch@google.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCHSET sched_ext/for-7.4-fixes] sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
+In-Reply-To: <20261130155148.2948874-1-jpiecuch@google.com>
+References: <20261130155148.2948874-1-jpiecuch@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -62,40 +58,15 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130130447.2225810-2-jpiecuch@google.com>
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 01:05:57PM +0000, Kuba Piecuch wrote:
-> ENQUEUE_RQ_SELECTED tells a sched_class that ->select_task_rq() was
-> called for a task wakeup. sched_ext exposes this flag to BPF schedulers
-> as SCX_ENQ_CPU_SELECTED.
-> 
-> When a BPF scheduler sets SCX_OPS_ALLOW_QUEUED_WAKEUP, a wakeup can be
-> delivered through the ttwu wakelist in two ways:
-> 
->  1) from the p->on_cpu path, before ->select_task_rq() is called. In this
->     case WF_RQ_SELECTED is not set and SCX_ENQ_CPU_SELECTED is correctly
->     clear;
-> 
->  2) from ttwu_queue(), after ->select_task_rq() has been called. In this
->     case WF_RQ_SELECTED is set in wake_flags, but sched_ttwu_pending()
->     only carries WF_MIGRATED across the wakelist, so the flag is dropped
->     and ops.enqueue() is wrongly told that ops.select_cpu() was skipped.
->     This also results in undercounting SCX_EV_SELECT_CPU_FALLBACK events.
-> 
-> Fix case 2 by preserving WF_RQ_SELECTED across the wakelist in the same
-> way WF_MIGRATED is, so that ttwu_do_activate() passes
-> ENQUEUE_RQ_SELECTED to activate_task(). Case 1 is unaffected.
-> 
-> Fixes: 3539c6411a7c ("sched_ext: Implement SCX_OPS_ALLOW_QUEUED_WAKEUP")
-> Cc: stable@vger.kernel.org # v6.15+
-> Acked-by: Tejun Heo <tj@kernel.org>
-> Reviewed-by: Andrea Righi <arighi@nvidia.com>
-> Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+> Kuba Piecuch (2):
+>   sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
+>   selftests/sched_ext: Add sub_caps_kfunc test
 
-Peter, would it be okay to route this through sched_ext?
+Applied 1-2 to sched_ext/for-7.4-fixes.
 
 Thanks.
 
--- 
+--
 tejun
