@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147688;
-	b=L8oQzaMighXV7zyDIljeHssazrQqyHwoPWONACv0GK4F1FKUlvLz18mzkkiqsjyxBv2t
-	 EWEe5h7Dw8i23d8Cf04rvmG0MbbXhkNOFpzmrYn/6IgCmtsNvyxsomLyTLLZSzhpVTh3r
-	 eEWeptLZTMstDBOoE/xDoxt+bwTlbUjoMSoO0lu6s6j1QN/occzbuTIAl/RQ2CGdkPP6B
-	 +kupAQ481SXHQyVEX1p8uSyyzW/eW7fjAAdrf6NAOTvFcWA5RCBKmAVdKIjfT3IQgBTnG
-	 yGbxhtAC7OaREopqnS2nn5Say5RxdepDdVqFl9/MnD5Ittv83IY0Bysn0SjAGzUIkAA==
+	t=1796150783;
+	b=MEwib0bFIwYu/ykEf7bChbzJ0ZFpzIjcCt8ud9rFlBQlHm1ZHLXwAH4FrOKxXJNzaPlZ
+	 PR7o5tauplPH7tid1ZXgPaodKxV/3h4ZAGCGUOzXb/6g/Ccj0GqCqRiOu+eBtO385UZML
+	 9RY74WIW4MLiE2xo/HjBc7Bp76lSI7NlNTzx2Tl0P3Gwu5PLg5C9Tvw74WiQW9pkN8LJm
+	 bXDEdR/acf6rn4DGNgCU1kzACMBIMcISPDErf/1AVQwiE+WwPFX+aVLvrIEWFwaZLGQXN
+	 eUAixThXjN91rq4INZVsb0J5Uw1as5wj0wqn/riH7sSE6RN5EMHUwBisaWQbc++Q55A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147688;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s11ax+d4i56flDROtvYCQG1WO7N7Ri4YiBE72ccQPpI=;
-	b=kEk/x/3cyJZ8soy7aXZkzTzu2DuJy3Ti1A1lNz7nFlVH1OhydWxgGlF6dm8XvgNyH7Rt
-	 iwGREOrw65KXbOxdNclftEvY8ShK03PDQ/L0CNx+uAomDHlTMz4OgxUwY4lxZ6C/yU9j/
-	 nyjlea0AnafbF3rZxHTV7+h2/uJYGkP2ks+a/fvmVB3QYsaDtJIemHqaCPHgOMmLLt+2E
-	 CjVwaLxyHk8oMdRhbVc397tGSTftfpGxZxZ/83Xf3NfdzJZPOmau5ypKDY3g20rV19Ln0
-	 KiUyPLQHkGAEpeJwmyqX9si5weHc8v0w1RWaYsgrk/NxS9gEwjvxPPjXIIcSakHqEHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=XJnoKCPPR72KOBe5PPOJnmvUMlRBhcshOUstQgZ07cQ=;
+	b=iolZDvfFfHP4a1XPBEjLsDrjTD9k3K5wH1nfqEL+A67/crvZMUhhNOfoLSBoRFbJowRD
+	 fsDY6Dx/wDaaCjeqUZAGWt26S4l+C3T8ELeDlz19wAGErTZXaPAe+t9IkV0FcVqzMK9o6
+	 juR6MvZuPd4NmKnXxdw9vWWKGwq+sGagMpCcg+Fm+Egco4+dSJSYesAfHgU4XGfnNG2sj
+	 gxODaZbN/JTQ16UPLugI3Gn0wkRHUXgp9DhT3V9a9KHq48oliRGPkxQ8UvhewV934cqI9
+	 PuU1Abc8iHrwSANEg50EXVNaOIRRYAsNswdTDidN5rmYkeDHHIBB1gyWjXrRChRKryA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsC3jYSx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PyeRH2Wz;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B51606A31A
-	for <sched-ext@lists.linux.dev>; Tue,  1 Dec 2026 17:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F86606A322
+	for <sched-ext@lists.linux.dev>; Tue,  1 Dec 2026 18:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84F86606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsC3jYSx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06E01F00893;
-	Tue,  1 Dec 2026 17:54:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147687;
-	bh=s11ax+d4i56flDROtvYCQG1WO7N7Ri4YiBE72ccQPpI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EsC3jYSxdlkz62ag5XE5Kn2wt9Y+SiEqJMtAZQc594qRjWdWMr1hLhYaURkGnbDq+
-	 uy9c5BGVKyJwR3Oyri7l+OzksPf3FnxJOzuvweoTSVKVBpb5Y0YGm+tC9KmlQFwUcr
-	 Oj7EcEdBvnB+LzKp5rQo+WiEOi95haNECFkO6ok7LyM+BA4Wjd2ad8Ni47oG5WBAXs
-	 JwGKGEnbTvtyIP9CxOXWg9eFgGfYnzoSvO38mcyXGAPLWvVrTl2d+SGr4ycNlwojhN
-	 UIKLrjje8QZxBesX8M8UuC6R4to9zCaTXaFd3tZcsBr21oI7ruCdEc4eJVvWICbd/h
-	 l3ph+gc9acKPw==
-Message-ID: <sashiko-outbox-243916@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y] sched_ext: Fix this_rq() assumptions in dispatch
- kfuncs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuba Piecuch" <jpiecuch@google.com>
-Cc: sched-ext@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PyeRH2Wz
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4ba01393800so38778755e9.1
+        for <sched-ext@lists.linux.dev>; Tue, 01 Dec 2026 10:46:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796150782; x=1796755582; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XJnoKCPPR72KOBe5PPOJnmvUMlRBhcshOUstQgZ07cQ=;
+        b=PyeRH2WzVYKZwkXxJmeAklj7Xt8n3xCWX4JpyjQgvr6uODv6dZ40OP4iLDGwqXp1bx
+         tGdJpP7rOQby8scPuK1bIFRTaH8cDFzEkBLduNRQ39VXRRgd0cPaGHd3S9biTI4leJc2
+         xYpL/omOXvefszq1U3DXMrvdMgAmFxCkfs+JLgXDw+cHSfcCiDW0ou+9oeNl6WG7q2lo
+         yK5e5jfCHfVywdrwx9y08JTUp5blxmmn0nAx4CwAhi91h86rxxdCRrh0mUNBxMsGdDUE
+         WUP10pOc+SyY5/5Si09KxPO3AA+1sYjsjr+3zvIGdw7hPatsot2s/AfZTHHqBU2CFQli
+         s/8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796150782; x=1796755582;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XJnoKCPPR72KOBe5PPOJnmvUMlRBhcshOUstQgZ07cQ=;
+        b=BY6uz+E7KqdzU2tXSJL76oy8efJpcTqfssoH5k8Z/88JAQxDRBpIqEoacHLNjMZnYw
+         h/UxWCuNhPSZzC+uePTnIJiGif9+uLzJ9lXNYHyoNG7T6EiS7i7ew1hDd5cBADko4zFX
+         EAU2v75Nha9/s1+dOXbS5NtHPXasEpv/muqzMuyFKcQmHdFeenusqq1EDByTWNCuIKiM
+         l5sELWjiSpKfLXIPxVwk+KcxMBe1OB+dZ/iSDdXqgipZy1UjX8Z3CzuL4Bekrlks8jQE
+         9YrEWEzzAhD5tB3rOXE1XwsbJ9rL54qPCyp33EzsQ0KBOQ+cGPFaZ1G2Y51TYVAH3Tys
+         Jrcg==
+X-Forwarded-Encrypted: i=1; AL+hErE4639oQ7ZqkuP4STOJDmre5EG4/iTNu2y0GoaxBGkOZ+TDJobyOe0ujWfjtPp3M+/51dIX5CTwHpI=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9a1tGyamtuQBejlxMwFKX/A5j0hf4h5rp7Pxs9Ai7vpPh4D7zb
+	QHsq5c5XlV2+jSURZDGZm92S3THq6kx1/eCuihyLEReasqbCr/ip9h7T/EILQ9T60VOum409BY+
+	qTj9gV6fUAxSANQ==
+X-Received: from wmbiv17.prod.google.com ([2002:a05:600c:5491:b0:4b6:5d12:e070])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:848d:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bb88810b2dmr736528145e9.16.1796150781783;
+ Tue, 01 Dec 2026 10:46:21 -0800 (PST)
+Date: Tue, 01 Dec 2026 18:46:21 +0000
 In-Reply-To: <20261201173537.1103264-1-jpiecuch@google.com>
-References: <20261201173537.1103264-1-jpiecuch@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 17:54:47 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -59,167 +78,22 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+References: <20261201173537.1103264-1-jpiecuch@google.com>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+Message-ID: <DN9MAIZ8BM6F.CG91AXVHERNO@google.com>
+Subject: Re: [PATCH 6.18.y] sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Kuba Piecuch <jpiecuch@google.com>, <stable@vger.kernel.org>
+Cc: Tejun Heo <tj@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Sasha Levin <sashal@kernel.org>, <sched-ext@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] sched_ext: deadlock in scx_dsq_move() due to missing
-  scx_locked_rq() prereqs
---
+Do not apply this patch, Sashiko found a legitimate issue that
+requires backporting two other prerequisite commits before this one:
 
-commit f1df95fec5f50329ce0dbe3284b81e578b28a649
-Author: Tejun Heo <tj@kernel.org>
+https://lore.kernel.org/all/sashiko-outbox-243916@kernel.org/
 
-sched_ext: Fix this_rq() assumptions in dispatch kfuncs
-
-This commit replaces this_rq() assumptions in finish_dispatch(),
-scx_dsq_move(), and scx_bpf_dsq_nr_queued() with the runqueue tracked by
-scx_locked_rq() so operations targeting an SMT sibling under core
-scheduling resolve SCX_DSQ_LOCAL and rq lock ownership against the
-dispatched rq.
-
-> diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-> index b3a6d60709403..8a378a50c3444 100644
-> --- a/kernel/sched/ext.c
-> +++ b/kernel/sched/ext.c
-[ ... ]
-> @@ -5762,9 +5762,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_ke=
-rn *kit,
->  {
->  	struct scx_sched *sch =3D scx_root;
->  	struct scx_dispatch_q *src_dsq =3D kit->dsq, *dst_dsq;
-> -	struct rq *this_rq, *src_rq, *locked_rq;
-> +	struct rq *p_rq, *src_rq, *locked_rq;
->  	bool dispatched =3D false;
-> -	bool in_balance;
->  	unsigned long flags;
-> =20
->  	/*
-> @@ -5780,19 +5779,23 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_=
-kern *kit,
->  		return false;
-> =20
->  	/*
-> -	 * Can be called from either ops.dispatch() locking this_rq() or any
-> -	 * context where no rq lock is held. If latter, lock @p's task_rq which
-> -	 * we'll likely need anyway.
-> +	 * Can be called from either ops.dispatch() holding the dispatched rq's
-> +	 * lock or any context where no rq lock is held. If latter, lock @p's
-> +	 * task_rq which we'll likely need anyway.
->  	 */
->  	src_rq =3D task_rq(p);
-> =20
->  	local_irq_save(flags);
-> -	this_rq =3D this_rq();
-> -	in_balance =3D this_rq->scx.flags & SCX_RQ_IN_BALANCE;
-> =20
-> -	if (in_balance) {
-> -		if (this_rq !=3D src_rq) {
-> -			raw_spin_rq_unlock(this_rq);
-> +	/*
-> +	 * Under core scheduling, dispatch can run for a sibling rq, so the
-> +	 * locked rq is not necessarily this CPU's.
-> +	 */
-> +	locked_rq =3D scx_locked_rq();
-> +
-> +	if (locked_rq) {
-> +		if (locked_rq !=3D src_rq) {
-> +			raw_spin_rq_unlock(locked_rq);
->  			raw_spin_rq_lock(src_rq);
->  		}
->  	} else {
-> @@ -5806,7 +5809,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_ke=
-rn *kit,
->  	 */
->  	scx_breather(src_rq);
-> =20
-> -	locked_rq =3D src_rq;
-> +	p_rq =3D src_rq;
->  	raw_spin_lock(&src_dsq->lock);
-> =20
->  	/*
-> @@ -5822,7 +5825,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_ke=
-rn *kit,
->  	}
-> =20
->  	/* @p is still on $src_dsq and stable, determine the destination */
-> -	dst_dsq =3D find_dsq_for_dispatch(sch, this_rq, dsq_id, p);
-> +	dst_dsq =3D find_dsq_for_dispatch(sch, locked_rq ?: this_rq(), dsq_id, =
-p);
-> =20
->  	/*
->  	 * Apply vtime and slice updates before moving so that the new time is
-> @@ -5835,16 +5838,16 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_=
-kern *kit,
->  		p->scx.slice =3D kit->slice;
-> =20
->  	/* execute move */
-> -	locked_rq =3D move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_ds=
-q);
-> +	p_rq =3D move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
->  	dispatched =3D true;
->  out:
-> -	if (in_balance) {
-> -		if (this_rq !=3D locked_rq) {
-> -			raw_spin_rq_unlock(locked_rq);
-> -			raw_spin_rq_lock(this_rq);
-> +	if (locked_rq) {
-> +		if (locked_rq !=3D p_rq) {
-> +			raw_spin_rq_unlock(p_rq);
-> +			raw_spin_rq_lock(locked_rq);
->  		}
->  	} else {
-> -		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
-> +		raw_spin_rq_unlock_irqrestore(p_rq, flags);
->  	}
-
-[Severity: High]
-Can a second scx_dsq_move() call inside ops.dispatch() see
-scx_locked_rq() =3D=3D NULL and deadlock on raw_spin_rq_lock(src_rq)?
-
-In 6.18.y, SCX_CALL_OP_RET() clears scx_locked_rq_state to NULL on exit
-instead of restoring the outer operation's locked rq:
-
-kernel/sched/ext.c:SCX_CALL_OP_RET() {
-	if (rq)
-		update_locked_rq(rq);
-	...
-	if (rq)
-		update_locked_rq(NULL);
-}
-
-When ops.dispatch() migrates a core-scheduled task to a remote local DSQ,
-activate_task() invokes ops.core_sched_before() via SCX_CALL_OP_RET(),
-wiping scx_locked_rq_state while ops.dispatch() still holds the
-dispatched rq lock:
-
-balance_one(rq)
-  SCX_CALL_OP(..., dispatch, rq, ...)
-    update_locked_rq(rq)
-    ops.dispatch()
-      scx_dsq_move()
-        move_task_between_dsqs()
-          move_remote_task_to_local_dsq()
-            activate_task(dst_rq, p, 0)
-              ...
-                scx_prio_less()
-                  SCX_CALL_OP_2TASKS_RET(..., core_sched_before, ...)
-                    update_locked_rq(NULL)
-        raw_spin_rq_lock(locked_rq)
-      scx_dsq_move()
-        locked_rq =3D scx_locked_rq()  /* NULL */
-        raw_spin_rq_lock(src_rq)     <-- deadlocks if src_rq shares rq lock
-
-If src_rq is on another core, scx_dsq_move() instead acquires src_rq on
-top of the held rq lock and then unlocks p_rq and enables IRQs at out:
-without restoring the dispatched rq lock.  In addition, replacing
-switch_rq_lock() with raw_spin_rq_unlock() and raw_spin_rq_lock() skips
-updating scx_locked_rq_state across rq lock handoffs.
-
-Backporting prerequisite commits 7fb39e4eb4c3 ("sched_ext: Save and
-restore scx_locked_rq across SCX_CALL_OP") and 18d62044cda7 ("sched_ext:
-Preserve rq tracking across local DSQ dispatch") would preserve
-scx_locked_rq() across nested callbacks and rq lock switches.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201173537.1103=
-264-1-jpiecuch@google.com?part=3D1
+Thanks,
+Kuba
