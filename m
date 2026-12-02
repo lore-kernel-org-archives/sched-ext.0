@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219370;
-	b=4nkSy9gA1/grb40rCR371nZ8+m32aoecCl5bT5GyPN7q/e54r0tvdTQzy7LCNMOzWjw3
-	 S1Wm6UdDyCMvONWcsC2Cru1RSDnw2W08yN233bppMS1AhoW58Ds/11xqAN6rjh2kgAdmG
-	 If5Pk2+tmr9liu3Sv+AXZOJ7VVJTooIhWxLc262F89NHALOHzJpxLKvULai3p97mCTVaY
-	 GdZUBoGMN3atmSjtrHx11XX6YYK+b/yJZgb7p1/DZyD4I8TP7zd/1eg4IIZ6tJkI0qXkh
-	 7an9QE8ExgXfRH4RGe+hfFmIp9YKt+8Q9XidgnjRHEVmd/VTZLq6EBGPOpYDZ2UZS1Q==
+	t=1796219371;
+	b=s5QLPGGhfuL/gc8w2t19SmOWM7KSDGGDve7EQX2qfHqZoUYrXwUGDSgTuk0Px3ClAmCE
+	 0Qh3AHhg6VeAftw1ZSURUtfALtkTzPKYUi0N9N8RhIOvNqVlHorOD5QWhl6M/C/i4HJNi
+	 mor9fJ0aVCf11xHY745VMyhgxN9bBYVRfoHTXggnAxgAXij6oktSQ4wP+uJGVgxtSh8kd
+	 EhWWXBb2XFca3pUuAudH90bZ0bFwGiBJ3FLt0kEpA7hTDdeKsPyEBlaNLrnDIm+JkLwNp
+	 DnDhSf5YYFCXUZnxHEvLCzOc3tBlIv9lZaoBith1rvxjOuuHaW3YzS0GwpRY+xwJ2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZaHVOLAHuXqvytrWhBjWiI0ht3HK1acvPyM4/NDi1ak=;
-	b=KZI75dF+vb4okOZAb27HlMlP+nAjznf+us47RgN1fV8VoOJcvkB4cHTx91XmHTFXWKXi
-	 p1/gcMRz4Crrho9vbfJ7cBywFyOQtjMW8QgUKe0csJMgj959mgZ5GN14wPbk4ebDdsERF
-	 ItzZp4s9m3x3olY9EYZIUp34kEjeSABHtgJIpxynRVBn8Qub2Um8XHI5M3OUC4oWdIU6G
-	 R3Hfd0qL60fyvXrwsaH6PRNzhuAGSu6xAtWnB9+Uq5YzR2MpJWg0sJywAUWmeqzx+2ptj
-	 MLa1WE5JrdwCnF49Euy0seZAmEaMRr9hqvz0QkndHgvnphyxea1NA6Aqvr6M9+Aw9HA==
+	bh=foJ4HFXHTMuJt9DGEceF/o4jTz060lqDlsqjJSsimoE=;
+	b=LcD8HyXC6YJ2lGK7pBVIOGx7QWFZOiGqiUP5O1wtsH7ZF6h4wwBMn3OXj1e+UM2K6QlW
+	 08SZ51Q/Z9/hScKlOlxm9SvJWRM/7Vg17E+iwFpWQNX36RyEOeNhKzi/FIm7GSseibf0W
+	 tzAqBlt7zfxRV7XuMmSlxE4+b5Ok0TFO3PmKT65lQQhNJvNcvrTYt/oquhFaLS4CLYlpY
+	 v28vkHZtypkTTfMzjFApkbB5lwdLP2u/D7vNIw6jYtsK6KdfywMSf8iuKfL7Bb7qvVHs5
+	 WrUThccr1RspKgRt39friBQonQ4Ag0dilPJG7rWQxYVGVD2mnxDRL8SUezv5YZqSnPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khZePxJD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xlr+8/p3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294F7606A325;
-	Wed,  2 Dec 2026 13:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5EF606A68E;
+	Wed,  2 Dec 2026 13:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khZePxJD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78751F00896;
-	Wed,  2 Dec 2026 13:49:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xlr+8/p3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680DA1F00A1F;
+	Wed,  2 Dec 2026 13:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219369;
-	bh=ZaHVOLAHuXqvytrWhBjWiI0ht3HK1acvPyM4/NDi1ak=;
+	s=k20260515; t=1796219371;
+	bh=foJ4HFXHTMuJt9DGEceF/o4jTz060lqDlsqjJSsimoE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=khZePxJDOBPbecHSGFveQzD3csbLIQbKbSUU2W9nPJnzFxu7FospxdNaqc5uyT+8I
-	 HrJtXalhYCIB7LE63S7EuoHs3pk8Wmhqt4JeMDTNf9N4Bxu6p90LuSOWCC8bKJ2+RJ
-	 MV94pt3i0lM05x3m1q4XJfRZoBmd1y7Icah9P0irU1pCDjcgp9alTGs9O/OEBNB2f4
-	 X9k+d034+cmtXvGlS5xfMXstvLTCt+qojU+KuEB0H4UUdQvuafB9ybJpi+jCMROEq9
-	 ke7eFcdNAdqESXHoD9Y4DHNUwdMabmWEHjrHHNiLrdcb+FVOh8KB22ZFlVnXFD8oF4
-	 ROYlHsF4vhm+g==
+	b=Xlr+8/p3PVKs1YTxTTJiroGtTuMn3B1V17y2gKoDWWiMoGgJ26eX+0Yt3i1LOuEbA
+	 JYsC9ZKJI5kzcMzj/8VKxMo4GFhDxekyTsZYbpYTp7jQwbL8fOXOq3wpVXJj4bjsvS
+	 G+Fo37i72fDcynu8913Af5+I5VuXMoFUAe4wsMIiAM/XeohrEnDKETMhWXvsBJxkmo
+	 g/sZ+Gmli05Iy4GO3st3Vd04QD01qoGVaMLlEQPNbbevDpD0XvHIwACwa1il3K/fxQ
+	 PEn+9AB+5mIAy7+UhI4Pri/4sdM7z8dvsyewpzrOkladB8Lk6GCx5L59Q7XzKOYeYI
+	 ttzxUgU4EseSw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
@@ -48,12 +48,12 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Kuba Piecuch <jpiecuch@google.com>
-Subject: Re: [PATCH 6.18.y] sched_ext: Enable tick for finite slices on nohz_full
-Date: Wed,  2 Dec 2026 08:48:38 -0500
-Message-ID: <2026-12-01-1-daily-reply-0025@kernel.org>
+Subject: Re: [PATCH 6.12.y] sched_ext: Enable tick for finite slices on nohz_full
+Date: Wed,  2 Dec 2026 08:48:39 -0500
+Message-ID: <2026-12-01-1-daily-reply-0026@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201100626.3602852-1-jpiecuch@google.com>
-References: <20261201100626.3602852-1-jpiecuch@google.com>
+In-Reply-To: <20261201100829.1669582-1-jpiecuch@google.com>
+References: <20261201100829.1669582-1-jpiecuch@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -68,7 +68,7 @@ Content-Transfer-Encoding: 8bit
 > [ jpiecuch: Adapted path to kernel/sched/ext.c and moved scx_rq_bypassing()
 >   below the !rq->scx.nr_running check in scx_can_stop_tick(). ]
 
-Queued for 6.18, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
