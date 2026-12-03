@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273818;
-	b=idDUOLlCZUtu7xbhx2XchvCHv0z8a0Jo+vizR5XS1v5EoFmH6qhO7MAoLg557zGcGc04
-	 lH0sGCyjBTHMRII+fwnR3LPZK2AqLwnc3u6yG5wYpxxZ3aUe0oi3OZIpxrEAYuD6xGQJu
-	 RGe7WN74RBSHhg9cY0YazREAy5fxmYdizYXtURa5lT44rIFAChJscPSN+PcIA1KOnOAJm
-	 rVjWCc5yB+3gX6yFemD4gP2la070fjOAZ53IapkZD6sE6mp39soGvcdmJuVENZSN1hLjp
-	 Sj3Td9LFuLdnI751kYCyCxxTgH6kiLoeGFWi2Vr02Qw2NjaRc7IjqtrnO6tDwreSaWA==
+	t=1796273823;
+	b=JOtXpcO5ZZtdgrLEA2hr2Vv+NROT7lVxMvxpCUb4e2ZC8CrzdBtIcwe6vrNp4RCjJWna
+	 eoXts7nTpH7l51+umlImfTNQK638CUHy//7gWiB0U3B56krVx0sQ4oaYmb1v1nnWdneDu
+	 BZETWLeYA2wYkjRTVFPrX5b5crV7kium6wJIwZAY9JuYmWo2j2+b7BY5wCxfhBxwrT4OZ
+	 j2zSUjGL03zjv7aY5ViN8ShAPyHji8vC04nYZ8ai/GS7ToZJTpsGDGI73jFf1Dm0aXXTG
+	 ZRrStePntR9CvPZz4wnsGsF1Z++srwqKHzmpsROlb5JZiMaz8CjwhvGrX1p5KuHuhYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273823;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VSJ66CeHTsVaE7IuaVlbj1oPaz+jlfIIQXYKDQxhV/I=;
-	b=hpqB2qq/1duM7ZTsQXDJ9ORrYmqZylxCnwbdMKJGXFt+mhiGhzLFOSEwANQQYxEXf17h
-	 yB6kevcSwUaahPmL+5v4ll9jXfksevLVQdpS2TfBRqIfASJ6MWl8YayhdfsCbFbdt1GY6
-	 2ikt22/xfUxqx6pP3BsSG9I45j7U1173JuvDg8xL2PQnb6gmAscW2tUVXuodoEoDLn3zI
-	 54wjC5WRIjZ/LeKf07uE72OETem5bWTx6/t3Ozl2qBXXLdfdIuUaHTBsbcgj5j73C0peO
-	 R8hMiYADw7Ts03zmqC8p+vA8h+Gz8+Jcj6Pv/ABAgkHyz9Jv82dJXu50s0q+ETBt54w==
+	bh=CuyQ3cQH6mgGXdGHk3sKZQkXv8Iq6IFMXq2nM7+FGXU=;
+	b=VKW3JcGRFiLOSJK5RlrFJEzeLQj7nn3m/gnL6ptMZIL2MbTnwQ9CqqAniAXOKhbWxyY1
+	 p4W7p3pQ6fF4IsPt7lDczatbc40zGWiORyYUdL9gC1oXxjMgircMDyNc4VtMzsRpNjQwA
+	 8Nm9IYYbO5P5rX8gSsnFgxsxWunXQ5kONplgMnlvGyM+Z7++R+6ZG/eGDvLhUTH6vsOLn
+	 5LS7HFlAdgphfOOp5XL0EOEoixN6PR4xIShTmT0RlYNjxe7m/qoBE9PwOIRCZy7KI2ebA
+	 4KQq5XfJnQJarMLM9AtlaWNlGFmxqwi0qKyGS0Ybg2KZSLjLs6SyBCjEoAXWQ+aACcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=IEyC02oY;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SVZ0O1LL;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9220606A330
-	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 04:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9220606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F213606A322
+	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 04:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F213606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=IEyC02oY
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SVZ0O1LL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=VSJ66CeHTsVaE7IuaVlbj1oPaz+jlfIIQXYKDQxhV/I=;
-	t=1796273817; x=2111633817; b=IEyC02oY6A+Fm/0+tzzLvZdMnuiAKqCmq25thC3Cb37H8F/
-	xvb89n48Ea2WsS7SGmpYvm8OlBnhRt63w1tiy2mT+36El9PM3KljH3wyCTxioCfW6sgQzs9hzAf24
-	gUTg4qLTXyKcLVNMOfguZamWKNoORbog3DHrfjO9/XJEVQkybP+DKnspjQCaLHZNqUd9h8407xObw
-	BESJjngCKhy8TyUQQPUoEjsIikG9fQKHJ7PswN4jeV+wBHup0s2ViePoc/78ltPSeuzKoezDeYD2Z
-	foqgA88hglgp9nBeqdj74i9HBZfqmEh/Ol44kexP71iEzV06PbHy5/RxH7Pl9X+g==;
+	Cc:To:From:From:Reply-To; bh=CuyQ3cQH6mgGXdGHk3sKZQkXv8Iq6IFMXq2nM7+FGXU=;
+	t=1796273823; x=2111633823; b=SVZ0O1LLlQQ44EYKiaeWgGfmbusUF88yJ7eiXfRH5AR3E+c
+	D7ohAeoxRy9buwmQPzEA9KyLlXiFdXcirVK/LclG57STABnMzKL/RQ2xiGfsYCfCWg7EuquVgurGN
+	aY6rCh0WRa2vMXo84DrdBVEJ0kA/MDjgaaJ8SuundyU6lEZrspk3hJ9FuiCfFryRDT4BuOm5EwBdI
+	83LDm3GhnZOSUwOfxIiUA8eVqzJCFr/lSi0DfpmbBGOzhOAElBJ7TueVXt1n1s6Xo3EVOBs4Lndmu
+	WDIyv+8PqNNoC28DYLTDhNzX9ouvnRDV6vcZpSk9KGBgnlXQ6NhlhBZRA78Jz/aQ==;
 Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xYysI-00000001Tya-2YTr;
-	Thu, 03 Dec 2026 05:56:55 +0100
+	id 1xYysN-00000001Tyv-2Thi;
+	Thu, 03 Dec 2026 05:57:00 +0100
 From: Changwoo Min <changwoo@igalia.com>
 To: tj@kernel.org,
 	void@manifault.com,
@@ -57,9 +57,9 @@ Cc: david.dai@linux.dev,
 	kernel-dev@igalia.com,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 6/8] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-Date: Thu,  3 Dec 2026 13:56:16 +0900
-Message-ID: <20261203045618.982539-7-changwoo@igalia.com>
+Subject: [PATCH v2 7/8] selftests/sched_ext: Test p->scx.bpf_priv across class changes
+Date: Thu,  3 Dec 2026 13:56:17 +0900
+Message-ID: <20261203045618.982539-8-changwoo@igalia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203045618.982539-1-changwoo@igalia.com>
 References: <20261203045618.982539-1-changwoo@igalia.com>
@@ -74,125 +74,260 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Show how a scheduler uses p->scx.bpf_priv. lookup_task_ctx() runs in most
-qmap callbacks and costs a task storage lookup each time. qmap_enable()
-now caches the task_ctx arena pointer in the field, and lookup_task_ctx()
-takes it with a single load, falling back to task storage otherwise.
+Under a partial-switch scheduler that sets p->scx.bpf_priv from
+ops.enable(), move the test task through SCHED_EXT, SCHED_FIFO and
+SCHED_EXT again, then unload the scheduler. After each step, a syscall
+program reads the value and sets it again without the rq lock. The value
+must be set while the task is on SCHED_EXT. Otherwise it must be
+cleared, and the write must fail.
 
-The field holds whatever the sched owning the task stored, and a qmap
-sched also sees the tasks of its sub-scheds, e.g. when dumping. So the
-cached value is tagged with scx_bpf_sched_id(): the upper 32 bits hold
-the id with bit 31 set, the lower 32 bits the pointer's. Ids are never
-reused, so values of other scheds, including unloaded ones, never match.
-The pointer is rebuilt from the upper 32 bits all of the arena's pointers
-share.
-
-An arena pointer is a user space address, whose most significant bit is
-always zero. Bit 31 of the tag is the most significant bit of the cached
-value, and setting it to 1 makes the value an invalid user space address,
-for foolproofing.
+The task also forks while on SCHED_EXT. ops.enable() must find the value
+cleared for every task it enables, the child included.
 
 Signed-off-by: Changwoo Min <changwoo@igalia.com>
 ---
- tools/sched_ext/scx_qmap.bpf.c | 58 ++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/task_bpf_priv.bpf.c   |  64 ++++++++
+ .../selftests/sched_ext/task_bpf_priv.c       | 147 ++++++++++++++++++
+ 3 files changed, 212 insertions(+)
+ create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.c
 
-diff --git a/tools/sched_ext/scx_qmap.bpf.c b/tools/sched_ext/scx_qmap.bpf.c
-index 3951f1f6e3c6..8fa6626d6598 100644
---- a/tools/sched_ext/scx_qmap.bpf.c
-+++ b/tools/sched_ext/scx_qmap.bpf.c
-@@ -9,6 +9,7 @@
-  * - BPF arena for scheduler state.
-  * - Core-sched support.
-  * - Hierarchical sub-scheduling: delegating cpus to child cgroup schedulers.
-+ * - Caching the per-task context in p->scx.bpf_priv.
-  *
-  * scx_qmap is often used to exercise sched_ext features as they land. It is
-  * coupled with the kernel it ships with and uses its sched_ext interfaces
-@@ -256,12 +257,47 @@ static s32 pick_direct_dispatch_cid(struct task_struct *p, s32 prev_cid,
-  */
- #define QMAP_TOUCH_ARENA() do { asm volatile("" :: "r"(&arena)); } while (0)
- 
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index ef59c463cd33..1ab274250403 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -201,6 +201,7 @@ auto-test-targets :=			\
+ 	sched_id			\
+ 	sub_caps_kfunc			\
+ 	sub_core_caps			\
++	task_bpf_priv			\
+ 	test_example			\
+ 	total_bw			\
+ 	unlocked_kfunc			\
+diff --git a/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c b/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
+new file mode 100644
+index 000000000000..ae57494afbaf
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
+@@ -0,0 +1,64 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * p->scx.bpf_priv caches @p's task_ctx so that lookup_task_ctx() takes a load
-+ * instead of a task storage lookup. The field holds whatever the sched owning
-+ * @p stored, and a qmap sched also sees tasks of its sub-scheds, e.g. in
-+ * qmap_dump_task(). So the cached value carries this sched's id as a tag:
++ * A BPF program for testing p->scx.bpf_priv.
 + *
-+ *   task_ctx_key
-+ *     63-32  upper 32 bits of the arena's pointers
-+ *     31     1, TASK_CTX_TAG_BIT
-+ *     30-0   id from scx_bpf_sched_id(), 1 <= id < 2^31
-+ *
-+ *   p->scx.bpf_priv
-+ *     63     1, TASK_CTX_TAG_BIT
-+ *     62-32  id
-+ *     31-0   lower 32 bits of @p's task_ctx pointer
-+ *
-+ * The arena never crosses a 4G boundary, so all its pointers share the upper
-+ * 32 bits. Ids are never reused, so a value left by another sched, including
-+ * one that has since unloaded, never matches. An arena pointer is a user space
-+ * address, whose most significant bit is always zero. Bit 31 of the tag is the
-+ * most significant bit of p->scx.bpf_priv, and setting it to 1 makes the
-+ * cached value an invalid user space address, for foolproofing.
-+ *
-+ * qmap_enable() sets the value. The first call also sets task_ctx_key, which
-+ * then never changes. The kernel clears the value when @p leaves this sched.
++ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
++ * Author: Changwoo Min <changwoo@igalia.com>
 + */
-+#define TASK_CTX_TAG_BIT	(1U << 31)
++#include <scx/common.bpf.h>
 +
-+static u64 task_ctx_key;
++char _license[] SEC("license") = "GPL";
 +
- static task_ctx_t *lookup_task_ctx(struct task_struct *p)
- {
- 	struct task_ctx_stor_val *v;
-+	u64 key = READ_ONCE(task_ctx_key);
-+	u64 priv = READ_ONCE(p->scx.bpf_priv);
- 
- 	QMAP_TOUCH_ARENA();
- 
-+	if (key && (u32)(priv >> 32) == (u32)key)
-+		return (task_ctx_t *)((key & ~0xffffffffULL) | (u32)priv);
++UEI_DEFINE(uei); /* Error handling */
 +
- 	v = bpf_task_storage_get(&task_ctx_stor, p, 0, 0);
- 	if (!v || !v->taskc)
- 		return NULL;
-@@ -1062,6 +1098,27 @@ s32 BPF_STRUCT_OPS_SLEEPABLE(qmap_init_task, struct task_struct *p,
- 	return 0;
- }
- 
-+void BPF_STRUCT_OPS(qmap_enable, struct task_struct *p,
-+		    struct scx_enable_args *args)
++#define PRIV_MAGIC	0x5c7da7a000000000ULL
++
++/* The task to probe, set by user space */
++s32 target_pid;
++
++/* Results of ops.enable() */
++u64 nr_enable, nr_enable_nonzero, nr_enable_set_fail;
++
++/* Results of the last probe() run, overwritten by every run */
++u64 probe_priv;
++bool probe_set_ret;
++
++void BPF_STRUCT_OPS(task_bpf_priv_enable, struct task_struct *p)
 +{
-+	task_ctx_t *taskc = lookup_task_ctx(p);
-+	u64 key = READ_ONCE(task_ctx_key);
-+	u64 id;
++	/* The value must be cleared whenever a task comes in, forked or not */
++	__sync_fetch_and_add(&nr_enable, 1);
++	if (p->scx.bpf_priv)
++		__sync_fetch_and_add(&nr_enable_nonzero, 1);
 +
-+	if (!taskc)
-+		return;
-+
-+	if (!key) {
-+		id = scx_bpf_sched_id();
-+		if (!id || id >= TASK_CTX_TAG_BIT)
-+			return;
-+		key = ((u64)taskc & ~0xffffffffULL) | TASK_CTX_TAG_BIT | (u32)id;
-+		WRITE_ONCE(task_ctx_key, key);
-+	}
-+
-+	scx_bpf_task_set_priv(p, (u64)(u32)key << 32 | (u32)(u64)taskc);
++	if (!scx_bpf_task_set_priv(p, PRIV_MAGIC | (u32)p->pid))
++		__sync_fetch_and_add(&nr_enable_set_fail, 1);
 +}
 +
- void BPF_STRUCT_OPS(qmap_exit_task, struct task_struct *p,
- 		    struct scx_exit_task_args *args)
- {
-@@ -2252,6 +2309,7 @@ SCX_OPS_CID_DEFINE(qmap_ops,
- 	       .set_cmask		= (void *)qmap_set_cmask,
- 	       .update_idle		= (void *)qmap_update_idle,
- 	       .init_task		= (void *)qmap_init_task,
-+	       .enable			= (void *)qmap_enable,
- 	       .exit_task		= (void *)qmap_exit_task,
- 	       .dump			= (void *)qmap_dump,
- 	       .dump_cid		= (void *)qmap_dump_cid,
++void BPF_STRUCT_OPS(task_bpf_priv_exit, struct scx_exit_info *ei)
++{
++	UEI_RECORD(uei, ei);
++}
++
++/* Read the value, then set it again without the rq lock */
++SEC("syscall")
++int probe(void *ctx)
++{
++	struct task_struct *p;
++
++	p = bpf_task_from_pid(target_pid);
++	if (!p)
++		return -ESRCH;
++
++	probe_priv = p->scx.bpf_priv;
++	probe_set_ret = scx_bpf_task_set_priv(p, PRIV_MAGIC | (u32)p->pid);
++	bpf_task_release(p);
++	return 0;
++}
++
++SEC(".struct_ops.link")
++struct sched_ext_ops task_bpf_priv_ops = {
++	.enable			= (void *)task_bpf_priv_enable,
++	.exit			= (void *)task_bpf_priv_exit,
++	.flags			= SCX_OPS_SWITCH_PARTIAL,
++	.name			= "task_bpf_priv",
++};
+diff --git a/tools/testing/selftests/sched_ext/task_bpf_priv.c b/tools/testing/selftests/sched_ext/task_bpf_priv.c
+new file mode 100644
+index 000000000000..7500fc5a4992
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/task_bpf_priv.c
+@@ -0,0 +1,147 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test for p->scx.bpf_priv across class changes, fork and unload.
++ *
++ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
++ * Author: Changwoo Min <changwoo@igalia.com>
++ */
++#include <bpf/bpf.h>
++#include <sched.h>
++#include <scx/common.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include "task_bpf_priv.bpf.skel.h"
++#include "scx_test.h"
++
++#define SCHED_EXT	7
++/* Must match task_bpf_priv.bpf.c */
++#define PRIV_MAGIC	0x5c7da7a000000000ULL
++
++static int set_policy(int policy, int prio)
++{
++	struct sched_param param = { .sched_priority = prio };
++
++	return sched_setscheduler(0, policy, &param);
++}
++
++/* Run probe() on this task and return its result */
++static int probe(struct task_bpf_priv *skel)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts);
++
++	return bpf_prog_test_run_opts(bpf_program__fd(skel->progs.probe),
++				      &topts) ?: topts.retval;
++}
++
++static enum scx_test_status steps(struct task_bpf_priv *skel,
++				  struct bpf_link **link)
++{
++	u64 priv = PRIV_MAGIC | (u32)getpid();
++	int status;
++	pid_t pid;
++
++	skel->bss->target_pid = getpid();
++
++	/* Step 1: Switch this task to SCHED_EXT */
++	SCX_EQ(set_policy(SCHED_EXT, 0), 0);
++
++	/*
++	 * %SCX_OPS_SWITCH_PARTIAL takes only SCHED_EXT tasks. Switching makes
++	 * ops.enable() set the value. probe() must read it back, and its own
++	 * set must succeed because the task is enabled.
++	 */
++	SCX_EQ(probe(skel), 0);
++	SCX_EQ(skel->bss->probe_priv, priv);
++	SCX_EQ(skel->bss->probe_set_ret, true);
++
++	/* Step 2: Fork a child on SCHED_EXT */
++	pid = fork();
++	SCX_FAIL_IF(pid < 0, "Failed to fork");
++	if (pid == 0)
++		_exit(0);
++	SCX_EQ(waitpid(pid, &status, 0), pid);
++
++	/*
++	 * The child must not inherit the value, which ops.enable() checks for
++	 * every task it enables. The fork must leave this task's value intact.
++	 */
++	SCX_EQ(probe(skel), 0);
++	SCX_EQ(skel->bss->probe_priv, priv);
++	SCX_EQ(skel->bss->probe_set_ret, true);
++
++	/* Step 3: Switch this task to SCHED_FIFO */
++	SCX_EQ(set_policy(SCHED_FIFO, 1), 0);
++
++	/*
++	 * Leaving the ext class disables the task, and the kernel clears the
++	 * value. probe() must read 0, and its set must fail because the task
++	 * is no longer enabled.
++	 */
++	SCX_EQ(probe(skel), 0);
++	SCX_EQ(skel->bss->probe_priv, 0);
++	SCX_EQ(skel->bss->probe_set_ret, false);
++
++	/* Step 4: Switch this task back to SCHED_EXT */
++	SCX_EQ(set_policy(SCHED_EXT, 0), 0);
++
++	/* ops.enable() runs again and sets the value, as in step 1 */
++	SCX_EQ(probe(skel), 0);
++	SCX_EQ(skel->bss->probe_priv, priv);
++	SCX_EQ(skel->bss->probe_set_ret, true);
++
++	/* Step 5: Unload the scheduler */
++	SCX_ASSERT_ALIVE(skel, uei);
++	bpf_link__destroy(*link);
++	*link = NULL;
++
++	/*
++	 * The scheduler must exit by unregistration, not by an error. The task
++	 * leaves the ext class, so probe() must read 0 and its set must fail,
++	 * as in step 3.
++	 */
++	SCX_EQ(skel->data->uei.kind, EXIT_KIND(SCX_EXIT_UNREG));
++	SCX_EQ(probe(skel), 0);
++	SCX_EQ(skel->bss->probe_priv, 0);
++	SCX_EQ(skel->bss->probe_set_ret, false);
++
++	/*
++	 * ops.enable() ran twice for this task and once for the child. Each
++	 * run must have found the value cleared and set it successfully.
++	 */
++	SCX_EQ(skel->bss->nr_enable, 3);
++	SCX_EQ(skel->bss->nr_enable_nonzero, 0);
++	SCX_EQ(skel->bss->nr_enable_set_fail, 0);
++
++	return SCX_TEST_PASS;
++}
++
++static enum scx_test_status run(void *ctx)
++{
++	enum scx_test_status status;
++	struct task_bpf_priv *skel;
++	struct bpf_link *link;
++
++	skel = task_bpf_priv__open();
++	SCX_FAIL_IF(!skel, "Failed to open skel");
++	SCX_ENUM_INIT(skel);
++	SCX_FAIL_IF(task_bpf_priv__load(skel), "Failed to load skel");
++
++	link = bpf_map__attach_struct_ops(skel->maps.task_bpf_priv_ops);
++	SCX_FAIL_IF(!link, "Failed to attach struct_ops");
++
++	status = steps(skel, &link);
++
++	/* Restore the policy even if a step failed */
++	set_policy(SCHED_OTHER, 0);
++	bpf_link__destroy(link);
++	task_bpf_priv__destroy(skel);
++
++	return status;
++}
++
++struct scx_test task_bpf_priv = {
++	.name = "task_bpf_priv",
++	.description = "Verify p->scx.bpf_priv across class changes",
++	.run = run,
++};
++REGISTER_SCX_TEST(&task_bpf_priv)
 -- 
 2.56.1
 
