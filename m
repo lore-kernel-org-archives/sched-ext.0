@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328382;
-	b=nhBCtN9FFRaQpN4TLbGO+wOdSGeJ5apaNdlhwO4ZLObQvryetmj8SXkvGDLHhiVg58n0
-	 PwuprRadKjL7I7HB98VEWZN8buVpi9gUVMpmqR0o6GDwZuvKIgdkuFH+xEyTowut0+sYh
-	 h41w9sP7AoItfuRByV62bIbTllNtDfMeQYiA+x69hcBUJuIWJB8CRyi2YGK7y+b/2mQAc
-	 b/JCIBuPhTyPhXxuE96qYqSFsevUlX95OL5u8YyDp1FtBThmeFAdh0WuNgehfTp5x5ImG
-	 s52snzNAudI+OSsPpNffP1myCLDWSzLbuJ38tfq9kwXQVUIG+nJ+k48jPDWL0dcDipw==
+	t=1796328385;
+	b=XH0Bkyf+MDN/GZKpMV4+jGne0YSQr10fK6cf5SUUTsnfA11U5fiBs/O2DUkCf7y+S9To
+	 zDauABPw6PCtm1UacAZOD1nb4XAwvTQnS7ulVcRtDumcs5b1ORvrs+S/khlGhOUdzX8+p
+	 TaC4oIYHZLikF8D1PenDiPUaWK6swE+VnnnMwZqmBNERyLuJivbqmiETqivUNcVoqwBX7
+	 dsHbG/9lGWnxPVLaOip9GPLTiFZvQMw++JmCeaiaBIaP61w21ug41lFzRavB66Rv6UBbJ
+	 WMOCzOGVzdkl/CbDe6zMxfRAUSNGzOr3qYSDtyMmo9zY77Q/7/dbp0VU9plykNkx3Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328385;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9TlIyvqgoJ2ppkGegeqHTaYp4rG8xf9b5A/BxpgNbzw=;
-	b=jk8lYz9mcaOFJRrhlrXHH82KuQaAvGnFjmo2u2UqNgPCgAsciAu2r+kVXi02CfrfuUmu
-	 Uo2f0y0pkvJmA2+o5ibmkh9Jgzi/ztXZiyVpegGAT2cvaPpC1Y3drxIMHqKphl7jI1sT2
-	 SKscz34iYhoAEvubZ6EsrKZkzfzj4d+9+Xi1NNVSpqG4Vr90Z9cNGbL+fAPZxp2kig2PK
-	 NeF9GXTXcCvDqM8vOdABjVUDJuZpjkLFuVmUt6RvcBOgm+mXDwvVCXOgNgYx2wtVtXs2/
-	 CpN5Tko9Wya9gl0a8fQydpjKx37kNZHP1Sv1/yrGw3Kk+7DpFyaWQN4DTSTJiw1KsLw==
+	bh=NK5QMZ/Wma9m3jlWcvv6BU25eY8F9RXU+aCRB+Gq67k=;
+	b=HHvhq4hTUuWrVaNFiiaFCyedbySq6KdF87AxxkLug3tTzqbiEir5pCkZmQBEsHX8dS/y
+	 UWHaGeqyMfvRdss4ZnX2wkGPWm7c/SlCWFx5mM3jE95mc5jd3kEq99DzRLir26pslXfuP
+	 h/XSNLrO/KkvU92KuUxjvVfg8/G8OropwLllUl5I9432rQZam8ghLiLFqLvTIBm3KM/tw
+	 pjQh7TmVV8xilTS1QYC1YGK4hP2Rp8deYj2jOHFcer1YlZmLMnBWvYgmEKIZXvANaRJLX
+	 rRElbRmNaTcbk8LY+YSCiL+enuh58+Fik2donTyFYZEjAadfozXL0S2JaAoTPTQqBVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE3tLFFj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTxvuZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CDD606A322;
-	Thu,  3 Dec 2026 20:06:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A91606A68B;
+	Thu,  3 Dec 2026 20:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE3tLFFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C881F00933;
-	Thu,  3 Dec 2026 20:06:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTxvuZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 420131F0092C;
+	Thu,  3 Dec 2026 20:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328382;
-	bh=9TlIyvqgoJ2ppkGegeqHTaYp4rG8xf9b5A/BxpgNbzw=;
+	s=k20260515; t=1796328384;
+	bh=NK5QMZ/Wma9m3jlWcvv6BU25eY8F9RXU+aCRB+Gq67k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fE3tLFFjgGl6ARo/KxHgwNVykancZ5noVzcpe8hz9KJL+gXv94c8MESahAfTxPTne
-	 I2AXxIlE2clSnV5YbfMOfgWgwdpvezWUFuFhQ8ENgqBjbcv0s/UZFeHd4hBc+01Li9
-	 IbVT5AxCfwjXlMjZoLlfC9mWYRPjbSSbXwPJG0YDOSa/zsjegSJHKjmskaUm1hemcB
-	 mJcWsAocVnh6AWK5KEBEBmFrd5SQ+aANq3Lg3m8th3vpfiZL515kpsfRXU6FyCfNla
-	 ezUODjzBtojRklGsrTfogAk+Hhv3jetpHMIMVuseh+ZwK+JWvKYe4VSrj0aWFSic/B
-	 9ecQMiELQRMTw==
+	b=ohTxvuZ5kqajN+UgpP3KBm2s3FEl1gJOY9YsF4U2OulSPQIPb+F/FSwnMwekrayyv
+	 dnR7eHG9NJk3Byv2ioderb8JsO6JEV8123QvBw71fTHv/J+nIcrRNV+vB7D6nkX+ba
+	 j0f6frBoQ4IJvh+NPF8HTy38RXG0B+sjLJtwMAmFT7niz2auxwyMYLNHQD025wz5cx
+	 LDpvC1S2z5zLaAuGpcoJmN2ikaa5fqz8Rlzc9RErxid7tBT4OYtDJQJ960cftd/V1S
+	 EByRa7UjY4YpkbSWUDxIiVY7FG6cYrbaTM2GoQIhyDbPC8r4H/GZ7eGxdwJmjaLqK4
+	 G9vz7FMEg53cQ==
 From: Chris Mason <mason@kernel.org>
 To: brauner@kernel.org,
 	oleg@redhat.com,
@@ -62,9 +62,9 @@ Cc: akpm@linux-foundation.org,
 	ihor.solodrai@linux.dev,
 	sched-ext@lists.linux.dev,
 	mason@kernel.org
-Subject: [PATCH 2/3] exit: don't leave stale parent and leader pointers
-Date: Thu,  3 Dec 2026 15:06:11 -0500
-Message-ID: <20261203200612.26376-3-mason@kernel.org>
+Subject: [PATCH 3/3] bpf: Don't start a thread walk at a released task
+Date: Thu,  3 Dec 2026 15:06:12 -0500
+Message-ID: <20261203200612.26376-4-mason@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261203200612.26376-1-mason@kernel.org>
 References: <20261203200612.26376-1-mason@kernel.org>
@@ -79,101 +79,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-release_task() leaves real_parent, parent and group_leader dangling, so a
-BPF program that follows them on a released task hits a use-after-free.
+bpf_iter_task_next() hits a use-after-free on a task_struct if a
+BPF_TASK_ITER_PROC_THREADS walk starts at a released task.
 
-These pointers hold no reference. The verifier doesn't require a
-pid_alive() check. Under RCU, BTF_TYPE_SAFE_RCU marks every trusted task's
-real_parent and group_leader as valid and non-NULL, and the __rcu type tag
-makes parent MEM_RCU | PTR_MAYBE_NULL. A program can hold a trusted pointer
-to a released task:
+list_del_rcu() leaves thread_node.next of a released task in place, so
+it dangles once the next thread is released and freed. But
+bpf_iter_task_new() only checks the start task for NULL, and a trusted
+task, e.g. a kptr taken from a map, may have been released long before
+the RCU section that KF_RCU_PROTECTED requires:
 
-    bpf_kptr_xchg(&v->task, T)    /* or the task iterator's reference */
-    release_task(T)               /* real_parent, group_leader stay */
-    release_task(parent)
-    release_task(leader)
-    <grace period>                /* parent and leader are freed */
-    T->real_parent->pid           /* use-after-free */
+    T and the next thread N are released, N is freed
 
-The fix used here is to point a released task's real_parent and parent at
-init_task, and to have a released thread hold a reference on its leader.
+    bpf_iter_task_new(&it, T, BPF_TASK_ITER_PROC_THREADS)
+    bpf_iter_task_next()             returns T
+      kit->pos = __next_thread(T)    T->thread_node.next is still N
+    bpf_iter_task_next()             returns N
+      kit->pos = __next_thread(N)    reads N->signal
 
-Fixes: 9bb00b2895cb ("bpf: Add kfunc bpf_rcu_read_lock/unlock()")
-Fixes: 6fcd486b3a0a ("bpf: Refactor RCU enforcement in the verifier.")
+The fix used here is to reject a start task that fails pid_alive(), as
+next_tid() does.
+
+Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator kfuncs")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/exit.c | 22 +++++++++++++++++++++-
- kernel/fork.c |  3 +++
- 2 files changed, 24 insertions(+), 1 deletion(-)
+ kernel/bpf/task_iter.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/kernel/exit.c b/kernel/exit.c
-index d5e7bc2af804a..74d7a93355cbc 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -245,6 +245,7 @@ void release_task(struct task_struct *p)
- 	struct release_task_post post;
- 	struct task_struct *leader;
- 	struct pid *thread_pid;
-+	bool pin_leader;
- 	int zap_leader;
- repeat:
- 	memset(&post, 0, sizeof(post));
-@@ -262,6 +263,17 @@ void release_task(struct task_struct *p)
- 	 */
- 	thread_pid = get_pid(task_pid(p));
- 
-+	/*
-+	 * A released thread pins its leader, which lockless next_thread()
-+	 * needs. Until @p is released its leader can neither change nor go
-+	 * away. notify_count < 0 means mt-exec: @p is the old leader, and
-+	 * must not pin the new one, or repeated execs could build a chain.
-+	 */
-+	leader = p->group_leader;
-+	pin_leader = leader != p && READ_ONCE(p->signal->notify_count) >= 0;
-+	if (pin_leader)
-+		get_task_struct(leader);
-+
- 	write_lock_irq(&tasklist_lock);
- 	ptrace_release_task(p);
- 	__exit_signal(&post, p);
-@@ -272,7 +284,6 @@ void release_task(struct task_struct *p)
- 	 * group leader's parent process. (if it wants notification.)
- 	 */
- 	zap_leader = 0;
--	leader = p->group_leader;
- 	if (leader != p && thread_group_empty(leader)
- 			&& leader->exit_state == EXIT_ZOMBIE) {
- 		/* for pidfs_exit() and do_notify_parent() */
-@@ -288,6 +299,15 @@ void release_task(struct task_struct *p)
- 			leader->exit_state = EXIT_DEAD;
- 	}
- 
-+	/*
-+	 * @p is off its lists, so nobody can update these pointers any more,
-+	 * but they have to stay valid for whoever holds a reference to @p.
-+	 */
-+	RCU_INIT_POINTER(p->real_parent, &init_task);
-+	RCU_INIT_POINTER(p->parent, &init_task);
-+	if (!pin_leader)
-+		p->group_leader = p;
-+
- 	write_unlock_irq(&tasklist_lock);
- 	proc_flush_pid(thread_pid);
- 	put_pid(thread_pid);
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 3734aaa717130..fbad2637d89d0 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -793,6 +793,9 @@ void __put_task_struct(struct task_struct *tsk)
- 	exit_creds(tsk);
- 	delayacct_tsk_free(tsk);
- 	put_signal_struct(tsk->signal);
-+	/* release_task() has pinned the leader of a thread */
-+	if (tsk->group_leader != tsk)
-+		put_task_struct(tsk->group_leader);
- 	sched_core_free(tsk);
- 	free_task(tsk);
- }
+diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+index 2ee7b3b3c10be..a5f0849500715 100644
+--- a/kernel/bpf/task_iter.c
++++ b/kernel/bpf/task_iter.c
+@@ -1145,6 +1145,9 @@ __bpf_kfunc int bpf_iter_task_new(struct bpf_iter_task *it,
+ 	case BPF_TASK_ITER_PROC_THREADS:
+ 		if (!task__nullable)
+ 			return -EINVAL;
++		/* ->thread_node of a released task is stale, see next_tid() */
++		if (!pid_alive(task__nullable))
++			return -ESRCH;
+ 		break;
+ 	default:
+ 		return -EINVAL;
 -- 
 2.55.0
 
