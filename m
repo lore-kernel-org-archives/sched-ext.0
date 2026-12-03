@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285081;
-	b=LrM5W7DEOwDUNPyXj0x1XC3Lez5yxZ5ga8b3rpyjuNflKLbhXkI6x9U0vRJc2T/XWBWj
-	 o3msVIKL4V95vdZYxFnkSDDhMXJIYGw6ONOIO3gL0IJQbMBJCL4jnQsAn/vueg63Pshj1
-	 9aD8VA+KzsPECZiVJdGu6PGvalKbtrtW0c5y7byuEhurASxJEhu2zYsYgx9CW2oqkCwcc
-	 xVBOBEReTSQKuORujRnIg3F1++xU2CyhyW2ITBjCUJJrY+HLOLKlHPZTvZGqZaYHd9APi
-	 lndCidtql/1/j4k2TAG2ctp12EY2Rbnd0CaCERPhDjkL3CYQwlSF1inEXuQVzaVgNsg==
+	t=1796285633;
+	b=GSTmu22SDSAhunhDSdlnFaL5Lm9QgI/0Gxt1RT/y9tBYYJTAwNfPBxUPr4j7q0tOnwWH
+	 zLkLcgjGw3RgNIKaYDuw1mzkf6mlAa+4a/BrTCQRY8/418D4dVrSjyeZVHnQu4U0lXBi6
+	 r3teewDBgQ4im6bz3EbKz76wFiKnv9x/K9CfBCiO46/JS5qUA9Ty5xDqemLzKoLAiFB91
+	 gp8cKeZtHOdwqu1qRXZgRhTYBKPqFAk5xFov2/tFudosvrQMfecAXuNSroQOrJ9jRxzdk
+	 nD0JthA8wzZKbjEqbqGnB/LlyGLYVtPCqQo83K2kKrZd6RKZkQdXb9Yv/fJoInmvDhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285081;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P+JCvLy9e6yxJybOhLZUvbeFbAq9uGgsY+DaEqghqKU=;
-	b=MgoUc3fFzqkuXSzRvrRRvuwIqXiunQbRWeJvBMXOdXG60RHD6pvr2spZRwFr0ELXw9z/
-	 m+nw2+LS3Fh7/PXtEzbfAk0CUrx1sJL0EB0XO0yLsOrwE9370upRkB7fJTGxbJ/9VsJZB
-	 yVsabuDMfF2I2K05JRxyWAWEOPlOuAFRnbgeqGBU/gOJlzzSHwz1t0gf+ljdloqLyXOA2
-	 PkNVb2GWk5lQHpAwSWHP1QXl3U3gqdCdyJ4THBk4Vb2KFQQrpvqHW8/Tznw0lj5Bj5bgL
-	 hlSzAkqUVasn8PjzXIE66XwaCjBhc6fXpPNn1VDFk4/jeDEakCb7t8vr9pGgXcrgrwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285633;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BDrol6y6vNITyJ2daq7OdK+U1ZjMT8Adr61Fx4IW8jA=;
+	b=djYDZMOZWLk4+dELwBylljBQ+SWyLJmItP2b+1ILZsvdbYihPv12CBvZC8ah/ziRp2dn
+	 emto90x4Yjnd2Uyw94fAFA2G0WRncV991EeIs/NL9DGGMFB/mbe4Ha1aJAWPbMrWRDxwK
+	 RSCSiQWAoUC9egxnVYBB2mWRpM2wmf7ym+kbUSeTD6/5/tHckw/EXiaNmRC+1iX4aRm0h
+	 WLWpCba6WK0F65zHtp2FBOb5G3ywRO339RydUiry2XYygO1b0s1QDYe4B9GDTCBXs/BOo
+	 SU4S91SeiRT+vdU3pqLXvk1v1RIMSN7oMnBWaYvMT1j6uUUdO0F7uIoKcTU5vxkLn0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Znb/4KS6";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7190606A332
-	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 08:04:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7190606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 26b6a398eef011f19a56ed5b684f684d-20261203
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO
-	GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1ad8e2e5-5aba-4658-bbb3-1249b0e79b33,IP:10,
-	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-15
-X-CID-INFO: VERSION:1.3.19,REQID:1ad8e2e5-5aba-4658-bbb3-1249b0e79b33,IP:10,UR
-	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-15
-X-CID-META: VersionHash:7db8b62,CLOUDID:83efd9ccf20a13d4f1f82ab814be62d8,BulkI
-	D:261203160426YMNTB9QA,BulkQuantity:0,SF:10|38|66|78|102|127|136|153|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil,RT:nil,Bulk:
-	nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,B
-	RE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 26b6a398eef011f19a56ed5b684f684d-20261203
-X-User: sunshaojie@kylinos.cn
-Received: from sunshaojie-pc [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <sunshaojie@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 382948186; Thu, 03 Dec 2026 16:04:23 +0800
-From: Shaojie Sun <sunshaojie@kylinos.cn>
-To: Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shaojie Sun <sunshaojie@kylinos.cn>
-Subject: [PATCH] docs: sched_ext: Document the isolcpus= domain isolation restriction
-Date: Thu,  3 Dec 2026 16:03:37 +0800
-Message-ID: <20261203080337.732449-1-sunshaojie@kylinos.cn>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C547D606A32D
+	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 08:13:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Znb/4KS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504FE1F00893;
+	Thu,  3 Dec 2026 08:13:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796285633;
+	bh=BDrol6y6vNITyJ2daq7OdK+U1ZjMT8Adr61Fx4IW8jA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Znb/4KS6Lczf83L5eSyH8OZ+9vJIOPA0kfpAVSsc4GauFKdvIlv55ZTWvnugeuGUd
+	 eXQtrUOc855fIHHNZ4qAfETrKtCFAmzT49sP3lCJJWjIqh63y0oqBs73jMfkzMxjdM
+	 3C3STSiytq0oALcNKl1TwY2pu+aApFNSyvEy6nxZ4/meTZFQtCRftjxMP/LB5pcydX
+	 8CngnFw3aE0NfI3WNzVQPq4heNlKzgvYUvTC3+b+BoYh0XSeHhnFRbtipF4RgqVNFK
+	 GHoEgKw674jmq62Oh4kVMycBdI6jHzbFExRyDfS9wiYKY4L/ZUx3fSJjTU3Wsd73bc
+	 IIW3StjRcy39w==
+Message-ID: <sashiko-outbox-247341@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] docs: sched_ext: Document the isolcpus= domain
+ isolation restriction
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shaojie Sun" <sunshaojie@kylinos.cn>
+Cc: sched-ext@lists.linux.dev
+In-Reply-To: <20261203080337.732449-1-sunshaojie@kylinos.cn>
+References: <20261203080337.732449-1-sunshaojie@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 08:13:52 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -89,80 +59,63 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-sched_ext refuses to load when the machine was booted with isolcpus= using
-the domain flag, which is the default when no flag is given. This has been
-the behavior since commit 9f391f94a173 ("sched_ext: Disallow loading BPF
-scheduler if isolcpus= domain isolation is in effect"), but none of the
-documentation mentions it -- neither the sched_ext overview nor the CPU
-isolation guide where isolcpus= is described. Attaching a BPF scheduler on
-such a machine only fails with -EINVAL from the bpf link creation and a
-single line in dmesg, so users have to reconstruct the reason from the
-housekeeping, cpuset and sched_ext sources.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs: sched_ext: inaccurate isolcpus=3D domain isolation affinity
+  description
+--
 
-isolcpus= domain isolation only removes CPUs from the sched domains
-without restricting affinity masks, which a BPF scheduler cannot honor.
+commit 77f7da4a51719b1dc3cba589f535023492b079e1
+Author: Shaojie Sun <sunshaojie@kylinos.cn>
 
-Document the restriction and the supported alternative -- cpuset isolated
-partitions -- in the sched_ext overview, and cross-reference it from the
-scheduler domain isolation section of the CPU isolation guide, which is
-where users configuring isolcpus= land.
+docs: sched_ext: Document the isolcpus=3D domain isolation restriction
 
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
----
- Documentation/admin-guide/cpu-isolation.rst |  6 ++++++
- Documentation/scheduler/sched-ext.rst       | 19 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+This commit documents that sched_ext refuses to load when boot-time
+isolcpus=3D domain isolation is active and recommends cpuset isolated
+partitions instead.
 
-diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/admin-guide/cpu-isolation.rst
-index 8c65d03fd28c..f18360f6f014 100644
---- a/Documentation/admin-guide/cpu-isolation.rst
-+++ b/Documentation/admin-guide/cpu-isolation.rst
-@@ -116,6 +116,12 @@ Interfaces
-   less flexible alternative that doesn't allow for runtime
-   reconfiguration.
- 
-+Note that boot-time domain isolation is not compatible with sched_ext: the
-+BPF scheduler load fails with -EINVAL because the isolation is applied to
-+the sched domains only, leaving the affected tasks with their full CPU
-+affinity mask. Use cpuset isolated partitions if a sched_ext scheduler has
-+to be loaded. See Documentation/scheduler/sched-ext.rst.
-+
- IRQs isolation
- --------------
- 
-diff --git a/Documentation/scheduler/sched-ext.rst b/Documentation/scheduler/sched-ext.rst
-index 0e97fd019994..6814574efa90 100644
---- a/Documentation/scheduler/sched-ext.rst
-+++ b/Documentation/scheduler/sched-ext.rst
-@@ -60,6 +60,25 @@ by sched_ext, while tasks with ``SCHED_NORMAL``, ``SCHED_BATCH`` and
- ``SCHED_IDLE`` policies are scheduled by the fair-class scheduler which has
- higher sched_class precedence than ``SCHED_EXT``.
- 
-+Boot-time CPU isolation using ``isolcpus=`` with the ``domain`` flag, which
-+is the default when no flag is given, is not supported: loading a BPF
-+scheduler fails with ``-EINVAL``:
-+
-+.. code-block:: none
-+
-+    sched_ext: Not compatible with "isolcpus=" domain isolation
-+
-+``isolcpus=`` domain isolation removes the isolated CPUs from the top-level
-+sched domains without restricting the affected tasks' CPU affinity masks.
-+As sched_ext honors task affinity and nothing else constrains where those
-+tasks may be placed, it cannot keep them on the isolated CPUs and would
-+silently break the isolation, so the kernel refuses to load instead.
-+
-+Use cpuset isolated partitions (``cpuset.cpus.partition``) instead; they are
-+reflected in each member task's CPU affinity mask and thus enforced by
-+sched_ext. Boot-time domain isolation is reported in
-+``/sys/devices/system/cpu/isolated``.
-+
- Terminating the sched_ext scheduler program, triggering `SysRq-S`, or
- detection of any internal error including stalled runnable tasks aborts the
- BPF scheduler and reverts all tasks back to the fair-class scheduler.
--- 
-2.50.1
+> diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/=
+admin-guide/cpu-isolation.rst
+> index b9f13a9286734..64a0570135e98 100644
+> --- a/Documentation/admin-guide/cpu-isolation.rst
+> +++ b/Documentation/admin-guide/cpu-isolation.rst
+> @@ -116,6 +116,12 @@ Interfaces
+>    less flexible alternative that doesn't allow for runtime
+>    reconfiguration.
+> =20
+> +Note that boot-time domain isolation is not compatible with sched_ext: t=
+he
+> +BPF scheduler load fails with -EINVAL because the isolation is applied to
+> +the sched domains only, leaving the affected tasks with their full CPU
+> +affinity mask. Use cpuset isolated partitions if a sched_ext scheduler h=
+as
+> +to be loaded. See Documentation/scheduler/sched-ext.rst.
+> +
+>  IRQs isolation
+>  --------------
+> =20
 
+[Severity: Low]
+Is it accurate to say boot-time domain isolation applies to sched domains
+only and leaves affected tasks with their full CPU affinity mask?
+
+sched_init_smp() restricts init and its descendant userspace tasks to
+housekeeping_cpumask(HK_TYPE_DOMAIN).  kthread_fetch_affinity() and
+workqueue_init_early() do the same for unbound kthreads and workqueues,
+which the Scheduler domain isolation section of this file already notes.
+
+As explained in 9f391f94a173 ("sched_ext: Disallow loading BPF scheduler if
+isolcpus=3D domain isolation is in effect"), the incompatibility is that
+isolcpus=3D does not enforce partition boundaries on task cpumasks, so a ta=
+sk
+on an isolated CPU may still have other CPUs in its allowed mask.
+
+Documentation/scheduler/sched-ext.rst and the commit message make the same
+claim about task CPU affinity masks not being restricted, and could be
+updated to describe the missing partition enforcement on task cpumasks
+instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203080337.7324=
+49-1-sunshaojie@kylinos.cn?part=3D1
