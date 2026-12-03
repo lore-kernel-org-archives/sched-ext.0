@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328385;
-	b=XH0Bkyf+MDN/GZKpMV4+jGne0YSQr10fK6cf5SUUTsnfA11U5fiBs/O2DUkCf7y+S9To
-	 zDauABPw6PCtm1UacAZOD1nb4XAwvTQnS7ulVcRtDumcs5b1ORvrs+S/khlGhOUdzX8+p
-	 TaC4oIYHZLikF8D1PenDiPUaWK6swE+VnnnMwZqmBNERyLuJivbqmiETqivUNcVoqwBX7
-	 dsHbG/9lGWnxPVLaOip9GPLTiFZvQMw++JmCeaiaBIaP61w21ug41lFzRavB66Rv6UBbJ
-	 WMOCzOGVzdkl/CbDe6zMxfRAUSNGzOr3qYSDtyMmo9zY77Q/7/dbp0VU9plykNkx3Bg==
+	t=1796329697;
+	b=mbW5Wpwld1kuF3qtNBjZsVEx9GcEeH6Kq2ugscs3ICQKsWhwDDzDB+YSu2n0yVEkH7lq
+	 zFoTpsmo5tnOtDD6ohlvbr3BdW4Hi8GeCusrtAK0Rqh4i1DSPCJM5qjd/hSZiJSUwvUNp
+	 jWZ/udWGtOkn3xe9LgE/DGyOHHfaCIt+HmGKZxbJEFCUsCmdqNfinrU/ArVGisydplI7F
+	 tHkbL04cKjhA82PU+/3GzJRBEHMTBGzCmVCGRZdRhc8/a4EMA9AWknqIAI6Q4ELzmRQfU
+	 jho3kuuWEQoK+nSYwaWb0FXBKQWwtD1ZsXLwr4tdUoo/VLMoTEThM/O5SBq6fu7n8Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NK5QMZ/Wma9m3jlWcvv6BU25eY8F9RXU+aCRB+Gq67k=;
-	b=HHvhq4hTUuWrVaNFiiaFCyedbySq6KdF87AxxkLug3tTzqbiEir5pCkZmQBEsHX8dS/y
-	 UWHaGeqyMfvRdss4ZnX2wkGPWm7c/SlCWFx5mM3jE95mc5jd3kEq99DzRLir26pslXfuP
-	 h/XSNLrO/KkvU92KuUxjvVfg8/G8OropwLllUl5I9432rQZam8ghLiLFqLvTIBm3KM/tw
-	 pjQh7TmVV8xilTS1QYC1YGK4hP2Rp8deYj2jOHFcer1YlZmLMnBWvYgmEKIZXvANaRJLX
-	 rRElbRmNaTcbk8LY+YSCiL+enuh58+Fik2donTyFYZEjAadfozXL0S2JaAoTPTQqBVw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JcPeSRTdB3S7WaPD4s89+FaZpbt/VIo0vMzyPPJ0QVM=;
+	b=QCzJkZMYopSwVdtKvVYJFMhrbYG0mQuiEDNFOTMCw6PhheBd8/vrha3z9fddZzlcFqCv
+	 nVeVAxF4+8x3b05pY5+k4dOnCZIRYzfGAvQ+UzZnp3O+KDiIXwg9JPPcOTX2XHAtH+IXF
+	 DI4Ti++y8KSHmCdxSvDh4zZ0htq0MpzEEKqXXvu5NXxTaloc804peNJIVFknmRqtiL9OK
+	 v4nIXKxHl5bWeA1NZRQFauADYmfzcvQs1XwwzwPYY6D6x+xjgvE3mg1q1do5t8kIWhH43
+	 7wQiXyUgJdqtY69RUZZ4rR3nsWjzLPuFLDSlVljuRSyDhASmHgLwdFg4RUmFKTD+NUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTxvuZ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knQj3SkU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A91606A68B;
-	Thu,  3 Dec 2026 20:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9455606A322;
+	Thu,  3 Dec 2026 20:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTxvuZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 420131F0092C;
-	Thu,  3 Dec 2026 20:06:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knQj3SkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0581F000C2;
+	Thu,  3 Dec 2026 20:28:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328384;
-	bh=NK5QMZ/Wma9m3jlWcvv6BU25eY8F9RXU+aCRB+Gq67k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ohTxvuZ5kqajN+UgpP3KBm2s3FEl1gJOY9YsF4U2OulSPQIPb+F/FSwnMwekrayyv
-	 dnR7eHG9NJk3Byv2ioderb8JsO6JEV8123QvBw71fTHv/J+nIcrRNV+vB7D6nkX+ba
-	 j0f6frBoQ4IJvh+NPF8HTy38RXG0B+sjLJtwMAmFT7niz2auxwyMYLNHQD025wz5cx
-	 LDpvC1S2z5zLaAuGpcoJmN2ikaa5fqz8Rlzc9RErxid7tBT4OYtDJQJ960cftd/V1S
-	 EByRa7UjY4YpkbSWUDxIiVY7FG6cYrbaTM2GoQIhyDbPC8r4H/GZ7eGxdwJmjaLqK4
-	 G9vz7FMEg53cQ==
+	s=k20260515; t=1796329697;
+	bh=JcPeSRTdB3S7WaPD4s89+FaZpbt/VIo0vMzyPPJ0QVM=;
+	h=From:To:Cc:Subject:Date;
+	b=knQj3SkUcO7+mpx5tlOAi+JbE4N5wz32nPMQhE+7xapT6sQWNStfwA5kYPOXQhfMG
+	 aFWHJp5O+cO9HIILNSGuO/yFjkU4xrlnb0b5MOA0Ee7LK1FQZlYApdijxcxt76FuLz
+	 jKM+Cvis8qQXLysPPsLHWeLLX4CdPLVWaK+qQ+rIzhhN6FIuCCtCsFTA1jO6ew70a+
+	 I9FvnwIuPwXIxztVOdpQvmhlaIRP7lY22G85JgoTtpxxhFEAjmPiFlFsm7i5ENFVD5
+	 NFRhLMEBKoRZ51I2DhRVokC1wS5rdcj7qvoyiMhyk+u0iTxZbryssVp5oK37VFM+W4
+	 zz2tt7Pch4FbA==
 From: Chris Mason <mason@kernel.org>
-To: brauner@kernel.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: akpm@linux-foundation.org,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	kees@kernel.org,
-	tj@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	yonghong.song@linux.dev,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev,
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com,
+	sched-ext@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
 	mason@kernel.org
-Subject: [PATCH 3/3] bpf: Don't start a thread walk at a released task
-Date: Thu,  3 Dec 2026 15:06:12 -0500
-Message-ID: <20261203200612.26376-4-mason@kernel.org>
+Subject: [PATCH sched_ext/for-7.4-fixes] sched_ext: Don't skip NONE tasks in sched_ext_dead()
+Date: Thu,  3 Dec 2026 15:28:15 -0500
+Message-ID: <20261203202815.32456-1-mason@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203200612.26376-1-mason@kernel.org>
-References: <20261203200612.26376-1-mason@kernel.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -79,46 +62,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bpf_iter_task_next() hits a use-after-free on a task_struct if a
-BPF_TASK_ITER_PROC_THREADS walk starts at a released task.
+sched_ext_dead() leaves p->scx.sched set if the task was punted by
+scx_fail_parent(), which leads to a use-after-free of the parent sched.
 
-list_del_rcu() leaves thread_node.next of a released task in place, so
-it dangles once the next thread is released and freed. But
-bpf_iter_task_new() only checks the start task for NULL, and a trusted
-task, e.g. a kptr taken from a map, may have been released long before
-the RCU section that KF_RCU_PROTECTED requires:
+Tasks hold no reference on their sched, so p->scx.sched has to be
+cleared before the sched is freed. sched_ext_dead() doesn't do that
+for a task at SCX_TASK_NONE, and scx_punt_task() leaves a live task at
+NONE with p->scx.sched set:
 
-    T and the next thread N are released, N is freed
+    scx_sub_disable(sub)
+      __scx_init_task(parent) fails
+      scx_fail_parent()
+        scx_punt_task(parent, p)      NONE, p->scx.sched = parent
+    sched_ext_dead(p)
+      list_del_init()                 p is off scx_tasks
+      state is NONE                   p->scx.sched stays
+    scx_root_disable(parent)
+      scx_task_iter_next_locked()     doesn't visit p
+    scx_sched_free_rcu_work()
+      kfree(parent)
+    scx_bpf_select_cpu_and(p)         a new root has a sub-sched
+      scx_error(p->scx.sched)
 
-    bpf_iter_task_new(&it, T, BPF_TASK_ITER_PROC_THREADS)
-    bpf_iter_task_next()             returns T
-      kit->pos = __next_thread(T)    T->thread_node.next is still N
-    bpf_iter_task_next()             returns N
-      kit->pos = __next_thread(N)    reads N->signal
+The fix used here is to drop the skip, so that every dead task is taken
+off its sched and marked SCX_TASK_DEAD.
 
-The fix used here is to reject a start task that fails pid_alive(), as
-next_tid() does.
-
-Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator kfuncs")
+Fixes: 337ec00b1d9c ("sched_ext: Implement cgroup sub-sched enabling and disabling")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/bpf/task_iter.c | 3 +++
- 1 file changed, 3 insertions(+)
+This is an AI generated fix, on top of v7.4-rc5.
 
-diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-index 2ee7b3b3c10be..a5f0849500715 100644
---- a/kernel/bpf/task_iter.c
-+++ b/kernel/bpf/task_iter.c
-@@ -1145,6 +1145,9 @@ __bpf_kfunc int bpf_iter_task_new(struct bpf_iter_task *it,
- 	case BPF_TASK_ITER_PROC_THREADS:
- 		if (!task__nullable)
- 			return -EINVAL;
-+		/* ->thread_node of a released task is stale, see next_tid() */
-+		if (!pid_alive(task__nullable))
-+			return -ESRCH;
- 		break;
- 	default:
- 		return -EINVAL;
+It makes every exiting task take its rq lock in sched_ext_dead(), even
+without a BPF scheduler loaded.  I haven't benchmarked that.
+
+ kernel/sched/ext/ext.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index efa1d01d03afa..fd3d3d49be145 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4973,6 +4973,9 @@ static bool task_dead_and_done(struct task_struct *p)
+ 
+ void sched_ext_dead(struct task_struct *p)
+ {
++	struct rq_flags rf;
++	struct rq *rq;
++
+ 	/*
+ 	 * By the time control reaches here, @p has %TASK_DEAD set, switched out
+ 	 * for the last time and then dropped the rq lock - task_dead_and_done()
+@@ -4992,24 +4995,19 @@ void sched_ext_dead(struct task_struct *p)
+ 	 * ENABLED transitions can't race us. Disable ops for @p.
+ 	 *
+ 	 * %SCX_TASK_DEAD synchronizes against cgroup task iteration - see
+-	 * scx_task_iter_next_locked(). NONE tasks need no marking: cgroup
+-	 * iteration is only used from sub-sched paths, which require root
+-	 * enabled. Root enable transitions every live task to at least READY.
++	 * scx_task_iter_next_locked(). NONE tasks go through this too: the
++	 * sub-sched paths change the state under @p's rq lock, and
++	 * scx_punt_task() leaves a live task at NONE with its sched set.
+ 	 *
+ 	 * %INIT_BEGIN means ops.init_task() is running for @p. Don't call
+ 	 * into ops; transition to %DEAD so the post-init recheck unwinds
+ 	 * via scx_sub_init_cancel_task().
+ 	 */
+-	if (scx_get_task_state(p) != SCX_TASK_NONE) {
+-		struct rq_flags rf;
+-		struct rq *rq;
+-
+-		rq = task_rq_lock(p, &rf);
+-		if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
+-			scx_disable_and_exit_task(scx_task_sched(p), p);
+-		scx_set_task_state(p, SCX_TASK_DEAD);
+-		task_rq_unlock(rq, p, &rf);
+-	}
++	rq = task_rq_lock(p, &rf);
++	if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
++		scx_disable_and_exit_task(scx_task_sched(p), p);
++	scx_set_task_state(p, SCX_TASK_DEAD);
++	task_rq_unlock(rq, p, &rf);
+ }
+ 
+ static void reweight_task_scx(struct rq *rq, struct task_struct *p,
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.55.0
 
