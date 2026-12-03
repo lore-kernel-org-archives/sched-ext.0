@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275172;
-	b=SZ4jzfAL+rsHRwkhU3D+dmDCCdqKFh4iMgnVf60oNBPcew7/Lt824e7Wn2MfEHbJSWKS
-	 28fMOeOm8CECd+3/fgIAym23OMTbfodBMVhR6EjkoNSK5ndgymphpPetSl6Z+WtZDz1y8
-	 EMrVirDFYDlzH/MTGSDwdiftbz0tOxEmrkn9GzOKLTD0ptQcKNEHUNxu6sF5wllOeKZKO
-	 /fKo2IHwzQbmgqXsVt8QguSrJaap4NxTbt+hUJdJLmIkFKr2q5FMjyw82Hlgx7nMAVdhD
-	 swPaswEaDQkVovzJ9iIxHoqCN+IDapX5KPOZHsnXv8aawIQAkq35IH3UnXt9tLM60Kw==
+	t=1796275224;
+	b=04/4D+VZiYeU6d+ZLI+pz/vtlJXIQlhPSod0BPKdk4GiSeuqAoxcP39EkP4ZvCn8VD9y
+	 yY5fvVQSGnmvnt+Qy1Rtm6zEKpYt6YsQLb9cqrIhOg6UXnTsJFfwL0VJdFD8FK7nOvwHG
+	 pR2QQnp8w/PxXTfRlonB+44ysNFZt5/AZiakOt0Z/jLZ/HtGBKncw4u+RLl160vcSotbN
+	 imfkFBanQmFul52VkUeFPko0jYmP3ljL8CKtPxZk3CPgQV8NlXHA2bHxmnW+s+czu4laB
+	 LljDN0pH8SjihufsiE+U3bDFJIKU8nuaM6jxSD3mvzMynYmL4aNJKHodyiCeY7jW0DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275224;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LYgQ4IpBxXpL/VQ9n+rjPiEtLHHlD7UkxaROf61Jbxw=;
-	b=I1mTqPYftHPUdpyUQnVmaH8iQTR90uUBUXv8Uzr7abETUQ33xaGNsP/B/vvL3g0u3uv9
-	 ez7DzXvkO00pvf9HrIX6Et1nlRNW/BTmsHe1/Dmw+DYBzLf3KShcg8AAanEYza9dnD9sj
-	 rawtraVmc6uRn1jmMSJvUwJOzGkHsgVbu0MAaJSQxcZTvTX2QnDairlqWw0PTr0cPub2H
-	 QJ6vymi8c+soDkyerixQ6+CFAGB8y8YL267u5pv+iL6LQCSbRrf93o3DMxON2uC1YyWXQ
-	 IjD3AO0FIAKZmduk86vH28kD5PaSvfZQJ9oos6pEXWw065bKs3phkj9tsm9roUCWQjA==
+	bh=iarLM5TqJqKcZzOVn9CONHR74V4QQH1qxmQ0eNTMV1U=;
+	b=1YBtvYh8Ie19Th8aB55SFD6llgTDbJLgH3f4g8X0cFyFMg/Ea8/wptqMhGDmOdUUnCqC
+	 ebQS5mXIO7s+xEd2Ff/PbhhCl854JZlJawcSUT9FiF+YRUrBYMEvndwsl07f879xP7c/j
+	 2xkbumZgEdWlDxE7YpDDWBvmES2bSHk+K/IkjdEixAn2/XDj0LPk/So/2IIGMg66K34Ig
+	 LX1jzO77j1Dv27+DBxPGFcf1QcHzn5vlci2rbaN9xQbD/hRczC9fgt5b/sS339ghAFSya
+	 aXrSYa86zr+jBGMLLniimBZahFFZiGDvbeuekwmD6u7XiQa08w88akOvol8+uCwRdvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fy4lCT/H";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwXUpRsE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71F7606A322
-	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 05:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A90606A338
+	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 05:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fy4lCT/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654E41F00893;
-	Thu,  3 Dec 2026 05:19:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwXUpRsE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FC21F00893;
+	Thu,  3 Dec 2026 05:20:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796275172;
-	bh=LYgQ4IpBxXpL/VQ9n+rjPiEtLHHlD7UkxaROf61Jbxw=;
+	s=k20260515; t=1796275224;
+	bh=iarLM5TqJqKcZzOVn9CONHR74V4QQH1qxmQ0eNTMV1U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fy4lCT/Hc2woD+WQPOY1g4OJaGCYEyLEAuDph/m3ZPqK1ytHO8McI/muUxN5pcbjM
-	 M57lJO6rynnpa68CQovtkLd1RGgmr+Rd5kDax0agdWUnvks8Tey1MpquTxk7mTkY4f
-	 qwJpFJ8viCQVOWUFub9ZVM1dRxH2z6jVSbuMMwF82IhEC+sdpIykFPDKua0TwOMV59
-	 j/hsrR0/OCj2M2fW9MMUJN0rDtLH06tEbdrQ/kbKW+97dso7WZlcxuBWfQJyARysJb
-	 nwYzu3j2U/y+1hDuGNY18FM+ztmepMY/TsdO6QEimw6MiGHUu7mVRvYfzSjZpgoIod
-	 7B+ov7t/oQedA==
-Message-ID: <sashiko-outbox-247185@kernel.org>
+	b=OwXUpRsEBDxHmZSeefgQNqvsKF6OvqQL1VnjpQKwo/IvHfXzOfq0/pIVGQ6S3cQQz
+	 Cm5UhwpONlNxC3fByM+3935jKeHZP3024HjhHZtOOqufBRvz6sEytqu9KDxEzuxP18
+	 UlRxZZvnwVM0LAQLhG5iOcGTGoPSwcmyc3+R+yErYVSqROlD0eGxpCLjct1ug2+8yw
+	 uwjB0zu94oE1ndmnE6baMd+OzFed6cljrCXzoV7rGdnx1CI+xytbuyZclj+3zC0p4W
+	 Fe7Tvp+lziFcXUc4yvLqNZ6DYSdocw2Y3Toxv5cV/KWgcX9O3lpNX2r9SseABUKQMB
+	 0LHCe4eWWOpGg==
+Message-ID: <sashiko-outbox-247188@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/8] sched_ext: scx_qmap: Cache task_ctx in
- p->scx.bpf_priv
+Subject: Re: [PATCH v2 5/8] sched_ext: Add p->scx.bpf_priv for O(1) task
+ context lookup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Changwoo Min" <changwoo@igalia.com>
 Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261203045618.982539-7-changwoo@igalia.com>
+In-Reply-To: <20261203045618.982539-6-changwoo@igalia.com>
 References: <20261203045618.982539-1-changwoo@igalia.com>
- <20261203045618.982539-7-changwoo@igalia.com>
+ <20261203045618.982539-6-changwoo@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 05:19:31 +0000
+Date: Thu, 03 Dec 2026 05:20:24 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -61,174 +61,170 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] sched_ext: scx_qmap: stale bpf_priv after qmap_exit_task()
-  frees task_ctx
-- [Low] sched_ext: scx_qmap docs cite qmap_dump_task() bypassing
-  lookup_task_ctx()
-- [Low] sched_ext: scx_qmap: unchecked bpf_priv tag in lookup_task_ctx()
-- [Low] sched_ext: unmarked stores to p->scx.bpf_priv race with lockless
-  READ_ONCE()
+- [Medium] sched_ext: missing WRITE_ONCE() and release ordering on
+  p->scx.bpf_priv
+- [Medium] sched_ext: lockless unmarked read of p->scx.flags in
+  scx_bpf_task_set_priv()
+- [Medium] sched_ext: switched_from_scx() clears bpf_priv before
+  ops.exit_task()
 --
 
-commit a0014bb43cd73d33b79569621b8c7bf640a6bf3e
+commit 1bbafecc216dad15995f74ded039783962b3186c
 Author: Changwoo Min <changwoo@igalia.com>
 
-sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
 
-This commit caches each task's task_ctx arena pointer in p->scx.bpf_priv
-from qmap_enable(), tagged with scx_bpf_sched_id(), so lookup_task_ctx()
-can avoid a task storage lookup on the fast path.
+This commit adds an opaque u64 field p->scx.bpf_priv and the
+scx_bpf_task_set_priv() kfunc so BPF schedulers can store and read
+per-task context pointers without a task local storage lookup.
 
-> diff --git a/tools/sched_ext/scx_qmap.bpf.c b/tools/sched_ext/scx_qmap.bp=
-f.c
-> index 3951f1f6e3c6a..8fa6626d6598f 100644
-> --- a/tools/sched_ext/scx_qmap.bpf.c
-> +++ b/tools/sched_ext/scx_qmap.bpf.c
+> diff --git a/include/linux/sched/ext.h b/include/linux/sched/ext.h
+> index f3564581c317c..e63bd789c7d89 100644
+> --- a/include/linux/sched/ext.h
+> +++ b/include/linux/sched/ext.h
+> @@ -277,6 +277,19 @@ struct sched_ext_entity {
+>  	 */
+>  	atomic64_t		slice_oob;
+> =20
+> +	/*
+> +	 * Opaque value owned by the task's scheduler, typically an arena
+> +	 * pointer to its per-task context. The kernel never dereferences it.
+> +	 * Set with scx_bpf_task_set_priv() while @p is enabled on the
+> +	 * scheduler, from ops.enable() on, and cleared when @p leaves the
+> +	 * scheduler's control, after the last op the scheduler runs for @p.
+> +	 * Any BPF program can read it, so a tracing program can reach the
+> +	 * context of the current task with a single load. A write from
+> +	 * outside @p's own ops can outlive the clear, see
+> +	 * scx_bpf_task_set_priv().
+> +	 */
+> +	u64			bpf_priv;
+> +
+>  	/*
+>  	 * Sub-sched cap rejected reenq context, valid only while
+>  	 * %SCX_TASK_REENQ_CAP is set. @reenq_reason_caps is the SCX_CAP_* bits
+
+[Severity: Medium]
+Is p->scx.bpf_priv actually cleared after the last op the scheduler runs for
+@p?
+
+On root scheduler teardown, scx_root_disable() switches each task out of
+ext_sched_class via sched_change_begin() -> switched_from_scx() before
+calling scx_disable_and_exit_task().  switched_from_scx() runs
+scx_disable_task() and then immediately calls scx_reset_task_fields(),
+clearing p->scx.bpf_priv to 0 before ops.exit_task() runs.  The same happens
+when a task leaves ext_sched_class via sched_setscheduler() and later exits.
+
+By contrast, sched_ext_dead() and sub-scheduler handoffs keep p->sched_class
+unchanged, so ops.exit_task() sees the non-zero value before
+__scx_disable_and_exit_task() resets it.  A scheduler relying on this
+comment (and the matching kernel-doc on scx_bpf_task_set_priv()) to read
+p->scx.bpf_priv in ops.exit_task() for cleanup will see 0 on root unload and
+class switches.  Should the documentation scope validity to ops.disable(),
+or should the reset timing be aligned with ops.exit_task()?
+
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> index 2ebc67916757a..0877341440ad6 100644
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
 
 [ ... ]
 
-> @@ -256,12 +257,47 @@ static s32 pick_direct_dispatch_cid(struct task_str=
-uct *p, s32 prev_cid,
->   */
->  #define QMAP_TOUCH_ARENA() do { asm volatile("" :: "r"(&arena)); } while=
- (0)
-> =20
-> +/*
-> + * p->scx.bpf_priv caches @p's task_ctx so that lookup_task_ctx() takes =
-a load
-> + * instead of a task storage lookup. The field holds whatever the sched =
-owning
-> + * @p stored, and a qmap sched also sees tasks of its sub-scheds, e.g. in
-> + * qmap_dump_task(). So the cached value carries this sched's id as a ta=
-g:
-
-[Severity: Low]
-Does qmap_dump_task() actually use lookup_task_ctx()?
-
-qmap_dump_task() still calls bpf_task_storage_get(&task_ctx_stor, ...)
-directly and never reads p->scx.bpf_priv, while qmap_core_sched_before()
-is the callback that calls lookup_task_ctx() on tasks that may belong to
-sub-schedulers.  Either qmap_dump_task() should be switched to
-lookup_task_ctx(), or this comment and the commit message should cite
-qmap_core_sched_before() instead.
-
-[ ... ]
-
->  static task_ctx_t *lookup_task_ctx(struct task_struct *p)
->  {
->  	struct task_ctx_stor_val *v;
-> +	u64 key =3D READ_ONCE(task_ctx_key);
-> +	u64 priv =3D READ_ONCE(p->scx.bpf_priv);
-
-[Severity: Low]
-Can this lockless READ_ONCE(p->scx.bpf_priv) tear against the unmarked
-stores in kernel/sched/ext/ext.c?
-
-lookup_task_ctx() is called without p->pi_lock or task_rq(p) lock from
-monitor_timerfn() -> scan_shared_dsq() (under RCU only, after
-bpf_iter_scx_dsq_next() drops dsq->lock) and from qmap_dispatch().
-Meanwhile, commit "sched_ext: Add p->scx.bpf_priv for O(1) task context
-lookup" writes p->scx.bpf_priv with plain assignments in
-scx_reset_task_fields() and scx_bpf_task_set_priv().
-
-If store tearing splits the 64-bit write between the upper tag and lower
-pointer half, lookup_task_ctx() can pair a matching tag with a zeroed or
-stale lower 32 bits and reconstruct a corrupted arena pointer.  Using
-WRITE_ONCE() in scx_reset_task_fields() and scx_bpf_task_set_priv()
-(matching scx_bpf_task_set_lazy_resched()) would pair properly with this
-READ_ONCE().
-
-> =20
->  	QMAP_TOUCH_ARENA();
-> =20
-> +	if (key && (u32)(priv >> 32) =3D=3D (u32)key)
-> +		return (task_ctx_t *)((key & ~0xffffffffULL) | (u32)priv);
-
-[Severity: Low]
-Can a non-qmap sub-scheduler collide with this upper-32-bit tag and make
-lookup_task_ctx() fabricate an arbitrary arena pointer?
-
-p->scx.bpf_priv is an opaque u64 with no kernel-enforced tagging format.
-Under CONFIG_SCHED_CORE, scx_prio_less() calls qmap_core_sched_before()
-on tasks belonging to arbitrary child sub-schedulers accepted by
-qmap_sub_attach().  If a sub-scheduler stores a value whose upper 32 bits
-match (1U << 31) | id, lookup_task_ctx() returns a bogus arena pointer
-instead of NULL, causing qmap_core_sched_before() to read an unmapped or
-unrelated arena offset rather than falling back to default ordering.
-Checking scx_bpf_task_sched_id() or reading task_ctx_stor directly in
-qmap_core_sched_before() would avoid misidentifying sub-scheduler tasks.
-
-Similarly, qmap_enable() calls lookup_task_ctx(p) when initializing
-p->scx.bpf_priv instead of reading task_ctx_stor directly, so a colliding
-out-of-band scx_bpf_task_set_priv() write from a prior scheduler would be
-re-cached rather than overwritten.
-
-[ ... ]
-
-> @@ -1062,6 +1098,27 @@ s32 BPF_STRUCT_OPS_SLEEPABLE(qmap_init_task, struc=
-t task_struct *p,
->  	return 0;
+> @@ -10893,6 +10894,50 @@ __bpf_kfunc bool scx_bpf_task_set_lazy_resched(s=
+truct task_struct *p, bool lazy,
+>  	return true;
 >  }
 > =20
-> +void BPF_STRUCT_OPS(qmap_enable, struct task_struct *p,
-> +		    struct scx_enable_args *args)
+> +/**
+> + * scx_bpf_task_set_priv - Set the BPF scheduler's private value of a ta=
+sk
+> + * @p: task of interest
+> + * @priv: opaque value to store in @p->scx.bpf_priv
+> + * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF pr=
+ogs
+> + *
+> + * Store @priv in @p->scx.bpf_priv, where any BPF program can read it wi=
+th a
+> + * plain load. The value is valid while @p is enabled on the calling sch=
+eduler.
+> + * The kernel clears it when @p leaves the scheduler's control, after th=
+e last
+> + * op the scheduler runs for @p, and ops.enable() runs again when @p com=
+es back.
+> + *
+> + * From @p's own ops, ops.enable() included, @p can't leave the scheduler
+> + * concurrently. Elsewhere, e.g. from a timer or a tracing program, the =
+write
+> + * can race @p leaving and outlive the clear, as with
+> + * scx_bpf_task_set_dsq_vtime(). Synchronizing such writes is the BPF
+> + * scheduler's responsibility.
+> + *
+> + * Return %true if @priv was stored, %false if @p is not enabled on the =
+calling
+> + * scheduler.
+> + */
+> +__bpf_kfunc bool scx_bpf_task_set_priv(struct task_struct *p, u64 priv,
+> +				       const struct bpf_prog_aux *aux)
 > +{
-> +	task_ctx_t *taskc =3D lookup_task_ctx(p);
-> +	u64 key =3D READ_ONCE(task_ctx_key);
-> +	u64 id;
+> +	struct scx_sched *sch;
 > +
-> +	if (!taskc)
-> +		return;
+> +	guard(rcu)();
+> +	sch =3D scx_prog_sched(aux);
+> +	if (unlikely(!sch || !scx_task_on_sched(sch, p)))
+> +		return false;
 > +
-> +	if (!key) {
-> +		id =3D scx_bpf_sched_id();
-> +		if (!id || id >=3D TASK_CTX_TAG_BIT)
-> +			return;
-> +		key =3D ((u64)taskc & ~0xffffffffULL) | TASK_CTX_TAG_BIT | (u32)id;
-> +		WRITE_ONCE(task_ctx_key, key);
-> +	}
+> +	/*
+> +	 * Accept only %ENABLED. The value is cleared whenever @p leaves the ext
+> +	 * class, and only ops.enable() runs again when @p comes back. A value
+> +	 * set before ops.enable() would be lost the first time @p leaves the e=
+xt
+> +	 * class. This refuses ops.init_task(), ops.exit_task() and @p on a
+> +	 * non-ext class.
+> +	 */
+> +	if (scx_get_task_state(p) !=3D SCX_TASK_ENABLED)
+> +		return false;
+
+[Severity: Medium]
+Is calling scx_get_task_state(p) without the rq lock safe against concurrent
+updates to p->scx.flags?
+
+scx_bpf_task_set_priv() is registered in scx_kfunc_ids_any and holds only
+guard(rcu)(), while p->scx.flags is protected by the rq lock and modified
+with unmarked bitwise operations across scheduling paths.  In particular,
+scx_set_task_state() updates the state bits in two separate plain stores:
+
+kernel/sched/ext/ext.c:scx_set_task_state() {
+    ...
+	p->scx.flags &=3D ~SCX_TASK_STATE_MASK;
+	p->scx.flags |=3D state;
+}
+
+An unlocked caller such as a BPF timer or syscall program invoking
+scx_bpf_task_set_priv() concurrently with scheduling activity on another CPU
+triggers a KCSAN data race on p->scx.flags and can transiently observe
+SCX_TASK_NONE between those two stores.
+
 > +
-> +	scx_bpf_task_set_priv(p, (u64)(u32)key << 32 | (u32)(u64)taskc);
+> +	p->scx.bpf_priv =3D priv;
+> +	return true;
 > +}
 
 [Severity: Medium]
-Can lookup_task_ctx() return a freed and recycled task_ctx while p is
-leaving the scheduler?
+Should the write to p->scx.bpf_priv use smp_store_release() here and
+WRITE_ONCE() in scx_reset_task_fields()?
 
-qmap_enable() populates p->scx.bpf_priv, but scx_qmap has no
-ops.disable() callback to clear it.  In __scx_disable_and_exit_task(),
-qmap_exit_task() returns taskc to qa.task_free_head before
-scx_reset_task_fields() zeroes p->scx.bpf_priv, and qmap_exit_task()
-cannot clear the field itself because scx_bpf_task_set_priv() rejects
-tasks that are no longer SCX_TASK_ENABLED:
+Lockless BPF readers load p->scx.bpf_priv via READ_ONCE(scx->bpf_priv) in
+scx_bpf_task_priv().  When a scheduler initializes a per-task arena context
+and publishes its pointer here, a plain store lacks release ordering on
+weakly-ordered architectures such as arm64, so a reader on another CPU can
+observe the pointer before the context initialization stores are visible.
 
-CPU0                       CPU1                      CPU2
-__scx_disable_and_exit_task(p)
-  scx_disable_task(p)
-  qmap_exit_task(p)
-    v->taskc =3D NULL
-    free taskc to slab
-                           qmap_init_task(p2)
-                             pop & reset taskc
-                                                     monitor_timerfn()
-                                                       scan_shared_dsq()
-                                                         lookup_task_ctx(p)
-                                                           <-- recycled tas=
-kc
-  scx_reset_task_fields(p)
-    p->scx.bpf_priv =3D 0
-
-Because scan_shared_dsq() (called from monitor_timerfn() under RCU only,
-after bpf_iter_scx_dsq_next() drops dsq->lock) and
-update_core_sched_head_seq() (called from qmap_dispatch() without
-task_rq(p) lock) do not serialize with __scx_disable_and_exit_task(),
-they can read p2's recycled taskc fields and corrupt core-sched head
-tracking or rescue/highpri accounting.  Clearing p->scx.bpf_priv in an
-ops.disable() callback before qmap_exit_task() frees taskc would close
-this free-before-invalidate window.
+The unmarked 64-bit stores here and in scx_reset_task_fields() also race
+with lockless readers and concurrent unlocked scx_bpf_task_set_priv()
+callers, allowing compiler store tearing and KCSAN data-race warnings
+(compare WRITE_ONCE() in scx_bpf_task_set_lazy_resched() right above).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203045618.9825=
-39-1-changwoo@igalia.com?part=3D6
+39-1-changwoo@igalia.com?part=3D5
