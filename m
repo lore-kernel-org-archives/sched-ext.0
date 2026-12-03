@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328379;
-	b=RY10mK9yocX3fOe8Hc8tn6qLw0Nbd+heMLpZej9AGdWDY/Fs7eWlhSGs695MKflwLE/4
-	 Ees3xWquhYMEXPDN2+4vwJY4pLUr021cZTQvYf1L34P9IfusKb+dHzRUAnhZ2G0q1l+ua
-	 A0AZJ/OdlXAjCzqn6WJE5i/4dGQnDay0Sh0CNGFifOzkxFU6bv0BbEyBIQX3ObeEH1RK+
-	 lMUlWKdAD4UBT4Qt4aQejOrS4JYseuSVbaUldzZuGoA9sFWRkT2wmPPadhliZ9DhITFpQ
-	 sUGmhwhpRCybbkx52RewvrQ5GxOZiTRdorsY7npEuFZdG/qFF8Lpb+smtldwRPakN8Q==
+	t=1796328382;
+	b=nhBCtN9FFRaQpN4TLbGO+wOdSGeJ5apaNdlhwO4ZLObQvryetmj8SXkvGDLHhiVg58n0
+	 PwuprRadKjL7I7HB98VEWZN8buVpi9gUVMpmqR0o6GDwZuvKIgdkuFH+xEyTowut0+sYh
+	 h41w9sP7AoItfuRByV62bIbTllNtDfMeQYiA+x69hcBUJuIWJB8CRyi2YGK7y+b/2mQAc
+	 b/JCIBuPhTyPhXxuE96qYqSFsevUlX95OL5u8YyDp1FtBThmeFAdh0WuNgehfTp5x5ImG
+	 s52snzNAudI+OSsPpNffP1myCLDWSzLbuJ38tfq9kwXQVUIG+nJ+k48jPDWL0dcDipw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E6DWNjWs1nB5QNK99IsA7CJBw89zW2MKrFDLnqulj84=;
-	b=zK0G2O3dELrL/RogdwsAfoDVZs0Vh73zdz3h2BKe5J+uu1hXDPxXfjorAW8OrDi8MGvY
-	 QZ+rwlBdXVZeL5/PfcalvFaePoZfsNpOnqOOwXIEkKs4CAPLCS1E3ainithNNAb+DNH9W
-	 6I2Jer50K7NsBjIzOmtqS3CykuQVni7n6+hmpP5fIzxE3SoH9+riSV2g/6L8TctMSyNw3
-	 SokK/o0A5sNBFDO4C+tQYWgORDwVvMKG/lwMhfvZIzburRcjPdMBwYCxQxyNiJRGy+jU/
-	 PwYyP2Q+fd8ImE8K+SK/0hQ+8TcDBZLkp7byrdDjonXD0a7BaCgZ3lkH47Sl2tlCEDg==
+	bh=9TlIyvqgoJ2ppkGegeqHTaYp4rG8xf9b5A/BxpgNbzw=;
+	b=jk8lYz9mcaOFJRrhlrXHH82KuQaAvGnFjmo2u2UqNgPCgAsciAu2r+kVXi02CfrfuUmu
+	 Uo2f0y0pkvJmA2+o5ibmkh9Jgzi/ztXZiyVpegGAT2cvaPpC1Y3drxIMHqKphl7jI1sT2
+	 SKscz34iYhoAEvubZ6EsrKZkzfzj4d+9+Xi1NNVSpqG4Vr90Z9cNGbL+fAPZxp2kig2PK
+	 NeF9GXTXcCvDqM8vOdABjVUDJuZpjkLFuVmUt6RvcBOgm+mXDwvVCXOgNgYx2wtVtXs2/
+	 CpN5Tko9Wya9gl0a8fQydpjKx37kNZHP1Sv1/yrGw3Kk+7DpFyaWQN4DTSTJiw1KsLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwN03p1A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE3tLFFj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE13606A322;
-	Thu,  3 Dec 2026 20:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CDD606A322;
+	Thu,  3 Dec 2026 20:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwN03p1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2EB1F000CE;
-	Thu,  3 Dec 2026 20:06:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE3tLFFj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C881F00933;
+	Thu,  3 Dec 2026 20:06:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328378;
-	bh=E6DWNjWs1nB5QNK99IsA7CJBw89zW2MKrFDLnqulj84=;
+	s=k20260515; t=1796328382;
+	bh=9TlIyvqgoJ2ppkGegeqHTaYp4rG8xf9b5A/BxpgNbzw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CwN03p1ALHZHXYBM0wdXhsZ0G4XLczF4QdfIjAPl4ErC7eEBTb90jWx4HkcQqGzKQ
-	 X3Kx9E7iDuP/pwFxQEQqwW+IZw7rQM5ZqalDVlip06wPtId+aFr967rW1DvnUHMHGJ
-	 tGLwAD3Uz3hr+At3xJua2OmyovBq/0vq9Y7c2h4sDn5f/yMo5PhbmjsC09NaI9sUX5
-	 cr3Anogf6J5prmInjtNeCC6Vtay7h0FzdmUllU5j0yHxE3pzgozkRB/Nd3RtOX4OBA
-	 pnC6DXT7H8QGam/bx8c50/2dScybPMJxcx9SB4DQmXf8d4a2PFX8neaDvqrq//fBFb
-	 05AjTlta+8HKg==
+	b=fE3tLFFjgGl6ARo/KxHgwNVykancZ5noVzcpe8hz9KJL+gXv94c8MESahAfTxPTne
+	 I2AXxIlE2clSnV5YbfMOfgWgwdpvezWUFuFhQ8ENgqBjbcv0s/UZFeHd4hBc+01Li9
+	 IbVT5AxCfwjXlMjZoLlfC9mWYRPjbSSbXwPJG0YDOSa/zsjegSJHKjmskaUm1hemcB
+	 mJcWsAocVnh6AWK5KEBEBmFrd5SQ+aANq3Lg3m8th3vpfiZL515kpsfRXU6FyCfNla
+	 ezUODjzBtojRklGsrTfogAk+Hhv3jetpHMIMVuseh+ZwK+JWvKYe4VSrj0aWFSic/B
+	 9ecQMiELQRMTw==
 From: Chris Mason <mason@kernel.org>
 To: brauner@kernel.org,
 	oleg@redhat.com,
@@ -62,9 +62,9 @@ Cc: akpm@linux-foundation.org,
 	ihor.solodrai@linux.dev,
 	sched-ext@lists.linux.dev,
 	mason@kernel.org
-Subject: [PATCH 1/3] fork: make the creator the parent of an unlinked task
-Date: Thu,  3 Dec 2026 15:06:10 -0500
-Message-ID: <20261203200612.26376-2-mason@kernel.org>
+Subject: [PATCH 2/3] exit: don't leave stale parent and leader pointers
+Date: Thu,  3 Dec 2026 15:06:11 -0500
+Message-ID: <20261203200612.26376-3-mason@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261203200612.26376-1-mason@kernel.org>
 References: <20261203200612.26376-1-mason@kernel.org>
@@ -79,115 +79,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-copy_process() lets BPF hit a use-after-free through the new task's
-->real_parent if the forking task's parent is reaped during the fork.
+release_task() leaves real_parent, parent and group_leader dangling, so a
+BPF program that follows them on a released task hits a use-after-free.
 
-The verifier lets BPF programs follow ->real_parent and ->parent under
-RCU, but forget_original_parent() only updates linked tasks. The new task
-isn't linked until the end of copy_process(), and the task_alloc LSM hook
-and sched_ext's ops.init_task() and ops.exit_task() see it before that.
-dup_task_struct() just copies both pointers, without taking a reference:
+These pointers hold no reference. The verifier doesn't require a
+pid_alive() check. Under RCU, BTF_TYPE_SAFE_RCU marks every trusted task's
+real_parent and group_leader as valid and non-NULL, and the __rcu type tag
+makes parent MEM_RCU | PTR_MAYBE_NULL. A program can hold a trusted pointer
+to a released task:
 
-    B, child of A                    A and its parent
-    =============                    ================
-    copy_process()
-      dup_task_struct()
-        p->real_parent = A
-                                     exit_notify()
-                                       forget_original_parent()
-                                         B->real_parent = reaper
-                                     release_task(A)
-                                       put_task_struct_rcu_user()
-                                     delayed_put_task_struct()
-      security_task_alloc(p)
-        bpf: p->real_parent->pid
+    bpf_kptr_xchg(&v->task, T)    /* or the task iterator's reference */
+    release_task(T)               /* real_parent, group_leader stay */
+    release_task(parent)
+    release_task(leader)
+    <grace period>                /* parent and leader are freed */
+    T->real_parent->pid           /* use-after-free */
 
-The idle tasks have the same problem. Init forks the ones for the
-secondary CPUs, so their ->real_parent is init's thread group leader.
-They are never linked, so nothing updates the pointer. If another thread
-of init calls execve(), de_thread() releases the old leader, but
-sched_show_task() and BPF programs at sched_switch can still follow
-->real_parent to it.
-
-The fix used here is to point both pointers at the forking task until the
-fork can no longer fail, and at init_task for the idle tasks.
+The fix used here is to point a released task's real_parent and parent at
+init_task, and to have a released thread hold a reference on its leader.
 
 Fixes: 9bb00b2895cb ("bpf: Add kfunc bpf_rcu_read_lock/unlock()")
 Fixes: 6fcd486b3a0a ("bpf: Refactor RCU enforcement in the verifier.")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/fork.c | 37 +++++++++++++++++++++++--------------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ kernel/exit.c | 22 +++++++++++++++++++++-
+ kernel/fork.c |  3 +++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
 
+diff --git a/kernel/exit.c b/kernel/exit.c
+index d5e7bc2af804a..74d7a93355cbc 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -245,6 +245,7 @@ void release_task(struct task_struct *p)
+ 	struct release_task_post post;
+ 	struct task_struct *leader;
+ 	struct pid *thread_pid;
++	bool pin_leader;
+ 	int zap_leader;
+ repeat:
+ 	memset(&post, 0, sizeof(post));
+@@ -262,6 +263,17 @@ void release_task(struct task_struct *p)
+ 	 */
+ 	thread_pid = get_pid(task_pid(p));
+ 
++	/*
++	 * A released thread pins its leader, which lockless next_thread()
++	 * needs. Until @p is released its leader can neither change nor go
++	 * away. notify_count < 0 means mt-exec: @p is the old leader, and
++	 * must not pin the new one, or repeated execs could build a chain.
++	 */
++	leader = p->group_leader;
++	pin_leader = leader != p && READ_ONCE(p->signal->notify_count) >= 0;
++	if (pin_leader)
++		get_task_struct(leader);
++
+ 	write_lock_irq(&tasklist_lock);
+ 	ptrace_release_task(p);
+ 	__exit_signal(&post, p);
+@@ -272,7 +284,6 @@ void release_task(struct task_struct *p)
+ 	 * group leader's parent process. (if it wants notification.)
+ 	 */
+ 	zap_leader = 0;
+-	leader = p->group_leader;
+ 	if (leader != p && thread_group_empty(leader)
+ 			&& leader->exit_state == EXIT_ZOMBIE) {
+ 		/* for pidfs_exit() and do_notify_parent() */
+@@ -288,6 +299,15 @@ void release_task(struct task_struct *p)
+ 			leader->exit_state = EXIT_DEAD;
+ 	}
+ 
++	/*
++	 * @p is off its lists, so nobody can update these pointers any more,
++	 * but they have to stay valid for whoever holds a reference to @p.
++	 */
++	RCU_INIT_POINTER(p->real_parent, &init_task);
++	RCU_INIT_POINTER(p->parent, &init_task);
++	if (!pin_leader)
++		p->group_leader = p;
++
+ 	write_unlock_irq(&tasklist_lock);
+ 	proc_flush_pid(thread_pid);
+ 	put_pid(thread_pid);
 diff --git a/kernel/fork.c b/kernel/fork.c
-index d55a7d21a8fb2..3734aaa717130 100644
+index 3734aaa717130..fbad2637d89d0 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -977,6 +977,12 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
- 	refcount_set(&tsk->rcu_users, 0);
- 	/* One for the rcu users */
- 	refcount_set(&tsk->usage, 1);
-+	/*
-+	 * Nobody updates the parents of a task that is on no list, and orig
-+	 * stays until copy_process() is done.
-+	 */
-+	RCU_INIT_POINTER(tsk->real_parent, orig);
-+	RCU_INIT_POINTER(tsk->parent, orig);
- #ifdef CONFIG_BLK_DEV_IO_TRACE
- 	tsk->btrace_seq = 0;
- #endif
-@@ -2478,20 +2484,6 @@ __latent_entropy struct task_struct *copy_process(
- 	 */
- 	write_lock_irq(&tasklist_lock);
- 
--	/* CLONE_PARENT re-uses the old parent */
--	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
--		p->real_parent = current->real_parent;
--		p->parent_exec_id = current->parent_exec_id;
--		if (clone_flags & CLONE_THREAD)
--			p->exit_signal = -1;
--		else
--			p->exit_signal = current->group_leader->exit_signal;
--	} else {
--		p->real_parent = current;
--		p->parent_exec_id = current->self_exec_id;
--		p->exit_signal = args->exit_signal;
--	}
--
- 	klp_copy_process(p);
- 
- 	sched_core_fork(p);
-@@ -2526,6 +2518,20 @@ __latent_entropy struct task_struct *copy_process(
- 	 */
- 	refcount_set(&p->rcu_users, 2);
- 
-+	/* CLONE_PARENT re-uses the old parent */
-+	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
-+		p->real_parent = current->real_parent;
-+		p->parent_exec_id = current->parent_exec_id;
-+		if (clone_flags & CLONE_THREAD)
-+			p->exit_signal = -1;
-+		else
-+			p->exit_signal = current->group_leader->exit_signal;
-+	} else {
-+		p->real_parent = current;
-+		p->parent_exec_id = current->self_exec_id;
-+		p->exit_signal = args->exit_signal;
-+	}
-+
- 	/*
- 	 * Copy seccomp details explicitly here, in case they were changed
- 	 * before holding sighand lock.
-@@ -2718,6 +2724,9 @@ struct task_struct * __init fork_idle(int cpu)
- 
- 	task = copy_process(&init_struct_pid, 0, cpu_to_node(cpu), &args);
- 	if (!IS_ERR(task)) {
-+		/* An idle task is never linked, and current can go away. */
-+		RCU_INIT_POINTER(task->real_parent, &init_task);
-+		RCU_INIT_POINTER(task->parent, &init_task);
- 		init_idle_pids(task);
- 		init_idle(task, cpu);
- 	}
+@@ -793,6 +793,9 @@ void __put_task_struct(struct task_struct *tsk)
+ 	exit_creds(tsk);
+ 	delayacct_tsk_free(tsk);
+ 	put_signal_struct(tsk->signal);
++	/* release_task() has pinned the leader of a thread */
++	if (tsk->group_leader != tsk)
++		put_task_struct(tsk->group_leader);
+ 	sched_core_free(tsk);
+ 	free_task(tsk);
+ }
 -- 
 2.55.0
 
