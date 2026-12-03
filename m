@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273790;
-	b=SrfQxThg8dD9TTfo8eU/26hMzPW0mj19pLBRN2m94e1AYxi59DyL0FVscFZqLNDCQsks
-	 Wi6LR9apwxaHnhiI17bL4ja2U3gtdkY94mpQrmoCUEORDhpx1NfO35qZltcHzlJ4UaUEP
-	 0jM8hNgIPN4chG0FOQ51r9fFIrajxV8VIUVYZ3JiW1AvUcRmOvGRPrgVvbUdY/iAGyCF8
-	 h46zhwgQtCb2WH5lDziffXD9yCNIfEp4NWXbUXHbUWsXDykeW8YR38x2mG+8l8O4jWzns
-	 nU3lNYefMilcu8fBWBd2LGbnTHawqgsx/nkl7rouH0rL0GPDlQDHdlRWX5J3w826C7Q==
+	t=1796273793;
+	b=iXmvM+vcgisdFVA9uPexHY+lzEo3ybLbrRR+Ev/om5WbGIX4+VNowTS6wZvbQ6QX9qS9
+	 If/6t3Qxd62iKDVy7jsbL29wb52AJaGJV+q2BBxddFd0/a7ff1rGNhH0D95fzPrQYQq1J
+	 oZuq7x9ST2ZoJ9UKYVXdXbogMfIM5bPZZWF9kQYQd9Au5VRRqJhgEgFtNBKIXBSt4VFe1
+	 WGUqcgcKzJieAVG0IkPyxVrl92wTIvGpxa/igXSejJ/EoQbmaWkOd/dlpGd0OFWVhhjBB
+	 h6cHjhzi/wEG0VgAV8IASVV9rSMShH884LS3vHaIWG6RcUmm0bn48N/XwTcmTuhwhBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273793;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kUZhzINzaxNLgxWGDRwDrrI7LFdGbMOEoaz2hX/OZ2I=;
-	b=26zDC3A2aHHwCNz25njrEh2k9iLmKVU7mn9zQlpWjh6nEgG2+wHm+F1TyL0mu/Id59vz
-	 9wGSGxzgq4RrPpACc10NEk8ciJbr9Hei84F2Tr0SlmfC/bglcqptUGZFFamE6WrmeR3sU
-	 r0m91fONmaWU7r6sALq4yXT+WuqnVTdOf23Qtce/VauEuATazePZa4smpeCDLU9u8/MWO
-	 JGcfr0juU61fPzUMmBWJszMCttIsU3VU0hk17CUVYROZnCZSRDDvDoc4tPQLT5okJwIoB
-	 D17fVOCKW4Gj4QKWsfMWjinPREOpsR915TgHzfaZWu867sSG/QuucCzq40zdnqGZijA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gQCHs0rdAr1sbZXIxn9GgqI1hKhe7Ibi9Ng3kRQr5Sg=;
+	b=Ny7CBrxrnx48ixPRlMUE8CIL2dSqzLbVpBedk48YAjl+HA5BiqqUkOHZ+uKZwIFn7zyV
+	 azrYLUYg0MDJ3WibQYNUJYEr3/yYoKbuHBqVgnWQvBUnOi/FTJm/M9a+yKKamnUVMvJUv
+	 f32mTA//EqAJ3fpgo75Of36T05gve609VbLXDbhOIX9HF/ySAX62iYR0RL1wN8Ibvuhfq
+	 rP769+Em7tF66i8nxrqyfmNa0B1UYumL5jXHiSYL5Y+24RYNdjnPCAzjYs81ZomjenDxm
+	 D+1u/+P1zkOoqlqkA3cUKjeyXuzdvelQBVhmx/LPVrgAhqvwbPzztQHtwnqHZsTo9cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=p9jdi9lX;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=nG10cY7+;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E44F606A322
-	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 04:56:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E44F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9722606A32D
+	for <sched-ext@lists.linux.dev>; Thu,  3 Dec 2026 04:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9722606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=p9jdi9lX
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=nG10cY7+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=kUZhzINzaxNLgxWGDRwDrrI7LFdGbMOEoaz2hX/OZ2I=;
-	t=1796273788; x=2111633788; b=p9jdi9lX7ia/LLCg8Gx+RAvLiRzDNjbrIIYEJ8D54xTONaA
-	2vLh1sF0NrtvpHHD6Dvk9pVV2xTpmZjjqy72lPl6EmSj4rgGCbIKQY5+0EHKD8F+C91r/CTezomWV
-	sDSfg1W2/DDNBc6vB4OmK8miAS39OL+ZlSLsTceh67vsCcFNxCkJrAE5yUYoAlsRegTwpwx7WjSdI
-	vdBOZpB7K7Moxso5MOAwUZ1CLqy5kyWeFlvwAVhp5qa8+Q8J1Z8XKqzOhW6WH7Xo+iZj+jEK2EPrx
-	4HfEm/HWWqK0he4Ef1bbTr7/2Sw3J8pEU0Ud3j7evsepSqlh59aZCarRoh/a4v+g==;
+	Cc:To:From:From:Reply-To; bh=gQCHs0rdAr1sbZXIxn9GgqI1hKhe7Ibi9Ng3kRQr5Sg=;
+	t=1796273792; x=2111633792; b=nG10cY7+LTnU1LXeEfcAF5hqDu6XCCS2wvMWNH6qoEH2KPp
+	Myw/Pu17hNSnk0tQEb2R5I3ZSlXaquf5UPNpRdl79EUvYM0xmoy0hCHVNOpIOPG6wOTboPLyiREyk
+	zs5S2ND+TzD3gxMLrSdRZfkredMrGXJ0vdbhMEqwqxZi/3Oz6AtDGAtUYSQGOwO+2ErDDNMQ931j7
+	2sBae2SXJpDWKxQEzxbB8045YFda/S6y0dyS2lonP5l9r7AOI/FXwuY0f9BGZoepNHGiJ7KwDiZOY
+	lerrSSMvt7hJsMrMl6sl82Gub+6XLPwCq+McS7ikkumo0xUjRahqnTaNfTruwYeA==;
 Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xYyro-00000001Twi-1fdP;
-	Thu, 03 Dec 2026 05:56:25 +0100
+	id 1xYyrt-00000001Twu-2NfF;
+	Thu, 03 Dec 2026 05:56:30 +0100
 From: Changwoo Min <changwoo@igalia.com>
 To: tj@kernel.org,
 	void@manifault.com,
@@ -56,10 +57,12 @@ Cc: david.dai@linux.dev,
 	kernel-dev@igalia.com,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/8] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-Date: Thu,  3 Dec 2026 13:56:10 +0900
-Message-ID: <20261203045618.982539-1-changwoo@igalia.com>
+Subject: [PATCH v2 1/8] sched_ext: Reset task fields after ops.exit_task()
+Date: Thu,  3 Dec 2026 13:56:11 +0900
+Message-ID: <20261203045618.982539-2-changwoo@igalia.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203045618.982539-1-changwoo@igalia.com>
+References: <20261203045618.982539-1-changwoo@igalia.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -71,98 +74,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF schedulers keep their per-task context in task local storage, or in
-an arena allocation reached through it, and look it up in nearly every
-callback. Each lookup is a bpf_task_storage_get() call.
+__scx_disable_and_exit_task() resets the task fields before
+ops.exit_task(). ops.exit_task() runs while @p is still on the scheduler,
+so scx_bpf_task_set_dsq_vtime() accepts its writes, and they outlive the
+reset. When @p moves between a parent scheduler and a sub-scheduler, the
+next scheduler's ops.enable() then finds the vtime the previous one left.
 
-This series adds p->scx.bpf_priv, an opaque u64 that the task's scheduler
-sets with scx_bpf_task_set_priv(), typically to an arena pointer to its
-task context. Any BPF program, tracing programs included, reads it with a
-plain load. The kernel clears it when the task leaves the scheduler's
-control, after the last op the scheduler runs for the task.
+Reset after ops.exit_task() instead. ops.disable() and ops.exit_task()
+still see the final values, and a cancelled init now gets the reset too.
 
-With sub-schedulers, a task a scheduler reaches may belong to another
-scheduler. scx_bpf_sched_id() and scx_bpf_task_sched_id() let a scheduler
-tag the value with its own id, which is never reused, and recognize its
-own values.
+Fixes: 5771e79e461e ("sched_ext: Reset dsq_vtime and slice when a task leaves SCX")
+Reported-by: Andrea Righi <arighi@nvidia.com>
+Link: https://lore.kernel.org/r/aw57uMvkiKrLBBBI@gpd4
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+---
+ kernel/sched/ext/ext.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-- Patch 1 resets the task fields after ops.exit_task(), so that a value
-  ops.exit_task() writes doesn't reach the next scheduler in a
-  sub-scheduler handoff. It fixes dsq_vtime today.
-- Patch 2 marks a task enabled before ops.enable(), so that
-  scx_bpf_task_set_priv() can accept only enabled tasks.
-- Patch 3 adds scx_bpf_sched_id() and scx_bpf_task_sched_id().
-- Patch 5 adds p->scx.bpf_priv and scx_bpf_task_set_priv().
-- Patch 6 converts scx_qmap as an example.
-- Patches 4, 7 and 8 add selftests.
-
-The scx side uses the field in its shared task data library and in
-scx_lavd:
-
-  https://github.com/multics69/scx/tree/changwoo/taskc-caching
-
-scx_lavd without and with that branch was compared on a 2-socket AMD
-EPYC 9R45 machine with 192 CPUs (SMT off), running 7.4-rc4 with v1 of
-this series. Under sysbench OLTP against MariaDB, at a fixed request
-rate of 60% of the saturation throughput, bpf_stats shows
-ops.select_cpu() 9% and ops.running() 12% cheaper per call. The BPF
-programs of scx_lavd use 6% less of the total CPU time.
-
-The other workloads were MariaDB at a fixed rate of 80% and with one
-closed-loop connection per CPU, memcached under memtier, schbench,
-stress-ng futex, fork and exec, kernel builds and rt-app. None got
-worse. stress-ng futex throughput improved by 10% and the memtier p99
-latency by 12%.
-
-The series is based on sched_ext/for-next (05fb9c3599fa).
-
-ChangeLog v1 -> v2:
- - Rename p->scx.bpf_data to p->scx.bpf_priv, scx_bpf_task_set_data() to
-   scx_bpf_task_set_priv() and the compat reader scx_bpf_task_data() to
-   scx_bpf_task_priv() (Andrea).
- - Reset the task fields after ops.exit_task() instead of before it
-   (new patch 1). ops.exit_task() could set a value that reached the
-   next scheduler in a sub-scheduler handoff (reported by Andrea).
- - Mark a task enabled before ops.enable() (new patch 2, suggested by
-   Andrea). scx_bpf_task_set_priv() now accepts only enabled tasks,
-   which drops v1's exception for ops.enable().
- - Add a selftest for the sub-scheduler handoffs (new patch 8).
-
-v1: https://lore.kernel.org/r/20261201054850.780664-1-changwoo@igalia.com
-
-Changwoo Min (8):
-  sched_ext: Reset task fields after ops.exit_task()
-  sched_ext: Mark a task enabled before ops.enable()
-  sched_ext: Add scx_bpf_sched_id() and scx_bpf_task_sched_id()
-  selftests/sched_ext: Test scx_bpf_sched_id() and
-    scx_bpf_task_sched_id()
-  sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-  sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-  selftests/sched_ext: Test p->scx.bpf_priv across class changes
-  selftests/sched_ext: Test task field reset across sub-scheduler
-    handoffs
-
- include/linux/sched/ext.h                     |  13 +
- kernel/sched/ext/ext.c                        | 104 ++++++-
- tools/sched_ext/include/scx/compat.bpf.h      |  46 +++
- tools/sched_ext/scx_qmap.bpf.c                |  58 ++++
- tools/testing/selftests/sched_ext/Makefile    |   3 +
- .../selftests/sched_ext/sched_id.bpf.c        |  47 ++++
- tools/testing/selftests/sched_ext/sched_id.c  | 103 +++++++
- .../selftests/sched_ext/sub_handoff.bpf.c     | 102 +++++++
- .../testing/selftests/sched_ext/sub_handoff.c | 265 ++++++++++++++++++
- .../selftests/sched_ext/task_bpf_priv.bpf.c   |  64 +++++
- .../selftests/sched_ext/task_bpf_priv.c       | 147 ++++++++++
- 11 files changed, 944 insertions(+), 8 deletions(-)
- create mode 100644 tools/testing/selftests/sched_ext/sched_id.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sched_id.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.c
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.c
-
-
-base-commit: 05fb9c3599fafa37ff5d02519afec32d45c4a295
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index a3cf580b0333..eaa68a1e9198 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4814,12 +4814,9 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 		args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_READY:
+-		scx_reset_task_fields(task_rq(p), p);
+ 		break;
+ 	case SCX_TASK_ENABLED:
+ 		scx_disable_task(sch, p);
+-		/* after ops.disable() has seen the final values */
+-		scx_reset_task_fields(task_rq(p), p);
+ 		break;
+ 	default:
+ 		WARN_ON_ONCE(true);
+@@ -4828,6 +4825,12 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 
+ 	if (SCX_HAS_OP(sch, exit_task))
+ 		SCX_CALL_OP_TASK(sch, exit_task, task_rq(p), p, &args);
++
++	/*
++	 * After ops.disable() and ops.exit_task() have seen the final values.
++	 * ops.exit_task() can still write them while @p is on @sch.
++	 */
++	scx_reset_task_fields(task_rq(p), p);
+ }
+ 
+ /*
 -- 
 2.56.1
 
