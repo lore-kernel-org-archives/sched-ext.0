@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394895;
-	b=4zFPUsNyAtt/rNmkHW8XRd2pHOv7Fj8rZpp1Xqeb0tWxirerT6vXSERqjFRlg9AarAIi
-	 FhFocFCrW/igRlrA7IxX8or+/1bExJRp6T1x3KT/OMJRWYSttFWy0XnuHeJGuzovK3Go/
-	 h0fpwFn2L34ml27SVpUs8F44kHR0LJdeWyP9nTM9knEjVRdNahnqyVjGPZVoS7+2jsGTD
-	 sIedP4+/Nyneb3REm/3l/Yp5HsFTxAnozFxQNY1DEO+01NbIt4QJ9Xq7lEDRDCEOaoQgv
-	 Vpq3eZS5gGaW7H733DhU+pTxi+sPkbmRZE4PwbiRfUA6JnGVp+LMGIB14CDs2d7udxg==
+	t=1796394922;
+	b=0iSzWQEKL2MC2amDi5lMp661dugd39TZCPfGuDmPmfpaJImV0mZ6Qd6TRVMQDKOah111
+	 z6u6wfeDfgNcxBYP4obs6h4hrqpO9KYCN3VPq2pfKL3bL4COO/uXh5Fv7lXfav3PIrlWi
+	 naaaGAyHZAc8/tMIv9r4vXuxsHvu5LcVv7JUKQJg5Xv80l8ZBH3SKEdmhep7fSUxiRYIm
+	 EuWDliVMctljTFrT+v2huPsdrZ7UlH3fUisJNtoVDtOqNqeshoy7T4lc7oUee6X7RKTIq
+	 WQgPujVxdE+vg5SkDQgxBUf+gbYCb3wV/X720BfG50u4SXolk1qJdmAnAYqGk9FbXOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394895;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1xoYOq6ROA+bxH1+Pzc95HmMuoy4BZDRRWxX9H88FZE=;
-	b=s4DHoYhe0aMzxXffqqzxtDzqELkCVP2b5u4xzSQCskrgFAV+/B/+ZJp/kD/d2m1GEMim
-	 8K/0nMwHixor8IvMdX7e7BA0oe+HQphc3CV6gnhjLjhxzdJbno3jmG6BLjMHk1vc/0HfH
-	 /qhKj+bOCgt1aSUBpmuP+x7N0xtSyZXklFxBVEFfzsuA1eqTPDJgUigPASg/U4dffRgyE
-	 z1jbjT3+wAtlecCEOJYK/K1xRSU0nMmkcM9DgBOCpiUBPyC8tUj/KcOMdn4XtE5QpHEJv
-	 /bmrVte86ihq/T5R1ididC+ILkFvJmBiAvTvWfTXjhCbO8N5fO4EZ8tFbQsLXN3E2Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394922;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=3F9plOaLNw+QLik5/M0Xf1e4fkr1dU+pfkoiATvSgWY=;
+	b=kEZoPHO0A+4dPrHSHLeXoXsB2aIDnaCavJ743ueqvAdmOfDkmtTtcULm/kM9lm4isdhm
+	 ivaf7EkigCrg2vz0/yYVDG6Iw3G3MK547ISRUAGtRVjAVMM1eMgyfoMpVT/Tk2+dPVctw
+	 pi6mgfKlsPgeR15tAMREuMTF1USlaA4ZehkFFxroTzOXcFZ3rU4oj9j/3lkwQ8XxWkqIY
+	 m95w6ARNvUHByM0D1PtuJU6C6HemqES1HP//Cp3vzk3Di+QtAOgcmdZl0O5fZW538bH2U
+	 oyPHeUdRW/83D8upapeu0G8bFSpccmPv5kldT/MtULF1es/4XoKfnnuwWGl61L6XInw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFhVyaSB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=chg61FQk;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA154606A32C;
-	Fri,  4 Dec 2026 14:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE8E606A335
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 14:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE8E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFhVyaSB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E12F1F000C2;
-	Fri,  4 Dec 2026 14:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394895;
-	bh=1xoYOq6ROA+bxH1+Pzc95HmMuoy4BZDRRWxX9H88FZE=;
-	h=Date:From:To:Cc:Subject;
-	b=iFhVyaSBwWfu9I3h5TqxaJGvc2RVXCmFHrRlseYuzn86AtjnzioRZHgpY6GcDUXKN
-	 /IctY8puZD9Qb19pOSUGuqHoMnpCuMJiJHo1sYApUn9OncjzBQaD+7VldXGN7zwgxo
-	 abbJXa5JeJzD6HZFwmyF4OEp8dN7dtTtFCSgOoP6JoFMvZHj/gxzABhL/apx+i6Zn8
-	 ywRijE/NdmSNi84dxuagGDjTZERCPzGdK8CPA05Ugshb2YKst2zSzah+HwjkImbfQX
-	 XRyJQzNVdxNs7GwZa3jNOP2O6UooyTcI2xZn3pcJY1lzrfQUkTw1W65t0hFm8HpIiM
-	 M/JZY0xDSvqXw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id B6B68780043;
-	Fri,  4 Dec 2026 09:34:54 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 09:34:54 -0500
-X-ME-Sender: <xms:js8Sa2ebvjJrt5VQq9W5dD9kyGh039CJFTpLFL7dZQ0NI1DZwUvPEQ>
-    <xme:js8Sa7CISUsflxO3IAvVTwfEhxJrmNIf-_0yc_2vPZaJz4_iWhaiU9v8CyO3REqt2
-    eTVfGba43JtbxaGNC9OcT9kQIP3J5x5Y-3Cw3WznApW64rKPhy-eZLB>
-X-ME-Proxy-Cause: dmFkZTGU+j8kO7p8+syuXHFPGUu/tBkuuxcAWgJhD4aLlXqaxTinlOjZHUH8Gr6cZUje0Q
-    OihL5tIz9lj1scWoK28sPur+XYkX01uq0h4BNYTig8RPXYcX1b2RTkfbQ5Qu2RRTPBqkSP
-    cRcBM79+07YxAuRFxmPEOA8aMucS+yxDwbKTalT95/ei0ryivl3k/Sg7eOXj7ODJ/xCay6
-    GvOZqEz+Su8YHFchk0I5f6YKRFbZwA3tNGR8gViJf5D+E2alFEneIxaoKdrylQIYyFSmuQ
-    J2HC4HNsyZ9BdfhWhvNs3kDUh66BDZWyy/qccBPDt65MZzEgvtTzisv48gthqNNnqwkukY
-    ViPstHF+qCAZU65aLwHiwszsi2/buv9earQpVrUgBHx/tChOTADx09hANCx+OwBtiZ9NeG
-    w2Yr2PHuUp2tPhASQp+iA1HpcOgDUQWvaTjSw+kpLiKMLDDjZLUrH1RECj9qqfwo7oS+t0
-    EDQRQ7ZHGqKmv2IyPaD9onZbZ9sSQOWl/TV7WEoKV+SgPM+3AMVc53x41k2hGIQYZCfYuw
-    EBg/qswEnzhUNN/HTU+YovGDowXtblyFneU8aztjy2QwhYWKJAkvUfJTUS9e9D6Nhsy9+D
-    Z4LaNYgcEdTsc/tn+Y6gk3yF+xs8yKxgEyhCfSY8TOBpynecFa7z98IQBa8Q
-X-ME-Proxy: <xmx:js8SawGlR9JRrvNS_bWef_-zWlHpEu8DMza83uYtxNgIBSW_0MIi_Q>
-    <xmx:js8SazaH-TNWN0WxFmsBHZew6gNbxxf_RsaYHRtP_HVkZmnovEoOZQ>
-    <xmx:js8Sa6BxWz6cU3S-_XnqeZ5wAVJplqCNFt6zliGOCxMkvnyujeqqVg>
-    <xmx:js8Sazkc7sKtmkEQ_xYQqz7NmaDnw6ZLuVVgqlfVjg12GDvQWI_5lg>
-    <xmx:js8Sazz41fKDTSnQ8BuchP0UQZggfdIOaa5RKWYYa__9O2DkXZmgm3PM>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 767A5F6008B; Fri,  4 Dec 2026 09:34:54 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=chg61FQk
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 45DD01C20C9;
+	Fri,  4 Dec 2026 14:35:13 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 9137F8000E;
+	Fri,  4 Dec 2026 14:35:10 +0000 (UTC)
+Date: Fri, 4 Dec 2026 09:35:07 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev
+Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea
+ Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter
+ Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, Thomas
+ Gleixner <tglx@linutronix.de>, Linus Torvalds
+ <torvalds@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Subject: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
+ under SCX
+Message-ID: <20261204093507.424049cf@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -77,157 +61,178 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AlyfSAddWJyo
-Date: Fri, 04 Dec 2026 09:34:34 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
- sched-ext@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, mason@kernel.org
-Message-Id: <20261204091840.14930-1-mason@kernel.org>
-Subject: [PATCH v2 sched_ext/for-7.4-fixes] sched_ext: Don't skip NONE tasks in
- sched_ext_dead()
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 9137F8000E
+X-Stat-Signature: tpk77rut3o3m8p94omeqyka59ajutaax
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18aeyfAPgMjeRoFwOIscFWmr/kEZQ7HYik=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=3F9plOaLNw+QLik5/M0Xf1e4fkr1dU+pfkoiATvSgWY=; b=chg61FQkDSqz4RB4tQ+sUTExiYkMWMpB3+COeR6sUsI9Z0AC9IOJx2CGK9tCSnAWYHdOGcS8WC5Ou631jqe23uZZxsQwdvcK2WDqY9NkBbpaIGzFSBJW8GbANyU0Y/0J/EzNgy8jBrkEYsjPBQk9I5XIWRUtmW3W9abtyO++Ig0=
+X-HE-Tag: 1796394910-329216
+X-HE-Meta: U2FsdGVkX181sHPZT4nkD/wR8X+pVTcGiJUQRr7bCyEgEB8qGV4O2HGLq8N50YcFfzemebAMyJdwktq6hGROdb6uBSjGvZlpRdokmEPIrgOtWjKl8jTdieD99Dh1nwrFVJgKRtitfGkbbFSJnBe37P3VxKTUiwDbeJXuMtCR7/MAniFbhZfAYrIMyORaFvfvvinkH4f6g217aA3F6o2+aqnRIZqeUSFzcc5TN7Mfszt0c9nWeCJq3Lzs/HRX496McXTmh7CMt4d9lD9+t0P69s4Jp766RvifiIVEXa657BQYJnSRQJfu+2UAqgtmShcweyQXCJSzDdTc7pRKrO0K6kkJ+RGU4qmHVmwaiYj5cFrMGhvzAkZ6fXxKFquO9zagTyi7ko2JmB2NqC/pDmV+Rg==
 
-sched_ext_dead() leaves p->scx.sched set if the task was punted by
-scx_fail_parent(), which leads to a use-after-free of the parent sched.
+From: Steven Rostedt (LLM) <rostedt@goodmis.org>
 
-Tasks hold no reference on their sched, so p->scx.sched has to be
-cleared before the sched is freed. sched_ext_dead() doesn't do that
-for a task at SCX_TASK_NONE, and scx_punt_task() leaves a live task at
-NONE with p->scx.sched set:
+While working on my scheduler governors using Claude, it discovered a bug
+with the sched_ext reweight_task_scx() function. It wrote up the change
+log and created a patch. The change log is below which is mostly from
+Claude, but I did tweak it a little.
 
-    scx_sub_disable(sub)
-      __scx_init_task(parent) fails
-      scx_fail_parent()
-        scx_punt_task(parent, p)      NONE, p->scx.sched = parent
-    sched_ext_dead(p)
-      list_del_init()                 p is off scx_tasks
-      state is NONE                   p->scx.sched stays
-    scx_root_disable(parent)
-      scx_task_iter_next_locked()     doesn't visit p
-    scx_sched_free_rcu_work()
-      kfree(parent)
-    scx_bpf_select_cpu_and(p)         a new root has a sub-sched
-      scx_error(p->scx.sched)
+set_load_weight() hands a changed weight to the class's ->reweight_task
+and only writes p->se.load itself when the class has no such hook:
 
-sched_ext_dead() also reads the state without the rq lock, so it can
-race with scx_rehome_task(), which transiently goes through NONE:
+	if (update_load && p->sched_class->reweight_task)
+		p->sched_class->reweight_task(task_rq(p), p, &lw);
+	else
+		p->se.load = lw;
 
-    scx_sub_disable(sub)              sched_ext_dead(p)
-    ====================              =================
-    task_rq_lock(p)
-    scx_rehome_task(parent, p)
-      scx_disable_and_exit_task()
-        state = NONE
-                                      state is NONE, skip
-      p->scx.sched = parent
+reweight_task_fair() updates se.load as part of reweighting, but
+reweight_task_scx() only updates p->scx.weight. So a task whose nice
+value changes while it is in the ext class keeps the fair load weight it
+had before, and nothing refreshes it when the task goes back to fair:
+neither switched_from_scx() nor scx_disable_task() does, and fair never
+recomputes a task's weight when it switches in. Forks copy the stale
+se.load too.
 
-The fix used here is to drop the skip, so that every dead task is taken
-off its sched and marked SCX_TASK_DEAD. The fast path for SCX_DISABLED
-is from Andrea Righi.
+There are two ways to hit it:
 
-Fixes: 337ec00b1d9c ("sched_ext: Implement cgroup sub-sched enabling and disabling")
-Signed-off-by: Chris Mason <mason@kernel.org>
+ - renice a task while a BPF scheduler runs it, then unload the
+   scheduler (or move the task out of SCHED_EXT);
+
+ - move a task from SCHED_EXT to SCHED_NORMAL and change its nice value
+   in the same sched_setattr(). set_load_weight() then runs while the
+   task is still in the ext class but already disabled, and
+   reweight_task_scx() returns before it gets anywhere.
+
+Reproduced on v7.4-rc5 under QEMU with scx_simple (switch-all) for the
+first case and scx_qmap -p for the second. Two CPU-bound tasks pinned to
+one CPU, nice 0 and nice 10, measured for 3s after the nice-10 one was
+reniced under SCX and the scheduler unloaded:
+
+	                          nice 0    nice 10   ratio  nice-10 weight
+	no sched_ext (control)    2711ms     290ms    9.33   112640
+	reniced under sched_ext   1500ms    1501ms    1.00   1048576 (nice 0)
+	... with this patch       2708ms     292ms    9.29   112640
+
+In the sched_setattr() case, a SCHED_EXT task switched to SCHED_NORMAL
+with nice 5 kept weight 1048576 (nice 0) instead of 343040.
+
+The stale weight survives wakeups and is only corrected by a later
+set_load_weight() for the task, such as another renice while in fair.
+
+Store the new weight in se.load at the top of reweight_task_scx(),
+before its early returns, so that the sched_setattr() case is covered
+too: storing it next to the p->scx.weight update fixes the first case
+but not the second. The task is not on a cfs_rq while it is in the ext
+class, so this is the same plain store set_load_weight() already does for
+rt, dl and idle-policy tasks.
+
+The bug was found by Claude Code while working on unrelated scheduler
+changes. It also wrote the QEMU reproducer, the fix and this changelog.
+
+Cc: stable@vger.kernel.org
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
-This is an AI generated fix, on top of v7.4-rc5.
 
-I had claude reproduce both paths with KASAN.  The punted task hits the bug in
-10 of 10 runs, and the race hits it in 8 of 3,168 tries.  Neither does with this
-patch, and the sched_ext selftests pass.
+This is my first completely vibe coded patch. Working on my scheduler
+governors project using Claude Max (thank you Anthropic for the tokens!),
+the agent discovered this bug in sched_ext. It asked me if I wanted to send
+it upstream. I first asked it to make sure that it was still an issue with
+v7.4-rc5 as the tree I was working on was at v7.2. It looked at v7.4-rc5
+and told me that it didn't find anything to address the bug. It then built
+v7.4-rc5, booted it in qemu, created a test for it, and found that it was
+still a bug.
 
-  BUG: KASAN: slab-use-after-free in scx_vexit+0xe9/0x100
-   scx_vexit+0xe9/0x100
-   __scx_exit+0x9f/0xd0
-   scx_bpf_select_cpu_and+0x23e/0x2b0
-   bpf_prog_test_run_syscall+0x46a/0xa40
-  Freed by task 73:
-   kfree+0x212/0x600
-   scx_sched_free_rcu_work+0xa60/0x1020
+I told it to fix it, which it did, but the first patch was a bit invasive
+in the core scheduler code. I asked it if it could fix it in the sched_ext
+code, where it said "That's a great idea" and created this one-line patch.
+It then wrote the change log and told me how to send it and who to send it
+to. It even asked me if I wanted it to send it! I told it "No!". (Does this
+mean I've been talking with AI bots directly with no human in the loop?? I
+thought they were simply cut-and-pasting the output :-/).
 
-v1->v2:
-- Skip the rq lock while no BPF scheduler is loaded (Andrea)
-- Describe the race with scx_rehome_task() (Andrea)
-- Update the comments to match
+It noticed that the "Assisted-by" tag is no longer needed, but I insisted
+that it included it. As I looked at the "From:" line, I thought to myself,
+it's going to say that I'm the author of this patch. THAT IS A LIE!!!!
 
-v1: https://lore.kernel.org/all/20261203202815.32456-1-mason@kernel.org/
+<RANT>
 
- kernel/sched/ext/ext.c | 37 ++++++++++++++++++++++---------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+This is my first full experience with an AI agent doing code. It was not
+much different than working with junior developers that I have mentored in
+the past. I just told it what to do. It found a bug. It created a test case
+and proved it to be true. I just sat back and watched the token counter rise.
+Now it expects this patch to be sent with me as the author. I can't! God
+Dammit! I entered open source programming because I loved looking at the
+output from very talented programmers. I learned from them so one day I
+could be just as talented and show off what I could do. Open Source is a
+great place to find like minded individuals who are talented and you can
+work together teaching and learning at the same time. I've always said that
+my code was my art. I'm a huge advocate of "giving credit where credit is
+due". If I got something from someone, I always gave them credit even when
+it went against my interests. I love showing off the work of others too.
+
+I didn't write this patch. Putting my name on it is exactly the same as
+going to ChatGPT and having it create a picture and say that I drew it.
+The picture is art and so is code. I will not claim any code created by an
+agent as my own. For this patch, I'm adding "(LLM)" to my "From:" line to
+point out that this came from an agent and not from me. I only supervised
+it, I didn't create it.
+
+God help us for the future of programming if most people entering are just
+using AI agents and not ever writing the code themselves. The first version
+of this patch worked perfectly fine. It was my decades of experience that
+told me it wasn't proper engineering to do it that way. People who just
+vide code will never get the experience for proper engineering. AI agents
+could possibly handle these bad coding choices, but they are going to
+compound and eventually these bad decisions AI makes will become an issue
+even for AI. The reason I know these were bad decisions is because of
+decades of experience in making bad decisions and understanding their
+impact. I learned this the hard way and I'm much better because of that
+now. AI makes mistakes all the time (I even saw in the logs that it tried
+something and it accidentally deleted something it didn't mean to and had
+to redo it). But the engineering design mistakes it makes now will require
+destroying the entire project and rewriting later. Maybe AI could handle
+that but will people understand what was wrong with the design if they were
+not the ones that created it? It's going to be costly regardless. Tokens
+had better become cheaper by then!
+
+Anyway, I'm keeping the Assisted-by tag and marking my authorship with
+"(LLM)" to make it obvious that I did not write this code. I wasn't invited
+to the last Maintainers Summit so I couldn't voice my opinion on the matter
+when they decided to get rid of the "Assisted-by" tag. One of the
+complaints was people who vide coded didn't add that tag and we couldn't
+enforce it. Well, to me, those that do that are no better than those using
+ChatGPT to create artwork and calling it their own!
+
+</RANT>
+
+
+ kernel/sched/ext/ext.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index efa1d01d03afa..e199bc54d6241 100644
+index efa1d01d03af..81404b37fbd1 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -1014,8 +1014,9 @@ struct task_struct *scx_task_iter_next_locked(struct scx_task_iter *iter)
- 		 * cgroup_task_dead() removes the dead tasks from cset->tasks
- 		 * after sched_ext_dead() and cgroup iteration may see tasks
- 		 * which already finished sched_ext_dead(). %SCX_TASK_DEAD is
--		 * set by sched_ext_dead() under @p's rq lock. Test it to
--		 * avoid visiting tasks which are already dead from SCX POV.
-+		 * set by sched_ext_dead() under @p's rq lock, or under
-+		 * scx_tasks_lock while disabled. Test it to avoid visiting
-+		 * tasks which are already dead from SCX POV.
- 		 */
- 		if (scx_get_task_state(p) == SCX_TASK_DEAD) {
- 			__scx_task_iter_rq_unlock(iter);
-@@ -4973,6 +4974,9 @@ static bool task_dead_and_done(struct task_struct *p)
+@@ -5019,6 +5019,15 @@ static void reweight_task_scx(struct rq *rq, struct task_struct *p,
  
- void sched_ext_dead(struct task_struct *p)
- {
-+	struct rq_flags rf;
-+	struct rq *rq;
+ 	lockdep_assert_rq_held(task_rq(p));
+ 
++	/*
++	 * set_load_weight() leaves se.load to the class when it has
++	 * ->reweight_task. Keep it current: it is the weight the task takes
++	 * back to the fair class. This must come before the early returns
++	 * below, as a task switching from SCX to fair through
++	 * sched_setscheduler() is reweighted here after scx_disable_task().
++	 */
++	p->se.load = *lw;
 +
- 	/*
- 	 * By the time control reaches here, @p has %TASK_DEAD set, switched out
- 	 * for the last time and then dropped the rq lock - task_dead_and_done()
-@@ -4985,6 +4989,16 @@ void sched_ext_dead(struct task_struct *p)
- 			rhashtable_remove_fast(&scx_tid_hash,
- 					       &p->scx.tid_hash_node,
- 					       scx_tid_hash_params);
-+
-+		/*
-+		 * If disabled, @p is %NONE with no sched and, being off
-+		 * scx_tasks, can't be picked up by a racing root enable. Skip
-+		 * the rq lock.
-+		 */
-+		if (scx_enable_state() == SCX_DISABLED) {
-+			scx_set_task_state(p, SCX_TASK_DEAD);
-+			return;
-+		}
- 	}
+ 	if (task_dead_and_done(p))
+ 		return;
  
- 	/*
-@@ -4992,24 +5006,17 @@ void sched_ext_dead(struct task_struct *p)
- 	 * ENABLED transitions can't race us. Disable ops for @p.
- 	 *
- 	 * %SCX_TASK_DEAD synchronizes against cgroup task iteration - see
--	 * scx_task_iter_next_locked(). NONE tasks need no marking: cgroup
--	 * iteration is only used from sub-sched paths, which require root
--	 * enabled. Root enable transitions every live task to at least READY.
-+	 * scx_task_iter_next_locked().
- 	 *
- 	 * %INIT_BEGIN means ops.init_task() is running for @p. Don't call
- 	 * into ops; transition to %DEAD so the post-init recheck unwinds
- 	 * via scx_sub_init_cancel_task().
- 	 */
--	if (scx_get_task_state(p) != SCX_TASK_NONE) {
--		struct rq_flags rf;
--		struct rq *rq;
--
--		rq = task_rq_lock(p, &rf);
--		if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
--			scx_disable_and_exit_task(scx_task_sched(p), p);
--		scx_set_task_state(p, SCX_TASK_DEAD);
--		task_rq_unlock(rq, p, &rf);
--	}
-+	rq = task_rq_lock(p, &rf);
-+	if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
-+		scx_disable_and_exit_task(scx_task_sched(p), p);
-+	scx_set_task_state(p, SCX_TASK_DEAD);
-+	task_rq_unlock(rq, p, &rf);
- }
- 
- static void reweight_task_scx(struct rq *rq, struct task_struct *p,
+-- 
+2.53.0
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
