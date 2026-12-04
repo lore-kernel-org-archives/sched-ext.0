@@ -1,64 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403228;
-	b=2jWYXsXHNmkVVVMjPMJFaTbRSGCiYVJlOWM9x4C+Wa9lW6MBskqxYgNDqbrJ3fN1Qdvi
-	 /9ZD1tN5ZSJFrB1XlCq06S42DzDnxy+WGZ9gbA/NcL0LgoZvMI2CIuPStcdGjdpoT885X
-	 4/bls64iubzIm18cJXJbcN+V0ZJKFXPBQV/ilHfm6J63DzD4h/wrqh+rYWgVM8TE78FJJ
-	 6189XpYjsHcL9tei2v0i/nnTCEysVB3c8CmwE89hb1g6Q04hWl6WTH96CfAJ7pYSwFtal
-	 FUK30eqq7iUA9yM5wX0F1eKogblRP8vSvAEDTGZtqqGWZh7oRZDkOvVEhFb7/RIBsIw==
+	t=1796403748;
+	b=e98KNH0q7VPtg1MOMuRBf1DK8oTh7ccBWtr/8g6XPidbSYr6H+mmRjnB7yN7zI0s7bQG
+	 xR7N2f91Txi5hj9VJiBFm6Q43V7VoAPwoh9DuKtlUkxF3jxPRMsemw2EC1bAYgy+7Uqxw
+	 Ob9Huc3P0dC5nkw8Q/OF4MXAOo0gelYa+vy7m7CSIuPEBe2i9U5+5ixjralqHAxTD29Z+
+	 stHAzYv089YdaqP1HVvkVeQlCLp4/9ki605JU8BM5iGG9cDQrV3ghwCDUG9JUnkFaI8YI
+	 8VltxuRzFCMw6R8aq5+z+hyScvC+ct5zlv35KYoU4OVPj8hmnO7l1hJd1iGMhRlUY5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403228;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=2BdS4tXOUY2i1U4Eiz/xVzu7HTPceXKeb5lcfbXcs5Y=;
-	b=JGm9oHed3SdpVCPg85lNOUSJlRK3uJqCqnL0gpmfWzgm2rtyRfgkd0KGTrhdhp90lti/
-	 cuHmT61/W8GGIlTq7dGSPlr5HswhiwIAs3U84myoef7ni2g59NGE+XJ2blaoTOOjKscIe
-	 vCApEwycZ+64QImqrZOKopzWNkUxx9wD3/VNpdZW/+OIIK0yLgJKmB7MeMwrw6grWmNhI
-	 5GYNugaFrvGiaQ3QLEvZqeIav4a5l38+jGJJT1UATaTNbQaUanS3JtwUc/hejPS7S7+LM
-	 9DkmQBomkul/CFKIEUMNo4lxQchx2R03YCfggkJitLcjDYH/FF42t5vpQ/R4Y6bT4Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403748;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PDItbVaK98oxbKdj0X+EI6VnFTdDWHuCvan+qhhWOuo=;
+	b=ygCq2c0fVsWHbF74KsEdtZu/tOAVONukWqgv8BQgXqoxeYhGP1W482cRvwdS1KXQonvi
+	 2Qz5b/Vs1ru6fjuiImY5HTqs4FwYZ47bgYyKC+tJEKSmhh0584eSjdff92ml9U+f1oyzo
+	 kyEufWaWFhNG37AJbgbba/A41bw6HDPu7fNIgnGNmdoXcvYfNcylcqQYXQZ3r06eXq2rw
+	 5G2H9fG4VKc2RGvqjaASAWM4bkFQoWVR1OS8B8nNx+t0fxV7TDCAWrBBZ5zvr6uq+s9OH
+	 hmIxbKrI1uMmHW/lvKn7oy/NHYvfzR5yQRCxKr2tpJYO4L+khx3xPXSFHhFlYNSpXtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rjypql8Q;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cjQRhy/Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2688606A322
-	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 16:53:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2688606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF74E606A322;
+	Fri,  4 Dec 2026 17:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rjypql8Q
-Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 693A5404A1;
-	Fri,  4 Dec 2026 16:53:40 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id 905B130;
-	Fri,  4 Dec 2026 16:53:37 +0000 (UTC)
-Date: Fri, 4 Dec 2026 11:53:36 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun
- Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Changwoo Min
- <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
- <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Linus Torvalds
- <torvalds@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin
- <sashal@kernel.org>, Zicheng Qu <quzicheng@huawei.com>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
- renice under SCX
-Message-ID: <20261204115331.01dcd127@gandalf.local.home>
-In-Reply-To: <axLrTuS-7A1nfa3_@gpd4>
-References: <20261204093507.424049cf@gandalf.local.home>
-	<axLe54vTUeRzDJdk@gpd4>
-	<20261204105914.51a4c499@gandalf.local.home>
-	<axLrTuS-7A1nfa3_@gpd4>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjQRhy/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD391F00ACE;
+	Fri,  4 Dec 2026 17:02:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796403747;
+	bh=PDItbVaK98oxbKdj0X+EI6VnFTdDWHuCvan+qhhWOuo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cjQRhy/YgH0Bp81MTmz1uK3LHjizhD/FeHAjkVva/YIZbypTQVsEZcmOBY1Ssyy0x
+	 SEbBtUddpR77FApHIJT3eZhvB2U3stMJXiXdX+HAGOHY3Ub22M+dZ150mOlrnzagVP
+	 yHZuXEywoEpvmlom+3SdE3oNExjMWFObNqvkZMp7mHxIxfOZjGZ+T7ma9j3l6fnCGU
+	 zqmaIkiHbxaKGd8CSd3YkuRG28IGqD03f+DbgKsO7wBQB5dV6QIuIwn3In81Aq/S/E
+	 bAK98aQHnW1lYOfXbN3dul1UB7LT9GF0PZonOn5ne3oIUU2+Os+BtbsB/3lS7xE1Bu
+	 DcszM/WScXLCQ==
+Date: Fri, 04 Dec 2026 07:02:26 -1000
+Message-ID: <6e38c0f79c19c05a2821c4b609fbe4ac@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Changwoo Min <changwoo@igalia.com>
+Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/8] sched_ext: Mark a task enabled before ops.enable()
+In-Reply-To: <20261203045618.982539-3-changwoo@igalia.com>
+References: <20261203045618.982539-1-changwoo@igalia.com> <20261203045618.982539-3-changwoo@igalia.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -68,23 +57,24 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 905B130
-X-Stat-Signature: 4dif9soimf8owhue1cspe89yjm1sigz4
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18fC57lDDGLKXjRwVlNYxtcHId/WOm/OYk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2BdS4tXOUY2i1U4Eiz/xVzu7HTPceXKeb5lcfbXcs5Y=; b=Rjypql8Qff1wR661DANdmQa3IyLDJFTUrAEG1SjIGEoIWQqFHKOpKypjgp/ylA6I4UvQr5WYlpLAk52aa+sTqdsyU8BBmL+0yqwXQ6hjdZr0Ut84mdoLRUkxYHKUTjram+g8g22eqs4LiX21HNHegwgQ0T94w31/FD06vExb1ro=
-X-HE-Tag: 1796403217-563677
-X-HE-Meta: U2FsdGVkX1/1chFIKAkseE36nMXZuuD0wnQ4iWoDCy3Wti8Se47n9B4RT99N8XcTSOKih5eiPJPcdh8v5RwuKmj1RP8d8YDkCWstz/2PAem8JDQzkhaZyalkGbHHlkGd8fOvkWuHLy0A+6jrOmJo+DN3GrYEE+8VJo7jAJCBEoSM57grMU5nqalSsqbBkBJoNmQs9gvp37g99uuwxfAFdWyXUvKLveIjCcCM0FAmqtSjc7WPb0jW3H7yntNYcuIul6HDDSyIgILHj1xLX0hk5sRtP4pDpLE4qCyoNgwSmDFJHVj4wrdYN2YJ6ae+pKOrhOQgGsBrUSr1SotrC5xQEclzgGFsdB46ehczi2/LIOZQYT6CwFI07Q==
 
-On Fri, 4 Dec 2026 17:33:18 +0100
-Andrea Righi <arighi@nvidia.com> wrote:
+Hello, Changwoo.
 
-> Hehe, tell your junior AI engineer to check on the list for similar
-> fixes. That should work. :)
+On Thu, Dec 03, 2026 at 01:56:12PM +0900, Changwoo Min wrote:
+> scx_enable_task() sets SCX_TASK_ENABLED only after ops.enable() returns.
+> A task kfunc that accepts only enabled tasks, as scx_bpf_task_set_priv()
+> will, then refuses calls from ops.enable(). That is where a scheduler
+> sets up what it keeps for @p while controlling it.
 
-It can't because lore blocks bots :-p
+Why does scx_bpf_task_set_priv() need to care whether the task is enabled?
+AFAICS, now that the fields are reset after ops.exit_task(), the
+scx_task_on_sched() test should be enough. If the sched owns the task, it
+should be fine for it to set the value, and then we wouldn't need this
+change.
 
--- Steve
+Thanks.
+
+--
+tejun
