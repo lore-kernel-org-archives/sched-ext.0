@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404312;
-	b=hr7oR6kAqZPzh38trqvy6WlJc+gUw5QpsCtY8D3mqudJyiEadUFYTlxjQYPx1YXCRB5V
-	 O9B6JeEkI6Fkqc1DbFBv1tcbZCfwSkO8yWX2UMIyZAmTN7zEhKwNNDGJM1fCsw7iNxSM0
-	 SZH6jkp+Ila5k7GpdHQqw8dh2eJWv1I7zr/U57AK/xSP1L8ClXkdIoF7ns3BMs3qGDE3F
-	 cKBPAJpSVcNFTlsXwkJ9rsiLsmM7iuTyhEYxEGS6zoS4HxUN3wN72qppoM2ylS5e4rfrE
-	 7P3m1mgZVcuIEaCo0p/GyEQlqXGOZ/Fh8H6c4KhjaoboGDYaIvhguBKGbzhW05iAt/A==
+	t=1796404440;
+	b=U2Nzmv+vbAkDnSgZAvgQoRfpNjLswwTZVz1e5xmHYue7k1VnVGxRVNT85rVOvPhLdVC0
+	 T3GAvqqdnFtqsIdaMu4NV6hTEtDqzK6CF4VHZuqs4WvkzobYi7bldpEsLD1f4lR9lMUuZ
+	 3PQGZgQMbNwSttP3gA4B+aw42sPeDYLVUtWDeq7FeH1pbXxXZVtnjBzS7AtWXtvhykg1n
+	 7/6SdHkLk3mkCCyZGI+sePwmGE+xy6F0MschPQUQ/YWu8ctOOR3bxKCMsBy2WxNBBvVH4
+	 o8wqhSGkLxJaUOl4DP5In/tfY5eLhewO79/n/4yo8ohmd31Phl2WYn/gCkP+rMkVWow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404312;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject;
-	bh=bZ5tI55q9kPqdjSIlI8JVx1SULu63zSD5JFwXF6U+IM=;
-	b=uOqvOXb+9QjFudwvAzI7m3Bqq4fmUjioLNyYzusqourZJmxIKDcGFZ9iG1LnlC51izCj
-	 8BfZph4m6O3NlySiXpANfn/Q2Fu3BfCeZ2nY2xETMRM/7d1/XsA3sCqTihR5H0tCwftbK
-	 xZM+U85qwKxSZj0S2B8I/KhsQ5mlvu4HbejFmHhKAgiGS2EnTxupUo5HrlTnwqiR9XYUM
-	 63d0/VaHP8qhqZXmKseInmzNNSl66PTXW3oOESQoe9gvZG/AYwvDpIRvicAjzF3OxGokr
-	 AsEcDtuyQ9aQm0iPEEEDvdaz3Mjp4/KstFHciLMiR3u3CtXMCUDvEby2JMWPdeIm2qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404440;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aj7e+28ARbSewZog/xnHSIfRBPC4B9gOJP3vfvemxAk=;
+	b=NbA5iVdf9mQmr8W11ri8ZE5IZXzrYg7vkj9Tk20VprIvGEr1RmqKTtWwm20s1+RkSkHw
+	 xTdpPZ5oZc9GEZGRblCkhPNT5WNMCuQri4rGCCTIJjXLTb6wWLmw3jcufeATIt4wHEBWX
+	 FvWk4ova5bHkKuyMn6DsiNc8pY61eTE++up37ipwOhqVUTS7r684+yDFxIzikt/2qY2Nn
+	 TX50vsPv20dZ7L6h6EqFtvn7OqMWZtB4RC8V6voRajx1afknqt7vqzyWuqHokHKvn7CdX
+	 ZHplTqS3zJVSiKQwi6f9VLqHdA9zWYCs+1kXLuRLdfSOBl6xo18PsZ1yuDzbdA9tf5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohvx07qo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZaK7k/38";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AAE606A322;
-	Fri,  4 Dec 2026 17:11:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7E8606A32C;
+	Fri,  4 Dec 2026 17:13:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohvx07qo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60321F00A14;
-	Fri,  4 Dec 2026 17:11:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaK7k/38
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641271F00A11;
+	Fri,  4 Dec 2026 17:13:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404312;
-	bh=bZ5tI55q9kPqdjSIlI8JVx1SULu63zSD5JFwXF6U+IM=;
-	h=Date:From:To:Cc:Subject;
-	b=ohvx07qoWUIEcwdtVHO8oCB7RRaC2eJ09NE4YlPE9Og5QVaem4t7AelaaS9fspN2+
-	 FTz6WvLyg0RRnpVoU/8SfstEojY91llFCp9+ZCT0Rci2DJuYLiwuEj92thLf9mwGgC
-	 Qu2ryO1NqrRu9gVZfwwFlYTPX/JrBunczsxTO170ybl1Yb/2DJJUpS7hhtLFO7qriQ
-	 TUEMpjS1Q0mXpRbi/PR6XxBcDYXKyMyI0Cfga6iFe4FjJCxrz0wEn6KVoLkCmqlfDW
-	 b/NCszq2zkGIL3uBSYu9Ei3DUajXTS2DpOthse+QPtpSnbHEoFNZhIO1hBSV/HYC1H
-	 xisszomQTiqTw==
-Date: Fri, 04 Dec 2026 07:11:50 -1000
-Message-ID: <6d3898fd23bd2d67f573f5dc5018094c@kernel.org>
+	s=k20260515; t=1796404439;
+	bh=aj7e+28ARbSewZog/xnHSIfRBPC4B9gOJP3vfvemxAk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZaK7k/38KfQ/F7WvGNFqHkGsYo/CiAU0Eno4jq1AwdN4tuJrAeuhVwOlOIViCSfQv
+	 sbpTvKaSqsVakya4Kpvp/hUDltMos0DyuoJb7vRJKN7NP4Fk2BkwVtV8DW9pmgsRa6
+	 j/ztE+ULJwFixFgi4l6MqMhUfwwBiLCXZnx69x1OavJZzDzxhipVjf9VTadM4vBDeW
+	 nAphmR+TumZuB+TZqS+SNFXMW7TNC/E04F6c5WP4H1iJQ08HqAiNXCzWGWSgUTkFn9
+	 9EFU6sW8VQ+jYObrGVWcfl3mmOeeUXFD7yk8m8CImLGEji2GbjdL5KoASsWdhOwefY
+	 tpV61ajaEdWuw==
+Date: Fri, 04 Dec 2026 07:13:58 -1000
+Message-ID: <479190828ef22bb4af9ca7580a77abc1@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
  Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>,
  David Dai <david.dai@linux.dev>, sched-ext@lists.linux.dev,
  linux-kernel@vger.kernel.org
-Subject: [GIT PULL] sched_ext: Fixes for v7.4-rc5
+Subject: Re: [GIT PULL] sched_ext: Fixes for v7.4-rc5
+In-Reply-To: <6d3898fd23bd2d67f573f5dc5018094c@kernel.org>
+References: <6d3898fd23bd2d67f573f5dc5018094c@kernel.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -55,78 +59,18 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hello, Linus.
 
-The following changes since commit 97e1c7d467d07734f8f5c8c64730e1f7c415bd46:
+Would you prefer selftests to go through the development branch instead of
+the fixes pulls? I've been keeping them together with the fixes they test as
+that seemed more logical, but the volume of selftests is getting higher and
+it may make sense to separate them out.
 
-  sched_ext: Attach fair_server before tasks fall back to fair on disable (2026-11-24 22:48:52 -1000)
+Thanks.
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.4-rc5-fixes
-
-for you to fetch changes up to 82cd5232be43ff25236c47d7c9126b3f0777359d:
-
-  sched_ext: Reset task fields after ops.exit_task() (2026-12-04 07:00:38 -1000)
-
-----------------------------------------------------------------
-sched_ext: Fixes for v7.4-rc5
-
-- The kfuncs that print messages for BPF schedulers read the format string
-  with no length limit and could see it change between validation and use.
-
-- An exiting task could keep pointing at a scheduler that was later freed.
-
-- A task dispatched to a shared queue could be taken off it by another CPU
-  before the dispatch finished and then never run again.
-
-- With core scheduling, a sub-scheduler's task could run on a CPU that the
-  sub-scheduler isn't allowed to use.
-
-- Smaller fixes: kfuncs that depend on the caller's locking context are now
-  rejected from the sub-scheduler capability callback, and a task's exit
-  callback could leave stale scheduling state for its next scheduler.
-
-----------------------------------------------------------------
-Andrea Righi (1):
-      sched_ext: Fix unbounded format string reads in the bstr kfuncs
-
-Changwoo Min (1):
-      sched_ext: Reset task fields after ops.exit_task()
-
-Chris Mason (1):
-      sched_ext: Don't skip NONE tasks in sched_ext_dead()
-
-Kuba Piecuch (8):
-      sched_ext: Factor out release_dispatching_and_lock_task_rq()
-      sched_ext: Fix ops_state and ops.dequeue() locking races in dispatch
-      sched_ext: Remove scx_wait_dispatching()
-      selftests/sched_ext: Test that ops.dequeue() runs with the task's rq locked
-      sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
-      selftests/sched_ext: Add sub_core_caps test for core-sched SCX_CAP_BASE
-      sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
-      selftests/sched_ext: Add sub_caps_kfunc test
-
- kernel/sched/ext/ext.c                             | 427 +++++++++-----
- kernel/sched/ext/internal.h                        |   5 +-
- kernel/sched/ext/types.h                           |   1 +
- tools/testing/selftests/sched_ext/Makefile         |   2 +
- .../selftests/sched_ext/dequeue_remote.bpf.c       |  34 +-
- tools/testing/selftests/sched_ext/dequeue_remote.c |  37 +-
- .../selftests/sched_ext/sub_caps_kfunc.bpf.c       |  66 +++
- tools/testing/selftests/sched_ext/sub_caps_kfunc.c | 107 ++++
- .../selftests/sched_ext/sub_caps_kfunc_fail.bpf.c  | 109 ++++
- tools/testing/selftests/sched_ext/sub_core_caps.c  | 616 +++++++++++++++++++++
- .../selftests/sched_ext/sub_core_caps_root.bpf.c   |  78 +++
- .../selftests/sched_ext/sub_core_caps_sub.bpf.c    |  84 +++
- 12 files changed, 1407 insertions(+), 159 deletions(-)
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_core_caps.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_core_caps_root.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_core_caps_sub.bpf.c
-
--- 
+--
 tejun
