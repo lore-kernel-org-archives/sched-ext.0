@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405767;
-	b=wZn6wZ9XOrogsDfHYNPTrisF4GnYDJX3txNjf1o0i6mfDugZVqNNe5MqKkiXS1anXZMi
-	 NltVM45uzd6Db5+uKyf45avut17ot4IBOePN+uQU1cryYNMnFtrhvECWzafqW8Fv4miJr
-	 FaAc2gZXimFLX4Zsv5/TrYS2m5UEKK/bAVQakKsINKXb90xNKqqkhT+WLYzTKkIQ0TMno
-	 mHIi+hgFU7+mz/waS9XCWcyYyAPTlG5LaMfA1iq4bJd+MaIESuYIRh6JusWaLPZbrVu2P
-	 3/d8jfx84khTdk77lFZj+AeirB6D9Nr5+kljr0FAZlWWKmrZvup0NwiJJTc3vqsRIeQ==
+	t=1796405883;
+	b=UN3a93Oc5ViXUOW5ijJnCM54lb2nNdbu763qYeXXzozg7PO54nELerMIJQwZk0kS3Yw5
+	 /2Twle0DuSQ8x6mmep+0IVfzbRuNsbybHEvoFi2/zgeGZ014BFvlXCRYug+NKZywL0wil
+	 8sl4z5hDoYAzUeTXhTKeTRX5E2Ww0o1dz/jSUp6Fc1Rle18sYoubDAKa1zfbmec8huD6b
+	 Yne8VGv7mKasYlx9SAneVCwWuOPL/jjYk6jLk2p54p59od3YvthS7KyRms/Swh2IGTk36
+	 3vkRgy3J4gB+4QBzbhAyZh9gYMvAVHwpqj2v8jEF7QVAKtEZlU2Ld7B4KBEsa+OijmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405883;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sd7G0HsbwF7UCyBPqyDxQHKF6rxwk1iVoU64EdW8dhY=;
-	b=cEDyblrG0s+b1Ronh6Z5GKZop5z+MpNDwyCy5e5jt+pizC30qJWyibbw3sJ+UKW1+UIj
-	 0Lnsnn+Co1Jr/p8Bttff56+9w0vAsMYrGXHKv8uuNGC8E+0Z1HlXk+5zgUlpDJ2bA1BBx
-	 cZw1+MoTa56wkjcXssM7CceRatiGRZ9Ml9WRSOfhWlEgAVmtKkh2BAFtus3RiaWr7T87/
-	 wNeV4lKticRGRfDzQ5j1LThqiyCFaFEVhq67uuKHTcppeUiS5DDgzZtMiG17xcu6xjfNq
-	 dxiIGW+Gnn9JiwfZPGoSEKBQw5guB6P+GiIlLYQN1GBBqUzzue/pqkOjBN00hP8gEwQ==
+	bh=++WXFh0uexg625yEWnsXXLzq7uqlSoh5LBOFtgZwac4=;
+	b=JXK8SSEzsabZPxdsWc3EWwViyFN1mrE63+xHjmgvQKpdFoFgAdeFSsY20L5aotFMgmkr
+	 385e6la2Do33+L2q5Wzjr0lzpdf8PA1wH1cWPcL2noYhAoOz/0wYhnaU9r5hlzLTq+9fR
+	 3Mv9LvF0wUXbVYnOrqNkd+vgnviLEeYeZfMID8tYCrueDmdiHqYb/32l3vljYa+hK27+N
+	 cLtQgzVUJK0GBhNUinw1Fwuf21tsrSW4XtLoKdiIMg33j+fQkhE4BVkhnWvQIglhLP0WM
+	 tI/m9CIgfzhxudUM8HlNg1o3aIJ4qP32cRv9j2mUonvHQxxqp+986Otq5JJz8yYzHxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5Pf5u4f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahdm84x9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9278D606A322;
-	Fri,  4 Dec 2026 17:36:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D1C606A32F;
+	Fri,  4 Dec 2026 17:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5Pf5u4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A631F00A06;
-	Fri,  4 Dec 2026 17:36:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahdm84x9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 299BD1F0093B;
+	Fri,  4 Dec 2026 17:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405767;
-	bh=sd7G0HsbwF7UCyBPqyDxQHKF6rxwk1iVoU64EdW8dhY=;
+	s=k20260515; t=1796405883;
+	bh=++WXFh0uexg625yEWnsXXLzq7uqlSoh5LBOFtgZwac4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R5Pf5u4frEN+Rhr8RaW+mFolBX3958f/K6NcVjQI/RtmmqB24q4fmcquUWdPmXful
-	 pZ0nYB8XGi/Kb23vi6sA9LVT526xctOksQSHhERvjpP0t4TXkScFkl1hJeWVYHTnWO
-	 YsOAg+Ot5c8CEfioE22no/d9nNU62LL6vKRtMjgAqLi5i4dv9Cwt35gUGloAGqlbjn
-	 cSvTzP3xRbNJA41o5VMUW67cyv13zsNa98wdPGtmAKO8NImI0+0rw2txTsoZu8f1rW
-	 wfgv3/Ri1f9blrOZ4Y3xWGbvvC7wh0U/l/YNlJG4uNvdV3LMkorXnWRaG0tsfbcN+L
-	 GZP0vWYKhStcw==
-Date: Fri, 4 Dec 2026 12:36:05 -0500
+	b=ahdm84x9IHgWjGmIAonSYnC+3d3drbUY6eA2foJtL3AYuGtBbUaVLDcKKBuIcyoMv
+	 WfB6I+kZSGIy5SRnqjxuVCGLaPQUG515N+PO8ryjzVtqrXDrd4tplA1T1EulayF3nI
+	 iUomlT6708ZxcdjeThw/gPc2EmswvTab7YGI5MZJflr7UYN5/WVpK2/hcxzsxRbyFe
+	 ngFN1BDW4LUlNM3lPqTyyZGekFv5Engbl1BhS96/4k8IczhO/b8kSzNBe77BRkX5C8
+	 dZBxk30LTiO8q2QzouqJ07WKa+LtPKMwWc/vVbs/GQfqc+Vv/2MOoHq21OfHTJ3Rxe
+	 tHObVAgYoYUww==
+Date: Fri, 4 Dec 2026 12:38:01 -0500
 From: Sasha Levin <sashal@kernel.org>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
+To: Tejun Heo <tj@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Andrea Righi <arighi@nvidia.com>,
 	LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	David Vernet <void@manifault.com>,
 	Changwoo Min <changwoo@igalia.com>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>,
@@ -55,13 +55,15 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Zicheng Qu <quzicheng@huawei.com>
 Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
  under SCX
-Message-ID: <axL6BWaCj-_M_Vb_@laps>
+Message-ID: <axL6eabAO6Sudt-X@laps>
 References: <20261204093507.424049cf@gandalf.local.home>
  <axLe54vTUeRzDJdk@gpd4>
  <20261204105914.51a4c499@gandalf.local.home>
  <axLrTuS-7A1nfa3_@gpd4>
  <20261204115331.01dcd127@gandalf.local.home>
  <axLyrpPnFLGgBREH@gpd4>
+ <20261204121618.2f8f71ad@gandalf.local.home>
+ <94386bdc677ad17b19cb824584138dd7@kernel.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -73,39 +75,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-In-Reply-To: <axLyrpPnFLGgBREH@gpd4>
+In-Reply-To: <94386bdc677ad17b19cb824584138dd7@kernel.org>
 
-On Fri, Dec 04, 2026 at 06:04:46PM +0100, Andrea Righi wrote:
->On Fri, Dec 04, 2026 at 11:53:36AM -0500, Steven Rostedt wrote:
->> On Fri, 4 Dec 2026 17:33:18 +0100
->> Andrea Righi <arighi@nvidia.com> wrote:
->>
->> > Hehe, tell your junior AI engineer to check on the list for similar
->> > fixes. That should work. :)
->>
->> It can't because lore blocks bots :-p
+On Fri, Dec 04, 2026 at 07:27:31AM -1000, Tejun Heo wrote:
+>Hello,
 >
->Try the following skill.
+>On Fri, Dec 04, 2026 at 12:16:18PM -0500, Steven Rostedt wrote:
+>> Thanks, I added that, but that still requires me to pass it a message id,
+>> as I don't believe it can browse the list.
 >
->-Andrea
+>FWIW, this is what my agent does for email / lkml accesses:
 >
->---
->name: Use b4 for lore.kernel.org
->description: WebFetch fails on lore.kernel.org due to Anubis anti-bot - use b4 mbox instead
->type: feedback
->---
+>  https://github.com/htejun/kernel-agent-workflows/blob/main/mail/lore-thread.md
+>  https://github.com/htejun/kernel-agent-workflows/blob/main/mail/setup.md
+>  https://github.com/htejun/kernel-agent-workflows/blob/main/mailbox/inbox.md
 >
->Do not use WebFetch for lore.kernel.org URLs - they are blocked by Anubis anti-bot challenge.
->
->**Why:** lore.kernel.org uses Anubis JS challenge that blocks non-browser fetches.
->
->**How to apply:** Use `b4 mbox <message-id>` to download the mbox file, then analyze it locally.
->
->When reviewing a patch series, consider `b4 mbox -a <message-id>` to fetch older
->and newer revisions and save them in revision order. Comparing revisions and
->their discussions provides context about how the series evolved.
+>The first one fetches threads with b4. The second has "lei q" for searching
+>lore without a message id, and the last one is for reading a local mailbox
+>instead. When lore serves the JS challenge to a web fetch, it falls back to
+>a headless browser which runs the challenge.
 
-I have something similar, but it also points to "b4 dig" as well as lei :)
+Any interest in adding some of this to
+https://lore.kernel.org/all/20261111225940.1573565-1-tytso@mit.edu/? :)
+
+Rik also sent me a link to a similar repo he has of his own skills, and it
+sounds like a whole bunch of us have something like that too.`
 
 -- 
 Thanks,
