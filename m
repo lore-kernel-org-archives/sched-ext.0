@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347679;
-	b=Pd27iN53TQ1DATNFWg0JfQXp4QTBsydr/lu5uAVehsIbPbWkuJWtzVGS6CihKU/WdMtE
-	 Q5u0chifTCI8wkR40uTc9XUryF06/nVhvldVGB/hD4V7mIIJ0dKrB6jGnR8H2gGfhb5qJ
-	 zE2ykRHXtftZGpq4qW75YSlbKT2pa4jGYqnop3bBe66R3VTsss6aYTeMS1ZkjavUTMdzA
-	 1m8vkvnt2l1AOqCpT02Ln2EyyJA02ScLTjpBAMlQR1LFTkKn6sWZy4cDGOvLv+oq3SXrR
-	 lASivkuagNDEC2G93nVxv1IhqxV7/wYwuclKvlPrWO8+/arxcG0NRT3nv1hSTETcaqg==
+	t=1796347685;
+	b=rZlv6+7xoTGz1ECCbRGaJA+Qou+mjgS8UrV9m5clIWczidrhnKmNjHv//zFVEkfLzaeC
+	 ERMqyB0Ze62XH/nErB6lR6AgERn5MSjAZv2G2tD2up7+eLlGozutIb9WUe/Yb7i+6CN2v
+	 5S1yM7nn9f7dKDsx/VZOVNNJAX+AQ3wqg/VLMfyjToEZFi2ZNM4BNKz3RqsJCz6wf4mdr
+	 J4/t2jOoWFolLu6MXLQxrS6UyVW1Z4DpgUSs8DuDwcVYAcm6micmqILBtFWxqbUccG941
+	 h4aVqi7HBYrx6tCvyH1ipTrdHUM+d7YFfuhq9HLae7k91E3sUyhb0teHR6Ozxcmz3wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347685;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AYc0fS2apToF4bz9yFW8iAqaPDhsESzo1LRIcrQ8aUA=;
-	b=2Lcab3tQWyPbxCJ6nc4pawceQwXz8Q7QAF7GSOzOhngHBcrDWlXHokgKWCQKQN+19wtZ
-	 EYg7dReUr+bFz+0XJt7/5Hj8ACreorhCoiUqRRdmvE85XO3bf4wH8KsGVGdL/ahahmjWO
-	 tt7ojqD1wU31VoqnJwGWYMONYwTyIw9wJJW0Q8U5DLx65wccFyWRAYNavScLGaDGyKwtE
-	 +hgDyK2DJTIN1C955F9BUiG4ogoMM4WyJ63D4EzugE3bbRxX+l+DkDVw7pVbJESeNPDcr
-	 Ptrfc7amCCZbX/XcElKLwuNJYw4nLWXTLJIe+R2do66VczhJTUiFhPmEWhhQra4DaVA==
+	bh=JFEItSMEWM1JaAOXSwMajAjUaeQxHB8RHxtj42fIyQ4=;
+	b=Nf7LJMNelryM4dMV/p2h9YeIVH1qJddxYuSm1cAZkjyTJ9o0mCF+Fl3x7FAxoasx6bC1
+	 A4/1QQB/Fexyl3vQI2/YkcTfA1khv2WW4lKZXpFzCB4DW5cvl4f7RQK3TM+KCuDqarRpL
+	 geEwS+BITdV4CEDaLA8G76dGmWRhN8QcAF7xhHBWwOu2fmM3ZW0PUqrNt9Rn1kprvA1jm
+	 8fjePoVeP+Yxg2DaAM6vkZXmF1jfPRSMa3xdk2ZlLdeCvStn4HRRJzJD8A3OGsFY6aKNd
+	 +jIpLFhIsSDTV9izLo86wlMzJhzNoJGq4J2L3Y8uOQJ33hWzXoXZ27sN+BNi4WWJpfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYnur3Wc;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CI+B2PI/";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C80606A32C
-	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 01:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C80606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18F8606A322
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 01:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18F8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYnur3Wc
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-170135e43c7so885673c88.0
-        for <sched-ext@lists.linux.dev>; Thu, 03 Dec 2026 17:27:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CI+B2PI/
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c336eab8so1971844eec.0
+        for <sched-ext@lists.linux.dev>; Thu, 03 Dec 2026 17:28:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796347679; x=1796952479; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796347684; x=1796952484; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AYc0fS2apToF4bz9yFW8iAqaPDhsESzo1LRIcrQ8aUA=;
-        b=gYnur3WcvkUlykmZauMyPxRqOxAh5oschyV2HtLEChCGLiahMAK+JLgIk+Y3nI0u1q
-         QZWwzvzSmozIJpwHO8ZkwmGW8/RdmLbIMHvugW93mv2vse/J7MUQia30oiufbLWSANi+
-         fe2z+sZlSyXSN2+T8jy0nGOqZ66Blr5ilN/qVorDlRj6GKcpvNic3ijkqv0K3/lrIPMA
-         tr3YRQ+Gh0XddMwBQx2rJrJeDcu93YZ2XKMVSA8HjVO/0FsPA1WiLlzmlPXx5K1JS9Im
-         U/K3BQCQYyIrzj+GqxzE3xdAHPoPAsX62wKWRfHsJ5FKZNzXc9kB5F/2S1Bh0pfjCxDo
-         lnug==
+        bh=JFEItSMEWM1JaAOXSwMajAjUaeQxHB8RHxtj42fIyQ4=;
+        b=CI+B2PI/CO0OmM2xt8garCelXrDRz0lwjw4JT0WJ0aG+1hmrgIdt1FyWnu5J8LVIDW
+         PbYxcl9/Bs3Uvfr7veGGoYikk8sb17Ab/Uh3M4AFcA0V1VbV/76ULWdge574ZP1pmjb7
+         hNBU1qnChgPh4gK0meTOXx+66r5lkBW9V4cnBUfudP25o6fURfNM+ji6+InqTaXlXlxE
+         9WksI31K9XPTPx3IesQU+wdSF5yyjJmoZsTcDlN3Bpp+ErrHVlpeomzpygOfpWw2hDrW
+         ogD5NVtkC7ZyyRjmO70GzmTT+28hZqDqsqC1MvCKdmhswh8Ur76MlVaqBd9uzhz88sev
+         Svwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796347679; x=1796952479;
+        d=1e100.net; s=20260707; t=1796347684; x=1796952484;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AYc0fS2apToF4bz9yFW8iAqaPDhsESzo1LRIcrQ8aUA=;
-        b=yMZU8Q9kw9zGMunzJqfN8ewx9yqh0lXadNalsmPLtl+RNATpmWtI1CrR2aVNF7scDK
-         B3aoJ+dt1xe/qcR0AbU/UXphuMrOz3ZYnfagroiPSTpRFyi4J9uQJxudo8K3cdI6MCGu
-         Js0QRKd2y8fPlo446Omy3kUfRPlJAGjT+2FEMH36LYjiCwJJuoThbkpNfTaTPRVKsawI
-         3QJTFQhFuykalo08ywxv8hzdk6fbH4aQKEXdx4TJtcBAa8a4YFXopB5Ul1Z+/jhrQk4+
-         7a+/iUPsKZIplhtsnjyFWRvVPsJ/pHx/G+DmK64vwk/iGLXybgOPoIHmb8fCbCR4+zTr
-         OZ+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFvjXF66jiYuI0f1Cubv8nHZGh16H/sbvqM4NdYlGwzECeOGyZoHR1rhGX9JLZUsv8rgECkN7d8gt8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/1s2zPuPov8FfyYmGJb0o1EF3mSOO4jWX0iSiO3oADGwkUXGCe
-	02vK3/qWPln6BwrZCttRFOxN6FmlXYiaZ0If8XkiTY+jdaOXe+br9fZr1Nv8S6w+KdM=
-X-Gm-Gg: AZFdTZc1LJbfOoQZ+JfYgkwrG1sr3EksFY/aIKPogaZWId7UeiLWbCrV0y4YsuZhg7i
-	AyFXLQyeihxErLwxHzjesd/cUMbortk7NPGGtV5vprUIHqiixQN7elyWDyYYk8KPqvehBFtSs3r
-	FdK5nHyv3Q96UfCsXW/XblZD039DMWrGDzFSlWeHYSUerYD0IzdvjdlGUI9hocN8zzqTBTW8xRW
-	N6X+pIV1kev6SuiBkBQ1krbGDoiRKEgp3TI+ylurj9O7FwIFcDonte6HwaeqD2JKL701EEr0XF8
-	tUQacH0IzJ/UsHy2Mo6bNE0+ZyIaIBkDJ0hGqHAgn5F+qkfecKvUWnSuTs++upZ5G56EQrJslDb
-	S97UcwLMIWB9XIK4cu588Oebzm9365mF9cB3mEuS1I2D4ZYkJl4apVbw3zKva1cAd33xA8RKmXq
-	qvYmNwiVV9fDEC1uKFiYvKhsGK10yFjDtFdCjSpHe9Qe0YG1UpbDrUAv1DwnEEMQQ4qD1h20drz
-	Mn0Uj/9b7Z47dbe8AYkf4GNKukn1neGyBW8P1mx1YcEk4S1fl6NaE1brK9wNM8LZamRubOYZBkP
-	K2z3kDiLmcV8yBzicQouA3pU7usWXX0h9G4CD6gmDKSa96iwYr/EIDDjgVDo0Wk3Pg==
-X-Received: by 2002:a05:701b:270d:b0:1b5:32d7:7d73 with SMTP id a92af1059eb24-1b5d710bb33mr680818c88.30.1796347678543;
-        Thu, 03 Dec 2026 17:27:58 -0800 (PST)
+        bh=JFEItSMEWM1JaAOXSwMajAjUaeQxHB8RHxtj42fIyQ4=;
+        b=Jtxueoup9xt0e3U08OjsmLnglcHJkfx8xyzHUz/k6mSylBFeTv77GLIKf7NPgdBN5T
+         3AKUXmOQcD0+hMX54pPvNd4wzG8kSrW/pk7cH835fjwaE0xhMrbA+gFivHYj78ue/J5L
+         mA6f+94W1qtTT/v/oUUg8fyZrsdUVB7A7Pcm7qbbhbA9pnXR4BLpts264kYgdDImyx5d
+         AcEcPcU2dFN4HK48BiIkPXHLpaaGHWv1tXldUDtk6SQnn4sO1Em9tKfwNtPhZpIk03lG
+         qE6UqY3oD62DA1SUi54laZfj2aTGxVo7+LFiCNW0d7YIoX3/Apdf3jjMuRwerDrSeSfJ
+         vx+w==
+X-Forwarded-Encrypted: i=1; AL+hErFidd/57fccDEgU1UDiyDiXdeKeOn16CmUDMgMTJVgXtZwddECXv0uYvzUvq1bwIeVwDUkyFnYW14o=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+huDsN7Io0SXL2pfUKvoPsHzUjQNEx3lc18wO6XXCWvSveqVBk
+	Gayq+0aY8EFFsv9772XJp9xJXfe3/1wvTV2thEEqLtLglxwh3CLx1XlQ
+X-Gm-Gg: AZFdTZcSohu1DNMG7aJuPhD44/CBtM2cZsJaHVLXUT5cO7FcYMvrpO301QI99pX778L
+	nyCMJB2FJevsFbSFuW2FiwyX46Go77iO/sitxM/h8wJUKh+9Bxn6N8LuC7ByWZRacc1zDvTVG/S
+	o93h0MATU2tdatkF5acd3qerPqjzT0lSCxkMOWcDVraJWT1vcvnkiZ8Zk8uSBqbwSIBbnvbK/if
+	uJTqMBM7n5SB22F4mYWglKwGbqcdHce69JEW+aGP6M7aDIuFMYzYcULmOkxXWfIdPHQGFYy2bCY
+	X4Wusp52aB2AlGseOWcPITPV0VfsW+211zdRERgVQpZ3cgH9lcoQUgnjJeOEqBbjw/piqqG+fn2
+	dMSsORMGXOOGkA9L9zGgnEg7HNQLGspwmolz9DZJufeyn7GmDJ3bFIWUOIh90UlJHMmAfkdT9U6
+	Of5zxzEzFv+nzztIb0u60kSpFK4bsB96nJWzu6mfesQWSETUoFZjSVsOiUgzOFOjNAwPSnwkfWN
+	MbSYaIQ0HpMmQVjsmJQkPQrxilo5SIIU8Yin2UGyA98698Ec07oIP1jDhTkDSy8Xc0Mq76VJ5Kb
+	IsaIFhPCEha4ef5vARen/TUjX5ILyWDXOadHJHSq28SOE457T7yrFo3nP2lin3KDVA==
+X-Received: by 2002:a05:7300:dc10:b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-38742cf7d1amr4960445eec.8.1796347683661;
+        Thu, 03 Dec 2026 17:28:03 -0800 (PST)
 Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm2376547c88.8.2026.12.03.17.27.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm2376547c88.8.2026.12.03.17.27.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:27:58 -0800 (PST)
+        Thu, 03 Dec 2026 17:28:03 -0800 (PST)
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 To: Tejun Heo <tj@kernel.org>,
 	David Vernet <void@manifault.com>,
@@ -98,11 +98,10 @@ Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
 	Josh Don <joshdon@google.com>,
 	Hao Luo <haoluo@google.com>,
 	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH sched_ext/for-7.4-fixes 1/2] sched_ext: Don't enable or disable a task being forked on class changes
-Date: Fri,  4 Dec 2026 01:27:43 +0000
-Message-ID: <20261204012744.195571-2-hang.zhengyang1010@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH sched_ext/for-7.4-fixes 2/2] sched_ext: Don't enable a task twice when it migrates during fork
+Date: Fri,  4 Dec 2026 01:27:44 +0000
+Message-ID: <20261204012744.195571-3-hang.zhengyang1010@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204012744.195571-1-hang.zhengyang1010@gmail.com>
 References: <20261204012744.195571-1-hang.zhengyang1010@gmail.com>
@@ -117,92 +116,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A new task is visible by PID before scx_post_fork() runs and stays in
-SCX_TASK_INIT until then. If another task moves it to or off the ext
-class with sched_setscheduler() in that window, switching_to_scx()
-enables it or switched_from_scx() disables it, and scx_post_fork() then
-makes its own transition. ops.enable() runs twice, or ops.disable() runs
-for a task that was never enabled, and the state check warns:
+A cgroup.procs write can migrate a new task between cgroup_post_fork()
+and scx_post_fork(), while it is still in SCX_TASK_INIT. If the new
+cgroup belongs to another scheduler, scx_rehome_task() sets the task
+READY there and, on the ext class, enables it. scx_post_fork() then does
+the same again, so ops.enable() runs twice, or the state check warns
+about READY -> READY.
 
-  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
+Leave such a task at INIT in scx_rehome_task() and let scx_post_fork()
+finish it under the rq lock, as the previous patch made it do.
 
-Leave such a task to scx_post_fork() in both callbacks, and make
-scx_post_fork() set READY and check the class under the rq lock that
-the callbacks hold.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
+Fixes: bf9dee58ab56 ("sched_ext: Re-home tasks on cgroup migration")
 Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 ---
- kernel/sched/ext/ext.c | 32 +++++++++++++++++++++-----------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ kernel/sched/ext/ext.c |  2 +-
+ kernel/sched/ext/sub.c | 26 +++++++++++++++++++-------
+ 2 files changed, 20 insertions(+), 8 deletions(-)
 
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 4139b90d37fb..95149321b18f 100644
+index 95149321b18f..ce05a0a10585 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -4959,6 +4959,11 @@ int scx_fork(struct task_struct *p, struct kernel_clone_args *kargs)
- void scx_post_fork(struct task_struct *p)
- {
- 	if (scx_init_task_enabled) {
-+		struct rq_flags rf;
-+		struct rq *rq;
-+
-+		/* synchronize against switching_to_scx() and switched_from_scx() */
-+		rq = task_rq_lock(p, &rf);
+@@ -4962,7 +4962,7 @@ void scx_post_fork(struct task_struct *p)
+ 		struct rq_flags rf;
+ 		struct rq *rq;
+ 
+-		/* synchronize against switching_to_scx() and switched_from_scx() */
++		/* synchronize against the class switches and scx_rehome_task() */
+ 		rq = task_rq_lock(p, &rf);
  		scx_set_task_state(p, SCX_TASK_READY);
  
- 		/*
-@@ -4966,14 +4971,9 @@ void scx_post_fork(struct task_struct *p)
- 		 * Otherwise, it'll be enabled in switching_to_scx() if and
- 		 * when it's ever configured to run with a SCHED_EXT policy.
- 		 */
--		if (p->sched_class == &ext_sched_class) {
--			struct rq_flags rf;
--			struct rq *rq;
--
--			rq = task_rq_lock(p, &rf);
-+		if (p->sched_class == &ext_sched_class)
- 			scx_enable_task(scx_task_sched(p), p);
--			task_rq_unlock(rq, p, &rf);
--		}
-+		task_rq_unlock(rq, p, &rf);
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 7c069a289766..83e76acd0add 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -1638,16 +1638,26 @@ void drain_descendants(struct scx_sched *sch)
+  * @to: sched taking over @p, @p's init on it already complete
+  * @p: task to re-home
+  *
+- * Exit @p from its current sched and switch it over to @to, overriding the
+- * state to %SCX_TASK_READY to account for the already completed init. A task
+- * on a non-ext class, possible under an %SCX_OPS_SWITCH_PARTIAL root, stays
+- * %READY and is enabled by switching_to_scx() if it switches over.
++ * Exit @p from its current sched and switch it over to @to. Unless @p is still
++ * being forked, override the state to %SCX_TASK_READY to account for the
++ * already completed init. A task on a non-ext class, possible under an
++ * %SCX_OPS_SWITCH_PARTIAL root, stays %READY and is enabled by
++ * switching_to_scx() if it switches over.
++ *
++ * A cgroup migration can reach @p after cgroup_post_fork() and before
++ * scx_post_fork(). Such @p is still %SCX_TASK_INIT. Leave it at %INIT on @to
++ * and let scx_post_fork() make it %READY and enable it. scx_post_fork() does
++ * that under the rq lock, which is held here too.
+  */
+ static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
+ {
++	bool forking;
++
+ 	lockdep_assert_held(&p->pi_lock);
+ 	lockdep_assert_rq_held(task_rq(p));
+ 
++	forking = scx_get_task_state(p) == SCX_TASK_INIT;
++
+ 	scx_prepare_task_sched_change(p);
+ 	scoped_guard (sched_change, p,
+ 		      DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK) {
+@@ -1655,9 +1665,11 @@ static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
+ 		scx_set_task_state(p, SCX_TASK_INIT_BEGIN);
+ 		scx_set_task_state(p, SCX_TASK_INIT);
+ 		scx_set_task_sched(p, to);
+-		scx_set_task_state(p, SCX_TASK_READY);
+-		if (p->sched_class == &ext_sched_class)
+-			scx_enable_task(to, p);
++		if (!forking) {
++			scx_set_task_state(p, SCX_TASK_READY);
++			if (p->sched_class == &ext_sched_class)
++				scx_enable_task(to, p);
++		}
  	}
- 
- 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
-@@ -5107,7 +5107,13 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
- 	if (task_dead_and_done(p))
- 		return;
- 
--	scx_enable_task(sch, p);
-+	/*
-+	 * Only a task being forked can be %INIT here. Enabling the root and
-+	 * re-homing take a task from %INIT to %READY under the rq lock held
-+	 * here. scx_post_fork() enables a task being forked.
-+	 */
-+	if (scx_get_task_state(p) != SCX_TASK_INIT)
-+		scx_enable_task(sch, p);
- 
- 	/*
- 	 * set_cpus_allowed_scx() is not called while @p is associated with a
-@@ -5137,10 +5143,14 @@ static void switched_from_scx(struct rq *rq, struct task_struct *p)
- 	 * scx_disable_task() would WARN on the non-%ENABLED state and trigger a
- 	 * NONE -> READY validation failure.
- 	 *
--	 * Either way, reset @p after ops.disable() has seen the final values. A
--	 * %NONE @p can still be a rescuee under the parent.
-+	 * %INIT means @p is being forked and hasn't been enabled yet.
-+	 * scx_post_fork() leaves it %READY if it is no longer on the ext class.
-+	 *
-+	 * In all cases, reset @p after ops.disable() has seen the final values.
-+	 * A %NONE @p can still be a rescuee under the parent.
- 	 */
--	if (scx_get_task_state(p) != SCX_TASK_NONE)
-+	if (scx_get_task_state(p) != SCX_TASK_NONE &&
-+	    scx_get_task_state(p) != SCX_TASK_INIT)
- 		scx_disable_task(scx_task_sched(p), p);
- 	scx_reset_task_fields(rq, p);
  }
+ 
 -- 
 2.53.0
 
