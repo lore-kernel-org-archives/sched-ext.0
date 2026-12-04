@@ -1,112 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361743;
-	b=34doVKlQVPoZ1xuaBoleSL/hv6wYjWN1pTWM8C3kJQvrX9SWOw8qu5fvpgW5satnb20J
-	 nh9/JUOAB1CWUhWQO9oWt6arOtR/tQvejIBN1KV0dqxqfcivKGtUz4bU9dRFq0DYAYKA/
-	 3NzOx4LuvcU0DCz33ZRxD42aUj/GMKYlBBuR0lBISbzzb+CE7wQLA5KyIJUQB4Jin+7SN
-	 ouQeS+u2uRVpcaEXbfFyVr/PxXNzsjH4rg9gKxYWkErgttNwIhg6bIijfQDrK6ivYI02X
-	 5ZfDKSfVng6Fx297M+T3r7wb0/5HEcQXIyaLYRFh4CPNJAAAoMx+Iwcz2kDfpPISaqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-	b=vB2yoxnSXQVg0wzw2t0y+URE4R2lUW4Zf9aJgsC57uSqlsiNaEPMjI0ZDas8Xanmfw7P
-	 waVq2oLjCC5FXRQuktcZ+Gjcv/7fPQ7ug7QXQkrOkZU0dwQDRHsiVN76dR+yq15SjrNkE
-	 B1p3ArNCxM5i3BP24+jckG31cik4TbPHeLu+jcQlEc4FQc/FCZYCOKh+gtVELlZQ9+EE7
-	 d4dujgksxEe9f4IlUYbRcj/kwnwDdzGFKkgh9mq/fOfhVE/TDtTAtY68WIrHUQskS/lv5
-	 xl8YDVly889syzCrbRR70CoTZrH1Tt9CjGylAQ4I/3oy/AQgvJPdekruIlrrZOdCUJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6jkOYer;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364620;
+	b=TZnPkNCzfX8tzbD7HLBEeW9Mo8V6WobJZPWOuCa0Sxg2q1G71uXDL9WfETfAGJD2hINf
+	 dUhxTx/8bgyaE9dhuFaQ0g1m+kIqB0qV/uNiVxbs5OaNSYWalXz8ZMODDLm3aNlPHx6GD
+	 o0Fjby742q52mHM/PR1Kf+mYvpgDxwSrMWACvWwekDqr8bfth6ya6GH+bZ2AeYPs1YspL
+	 TkItbRCCQoGBGEFVCcfIhayqgMd7nHQhZYgceejJ7Pus0+QF0RxC8LdhJzl4Xr7MyDdt+
+	 NYDX6AayF58IQe5tsyH3szWax/RM3AeqMB9FoMod7aPsZ4v9rNr9ItJ4I3pfeVMlvCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364620;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6OapOLbYyABJqXDl2Qh2Lmgq/lt2In6KmcRjSLeWZw4=;
+	b=Nak7n7zstxPvNRyY3T5T/OhdQ+Azo7E8YzgZxa4VYgY+Eh9uiAKbPYmIscC67/xwPrmK
+	 3NeesrzFwQxHnHkGp6IT8btJJRzB7z08ZRVP4bdVQuK2c81M82qd65Wd3eP24krpOl9l2
+	 9lTKJRZKognKRvje1mT7Fei4ni5MSsgROJvpNybKVznomyZS4yt7Z+0pDyY5/bBA6oqpX
+	 4OOmXXUAUHxUmXsWWN0YP0yORWu54zJe2KWd6t7EhPxsT+CXF00/mqa7dOpk71JTs9+vh
+	 gj1aEJRsk3U5qR/rSimAq0NszOZ2gUGb0MX/m1gVeTa45t5SZt8L6OjnblTaJ0Qui7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sllQTKxE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.41
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012041.outbound.protection.outlook.com [40.107.200.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DEF606A32C
-	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 05:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25DEF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBC1606A32C
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 06:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBC1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6jkOYer
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38431138772so759472eec.1
-        for <sched-ext@lists.linux.dev>; Thu, 03 Dec 2026 21:22:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796361742; x=1796966542; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-        b=Y6jkOYer/xlU8ox38HG9n8hofGAzA1cRughYYLJA2aPTb+m0KdLA44+TEyq3SM1LMC
-         jv07rlDzkbCSNDAX6BW8Fdqu30FE2SxJCT8d92Uvgo7oDl0/AJ+fV2NFvCoETaoombIu
-         k4QW6LDnV2aoY1px8QXoA+ZFYplsAlMJvadbGnFL0mJGvluD5qil1Or2z6F4Sk2hKw8B
-         qQBzTFkhGiWBjdlss9x6w5Gf8Hb2QbzdPqq0FLcpjhAfWn+tiHdRbKV0k5/SRu7s8n2g
-         tVZvG5fUKy8/NRU5/CudvqesqevDT/SqPl7xWuSdW0QRC07WhbjFFVMAFVS+8NquWj0X
-         e15A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796361742; x=1796966542;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-        b=NMXFzQVszn1KRnQdFbhXs8jeCZrLbYBkqSh8tIoFFWfHKd4sWRUnpDOg7WPmGJoFyk
-         D75D/KqJ8OWy09DnkdzsLeJ6hgTBzp+bUdKZ5R5Qx5m0r5deBYGX+2Q/sxvVBzygBZUj
-         ydCQ4IancatEWjpJABzrG/I5Byg7VhrId4lFsqfG9CiISUnhEgFA1tFj+vF6zUgDoLSD
-         pdOEP1FWhIWIAlGs7YKDrdHG333Km8FEm8ij+7XzMxluwcOs+sPpSOtiEcd2BCV/MDbK
-         S6BTwQYlO0swFlDmjugoKYJJyW0sadga/ZAY2PdQ25uTUdC2StRp7VJH3sqIc7nbvXAi
-         if5w==
-X-Forwarded-Encrypted: i=1; AL+hErFx8FdfsFUIuUyq3e/xr/3FXoPkuvPBUpY1vT4tmuYI51yl56uxVNC8IYn3dSbL2H9iOUPMys1miY8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8pY/Qwmy8VIYbygz0xVk1SbxxQ4cK8wu+Q4bCzcYNKdZ1WoMD4
-	psj89OWzuavzxj4pEsXk9eB9Fcx9C0gdM9NElTBfJ2A/Haob/qIgOYG2
-X-Gm-Gg: AZFdTZdOoSd/cJ80hkrmLgJfrgQ8hfEFsZdM7iCaaNvtBc68pI8kW94/gbeM5RGo7Y8
-	RjStPp9or9xWU8W6H/ZT3wmlQRHmxcxsxQMtNQO+xgOBzK/1zg4dOfAj28Vis8C+L+DzzTJIoCX
-	1Nn2hInr+ggJwway1pJeG08Zg4B5nZLP4PnDK+6+8U8DGVGf3TDLuDsEzNrfqO7lf0nhN20Pm7d
-	GdOQw7ZzFavATGdi5v7b72Q8Y3jwMJ34P72UZVmJDC42dkWs4i6Qo30Aymlohn9EDV3BHJcH27d
-	JIH5u2UvVMNw+nz2QB90859Q1Hqq+Lgojv78cm+TNR9wfYhDPtJVIzBspngGki7wIfCoSE/TNxA
-	3EOE6AsNxhmp6xtkHzk1EFmZzNnstlqNLSU/kSz9oh83Rui86p8gWR/Z+3PnkrbXbvjOTM09yON
-	SBOc2b96AY239xKqoQEDJeqjj+hOr+oeJjqFsAC7oGhnEVhR4kjAuUJsDC3Bpu5xMKpRKBRMMQW
-	FirF90yz2Sxj2qHPCj99yys3hsDx5zJBvPtGerqIuCkZruATxohFl0qRTrR/pmd2IxGN7ZNGT+4
-	BGHgwVjlr5oB3bWJ6/eg7l9kd8Twxcdvd5boEZZ++yIp926t2kpZu0tUUfluu+P1DQ==
-X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr1150953eec.4.1796361741997;
-        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm3933330eec.0.2026.12.03.21.22.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Andrea Righi <arighi@nvidia.com>
-Cc: David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.5 0/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
-Date: Fri,  4 Dec 2026 05:22:13 +0000
-Message-ID: <20261204052213.239229-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
-References: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sllQTKxE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ota6BpXKpfy3QxJJ1ytnZ5W7N7wzuxXmYsU3AMJWnCwBouZRwwPXBkWc92r08yTh234ayGaa0YRQh3X8v2l0A8sW8JDBYo6RkYt3WRTiytygUi/iKbvWq0MqBIDPxYUvY+n2Dx5kq6MlM8jGjY71o8TAD4BR9l1kE0cBIuEvXDNPnUIRt2vm4oPGbDm9VbvrkZBw6Kydn3/Sc5d6xt+CoDeUjYLWsKbhNv/bJY/C0SwQHBunZZomNTJSLi8gMUi7icTug11SwPYMAiObCVmhzeLDzhZ50K9ShFU335o959vaZrkU181IQloCDwvFQg6uaXuwDWR2eRIv79gGnIieiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6OapOLbYyABJqXDl2Qh2Lmgq/lt2In6KmcRjSLeWZw4=;
+ b=e+BHmdGS5qg1vQyqjdItjd/BfkFxp82L+3EWRNR8+dfkxD+xJZArh4V7FdoKwnKEU2dSqBMw51ZNzSqJwS4yovEW7uGE5lfloHJKNu95QXl/moo9GtZ667gsPvqKt6i2EW41vST+0AqkZf0XebcFTtyQNLmDRw6TmC8q8HM8he8e24djrwANN2fxfo8E6l0DfYumuZTELSVLVpYFMoKd1nDMXf2FpOzuvi8e+5itP+zlUSIXlUzgFfFDcVUn139My9fNbJAU8KgGBh3sdrrcqbnUp5xw9aPHKkm1YlBjnHjByeWw4Qyw0C0DOVYVT86iJH1Q62/YX6iPAs+rMwxNLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6OapOLbYyABJqXDl2Qh2Lmgq/lt2In6KmcRjSLeWZw4=;
+ b=sllQTKxE/STj/0eLlPnyav2OffDNLcCTS1DEkhDQ/k5MzCU1imUiIR+n2ZptSGIga1E2ouYCMKrEMC2XqlQqJJbUuzDVU3cl7lEcpwY6re3+pE/guwkeNf8QXmOak3Pj0ntWxwiXukKPHR7anNpcI7g7eR+QGk7YrtxUYFfL3ioM3uGAip+MlBk1jZpYk48nY9HlK6zVdpflF/Wzec/a0n8g9Txzt8d9R+9KC9GKsBoaz34BiTLJ1oDLi8JoSySRCJQMjqCvOiyjjbWRypa+NBu49E19vP5yAPWno6TZDiYSIZWjPWkT8X6y3hGBP9KaK4++BGy6WmshFTUeMNTmSw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by SJ2PR12MB7895.namprd12.prod.outlook.com (2603:10b6:a03:4c6::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 06:10:15 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 06:10:15 +0000
+Date: Fri, 4 Dec 2026 07:10:04 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Changwoo Min <changwoo@igalia.com>
+Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/8] sched_ext: Reset task fields after ops.exit_task()
+Message-ID: <axJZPM1_l-dJRqId@gpd4>
+References: <20261203045618.982539-1-changwoo@igalia.com>
+ <20261203045618.982539-2-changwoo@igalia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203045618.982539-2-changwoo@igalia.com>
+X-ClientProxiedBy: MI2PEPF00001698.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4e6) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -116,14 +97,115 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|SJ2PR12MB7895:EE_
+X-MS-Office365-Filtering-Correlation-Id: f4ed543c-cb52-40e9-c838-08df51cd4370
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|4143699003|22082099003|18002099003|261009223027099003|56012099006|11063799006|10067099003|261021121427099003|261102123227099003|261021123027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	cbxEk4TW5YK3oq0x8Vk1OnTgmRcNVf5ZuckV0H9qDHwBfALYBSCqKe/kCRDPyKvWq5tB54c0e8QoKoJ213LBUbZ4WhQAckpBN/FtR3xRFg1WWzmdAEXF/wTq25seQryYJaNvxb9IGpBNRQnYzOvNmNAgeETltHrTJEpvzDx1aDpWihSFfPm9k9WTsYBkia8j05iuLt+wgPfDdwk11Z+hKsezQjgCPMmgtEYnglE8myhkh6XLXlUdBgI3K5FtjidzN16uogSlafzqQ2nafFtlV/5grSaAQaWGFAEAKl9LbEeL3Dx/NGAjFab+z+xCKakMgKe1iu3WR2mCNcbTHNZ1MY8Ohut4Jn721t0JLOL6PwP07IzhsJ/GMohHRyOBNrmlg3qwTAeuUhK/WPli6XmrFESG+ZbIUSswUteCs71HBKZ5LuoJyV7+fMoFc+874TDgnPiikFQqbczK/au59m8t2FeaiS728s1+eehArN2w1ymdt2cTWUlK2rDSTIWHG3n5EOEGvg1hgtdnOr22agHBdpyVSVX+RNnEzh00c+/LZ38Yx3OZz4acA3gfLqJBTBkx5rstvsMu5/NlIkb+X59WXJm9hLLE4CLlBbWLoiYGgzAebCQ/pToPWJU0RLTSbXWq/fd6WGuyDGuFplIlaNQP5yvXlwOq2yL8kQQ1o43JmmQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(4143699003)(22082099003)(18002099003)(261009223027099003)(56012099006)(11063799006)(10067099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?mv80t2Tjgeu0fBRS98gZcEmx4C5vaBxdX/MC83eYrqUa7SFmbbf+o+DPhKOf?=
+ =?us-ascii?Q?YrHDNAXDNdprG/VGB0IDTR8q8orJf+KHhBVguLilpn5mwTQivPG20VoRPH5I?=
+ =?us-ascii?Q?9K22ESYyFbV7mlY8e47TK/O84xPXqti+ULQ1iLoT1MJ6rfn3TMbCEmdx82o5?=
+ =?us-ascii?Q?yp4+y1ucXzVE2IFhfFz098r3ih8Qq+iQMl5SEfCbbLXe4uBg2XlCzdU2CZkH?=
+ =?us-ascii?Q?sHD0Q+UgyoDMt5jwHIcAKX8vcW6A1yJ0dzn1ROZoCSyVVWnGksGy1x9Iyep2?=
+ =?us-ascii?Q?tD0dlLTkVaSrI/6GBzCMze6GgNUIQ9lrC19flHGe491dpSslVHviAvScIuPb?=
+ =?us-ascii?Q?1vsT7Pg/9PUgGMMJlQffqwmKUrSAULG3Fly06DI1PKdtJvhp+L5AUReyXMas?=
+ =?us-ascii?Q?V9Ox+IQ/yPmec9Jdv9a9Ju422Un4Tt4sYSqSCZMQdRVqJLD+JDXAmJO3eNcQ?=
+ =?us-ascii?Q?vcXvRffGBNHXpWbvxk64gePoTGIJmUGo4pzQ1tK3Bp6h7X7cyQgL0nz/Ymhz?=
+ =?us-ascii?Q?6maJI2yY+ublZ585fL/DlyVOhc2st0+LZpy/G4fILjuADaA4eJx9kUfUlz88?=
+ =?us-ascii?Q?aPtFArQq5Ki30YLhF8ktG7UsVz2kg3blTdiFkLsuiOIHT2oTQoMrxlaUTC2W?=
+ =?us-ascii?Q?goz58PxP9vEjgMLE6ORztpsh2937zLXBadtHofWZPy85C9aCf5d5NUqNvET7?=
+ =?us-ascii?Q?xu7oSOn0kbwf0SDwZ9QmNjjyRqiUKJpfBjK4o/mMnA3/5tyOtt4BI9YxXv2r?=
+ =?us-ascii?Q?FKYxcIasLQ8y3BJOYyBhd9iw1RcQvp2yNce0eTNwQ/RWqOibFaHJQoYeNWtg?=
+ =?us-ascii?Q?/KwIEXZsTNu4vNcjLrxQ9lddMWvNDsuXpaGDdMKOn8+M+CvrovuOvZupBnBG?=
+ =?us-ascii?Q?fCdIuiFp80hWY1nPJSXjzgkGResHSHG7WIVneEpWl9cr14PihoyWT6Tx8WsL?=
+ =?us-ascii?Q?GSAQbnGFdAGsDTHeJMf8d5Tc5Zk/AFAKUQFh2JkB9jMCd3Rk7Bw2FOJ7aZps?=
+ =?us-ascii?Q?JPK7bFTpQVR3+vLOujVoTihit8mDo13hQSIOv5pO6qdvSbaklNJmrlFJDQZv?=
+ =?us-ascii?Q?5fC+lPWqKeDKx1hD9tXGDm/0zMfD7KMIgJwxyTIoaExaCCOq+wDuQzPEoJTB?=
+ =?us-ascii?Q?UQO3J1ex2UOmQplIK1iEd1ymsXyaERRtvrE/I/50wMvUM0ysVgQlI6LLGLeG?=
+ =?us-ascii?Q?NN4snu02Zmb7kPbMPeJhh6tzpRy1oxRCkt1SRrYONIU9WzQ9bMCKJUgH2GgO?=
+ =?us-ascii?Q?Bry800/R8xt6yi6rxQ1NaceBZ/yYdIcZMfw5roURWte7RUI/Pxoyuc0CHcdT?=
+ =?us-ascii?Q?MlWbjrco2E83FAwJ2qSMt+Sl9+j6MYblMWNzWS/0Kmnw31gEKZBYsxF3AAGd?=
+ =?us-ascii?Q?WnqOuj0w6G4iAoHiwj4aD6Nq5YrK3/3l4LRbcCWhFGK9OxZnxOdI/Rs7FZfY?=
+ =?us-ascii?Q?7ByghDNwvDHCxcIs06+ewWlWJj+748EII4rHxkqZ6OB/gW+bh/tC3/mtcwE8?=
+ =?us-ascii?Q?kjOZRCiL1JYmW8jyZeVd9g44B8/ZXKJi4KBL6Wl9lljUhEkHr+26gHnjvZ7G?=
+ =?us-ascii?Q?HcVflGJpnWMhusZhDRSMBqXKWlC6gIu2IEW6bLaD4/FJuuNlwMUhwJfMr5DT?=
+ =?us-ascii?Q?X3bURB04O3FxlPtfANcynXHj1rfCSzZ2uH96zIt+EYTdMmqHOBgOqBFgApT5?=
+ =?us-ascii?Q?++ZB86+MMPdu8ukDTqPMrQcWxhy//S2uqrFrxJAc1+2OubYvsgSaZliZFSgn?=
+ =?us-ascii?Q?vmCQyRuT+w=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f4ed543c-cb52-40e9-c838-08df51cd4370
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 06:10:15.3665
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WhwaRGzpZPNRKDISzZRZOmSwJWNI3rVqQPES4iO4Srm7H2RX+7spjMTReIem7Wn6mCZf8OeopcAqjP1T26Xt/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7895
 
-Hi Tejun, Andrea,
+On Thu, Dec 03, 2026 at 01:56:11PM +0900, Changwoo Min wrote:
+> __scx_disable_and_exit_task() resets the task fields before
+> ops.exit_task(). ops.exit_task() runs while @p is still on the scheduler,
+> so scx_bpf_task_set_dsq_vtime() accepts its writes, and they outlive the
+> reset. When @p moves between a parent scheduler and a sub-scheduler, the
+> next scheduler's ops.enable() then finds the vtime the previous one left.
+> 
+> Reset after ops.exit_task() instead. ops.disable() and ops.exit_task()
+> still see the final values, and a cancelled init now gets the reset too.
+> 
+> Fixes: 5771e79e461e ("sched_ext: Reset dsq_vtime and slice when a task leaves SCX")
+> Reported-by: Andrea Righi <arighi@nvidia.com>
+> Link: https://lore.kernel.org/r/aw57uMvkiKrLBBBI@gpd4
+> Signed-off-by: Changwoo Min <changwoo@igalia.com>
 
-Gentle ping on this series. It still applies to sched_ext/for-next
-(05fb9c3599fa).
-
-Happy to resend or change the approach if you prefer.
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
 
 Thanks,
-Hang
+-Andrea
+
+> ---
+>  kernel/sched/ext/ext.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> index a3cf580b0333..eaa68a1e9198 100644
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
+> @@ -4814,12 +4814,9 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+>  		args.cancelled = true;
+>  		break;
+>  	case SCX_TASK_READY:
+> -		scx_reset_task_fields(task_rq(p), p);
+>  		break;
+>  	case SCX_TASK_ENABLED:
+>  		scx_disable_task(sch, p);
+> -		/* after ops.disable() has seen the final values */
+> -		scx_reset_task_fields(task_rq(p), p);
+>  		break;
+>  	default:
+>  		WARN_ON_ONCE(true);
+> @@ -4828,6 +4825,12 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+>  
+>  	if (SCX_HAS_OP(sch, exit_task))
+>  		SCX_CALL_OP_TASK(sch, exit_task, task_rq(p), p, &args);
+> +
+> +	/*
+> +	 * After ops.disable() and ops.exit_task() have seen the final values.
+> +	 * ops.exit_task() can still write them while @p is on @sch.
+> +	 */
+> +	scx_reset_task_fields(task_rq(p), p);
+>  }
+>  
+>  /*
+> -- 
+> 2.56.1
+> 
