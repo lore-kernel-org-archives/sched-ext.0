@@ -1,54 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359924;
-	b=r/zr4CgbW/gNd0EE8L07fWEgjzKyOnWBRKdju8EK3EJsWy0KJ6oBa/LowjJ1ZZ/VIAai
-	 Ckxtvof7E37W8w24xSLuoH8ijqyVaTG5T7ElpBw9IayFfXzpS0zmvWqFqtIhBnNFxdDRA
-	 Ga3e4JBYq6L+8GZdxgD5389My9OhQhTWsCQa0SV7/A+83m9hjV8ey3Jd53N2Z3MPvh3SU
-	 gch0jzwfff5WElK1yoQKD9ou7Alda2xTEHoQKd9a1fFE+kO7hmZ80+pZBva1ZRKrt5Fzf
-	 uFygeK7xA2E0wbsNMSa56+fEk4Vl/3aNj8BMA1F0bu/4yEc5hLq8OaPUxfy9vG61enQ==
+	t=1796361743;
+	b=34doVKlQVPoZ1xuaBoleSL/hv6wYjWN1pTWM8C3kJQvrX9SWOw8qu5fvpgW5satnb20J
+	 nh9/JUOAB1CWUhWQO9oWt6arOtR/tQvejIBN1KV0dqxqfcivKGtUz4bU9dRFq0DYAYKA/
+	 3NzOx4LuvcU0DCz33ZRxD42aUj/GMKYlBBuR0lBISbzzb+CE7wQLA5KyIJUQB4Jin+7SN
+	 ouQeS+u2uRVpcaEXbfFyVr/PxXNzsjH4rg9gKxYWkErgttNwIhg6bIijfQDrK6ivYI02X
+	 5ZfDKSfVng6Fx297M+T3r7wb0/5HEcQXIyaLYRFh4CPNJAAAoMx+Iwcz2kDfpPISaqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359924;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PbGjdIHTglgJdreZymjagOMnH+Mha5JLXEYGzA2x3EI=;
-	b=4BaLe2QGWW6R0wgsFJhIaQnALpGA8V5X7Gef5h3qtTkzejh4fCb01dvRecJz/kXm1rWt
-	 j/G9HhV4D3xR/C4F5RrL1T9D67eFEPwc8mQojURowKOfm/VX5HySJOMjqom8L20eqCkjs
-	 vt8HEX2tr2bhIKZYa9ju6hYuS2V4taAm2K/sQyykBwSSTLGx0wZn+j2/qg3/26y6LTonV
-	 KdFNFQaYCpKF81wqN/S7VU4ieNE6CAtUb/w9QDXmDQmOTzGMpWSREIrKxYqzq6pHRIjSZ
-	 f+5Zmm3/WRLSSZ14Q89+mpAEly1BZu2sdDPPGdbYn6FCav0iTNuURUxNvTPXB7ocdcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+	b=vB2yoxnSXQVg0wzw2t0y+URE4R2lUW4Zf9aJgsC57uSqlsiNaEPMjI0ZDas8Xanmfw7P
+	 waVq2oLjCC5FXRQuktcZ+Gjcv/7fPQ7ug7QXQkrOkZU0dwQDRHsiVN76dR+yq15SjrNkE
+	 B1p3ArNCxM5i3BP24+jckG31cik4TbPHeLu+jcQlEc4FQc/FCZYCOKh+gtVELlZQ9+EE7
+	 d4dujgksxEe9f4IlUYbRcj/kwnwDdzGFKkgh9mq/fOfhVE/TDtTAtY68WIrHUQskS/lv5
+	 xl8YDVly889syzCrbRR70CoTZrH1Tt9CjGylAQ4I/3oy/AQgvJPdekruIlrrZOdCUJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hDGUl2RJ;
-	arc=none smtp.remote-ip=95.215.58.12
-Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6jkOYer;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FFC606A33F
-	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 04:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45FFC606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DEF606A32C
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 05:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25DEF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hDGUl2RJ
-X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OWnwNQkIocyCOgx6gayV+KiDJeNfywPBRyzBdLC3BKY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796359920; v=1; x=1796964720;
- b=hDGUl2RJH/t6vBgzZgHHuuB/698PU9xjph0uC5KMy4SXgY11aSyCE2Yw0guWVXDc02vj/tic
- +F6ro8sZp4nSlbaZSXYPl3Xj8kGYg3esdETcWXqm2htlktvI4G3qL3CHPylW8VmTLEB4qldnZsM
- erdM/s1aPTgmHMOcN1YHYHzI=
-X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 419ca27c1b0f7b74;
-	Fri, 04 Dec 2026 04:52:00 +0000
-X-Mizu-Trace-ID: 419ca27c1b0f7b74
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev>
-Date: Thu, 3 Dec 2026 21:51:55 -0700
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6jkOYer
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38431138772so759472eec.1
+        for <sched-ext@lists.linux.dev>; Thu, 03 Dec 2026 21:22:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796361742; x=1796966542; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+        b=Y6jkOYer/xlU8ox38HG9n8hofGAzA1cRughYYLJA2aPTb+m0KdLA44+TEyq3SM1LMC
+         jv07rlDzkbCSNDAX6BW8Fdqu30FE2SxJCT8d92Uvgo7oDl0/AJ+fV2NFvCoETaoombIu
+         k4QW6LDnV2aoY1px8QXoA+ZFYplsAlMJvadbGnFL0mJGvluD5qil1Or2z6F4Sk2hKw8B
+         qQBzTFkhGiWBjdlss9x6w5Gf8Hb2QbzdPqq0FLcpjhAfWn+tiHdRbKV0k5/SRu7s8n2g
+         tVZvG5fUKy8/NRU5/CudvqesqevDT/SqPl7xWuSdW0QRC07WhbjFFVMAFVS+8NquWj0X
+         e15A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796361742; x=1796966542;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+        b=NMXFzQVszn1KRnQdFbhXs8jeCZrLbYBkqSh8tIoFFWfHKd4sWRUnpDOg7WPmGJoFyk
+         D75D/KqJ8OWy09DnkdzsLeJ6hgTBzp+bUdKZ5R5Qx5m0r5deBYGX+2Q/sxvVBzygBZUj
+         ydCQ4IancatEWjpJABzrG/I5Byg7VhrId4lFsqfG9CiISUnhEgFA1tFj+vF6zUgDoLSD
+         pdOEP1FWhIWIAlGs7YKDrdHG333Km8FEm8ij+7XzMxluwcOs+sPpSOtiEcd2BCV/MDbK
+         S6BTwQYlO0swFlDmjugoKYJJyW0sadga/ZAY2PdQ25uTUdC2StRp7VJH3sqIc7nbvXAi
+         if5w==
+X-Forwarded-Encrypted: i=1; AL+hErFx8FdfsFUIuUyq3e/xr/3FXoPkuvPBUpY1vT4tmuYI51yl56uxVNC8IYn3dSbL2H9iOUPMys1miY8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8pY/Qwmy8VIYbygz0xVk1SbxxQ4cK8wu+Q4bCzcYNKdZ1WoMD4
+	psj89OWzuavzxj4pEsXk9eB9Fcx9C0gdM9NElTBfJ2A/Haob/qIgOYG2
+X-Gm-Gg: AZFdTZdOoSd/cJ80hkrmLgJfrgQ8hfEFsZdM7iCaaNvtBc68pI8kW94/gbeM5RGo7Y8
+	RjStPp9or9xWU8W6H/ZT3wmlQRHmxcxsxQMtNQO+xgOBzK/1zg4dOfAj28Vis8C+L+DzzTJIoCX
+	1Nn2hInr+ggJwway1pJeG08Zg4B5nZLP4PnDK+6+8U8DGVGf3TDLuDsEzNrfqO7lf0nhN20Pm7d
+	GdOQw7ZzFavATGdi5v7b72Q8Y3jwMJ34P72UZVmJDC42dkWs4i6Qo30Aymlohn9EDV3BHJcH27d
+	JIH5u2UvVMNw+nz2QB90859Q1Hqq+Lgojv78cm+TNR9wfYhDPtJVIzBspngGki7wIfCoSE/TNxA
+	3EOE6AsNxhmp6xtkHzk1EFmZzNnstlqNLSU/kSz9oh83Rui86p8gWR/Z+3PnkrbXbvjOTM09yON
+	SBOc2b96AY239xKqoQEDJeqjj+hOr+oeJjqFsAC7oGhnEVhR4kjAuUJsDC3Bpu5xMKpRKBRMMQW
+	FirF90yz2Sxj2qHPCj99yys3hsDx5zJBvPtGerqIuCkZruATxohFl0qRTrR/pmd2IxGN7ZNGT+4
+	BGHgwVjlr5oB3bWJ6/eg7l9kd8Twxcdvd5boEZZ++yIp926t2kpZu0tUUfluu+P1DQ==
+X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr1150953eec.4.1796361741997;
+        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm3933330eec.0.2026.12.03.21.22.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>
+Cc: David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kuba Piecuch <jpiecuch@google.com>,
+	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
+	Hui Su <sh_def@163.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5 0/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+Date: Fri,  4 Dec 2026 05:22:13 +0000
+Message-ID: <20261204052213.239229-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
+References: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -58,249 +116,14 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by
- prototype
-To: Eduard Zingerman <eddyz87@gmail.com>, Alexei Starovoitov
- <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Alan Maguire <alan.maguire@oracle.com>,
- Emil Tsalapatis <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>,
- Song Liu <song@kernel.org>, Tejun Heo <tj@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev
-References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
- <20261124224811.16134-4-ihor.solodrai@linux.dev>
- <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
-Content-Language: en-US
-From: Ihor Solodrai <ihor.solodrai@linux.dev>
-In-Reply-To: <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-25 1:28 p.m., Eduard Zingerman wrote:
-> On Tue, 2026-11-24 at 15:48 -0700, Ihor Solodrai wrote:
->> libbpf resolves a kfunc declaration by exact name, after dropping its
->> last ___ suffix, and only then checks the prototype. The name alone
->> picks the kernel function, so the kernel can't serve both prototypes of
->> a changed kfunc. For example, vmlinux.h declares:
->>
->>    bool scx_bpf_dsq_move_to_local(u64 dsq_id);
->>    bool scx_bpf_dsq_move_to_local___v2(u64 dsq_id, u64 enq_flags);
->>
->> libbpf resolves the second to scx_bpf_dsq_move_to_local() and rejects
->> its prototype. Keeping the old prototype as ___v1 and giving the new
->> one the unsuffixed name would break old declarations the same way.
->>
->> Select a kfunc in two steps instead:
->>
->>    1. Collect the functions in vmlinux and module BTFs with the same
->>       essential name as the declaration, as CO-RE does for types. The
->>       "bpf_kfunc" decl tag is ignored.
->>
->>    2. Resolve the candidate with a compatible prototype. If there is
->>       none, a __weak kfunc stays unresolved. More than one is an error,
->>       even for a __weak kfunc.
->>
->> The prototype check is stricter than bpf_core_types_are_compat(). It
->> also compares the names of structs, unions and forward declarations,
->> ignoring ___ suffixes. Members aren't compared. Typedefs and qualifiers
->> are skipped. For example:
->>
->>    typedef struct foo foo_t;
->>
->>    void kfunc(struct foo *arg);
->>    void kfunc(struct foo___local *arg);
->>    void kfunc(foo_t *arg);
->>
->> are compatible, but not with:
->>
->>    void kfunc(struct bar *arg);
->>
->> So a declaration with an outdated struct name no longer resolves. For
->> example, commit 8740156ad33b ("bpf: Require a BPF cpumask for
->> bpf_cpumask_populate()") changed:
->>
->>    before: int bpf_cpumask_populate(struct cpumask *, void *, size_t);
->>    after:  int bpf_cpumask_populate(struct bpf_cpumask *, void *, size_t);
->>
->> Each declaration now resolves only on a kernel with the same prototype.
->> A stacked suffix, as in foo___v2___compat, no longer resolves foo___v2,
->> because its essential name is foo___v2. compat.bpf.h now tries foo___v2
->> first.
->>
->> Module BTFs are now loaded for every object with kfuncs: 0.5 and 1.4 ms
->> for 8 and 32 small modules in a VM. Lookup cost per kfunc:
->>
->>                          before (hit / miss)   after
->>    sorted, 23 modules    0.14 / 0.65 us        0.8 us
->>    unsorted (v6.18)      0.1 / 0.5 ms          0.7 ms
->>
->> Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
->> ---
-> 
-> I have no nits besides what Andrii points out.
+Hi Tejun, Andrea,
 
-Hi Eduard. Thank you for the review.
+Gentle ping on this series. It still applies to sched_ext/for-next
+(05fb9c3599fa).
 
-> I'm curious if you tried this one the BPF programs corpus shared by Alexei,
-> to check how many real world programs are broken by this change.
+Happy to resend or change the approach if you prefer.
 
-Did that after I saw your comment (and had a chance).
-
-IMO TL;DR given our prior discussions is that we can accept the
-breakages. An updated (or additional, depending on what kernels BPF
-program tries to cover) kfunc declaration on BPF side fixes them.
-
-Sloppy prose with the details follows. I think this is useful to have
-on record for the bots and future reference.
-
-I answered your other questions as well, scroll please :)
-
-   <ai-prose-trimmed-and-edited-lightly>
-
-A bot replayed libbpf's kfunc resolution for every corpus [1] object
-against the BTF of kernels v6.1, v6.6, v6.8, v6.10, v6.12, v6.18, v7.2
-and bpf-next. The corpus builds multiple variants of some progs
-(different compilers etc), giving 672 total BPF objects that declare
-kfuncs.
-
-With this series (v3), 92 of them (14%) have a declaration that no
-longer resolves on at least one of the tested kernels, for 19 distinct
-kfuncs. Outside the kernel tree, that's 22 objects in 4 projects: 18
-scx schedulers, bpfjailer (2), libbpf-rs (1) and bpf-tutorial (1).
-
-Of these objects, only bpfjailer's verity_enforce declares kfuncs
-without __weak (bpf_verify_pkcs7_signature() and
-bpf_get_fsverity_digest()), so it fails to load on v6.1 to v6.10.  The
-other declarations are __weak and stay unresolved. If the call is
-guarded by bpf_ksym_exists(), the program takes its fallback path;
-otherwise it fails to load.
-
-                                          kfuncs  objects  kernels
-   kernel types before v6.11                  15       43  v6.1-v6.10
-     BPF selftests                            15       39
-     bpfjailer, libbpf-rs, bpf-tutorial        5        4
-   stacked ___v2___compat names                3       46  v7.2, bpf-next
-     tools/ and selftests/sched_ext            2       28
-     scx repo                                  3       18
-   bpf_cpumask_populate()                      1        3  v6.18, v7.2
-     BPF selftests                             1        3
-
-This is what the CI bot reported [2]. Commit cce4c40b9606 ("bpf:
-treewide: Align kfunc signatures to prog point-of-view") changed these
-kfuncs in v6.11 from kernel types to the UAPI types that programs
-pass. A sample, with the v6.10 prototype and the number of objects:
-
-   bpf_dynptr_from_skb(struct sk_buff *, ...)                 25
-   bpf_dynptr_slice(const struct bpf_dynptr_kern *, ...)      23
-   bpf_dynptr_from_xdp(struct xdp_buff *, ...)                 9
-   bpf_get_file_xattr(..., struct bpf_dynptr_kern *)           4
-   bpf_verify_pkcs7_signature(struct bpf_dynptr_kern *, ...)   4
-   bpf_sk_assign_tcp_reqsk(struct sk_buff *, ...)              1
-
-The other 9 are dynptr and crypto kfuncs taking struct bpf_dynptr_kern.
-
-With this series, such a declaration doesn't resolve on v6.1 to
-v6.10. No single declaration resolves on both sides of v6.11. A
-program that has to run on both sides can declare both prototypes and
-choose in the prog:
-
-   extern int bpf_dynptr_from_skb(struct __sk_buff *, __u64,
-           struct bpf_dynptr *) __weak __ksym;
-   extern int bpf_dynptr_from_skb___old(struct sk_buff *, __u64,
-           struct bpf_dynptr_kern *) __weak __ksym;
-
-   if (bpf_ksym_exists(bpf_dynptr_from_skb))
-           bpf_dynptr_from_skb(skb, 0, &ptr);
-   else
-           bpf_dynptr_from_skb___old((void *)skb, 0, (void *)&ptr);
-
-Re: scx_bpf_dsq_insert___v2___compat.
-
-With this series its essential name is scx_bpf_dsq_insert___v2, while
-the kernel's scx_bpf_dsq_insert___v2 is a variant of
-scx_bpf_dsq_insert. So it stays unresolved, and compat.bpf.h falls
-back to scx_bpf_dsq_insert(). Patch 2 makes compat.bpf.h try
-scx_bpf_dsq_insert___v2 first; the scx repo needs the same change.
-
-[1] https://github.com/4ast/bpf-corpus
-[2] 
-https://lore.kernel.org/bpf/bdaa5b918a0e59230fcce839fea102b598efeb3a65de54f668c15f29573370df@mail.kernel.org/
-
-   </ai-prose-trimmed-and-edited-lightly>
-
-
-> 
-> ...
-> 
->> +static __u16 kfunc_type_kind(const struct btf_type *t)
->> +{
->> +	if (btf_is_fwd(t))
->> +		return btf_kflag(t) ? BTF_KIND_UNION : BTF_KIND_STRUCT;
->> +	if (btf_is_enum64(t))
->> +		return BTF_KIND_ENUM;
->> +	return btf_kind(t);
->> +}
->> +
->> +/*
->> + * Return 1 if the types match, 0 if they don't, or -EINVAL if a type
->> + * can't be looked up or the types nest deeper than depth.
->> + */
->> +static int kfunc_type_match(const struct btf *a, __u32 a_id,
->> +			    const struct btf *b, __u32 b_id, int depth)
->> +{
->> +	const struct btf_type *at = skip_mods_and_typedefs(a, a_id, NULL);
->> +	const struct btf_type *bt = skip_mods_and_typedefs(b, b_id, NULL);
->> +	__u16 kind;
->> +	int i, ret;
->> +
->> +	if (!at || !bt || !depth)
->> +		return -EINVAL;
->> +
->> +	kind = kfunc_type_kind(at);
->> +	if (kind != kfunc_type_kind(bt))
->> +		return 0;
-> 
-> This makes enums incompatible with int types, do we want an exception
-> for such a case?
-
-bpf_core_types_are_compat() rejects int vs enum too, I'd leave it
-consistent. No declaration in the corpus is affected by this.
-
-> 
->> +
->> +	switch (kind) {
->> +	case BTF_KIND_STRUCT:
->> +	case BTF_KIND_UNION: {
->> +		const char *an = btf__name_by_offset(a, at->name_off);
->> +		const char *bn = btf__name_by_offset(b, bt->name_off);
->> +		size_t name_len = bpf_core_essential_name_len(an);
->> +
->> +		return name_len == bpf_core_essential_name_len(bn) &&
->> +		       strncmp(an, bn, name_len) == 0;
->> +	}
->> +	case BTF_KIND_UNKN:
->> +	case BTF_KIND_ENUM:
->> +		return 1;
->> +	case BTF_KIND_INT:
->> +		return btf_int_offset(at) == 0 && btf_int_offset(bt) == 0;
->> +	case BTF_KIND_PTR:
->> +		return kfunc_type_match(a, at->type, b, bt->type, depth - 1);
-> 
-> This makes `int *` compatible with e.g. `char *`, do we care?
-
-I don't think we care.
-
-bpf_core_types_are_compat() does the same: integers of any size and
-signedness are compatible, also behind a pointer.
-
-The verifier looks at the size based on the kernel prototype, so a
-byte buffer passed to int * will fail to load.  And resolve_btfids
-check between variants will catch this as well.
-
-See get_kfunc_arg_type() (or check_kfunc_args() on <=7.2).
-
-> 
->> [...]
+Thanks,
+Hang
