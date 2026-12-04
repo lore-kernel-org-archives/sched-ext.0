@@ -1,110 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347685;
-	b=rZlv6+7xoTGz1ECCbRGaJA+Qou+mjgS8UrV9m5clIWczidrhnKmNjHv//zFVEkfLzaeC
-	 ERMqyB0Ze62XH/nErB6lR6AgERn5MSjAZv2G2tD2up7+eLlGozutIb9WUe/Yb7i+6CN2v
-	 5S1yM7nn9f7dKDsx/VZOVNNJAX+AQ3wqg/VLMfyjToEZFi2ZNM4BNKz3RqsJCz6wf4mdr
-	 J4/t2jOoWFolLu6MXLQxrS6UyVW1Z4DpgUSs8DuDwcVYAcm6micmqILBtFWxqbUccG941
-	 h4aVqi7HBYrx6tCvyH1ipTrdHUM+d7YFfuhq9HLae7k91E3sUyhb0teHR6Ozxcmz3wg==
+	t=1796351787;
+	b=NyQ/a4mpehZs+cPeKGhtvXjHQYGYDxj6jJBhR5p0QNHZAci+A4P7Mhf0XDtSDWXTjv60
+	 hJrDv89GXaAITis/uD4g7b0iqWQHmdFFb7QYpAQ7CJ8BGHoubkznlpocGQEy96Vs/TTnL
+	 t66sWa7gucW298JZ0VbaLBUS8nrbCvjXjsg3b97t/3UOyeclT03IxjcMno25gpH1sPLlr
+	 m5C3ihQM+a52a7TjUyQ+TUQBY6GeeCET9se70H+fz2YgdosDiMKEg1U6h3clFVYypFcE5
+	 AXLYQCMTMIT8KSOqzP7+m2mjBIWKmU87j8rMgCYqvyOl2HeAkBruG3BhFXPZqKpQXmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JFEItSMEWM1JaAOXSwMajAjUaeQxHB8RHxtj42fIyQ4=;
-	b=Nf7LJMNelryM4dMV/p2h9YeIVH1qJddxYuSm1cAZkjyTJ9o0mCF+Fl3x7FAxoasx6bC1
-	 A4/1QQB/Fexyl3vQI2/YkcTfA1khv2WW4lKZXpFzCB4DW5cvl4f7RQK3TM+KCuDqarRpL
-	 geEwS+BITdV4CEDaLA8G76dGmWRhN8QcAF7xhHBWwOu2fmM3ZW0PUqrNt9Rn1kprvA1jm
-	 8fjePoVeP+Yxg2DaAM6vkZXmF1jfPRSMa3xdk2ZlLdeCvStn4HRRJzJD8A3OGsFY6aKNd
-	 +jIpLFhIsSDTV9izLo86wlMzJhzNoJGq4J2L3Y8uOQJ33hWzXoXZ27sN+BNi4WWJpfg==
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=40JfYI7oj1oLsucgHB39Hz+sAbvqg2qF93AJdgMcmoI=;
+	b=fQWyIs4+1ycyc2CJIdePD8N4c67/ito6f9Hn6SLjdtVcYdLLTUhX77mTKBGn/EnxBvQf
+	 okrZOoYI2GgsB+3t0KUgv0nk/gZJs3zc93P3y+BbENBLN2UNzlbjluNNIHdbNKG+j4gIv
+	 0PF7he1q4fUeTygQs1FtKlW2prpwKocWmWXtlD01v33geGyd1LeR/ngwv8fu4EjgKUfZp
+	 f/BO/5jCqEf7+gqxExcYCAzIcIY34jGWBVW9D/ynbDrNxnTImDujE2aUidrNJEQXZYF0I
+	 aJr3uFCbiqsTWMhhdsOuWNoGr2MH7Hw6MlNPgX6yl2fpt+wKsyvE/BBPn9CQf3dgEzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CI+B2PI/";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/1RrNCJ";
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18F8606A322
-	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 01:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18F8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7DE606A322
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 02:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C7DE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CI+B2PI/
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c336eab8so1971844eec.0
-        for <sched-ext@lists.linux.dev>; Thu, 03 Dec 2026 17:28:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/1RrNCJ
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so330254a91.1
+        for <sched-ext@lists.linux.dev>; Thu, 03 Dec 2026 18:36:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796347684; x=1796952484; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JFEItSMEWM1JaAOXSwMajAjUaeQxHB8RHxtj42fIyQ4=;
-        b=CI+B2PI/CO0OmM2xt8garCelXrDRz0lwjw4JT0WJ0aG+1hmrgIdt1FyWnu5J8LVIDW
-         PbYxcl9/Bs3Uvfr7veGGoYikk8sb17Ab/Uh3M4AFcA0V1VbV/76ULWdge574ZP1pmjb7
-         hNBU1qnChgPh4gK0meTOXx+66r5lkBW9V4cnBUfudP25o6fURfNM+ji6+InqTaXlXlxE
-         9WksI31K9XPTPx3IesQU+wdSF5yyjJmoZsTcDlN3Bpp+ErrHVlpeomzpygOfpWw2hDrW
-         ogD5NVtkC7ZyyRjmO70GzmTT+28hZqDqsqC1MvCKdmhswh8Ur76MlVaqBd9uzhz88sev
-         Svwg==
+        d=gmail.com; s=20260707; t=1796351786; x=1796956586; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=40JfYI7oj1oLsucgHB39Hz+sAbvqg2qF93AJdgMcmoI=;
+        b=k/1RrNCJI6rzOcPnXUcF6DhbtF65s3sc5ykzqz3rEEO6W7kZzhRhC4UxjGek3qkRxc
+         KzM0NcDYlOiJWAVx83u76YPVEJzT0bSwBoS2D+iUf1wLRtNYPTfFe/n1j1OQnopoLEpQ
+         vgIcymVUBAbMJEstrMJpMxAqkhHUfHB1tpnrnONQdXaAHf8WLqGvBstkbS5V/T5E4hgn
+         x75LMoZ31Q135ZyYhkni3fmtw+kkNFvc6eXcrqnvZiu96Dj1oROPxDYS8w+jhFi7n/TN
+         0y5RmygUOqq1cwI+eX9s/WN7zs65YLO4gYB0cRSn4eVjsdE06jmLZjOTJfRynSaEjrrt
+         pUzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796347684; x=1796952484;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JFEItSMEWM1JaAOXSwMajAjUaeQxHB8RHxtj42fIyQ4=;
-        b=Jtxueoup9xt0e3U08OjsmLnglcHJkfx8xyzHUz/k6mSylBFeTv77GLIKf7NPgdBN5T
-         3AKUXmOQcD0+hMX54pPvNd4wzG8kSrW/pk7cH835fjwaE0xhMrbA+gFivHYj78ue/J5L
-         mA6f+94W1qtTT/v/oUUg8fyZrsdUVB7A7Pcm7qbbhbA9pnXR4BLpts264kYgdDImyx5d
-         AcEcPcU2dFN4HK48BiIkPXHLpaaGHWv1tXldUDtk6SQnn4sO1Em9tKfwNtPhZpIk03lG
-         qE6UqY3oD62DA1SUi54laZfj2aTGxVo7+LFiCNW0d7YIoX3/Apdf3jjMuRwerDrSeSfJ
-         vx+w==
-X-Forwarded-Encrypted: i=1; AL+hErFidd/57fccDEgU1UDiyDiXdeKeOn16CmUDMgMTJVgXtZwddECXv0uYvzUvq1bwIeVwDUkyFnYW14o=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+huDsN7Io0SXL2pfUKvoPsHzUjQNEx3lc18wO6XXCWvSveqVBk
-	Gayq+0aY8EFFsv9772XJp9xJXfe3/1wvTV2thEEqLtLglxwh3CLx1XlQ
-X-Gm-Gg: AZFdTZcSohu1DNMG7aJuPhD44/CBtM2cZsJaHVLXUT5cO7FcYMvrpO301QI99pX778L
-	nyCMJB2FJevsFbSFuW2FiwyX46Go77iO/sitxM/h8wJUKh+9Bxn6N8LuC7ByWZRacc1zDvTVG/S
-	o93h0MATU2tdatkF5acd3qerPqjzT0lSCxkMOWcDVraJWT1vcvnkiZ8Zk8uSBqbwSIBbnvbK/if
-	uJTqMBM7n5SB22F4mYWglKwGbqcdHce69JEW+aGP6M7aDIuFMYzYcULmOkxXWfIdPHQGFYy2bCY
-	X4Wusp52aB2AlGseOWcPITPV0VfsW+211zdRERgVQpZ3cgH9lcoQUgnjJeOEqBbjw/piqqG+fn2
-	dMSsORMGXOOGkA9L9zGgnEg7HNQLGspwmolz9DZJufeyn7GmDJ3bFIWUOIh90UlJHMmAfkdT9U6
-	Of5zxzEzFv+nzztIb0u60kSpFK4bsB96nJWzu6mfesQWSETUoFZjSVsOiUgzOFOjNAwPSnwkfWN
-	MbSYaIQ0HpMmQVjsmJQkPQrxilo5SIIU8Yin2UGyA98698Ec07oIP1jDhTkDSy8Xc0Mq76VJ5Kb
-	IsaIFhPCEha4ef5vARen/TUjX5ILyWDXOadHJHSq28SOE457T7yrFo3nP2lin3KDVA==
-X-Received: by 2002:a05:7300:dc10:b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-38742cf7d1amr4960445eec.8.1796347683661;
-        Thu, 03 Dec 2026 17:28:03 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm2376547c88.8.2026.12.03.17.27.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:28:03 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
-	Barret Rhoden <brho@google.com>,
-	Josh Don <joshdon@google.com>,
-	Hao Luo <haoluo@google.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH sched_ext/for-7.4-fixes 2/2] sched_ext: Don't enable a task twice when it migrates during fork
-Date: Fri,  4 Dec 2026 01:27:44 +0000
-Message-ID: <20261204012744.195571-3-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204012744.195571-1-hang.zhengyang1010@gmail.com>
-References: <20261204012744.195571-1-hang.zhengyang1010@gmail.com>
+        d=1e100.net; s=20260707; t=1796351786; x=1796956586;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=40JfYI7oj1oLsucgHB39Hz+sAbvqg2qF93AJdgMcmoI=;
+        b=X5n4ZQHu2aTegf9KkoC+WvxaAZAgV2MepPq1Tqj5MXSS/dxi6B8ZMWsgC7j7nqPweY
+         x+gt4FuUSD7tphzHOldFnWr+nLcBNkXQCExyKMK4APh+wP05T4l0c53eP+jR52ROiTRH
+         NF8DmnHN39H5Xp6s/pIOGgwbUx6oSZU7KvnbiXYYQPfFyjfrAepQl5IwY31YlNTl4f6l
+         BUjQyVqFmIqPjXqZgkWIwT+P/IaAo+Tt2S1WsutfWCn7CuP+/Dxpyeelv01X//Lijpfk
+         4Z98zPu70r0HfbSNpDl5hX1/DtxPXpINrZH69c2r3cWDaQsdBnBqIP6yG61BU0tn6q2j
+         Uy3g==
+X-Forwarded-Encrypted: i=1; AL+hErFXQpH0THIfx0HzUBhHgVjk/nnMHKqJ4twMKEINS4NnCW46jkS6Woj5fk8yWI6mhFK1U7mMl1hJtkk=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9TKj4Yza47jPwb1qT//TTqE/02z3HDcdLNAfmawPxp/ffgwpkf
+	QMHDTVuh0vVLQCTHvAyTPxY3UAzyff8qAGAc4HRYAD4pZ1JPBUrut2XQ
+X-Gm-Gg: AZFdTZcNJaAdXU/37KgsfnjedB471Affg8KJfq5SjMqZ5L5E1LvqktcWmkp8BCTDKyC
+	7mlYN4T2SJwb12sSb5rGwdZYNT30+J+ixPyfgYFBIp/E141PTe5Dnb2idTI9ZQ9oC4xkMHLj76p
+	U9T1+fhndPqiap+6ngHhqNhK6qp1MlrJyoBZ0yWTGTRLDZm4bKTSR1YnK7+NrCZAGow8NxbRlsq
+	oI6dnz3Zfc5Oj9/ztFSpA0+rHjAOeuIvP1slYP/zvnHD7P2vWLXsyWbrSuXWQ4VKoQX+JjG91NA
+	zlT3r7sNnrZCyEdCrai0s8+BhNc9Vum0W8kJfssrMWWCG+SySZakv6haTrE9sgxmtJ2iIkr6zup
+	ylYcAZdUZ1eleN5WNk0yJd0nEcsyuiuGViPPNKF/9Wqp2y8sAWGGMjUrAXMsBuFVe/zZ5yf24BS
+	iIcIy+KEQBgAbDNuwDdc1H+WAcOYRR8L+v4hbGrIrhLL1XGU8IboGX3GWzBdGK8zs4Vxm27av/t
+	nxfWcPdJjzWfsQ/vk4d+qkj4XZ5FF2VDYq2T9rkSIZ4crUlOZewr3ZCnZvX8PPDI0/f/U+fywd5
+	0M4StgBsdgj9aIZ/Wbk6BZLF0MO/JxruEJKGvp8/nmfv2+3luHOVki6WcO4PUxIIJWSkBBl8UHT
+	ig775Kubm4cHvSBALc3xS33xE6zTT6k0STl6pSnjGYCcMi2/18E32uAA=
+X-Received: by 2002:a17:90b:3c84:b0:3b0:cc6f:1046 with SMTP id 98e67ed59e1d1-3b5e06c42f9mr415060a91.67.1796351786496;
+        Thu, 03 Dec 2026 18:36:26 -0800 (PST)
+Received: from localhost ([153.61.198.254])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc56313sm1367425a91.14.2026.12.03.18.36.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 18:36:26 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 02:36:25 +0000
+Message-Id: <DNBLK9RDUGDB.9IRD3EGPT1GZ@gmail.com>
+Cc: <akpm@linux-foundation.org>, <peterz@infradead.org>, <mingo@redhat.com>,
+ <kees@kernel.org>, <tj@kernel.org>, <eddyz87@gmail.com>,
+ <memxor@gmail.com>, <yonghong.song@linux.dev>, <martin.lau@linux.dev>,
+ <song@kernel.org>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
+ <ihor.solodrai@linux.dev>, <sched-ext@lists.linux.dev>
+Subject: Re: [PATCH 0/3] fork, exit: fix BPF use-after-frees on task
+ pointers
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
+ <oleg@redhat.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
+ <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261203200612.26376-1-mason@kernel.org>
+References: <20261203200612.26376-1-mason@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -114,88 +106,28 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A cgroup.procs write can migrate a new task between cgroup_post_fork()
-and scx_post_fork(), while it is still in SCX_TASK_INIT. If the new
-cgroup belongs to another scheduler, scx_rehome_task() sets the task
-READY there and, on the ext class, enables it. scx_post_fork() then does
-the same again, so ops.enable() runs twice, or the state check warns
-about READY -> READY.
+On Thu, Dec 03, 2026 at 12:06 PM Chris Mason <mason@kernel.org> wrote:
+> These are AI generated fixes for a few ways that BPF programs can follow
+> task_struct pointers into freed memory.
 
-Leave such a task at INIT in scx_rehome_task() and let scx_post_fork()
-finish it under the rq lock, as the previous patch made it do.
+The bugs look real. fork and exit are the right place to fix them imo.
+The verifier can't tell a released task from a live one.
 
-Fixes: bf9dee58ab56 ("sched_ext: Re-home tasks on cgroup migration")
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
----
- kernel/sched/ext/ext.c |  2 +-
- kernel/sched/ext/sub.c | 26 +++++++++++++++++++-------
- 2 files changed, 20 insertions(+), 8 deletions(-)
+BUT the title is misleading.
+The kernel has the same bug without bpf. fill_stats_for_pid() holds
+a reference on tsk and nothing else. Then bacct_add_tsk() reads
+tsk->group_leader->start_time.
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 95149321b18f..ce05a0a10585 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -4962,7 +4962,7 @@ void scx_post_fork(struct task_struct *p)
- 		struct rq_flags rf;
- 		struct rq *rq;
- 
--		/* synchronize against switching_to_scx() and switched_from_scx() */
-+		/* synchronize against the class switches and scx_rehome_task() */
- 		rq = task_rq_lock(p, &rf);
- 		scx_set_task_state(p, SCX_TASK_READY);
- 
-diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-index 7c069a289766..83e76acd0add 100644
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -1638,16 +1638,26 @@ void drain_descendants(struct scx_sched *sch)
-  * @to: sched taking over @p, @p's init on it already complete
-  * @p: task to re-home
-  *
-- * Exit @p from its current sched and switch it over to @to, overriding the
-- * state to %SCX_TASK_READY to account for the already completed init. A task
-- * on a non-ext class, possible under an %SCX_OPS_SWITCH_PARTIAL root, stays
-- * %READY and is enabled by switching_to_scx() if it switches over.
-+ * Exit @p from its current sched and switch it over to @to. Unless @p is still
-+ * being forked, override the state to %SCX_TASK_READY to account for the
-+ * already completed init. A task on a non-ext class, possible under an
-+ * %SCX_OPS_SWITCH_PARTIAL root, stays %READY and is enabled by
-+ * switching_to_scx() if it switches over.
-+ *
-+ * A cgroup migration can reach @p after cgroup_post_fork() and before
-+ * scx_post_fork(). Such @p is still %SCX_TASK_INIT. Leave it at %INIT on @to
-+ * and let scx_post_fork() make it %READY and enable it. scx_post_fork() does
-+ * that under the rq lock, which is held here too.
-  */
- static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
- {
-+	bool forking;
-+
- 	lockdep_assert_held(&p->pi_lock);
- 	lockdep_assert_rq_held(task_rq(p));
- 
-+	forking = scx_get_task_state(p) == SCX_TASK_INIT;
-+
- 	scx_prepare_task_sched_change(p);
- 	scoped_guard (sched_change, p,
- 		      DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK) {
-@@ -1655,9 +1665,11 @@ static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
- 		scx_set_task_state(p, SCX_TASK_INIT_BEGIN);
- 		scx_set_task_state(p, SCX_TASK_INIT);
- 		scx_set_task_sched(p, to);
--		scx_set_task_state(p, SCX_TASK_READY);
--		if (p->sched_class == &ext_sched_class)
--			scx_enable_task(to, p);
-+		if (!forking) {
-+			scx_set_task_state(p, SCX_TASK_READY);
-+			if (p->sched_class == &ext_sched_class)
-+				scx_enable_task(to, p);
-+		}
- 	}
- }
- 
--- 
-2.53.0
+> Patch 2 makes a released thread hold a reference on its group leader,
+> which I don't love.  If there are better ideas, I'm happy to get
+> the bots cranking on them.
 
+I don't see a different option.
+
+Oleg,
+pls review.
+
+Christian,
+if it looks good to folks, could you take patches 1-2 via your tree?
+I'll take patch 3.
