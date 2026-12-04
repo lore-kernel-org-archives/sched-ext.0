@@ -1,112 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387016;
-	b=ElyM1eKcwtCtqU7XwNl/7XgB/dQ5yO9DcG2KZuTBE1lCShxuiR9iZqmAK8eOt8nDWinR
-	 jbNK8qDohrnrUzn65Dp8gE+CuKaIKuumHZHW9BV8dC0mgjRuni3sBhm7QryFIZhjKmFlS
-	 iQbLCJSApEmQ1iUuEwynLyDT5xh/sGr3in+8IENihCz39CCPShk2yW7yvtwIo/NnDesHV
-	 7Xmlk06d/nCULmLTuuX4Nveim5YNl/PnoN5tiAKj5Dfbm6i2NxLxjDIFiVa2Gpa5J2M+G
-	 l4j4TSLq56c/exNd2Z5/kPCILGGFYr8GWFXOOlfjft8VgZ1uSJOcZ678YtssqfXS2mg==
+	t=1796388847;
+	b=p+X+rNn/n88Xgffar3HU6LlCFfbIv3Ak314Ptx4vIGxWf0/OUEiOhT/PuEJz7tC9zFMA
+	 h30AlftH1kw8+0CVnGIOmIOHTdytbqof4hHsf9sO8G5oAl3qbb4Rk05jX8DJziRWiiN5b
+	 BJFNvznBsoVKV6/ZoEYVo8XYkfVxeQwuNzuygN6oShBfE/Mj7UIEjoVMh/mczUALuZZi9
+	 +xN859+mQ5wlZnyIslmFoKNn5z0gayp773mdDfPI1MXIFDkzNoHwqTPwPGZEOWxji29dl
+	 ssQFu/1yepJhUcMN1dMyiN0R5bLJe54Aaxg/3IdljECiqz3UR6BHVXYEi/Bx1jne9Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387016;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rHLlOahHvweBkVnR8R4ZcNNcioGtHUgx9Zj4SUp+LEA=;
-	b=aGJWhUdBmw4ZfWtGXulSYmNzApK6u3gCEzj8I2M8XOfR29nnWJ3cM9hupYuk1SDWXx0g
-	 AXaivmXXesmCyFgxLY2+SusLUqM26MOyb5WrA5BWDrbmJnXM4cOyGHEiy2x2hWJSeHNtZ
-	 0aE8nncP52sDw8AXxntVs8Mr/ZZdhK9ZCLM8Kh3HEkyCAb7d1fuzJYrgRlKlKgdFJFRop
-	 yi+BpeYQjLoT7yCUn/QkrEUFgDYyyBVFxkBEv95fEHBIGvrCdiRN5f4HgzH8QxcN9efki
-	 pwBPqilh0ZFLTtAojQGlqDnM1XEMIeW2/uwA+J0HYhfQQ5re2ZZsEfG2j9dquNgSW8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388847;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition;
+	bh=KOay+42NKfRacWuuS1mQFtz2U8S4Z8LQFmOKPW7QFMw=;
+	b=PCwUyU8au149WAFZ/flET6h3r/Wm2J30w2WgbjO52mU9Xb2wgnKx/kaHW6/s11jH4cTX
+	 cDFw9S7v5V6iiRcLChrkNYNcxSJ8CvMn8hK1sdEcBCYhjtO4HptJwIujRUSDiPzmn2L34
+	 nAXsV2DYEXFQ8447tPqX9t+Y4ggbc9eWaYt1v7HFrDgT8b5O4BFWUEIO7LDjxCyW9QO/q
+	 twTJHNEHO8htvDI56trxdcnspyBV6t+gBZ7JjUHQqOwJ61x0Qy9O8btKRu4YJjuGT/XdT
+	 NQEmaPj24wTgbaAZZSFC3jXP/4gwtVxn5VG7rN7E3h+w+7ObSJHM7Db0GvLnW56DjmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KIv1pqAW;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WLC0aXKR;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8311606A322
-	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 12:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8311606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3685606A32D
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 12:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3685606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KIv1pqAW
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so1167708c88.0
-        for <sched-ext@lists.linux.dev>; Fri, 04 Dec 2026 04:23:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796387015; x=1796991815; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rHLlOahHvweBkVnR8R4ZcNNcioGtHUgx9Zj4SUp+LEA=;
-        b=KIv1pqAWJbAHD4G8s6MPMDxTRmejUDH/MGzHs8eRSy44ZdpwBju8ECGQmoTPqDouwK
-         0o4v8PhDMs3cO361D45rjFXvN5t0qOy2ZUo/Ck82mq9lhItv0FCSwGgWLhJSLktHh40H
-         KMzal27CgzD17iinWBWntJ+3eh9DHh3o0L4eP7b0UpaCu0p67OGZW5vdftVpSTiZVZF4
-         yexDjC1Pi405PG18x5GVFKAiCk7X96ErQVIlm2WKtQRJSzW+8kCtOG5BF/KAOA7sm95D
-         iZlFdM+tan0BM3YVGrcNX4FWX9vGUjC1Qa6peWOIK1/kUkJCqVys31oyaFcbQBwVIXdS
-         6BfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796387015; x=1796991815;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rHLlOahHvweBkVnR8R4ZcNNcioGtHUgx9Zj4SUp+LEA=;
-        b=K2nmtXY/tpULRnrr/Bnuu88cZ1wXR4zalojgOmOPCqyJqZq+o6hQDbyYMg9HZlb5JA
-         IMPLo3bGMJmauB/pPFjUb7boVoNvfUcDxoODCQxZ3wB1ecpOVa+kkH9AIYnlEC8M3WmK
-         c+hKxMGql+oPoPy96kutHarChEq5rVJh8ax0VbvZH2to1oDbeP3c7/v5E4JtKPsM6cw8
-         bRabrtDxwxUIHVfq6FIoHqJpt53kjaoKMLX5DrJHvTfM8N82qCZxzaymlc+0frLtRPN3
-         COiDXKHHBiXws8G/a87B1RJoo3XAo09kbZTSYzb6gV4ZKheeGc4pDDYgRerrqBeV2lnC
-         mgGw==
-X-Forwarded-Encrypted: i=1; AL+hErHoe+6v6bwJsiyPAyWjHURWSy/qwwURVSGQNzL/QCf1nsNj05EmT4qwPbY4am0TRwXMemnL4FLvt3E=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/OabJmnojjou90kNE1xS2clpPuyfZbHW8KWXq2ih267Z5b2rEY
-	7xQ4ijA0tR6NLYeV3e2uC1feELfRr9BNMtfWkCngVM+DT+s0fp3EBdSt
-X-Gm-Gg: AZFdTZeMf6ZTJ1y3c26RME5UaPuScDbqUM14BRkCa5oV41LwcaX823f+nWEwl3ufCMf
-	RLOedFC7CH5rL5HNAlcRMKec3irh0p+9Oag4ShuHaECXn3j/ikS7FcCsraV4MATKNsgd2+3rKBz
-	kAQ76OWbUFhoKf2K4f5ND5znyiwXyudW5Ej9prhgDGo7Q3Z/AY23h8foTMGnqkO5y8ZZZQ3a/jK
-	7Olf+dG9s0Heeaw3W9xucYBRMaO9BOoSbL3y1idwtMr8aycwYahz+5SlbnlmM53cOtXp0fkYaOU
-	NY9G3OiC+dKtzXFAgGmtHNqfoXEaznDML4ExGuEoFfyW0uYs7AnnTsXjpfXwGIWEf2aRwCmtue3
-	gaI+7etOKQWoQHjFCrqTeu4JqBLkwu1+LzNQwjnWuTCIhEZU5G82ImUdnNZi6Lg39i0vAko4kNK
-	esFeSXtXYuP+S+ZYFSGF4h4Dv2e7Wdvk2bnKXD/XEYh9HErnag3Z4oDdLEp7wV/YF4dyqmgcID8
-	WEDTMe9Lnsnw4PGv7nrwaUsxxByMVE49Z6nLIKBeyIiX5jugsNWDOUWQcI+OuPqQ57X5rh62pN/
-	1+hkBgkyQrd4yxIkSdtyavg3mL8kJxM2IGOYuqcvGIXTvYqXaOJj2w4s5Hx+yJgspA==
-X-Received: by 2002:a05:7022:b18a:10b0:1b5:87b6:2906 with SMTP id a92af1059eb24-1b5d70c37eemr1890729c88.13.1796387014633;
-        Fri, 04 Dec 2026 04:23:34 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm7336851c88.5.2026.12.04.04.23.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:23:34 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.5 1/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
-Date: Fri,  4 Dec 2026 12:23:24 +0000
-Message-ID: <20261204122324.579433-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axJk5TQEcU73dz8O@gpd4>
-References: <axJk5TQEcU73dz8O@gpd4>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WLC0aXKR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796388845;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KOay+42NKfRacWuuS1mQFtz2U8S4Z8LQFmOKPW7QFMw=;
+	b=WLC0aXKRiBGL1x3SBMU3428JNSs5plnU7ZaM+6/NUMIG4IWlRn73/v5crlCmkdg3oBD7OV
+	xad6W/BMmZPZkPdfK/2BVjyq8gn+ZKB79Tsilf7HXlwe/HtxhE58cBYNHOH3OapFrjdpgV
+	7QT/0bCMMyIBjK64Ye2PTHQsSdqK4aM=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-460-5vPyHXcHPriJuRpVytbh1w-1; Fri,
+ 4 Dec 2026 12:54:00 +0000
+X-MC-Unique: 5vPyHXcHPriJuRpVytbh1w-1
+X-Mimecast-MFC-AGG-ID: 5vPyHXcHPriJuRpVytbh1w_1796388837
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F2E4F19146D5;
+	Fri,  4 Dec 2026 12:53:56 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 4DF353003E8D;
+	Fri,  4 Dec 2026 12:53:51 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Fri,  4 Dec 2026 13:53:56 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:53:50 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Chris Mason <mason@kernel.org>, brauner@kernel.org,
+	daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	tj@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+	yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
+	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev
+Subject: Re: [PATCH 0/3] fork, exit: fix BPF use-after-frees on task pointers
+Message-ID: <axK33uJhPRE44uua@redhat.com>
+References: <20261203200612.26376-1-mason@kernel.org>
+ <DNBLK9RDUGDB.9IRD3EGPT1GZ@gmail.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -116,23 +87,35 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <DNBLK9RDUGDB.9IRD3EGPT1GZ@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: HgeJ9m8tdDy8CGzow6RE3xuZb-DwjJdDx45Q9YA3vPQ_1796388837
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi Andrea,
+On 12/04, Alexei Starovoitov wrote:
+>
+> BUT the title is misleading.
+> The kernel has the same bug without bpf. fill_stats_for_pid() holds
+> a reference on tsk and nothing else. Then bacct_add_tsk() reads
+> tsk->group_leader->start_time.
 
-Thanks for the review. I agree that this doesn't fix the root cause,
-but I looked at the callers and couldn't find a better fix that would
-work upstream. pipe_write() and sock_def_readable() use a sync wakeup on
-purpose, so that the reader runs soon, and at that point they can't
-know whether the writer keeps running. fair copes with this:
-select_idle_sibling() moves the wakee to an idle CPU when the waker's
-CPU is busy. The ext shortcut picks the waker's CPU even while other
-CPUs are idle, so behind an RT or DL waker, the wakee can wait for the
-dl_server for up to about a second.
+Oh yes, and IIRC there are more buggy users of ->group_leader
 
-If you have a solution in mind, or can share the direction, I'm happy
-to implement it. Or I can drop the patch if you prefer to keep it as it
-is.
+> > Patch 2 makes a released thread hold a reference on its group leader,
+> > which I don't love.  If there are better ideas, I'm happy to get
+> > the bots cranking on them.
 
-Thanks,
-Hang
+I think we should move ->group_leader from task_struct to ->signal_struct.
+
+I was going to do this a long ago, but was distructed. See the preparations
+I sent https://lore.kernel.org/all/aXY_h8i78n6yD9JY@redhat.com/
+
+I'll try to take a look this weekend, I need to recall the implications.
+
+But ->real_parent has to stay per task, and I don't really understand 1/3,
+even the changelog.
+
+Oleg.
+
