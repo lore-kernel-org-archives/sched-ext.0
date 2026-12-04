@@ -1,72 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403087;
-	b=Md/ZNdDVzNQgPAGMT6ucfRSGE5gnPu/tD2UzUp1Q6WPQxTS0KvOKO47NXkS8gv1ejCRB
-	 LQz9/SSczr9MF2wsIjDcHqxeRYeuJEzBJzm1rR+kLS19s1HwzGATRt9ry7RtWK4q55eZ4
-	 iUerQtSdHb7QOGKCWRJXEuboPfiBATN5hTtH32xR0MtssHL17llbmHn9a6jE5wVx2NfEZ
-	 dpv9K3LVKyXKr2lbUlmXQHyhUaPOYBRzJ3wtV+aIPlsUJ67WpgJBQsXDQnBW9kJhPXEfC
-	 QAUb4FK7I0bTpVwKFiNN/hnnQVkRP4neiGmsaMQNXUDGg1ojFfXIE8B80zkMqoLPuKw==
+	t=1796403228;
+	b=2jWYXsXHNmkVVVMjPMJFaTbRSGCiYVJlOWM9x4C+Wa9lW6MBskqxYgNDqbrJ3fN1Qdvi
+	 /9ZD1tN5ZSJFrB1XlCq06S42DzDnxy+WGZ9gbA/NcL0LgoZvMI2CIuPStcdGjdpoT885X
+	 4/bls64iubzIm18cJXJbcN+V0ZJKFXPBQV/ilHfm6J63DzD4h/wrqh+rYWgVM8TE78FJJ
+	 6189XpYjsHcL9tei2v0i/nnTCEysVB3c8CmwE89hb1g6Q04hWl6WTH96CfAJ7pYSwFtal
+	 FUK30eqq7iUA9yM5wX0F1eKogblRP8vSvAEDTGZtqqGWZh7oRZDkOvVEhFb7/RIBsIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403087;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hyffopWi/aqy1whbtNvmMoQ7PHZKvzq9QzboFlSLRH8=;
-	b=YhN8dv76om187lAOFfYmLjCOm+gRfzU0iMztQwCQ7Cx+7RKJknlMGXjVIOotC6ny7AHY
-	 XeVHJ8XVebyVU3XCLpp6A7jWDdBE6DZGJMKswN5eGesa63AsgmaPCJFOcztayTV8XuFzl
-	 xtf+xhD9OvdYFcQdj9la211RT+U/VGDfKpI0lb1Uk9SogbyUdWqv1UibQ6Lme/UqaOZH5
-	 tnk+AP+ZBYlFzLlxC4TW4BbUef3UWkX6gIdLb4flle0yO2pswsTX+nXufFseVlyXzylXS
-	 ZQVF+SudP3ogaxh9AmYDuVGK73dL5+upnrzsYKWCMvG41CKshtAhuhx33FuyDAkhAuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403228;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=2BdS4tXOUY2i1U4Eiz/xVzu7HTPceXKeb5lcfbXcs5Y=;
+	b=JGm9oHed3SdpVCPg85lNOUSJlRK3uJqCqnL0gpmfWzgm2rtyRfgkd0KGTrhdhp90lti/
+	 cuHmT61/W8GGIlTq7dGSPlr5HswhiwIAs3U84myoef7ni2g59NGE+XJ2blaoTOOjKscIe
+	 vCApEwycZ+64QImqrZOKopzWNkUxx9wD3/VNpdZW/+OIIK0yLgJKmB7MeMwrw6grWmNhI
+	 5GYNugaFrvGiaQ3QLEvZqeIav4a5l38+jGJJT1UATaTNbQaUanS3JtwUc/hejPS7S7+LM
+	 9DkmQBomkul/CFKIEUMNo4lxQchx2R03YCfggkJitLcjDYH/FF42t5vpQ/R4Y6bT4Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=COXe0xG3;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rjypql8Q;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C160C606A32C;
-	Fri,  4 Dec 2026 16:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C160C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2688606A322
+	for <sched-ext@lists.linux.dev>; Fri,  4 Dec 2026 16:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2688606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=COXe0xG3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hyffopWi/aqy1whbtNvmMoQ7PHZKvzq9QzboFlSLRH8=; b=COXe0xG38PXJ1DeCuyCjP0rs0E
-	BCLaL/X/XRKftnRGHZubK5ygIqgwxg0rwFz+r0q4xI5McYa+SUYmzt7DlLbRZHHDub4Jdm5ayG0vM
-	nnh0kmRWNCCi60uXfrXztBL4m1MqU0OV2FIPPlBKjTSI5TAc3DAUG95ex5D84VIjUpFnOuJc57/L6
-	v2whqGWMUW8yeRcJ7WnjoWLFWI8tJ7q2XjURSYh4cJxwg2TP3pXHSpb0XlMXbUIZxG7+o9zy/8QIY
-	pfHPJu1HsiwoofUV4whDJpElUpqViIOXuINdir9UiWaR75afhIv7SGV2xgaiAznR8BATqvPRL/per
-	zK1Rx3mA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWVB-0000000EbV7-0F3l;
-	Fri, 04 Dec 2026 16:51:17 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 3ACD3300673; Fri, 04 Dec 2026 17:51:15 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:51:15 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Zicheng Qu <quzicheng@huawei.com>
-Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev,
-	arighi@nvidia.com, brho@google.com, bsegall@google.com,
-	changwoo@igalia.com, dietmar.eggemann@arm.com, haoluo@google.com,
-	joshdon@google.com, juri.lelli@redhat.co, kprateek.nayak@amd.com,
-	mgorman@suse.de, mingo@redhat.com, rostedt@goodmis.org,
-	tj@kernel.org, vincent.guittot@linaro.org, void@manifault.com,
-	vschneid@redhat.com, tanghui20@huawei.com, zhangqiao22@huawei.com,
-	quzicheng315@gmail.com
-Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after
- reweighting
-Message-ID: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
-References: <20260530050609.0D0FB1F00893@smtp.kernel.org>
- <20260624091648.271891-1-quzicheng@huawei.com>
- <20260624091648.271891-3-quzicheng@huawei.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rjypql8Q
+Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 693A5404A1;
+	Fri,  4 Dec 2026 16:53:40 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id 905B130;
+	Fri,  4 Dec 2026 16:53:37 +0000 (UTC)
+Date: Fri, 4 Dec 2026 11:53:36 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun
+ Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Changwoo Min
+ <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
+ <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Linus Torvalds
+ <torvalds@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin
+ <sashal@kernel.org>, Zicheng Qu <quzicheng@huawei.com>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
+ renice under SCX
+Message-ID: <20261204115331.01dcd127@gandalf.local.home>
+In-Reply-To: <axLrTuS-7A1nfa3_@gpd4>
+References: <20261204093507.424049cf@gandalf.local.home>
+	<axLe54vTUeRzDJdk@gpd4>
+	<20261204105914.51a4c499@gandalf.local.home>
+	<axLrTuS-7A1nfa3_@gpd4>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -76,128 +68,23 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260624091648.271891-3-quzicheng@huawei.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 905B130
+X-Stat-Signature: 4dif9soimf8owhue1cspe89yjm1sigz4
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18fC57lDDGLKXjRwVlNYxtcHId/WOm/OYk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2BdS4tXOUY2i1U4Eiz/xVzu7HTPceXKeb5lcfbXcs5Y=; b=Rjypql8Qff1wR661DANdmQa3IyLDJFTUrAEG1SjIGEoIWQqFHKOpKypjgp/ylA6I4UvQr5WYlpLAk52aa+sTqdsyU8BBmL+0yqwXQ6hjdZr0Ut84mdoLRUkxYHKUTjram+g8g22eqs4LiX21HNHegwgQ0T94w31/FD06vExb1ro=
+X-HE-Tag: 1796403217-563677
+X-HE-Meta: U2FsdGVkX1/1chFIKAkseE36nMXZuuD0wnQ4iWoDCy3Wti8Se47n9B4RT99N8XcTSOKih5eiPJPcdh8v5RwuKmj1RP8d8YDkCWstz/2PAem8JDQzkhaZyalkGbHHlkGd8fOvkWuHLy0A+6jrOmJo+DN3GrYEE+8VJo7jAJCBEoSM57grMU5nqalSsqbBkBJoNmQs9gvp37g99uuwxfAFdWyXUvKLveIjCcCM0FAmqtSjc7WPb0jW3H7yntNYcuIul6HDDSyIgILHj1xLX0hk5sRtP4pDpLE4qCyoNgwSmDFJHVj4wrdYN2YJ6ae+pKOrhOQgGsBrUSr1SotrC5xQEclzgGFsdB46ehczi2/LIOZQYT6CwFI07Q==
 
-On Wed, Jun 24, 2026 at 09:16:48AM +0000, Zicheng Qu wrote:
-> se->avg.load_avg is derived from se->avg.load_sum and se_weight().
-> When the fair load weight is rebuilt while switching back to fair,
-> load_avg must be rebuilt too before the entity is attached.
-> 
-> Factor the existing reweight_entity() calculation into a helper and use
-> it from switching_to_fair() as well.
-> 
-> Link: https://lore.kernel.org/all/20260530050609.0D0FB1F00893@smtp.kernel.org/
-> Signed-off-by: Zicheng Qu <quzicheng@huawei.com>
-> ---
-> Changes in v4:
-> - New patch.
-> 
->  kernel/sched/fair.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index edb11065a9fc..19270132a506 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -4663,6 +4663,13 @@ rescale_entity(struct sched_entity *se, unsigned long weight, bool rel_vprot)
->  		se->vprot = div64_long(se->vprot * old_weight, weight);
->  }
->  
-> +static inline void update_load_avg_after_reweight(struct sched_entity *se)
-> +{
-> +	u32 divider = get_pelt_divider(&se->avg);
-> +
-> +	se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
-> +}
-> +
->  static void reweight_entity(struct cfs_rq *cfs_rq, struct sched_entity *se,
->  			    unsigned long weight)
->  {
-> @@ -4692,11 +4699,7 @@ static void reweight_entity(struct cfs_rq *cfs_rq, struct sched_entity *se,
->  	rescale_entity(se, weight, rel_vprot);
->  
->  	update_load_set(&se->load, weight);
-> -
-> -	do {
-> -		u32 divider = get_pelt_divider(&se->avg);
-> -		se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
-> -	} while (0);
-> +	update_load_avg_after_reweight(se);
->  
->  	enqueue_load_avg(cfs_rq, se);
->  	if (se->on_rq) {
-> @@ -15005,6 +15008,7 @@ static void switching_to_fair(struct rq *rq, struct task_struct *p)
->  	 * Rebuild it before the task is enqueued.
->  	 */
->  	set_load_weight(p, false);
-> +	update_load_avg_after_reweight(&p->se);
->  }
->  
->  static void switched_from_fair(struct rq *rq, struct task_struct *p)
+On Fri, 4 Dec 2026 17:33:18 +0100
+Andrea Righi <arighi@nvidia.com> wrote:
 
-This being an old patch it no long applies; but while doing the rebase,
-I noticed that there is only one other update_load_set() user
-(init_tg_cfs_entry). Calling it there should be a no-op, since load_sum
-will be 0 at init.
+> Hehe, tell your junior AI engineer to check on the list for similar
+> fixes. That should work. :)
 
-Does it make sense to do something like so?
+It can't because lore blocks bots :-p
 
----
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -4766,6 +4766,13 @@ dequeue_load_avg(struct cfs_rq *cfs_rq,
- 		    se_weight(se) * -se->avg.load_sum);
- }
- 
-+static inline void update_load(struct sched_entity *se, unsigned long load)
-+{
-+	u32 divider = get_pelt_divider(&se->avg);
-+	update_load_set(&se->load, load);
-+	se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
-+}
-+
- static void
- rescale_entity(struct sched_entity *se, unsigned long weight, bool rel_vprot)
- {
-@@ -4896,7 +4903,7 @@ static void reweight_eevdf(struct cfs_rq
- 
- 	rescale_entity(se, weight, rel_vprot);
- 
--	update_load_set(&se->h_load, weight);
-+	update_load(se, weight);
- 
- 	if (on_rq) {
- 		if (rel_vprot)
-@@ -4923,12 +4930,7 @@ static void reweight_entity(struct cfs_r
- 	}
- 	dequeue_load_avg(cfs_rq, se);
- 
--	update_load_set(&se->load, weight);
--
--	do {
--		u32 divider = get_pelt_divider(&se->avg);
--		se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
--	} while (0);
-+	update_load(se, weight);
- 
- 	enqueue_load_avg(cfs_rq, se);
- 
-@@ -15514,6 +15516,7 @@ static void switching_to_fair(struct rq
- 	 * Rebuild it before the task is enqueued.
- 	 */
- 	set_load_weight(p, false);
-+	update_load(&p->se, p->se.load.weight);
- }
- 
- static void switched_from_fair(struct rq *rq, struct task_struct *p)
-@@ -15742,7 +15745,7 @@ void init_tg_cfs_entry(struct task_group
- 
- 	se->my_q = cfs_rq;
- 	/* guarantee group entities always have weight */
--	update_load_set(&se->load, NICE_0_LOAD);
-+	update_load(se, NICE_0_LOAD);
- 	se->parent = parent;
- }
- 
+-- Steve
