@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476284;
-	b=fr6iB4pttxm5KeFo3GocTgY49gWVqaRgJYJriINdGZ6rikjgact9Y6MMVZo/mEdE93F4
-	 OJ8IXK9vHMFnALOgxkS7U8vXFD/1/CtLhINgQA/pJz7Lf30Wp8j8VOJdpRQ8mwHyuEiEB
-	 FMq7VUyd0AmWP9g/57cZFmuXnhELGfnFB5vK5LlOq7rPa0LY2nE/FBBfYVpLvcQt/gnFk
-	 WjSIhI6TeOv2cUSOXxe8prWbTxxDZGPVTvVKuzXZdIt2iWK1NKvtJW6bFnpIedlbRGuLp
-	 iuEEBtwqljGQ0bfy3ZQ4aj9CM+fhtk3uSfgAv5EypL3/NfOpWoMQu9DQmJ57vh6lKfw==
+	t=1796476299;
+	b=N54ZoYL4C7Sekf0hYymRp27yxIJtV1KvOZIyKeUVlFsHrQTC6O+3VEE3S8TW/iPViQr8
+	 GqAA7LkUuCHs4ja3bfqk0yMHozJop2eB8+Yb21eITYAN0uJaJHsyp78fquxRMANH75YZP
+	 PKtoWgQDBnKQAV7o8q8x9VOl07NSMBhKiF1aAOk5PWXUXfI1nhZnlqJQyjVkZjz4bXUMZ
+	 eK/kxJftfqv7CPz5iRnxDs/m75oKuMJOpA72j9BYqrGfJOeaCf0KPj7i3raCcO8bwCSHV
+	 ZiaK0IoH7gZBS2Fq2+zBQJEbsinsFO0mRf19MPuXEEW7CyDUw0No/TWiap8byhNxn4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476299;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
-	b=L1hEgKzBZAJBF5VGkVY+VQ2C6NvVPel+j0XqgZzy5k36qRDxu8brjz27uhxUGOoSrtWh
-	 4i+x1nMgF+h+ipGYM3BaJiwUZIjhTZ0KJwh8I80hoQNI+pWodGIBqcyNreqMQ6DxCL1Py
-	 z/Yx3awUkZ3e0Qx9hytE5FrCXQrh7NcuyBYp5pXm6BwmcpfsHlEqxYSlj5oL+YAyVx47r
-	 S+YqlUq7Vv1923GhRA8VBo0/gLvSUlSCm9gWGMlJzuYBg+Hv/lEGxEiob5GJBCqIWDwgX
-	 eJESBAlvdW7K4HmtA/e0qW/ov6qxvi5+9u7nn86Y0y8TUVeN/V57XCTgA8oBa+cUcjw==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=aIRus1Eat+hxd7GiThI/Id13Et2pPvhgr+W6fl2NxKc=;
+	b=x+TKq/M0nc6iw+PVUe1K9RA9rm+0IefY4G7xmkjvv6GaVS1grI/Wxo/qqiqDLVCR/O1u
+	 PL3C+m32v9rGF8xcpwx0xpyxI7tdrH9yAMNz477fLhTooDwuF/QyHylgju9mYbGZpj0AX
+	 yjAynCTLlm/EBAL1s+RsUxK10sTKzs1LOfoeo0w1AM/8I9dsYaKWJD7HeCkxUiSMl+0Bi
+	 uUL5wTynn/NdVPkLGYzVTgLTLQrx6vlsrPLF4yAaYqzkpCMBoYdERHplRRPAu4S5l97JC
+	 Fac6/j+k+ZJDTLlGEP+YUKQ+498sO6WODm9Q7zqHA4TG5sX0jQHZLIXUZeLmwIzKayA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOikKlbj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZuzpOt+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50119606A32F
-	for <sched-ext@lists.linux.dev>; Sat,  5 Dec 2026 13:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC28606A322
+	for <sched-ext@lists.linux.dev>; Sat,  5 Dec 2026 13:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOikKlbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835891F00A07;
-	Sat,  5 Dec 2026 13:11:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZuzpOt+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8744D1F0092B;
+	Sat,  5 Dec 2026 13:11:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476283;
-	bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
-	h=Date:From:To:Cc:Subject;
-	b=bOikKlbjQF7PoDJLfszGz6VQNBgxzBNRAvMzZ894+6isbkOxiC0AGk6oI8eGLSFvy
-	 rqaaF5sZzcuTMTLr8K6yaVg/cluD5UhN53IY6wMXj3kmSbl/Yvwm2y7Ekomw4ZOZKB
-	 jkta8QnhFDOiq1g07ArN1aRrhO8ETkanIRcY3ndziV1P5utyv7rsOP9ZbpSvI1yapo
-	 ehycbOEviAOx/XKXdnhna83odaQVgRdFBbfJWbmWNJeBYj4C0v2/7Qo+U9dMNL13nU
-	 K4CSyZj0Hf5ygVMBYAoPtZAyVb1OXqRqrEXfeEynhoaB4mZjN6b8CQ3NiM1etJwO5a
-	 K41O67GOtr1Fg==
+	s=k20260515; t=1796476298;
+	bh=aIRus1Eat+hxd7GiThI/Id13Et2pPvhgr+W6fl2NxKc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=dZuzpOt+gx2FR2Bu13k7ud86vA7nZfwnlD0k5G0RdFPRy4It/16uCqr7K+yCSp/MO
+	 ANzyuWt3LD+VPdx+Omd5nuh6P99SU4+6fxB1zVYbXEM7Fl0S6WcA2Pnbj+qcEs2pWr
+	 Piy6gN17xbqnPnONBxS/8xo9StLq68W13wuDI72BNw0gjKECWLELYti3o1g7imgo2G
+	 D+NstaUhApj+XmrWNRDkTHtEY71LYZOhiYXLcidYa0oCZQKP+C9SykwPAaMuPI8yhe
+	 YsUcuYdDZTVe8DJgmBzTbs5PJaXjD6OswRgYrOvxI6TW9InsR9h1owc6yPneg99kCi
+	 XQ0mZMpaFAEEg==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 0F7DF780043;
-	Sat,  5 Dec 2026 08:11:23 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 17313780043;
+	Sat,  5 Dec 2026 08:11:38 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:23 -0500
-X-ME-Sender: <xms:eg0Ua93UMgWPFhDSjUd-QyccTnQ7zyq91ySAP1taJ5T50s-3tnUqag>
-    <xme:eg0Ua-4DLp_FgwLu_MCfEsP3ldPOeU5vP358DW31ON2mZ8U8ESe3B4PBaO4jzirWl
-    QKWq0LukeT3P6KLb0fj73jzITpi08xufe6pIy4EwArHC-V3yUmjCCAW>
-X-ME-Proxy-Cause: dmFkZTEmtzdTuURZ9uancifEIsG68ynPikjm1tBrk390ubDJpqat8Yi6k2j42oiIjoyr/5
-    BqhpyZywoGQcpWZcnahhvx1SWIISxuuDywQIh0Ql9/N/LVMclQMQYmkuqaUC0L5ZCUepcS
-    54f2qH4Rh3vmvhPjMQR6626N766Cg0xLC9p9y8C+N9d5tlFFb9JGZnsvnImOyN0uA410e0
-    J6MOr9sQF6NRU1HP6GM5bipuknPl7DdbhKBZEe7uiNUynI99G3l3+RPQdz1a+SFVxqcqTe
-    yafz9eOpTdmn6sfd5w6geeBpdIf9qJlGz2D+ERxMPlThOy39OyWOHRO+MLoeKAbqDKiFNk
-    FDI0v0sAtLF/nL5IzbsQcGTWXorupzQjvolIya8SkirWj7jFmM+bw8fgja7oj6xvj8yYDv
-    Klz/OMFK0PJbIAqnr1ii7gZI5DvDQ9qhGipPd1m2oPHc3jQKQ5Bh9b8hyhckhRpRdJ6K6U
-    +BcH/va1uSrTQgGRJaQgYv4J4+7cAny7o2WTFKmTXp81c+s0Gq9ClACJFjU36ZNDenCFkR
-    kswHHab7hxmVVAO1Ete53krfEnrr4T2RU5iimMDx1rwsljZrNVBbSJDPmZr2BQzONEKNOk
-    QfHCRqQb/PCfFSJY617S15P68K2Fw3LI+FmzfF++6RKccPhn02/kRhYCuBkg
-X-ME-Proxy: <xmx:eg0UazCM7afeTSeMDLTmQjGI5-RdE5RLrQLgKcaWYywe-MnP_jqwhQ>
-    <xmx:eg0Ua6xRMWQB54jJ1tFVW9p5dgHZDXTFI4t018lAfHWIIY3f_nu-gA>
-    <xmx:eg0Uaz4JkLhtp_pb2jhcn-Z45RcN2jR6KNHU0KlK8OsZoa1L6m0p_Q>
-    <xmx:eg0Uazs1AhZCc1mtwzjTwX7g_JPO9C2yB1srxcsg6eYbB4ZffgdjVg>
-    <xmx:ew0Ua4t4T2k0wb8GkWYtGvBS0oaYBdyXICvb4eLr2VReT3yt0W3QBCdB>
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:38 -0500
+X-ME-Sender: <xms:iQ0Ua96bzWzAPO-2ZGd1OVaoF8_Kgs6dGo-FhlR5xZk3t5MzvOiKlQ>
+    <xme:iQ0Ua1ulyx1c6yzrch6RRQ7LmF25MHy4bwRV7-eSksLUN6Ngd7H1BT1EyQRTllF13
+    yZ6CjlYkxBuGb60r0VPsHimO_2hDgvlmbm3b_0ADa81lEklpv1ht260>
+X-ME-Proxy-Cause: dmFkZTENVPwwf7rNSrXtgy5yRvDna6LlDgPF3dJue4FF0+ZLLsZMQUOli4AqvUbOpddLyh
+    iFYvN4nXm0a7RF592hOJk9ElQow3e0qKb0PX9uocLZZ1/IW9EvJt89l+a8bwdbCFN082vS
+    5ssdjYL7gUe5xn31aBEv6vf+XqhiPk/2orbbocpl6WAGdP3X3v5JQKO+ax/6lSDMx9/qZj
+    yh67E6y5pz3yXw+ozY6hMupjkcQrEXmdoomlKaxR4+7y6WQ+sMTHpMsqEizEIVqOELrnzj
+    PEOdticmcSMyyOZp8N1/ZfWCnI5T80qWubSwOI0yQBwqLFawhffVOVUo7STf30L8dT3XVf
+    cUMRP6lkJLFyq/VvqDyz2drYoxePPHhRfnIA0ew2MAB3ndIONA5QjVWwBQvwcg+EV57fWN
+    6toRbTIQ2kIbmu9WEBu3FOKjMLiol9baWpPjRwwmieLqfFTBBi1c1aWEi66CwNP646pJg/
+    FPgsLZaP++voUajvkTgMBMF6+qyu3bKSR/pVDpBWxuGkgEa2ZqF8mQ8HUzQDs3dIa7m96m
+    d3vXjCe8nll+PboI2e4h9Cv4ozwqpsCGPmYYZZlfhaevtkYRIyj6Op6nI/Qq4DGxKg0ee5
+    knHgeNWF9ruKb6tDKRUCwO3kxR4SF+tbLdXdQ/z3GyLUty8tOXeqOol4sNdA
+X-ME-Proxy: <xmx:ig0Ua5cWBPBIXsAPTU5l1-0AFh4H_Yt5oZG8Ovd2-PkQbndMdTwDEQ>
+    <xmx:ig0Ua8h9sG1rJxyfbQvF3QavTqQjhVuKqmiFmR-TFn0Y2GA1MKoMdw>
+    <xmx:ig0Ua-k1VQaghq-HNH7n0VEG7M3bJru60JxISYlgI4xr4Ahq5QeSWg>
+    <xmx:ig0Ua_gsEN-pYx4tTh8ZkTPMoiZ2TQavt0f-wm06yxlQJkjYtaV4ag>
+    <xmx:ig0Ua782SwZTXwt1Y6jiX0KKJFy-1ae9GH-M9Eryko5FkKq937kjFSjq>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 9855AF60088; Sat,  5 Dec 2026 08:11:22 -0500 (EST)
+	id D4D7BF60088; Sat,  5 Dec 2026 08:11:37 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -78,12 +78,11 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AuvvtD4j5FdZ
-Date: Sat, 05 Dec 2026 08:11:02 -0500
+Date: Sat, 05 Dec 2026 08:11:17 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+Cc: akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
  kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
  hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
  eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
@@ -91,120 +90,52 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
  emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
  cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
  mason@kernel.org
-Message-Id: <20261204233428.14861-1-mason@kernel.org>
-Subject: [PATCH v2 0/8] fork, exit: fix use-after-frees on task pointers
+Message-Id: <20261204233428.14861-2-mason@kernel.org>
+In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
+References: <20261204233428.14861-1-mason@kernel.org>
+Subject: [PATCH v2 1/8] tsacct: don't dereference a stale group_leader
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hi everyone,
+bacct_add_tsk() hits a use-after-free if a group leader is freed during a
+TASKSTATS_CMD_GET for one of its threads.
 
-This is v2 of the AI generated fixes for stale pointers in task_struct.
+fill_stats_for_pid() only holds a reference on tsk, but bacct_add_tsk()
+also dereferences tsk->group_leader, without RCU or a pid_alive() check:
 
-The kernel only updates real_parent, parent and group_leader while a task is in
-the process tree.  BPF programs can find it before that, during the fork, and
-after that, once it's been released.  These pointers can lead to freed memory
-then.
+    bacct_add_tsk(tsk)                  process exits
+    ==================                  =============
+    leader = tsk->group_leader
+                                        release_task(tsk)
+                                        release_task(leader)
+                                          /* freed after a grace period */
+    leader->start_time
+      /* use-after-free */
 
-In v1, a released thread held a reference on its group leader, which I didn't
-love.  v2 takes no references.  Instead, a task outside of the process tree only
-points at tasks that can't go away: the forking task during the fork, and
-init_task or itself after release_task().
+The fix used here is to check pid_alive() under RCU before dereferencing
+group_leader.
 
-- Patch 1: taskstats has the same bug without BPF, as Alexei spotted.  It checks
-  pid_alive() now.
-- Patch 2: a prep patch for patch 3.
-- Patch 3: release_task() resets the pointers.
-- Patch 4: the same for tasks that are still being forked, and for idle tasks.
-- Patch 5: the BPF thread iterator doesn't start outside of the process tree.
-- Patch 6: amdkfd can use a freed group leader too, without any BPF.
-- Patches 7 and 8: an optional RFC for Oleg's idea to move group_leader into
-  signal_struct.  BPF programs then see the right leader of a released thread,
-  but have to read it from the new place.
+Fixes: 0e0af57e0e91 ("taskstats: version 12 with thread group and exe info")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ kernel/tsacct.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Patch 7/8 aren't required for my series but I had the bots look at Oleg's
-suggestion.
+diff --git a/kernel/tsacct.c b/kernel/tsacct.c
+index 48320684c7c01..d8e941674fb13 100644
+--- a/kernel/tsacct.c
++++ b/kernel/tsacct.c
+@@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
+ 
+ 	/* calculate task elapsed time in nsec */
+ 	now_ns = ktime_get_ns();
+-	/* store whole group time first */
+-	delta = now_ns - tsk->group_leader->start_time;
++	/* store whole group time first, or tsk's own if it's been released */
++	rcu_read_lock();
++	delta = now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_time;
++	rcu_read_unlock();
+ 	/* Convert to micro seconds */
+ 	do_div(delta, NSEC_PER_USEC);
+ 	stats->ac_tgetime = delta;
 
-The downside of patches 1-5 is that BPF programs see PID 0 as the parent of a
-released task.  Without patch 8, they also see a released thread as its own
-leader.
-
-AI generated tests reproduce the BPF bugs with KASAN on v7.4-rc5, and none of
-them shows up with patches 1-5.  Patch 6 isn't tested on hardware.
-
-Changes since v1:
-
-- Patches 1, 2 and 6-8: new.
-- Patch 3: no reference on the leader any more, because it leaked (sashiko,
-  bpf-ci).
-- Patch 4: pid_alive() now fails during a fork (Oleg), so patch 5 also catches
-  tasks that are still being forked (bpf-ci).  The pointers are reset after a
-  failed fork too (sashiko).  New changelog (Oleg).
-- Patches 3 and 4: no Fixes: lines, because BPF programs could hit these bugs
-  before the commits that v1 named.
-- The title doesn't blame BPF any more (Alexei).
-
-v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
-
-This is on top of v7.4-rc5.
-
-Chris Mason (8):
-  tsacct: don't dereference a stale group_leader
-  exec, cgroup, prlimit: prepare for group_leader resets
-  exit: reset a released task's parent and leader
-  fork: don't leave stale parent pointers in a new task
-  bpf: Don't start a thread walk at a released task
-  drm/amdkfd: fix crashes if a debugged process exits
-  signal: add task_group_leader()
-  signal: move group_leader into signal_struct
-
- Documentation/bpf/kfuncs.rst                  |  2 +-
- arch/x86/kernel/fpu/core.c                    |  4 +-
- arch/x86/kernel/fpu/xstate.c                  |  6 +-
- arch/x86/kernel/fpu/xstate.h                  |  4 +-
- arch/x86/kernel/signal.c                      |  4 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  6 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
- drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++---
- drivers/gpu/drm/panfrost/panfrost_gem.c       |  2 +-
- drivers/gpu/drm/panthor/panthor_gem.c         |  2 +-
- drivers/gpu/drm/panthor/panthor_sched.c       |  8 +-
- drivers/gpu/drm/scheduler/sched_entity.c      |  9 +-
- drivers/iommu/iommufd/ioas.c                  |  4 +-
- drivers/iommu/iommufd/pages.c                 |  4 +-
- drivers/vfio/vfio_iommu_type1.c               |  6 +-
- fs/binfmt_elf.c                               |  2 +-
- fs/binfmt_elf_fdpic.c                         |  2 +-
- fs/exec.c                                     | 17 ++--
- include/linux/cgroup.h                        |  2 +-
- include/linux/pid.h                           |  1 +
- include/linux/sched.h                         |  1 -
- include/linux/sched/signal.h                  | 28 +++++-
- include/linux/sched/task.h                    | 43 +++------
- init/init_task.c                              |  3 +-
- kernel/acct.c                                 |  2 +-
- kernel/bpf/task_iter.c                        | 16 +++-
- kernel/bpf/verifier.c                         |  5 +
- kernel/cgroup/cgroup.c                        | 26 +++---
- kernel/cgroup/cpuset.c                        |  4 +-
- kernel/debug/kdb/kdb_main.c                   |  2 +-
- kernel/exit.c                                 |  5 +-
- kernel/fork.c                                 | 93 +++++++++++++------
- kernel/signal.c                               |  6 +-
- kernel/sys.c                                  | 22 ++---
- kernel/tsacct.c                               |  6 +-
- lib/is_single_threaded.c                      |  2 +-
- rust/helpers/task.c                           |  7 ++
- rust/kernel/task.rs                           |  9 +-
- security/apparmor/resource.c                  |  2 +-
- security/yama/yama_lsm.c                      | 10 +-
- tools/bpf/bpftool/skeleton/pid_iter.bpf.c     | 25 ++++-
- .../selftests/bpf/progs/rcu_read_lock.c       |  4 +-
- .../selftests/bpf/progs/task_kfunc_success.c  |  4 +-
- .../bpf/progs/test_core_reloc_kernel.c        | 47 +++++-----
- .../test.d/dynevent/btf_typecast_accepted.tc  |  4 +-
- 47 files changed, 301 insertions(+), 200 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
