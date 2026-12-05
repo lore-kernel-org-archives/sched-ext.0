@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476376;
-	b=UuznQuYdOhJWcxyTwm2nFoAlghn7SKxSg/PpUQK/Wq7KqLfrXcv/UbbBwEql3ldyakvt
-	 fVYN/AVutPIGU3KezIeLvztLhPHiI6vj5ioWsTIUUQz++f42Y/KSrsiSlJqjzYvI6ItXF
-	 ebfm8YtgQZmSkoLeGwUT5Uh22OZFf+fiBDt3aRJEsRGkFvgDXfhADOiNP3t4nTABDSwlh
-	 NxCkEZWeUTYgrq9hcZhhe4/ylakblb8iQMzXOIPvMukrbLmGHOCuSWmIh+Tww5J4KBknp
-	 L4/lrsoaFOMPSExw86GR7jGysWfvbeusRdxN23i2sGQcSrb09GKcrEE2P74qNTS1/oQ==
+	t=1796476382;
+	b=eG63lIjuzBldiEZzjhajTMN0hnxfH4Lg/iHUqtEsUyAhko2fcSvPvXs9t03uLMduXTcp
+	 8G+GmShtoqHg4XSDfargUvE9fPTGjY648VmOorw0CUMwsYoQbIBcDJIgk4V0F5XDTyp9S
+	 +/HxLosjV3s0mD5A/0fPTNgkkMF6gUrvVhTCb6mUBbnFHAj4c19GSM4PJV4dJUc8VoxXU
+	 IJTp7IDzhNPnwXX8JALXfe1zgobwtVx/cLx3ixKFP8PXc40qxMRllPb2YCLicrTDJzQjk
+	 adhOYTDtRxyEpFo9dp7qIW0iVN7wr5Oc9HbYmEpQRfhYLJ4wEjBXa3StIKVvohimsNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476382;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=0eln7ggYcfiQHv+vERHjy8vzT7SxgrlgyRJkkJ1mOXE=;
-	b=2BoDCVIbQHX1/3JKcNehL3arLVHcuJMPnTcefrukDmsfFj9/fZyIMLv7xRfHtCu4zuZ3
-	 aRxduXzO20P6+t+0gKEOAEhog/gyxJDN4f7ZZ1UxkMD/YCgTj2tIYB57X07cTT3MT719U
-	 ovP/6ZjMsdrHDlnQUiLjCbA57qOTm8DpHU7PpSc4/1X/8uzyJbXHaqGDr7pFUE8atlfpe
-	 IxRIhcZdkJZ6H0NBXmJCLPI6MQRoY/BB4V7LtAF8sJokhXEYJaYdg8tyw/scd2R4hL+F/
-	 N5wMJCRUzcN5stWhur/XdpV4kjoJjfYxk4yqLtuvWQXDigiY8ZMvmw5VwoF4OLLB5Ww==
+	bh=PBTJcx05IGeq1HdMkbOeXs9pkseP+q777aVGoWKInfY=;
+	b=qoWRKekAq+6g15O4ILO/ROdbWKL3BMdhoFyZSL8dZ+nTdyqAD2vLSuCS2evin74KqGgV
+	 1w6vEArg+LOAIZIKfaZlNJXvfHBRQ1voZaTOCRJ35ijMXlmlntgvte5tTwW9KkMVdYIu5
+	 Vh6vs5qjEC7LSteyFdaJ0jWdPqeIHHd0ISs7QFwUYFmK63T7b10hIC5WOXP4VS/yhhD/7
+	 BBzgULGkhe5MOdGbM1Ns27TlihQpxIAKzApv47TjVV35JtkCPp709AN0QBJeK1JBDNZ7c
+	 lC8OS2uDC6R8BB7YIKAfLU8yT7Iad4jmb7bbrvHEkwClcLXunwDIorI9ljFLUTM5y1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyBbxVYG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDqTbPri;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28996606A322
-	for <sched-ext@lists.linux.dev>; Sat,  5 Dec 2026 13:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C28D606A322;
+	Sat,  5 Dec 2026 13:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyBbxVYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647E01F0092B;
-	Sat,  5 Dec 2026 13:12:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDqTbPri
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8E51F00A14;
+	Sat,  5 Dec 2026 13:13:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476376;
-	bh=0eln7ggYcfiQHv+vERHjy8vzT7SxgrlgyRJkkJ1mOXE=;
+	s=k20260515; t=1796476382;
+	bh=PBTJcx05IGeq1HdMkbOeXs9pkseP+q777aVGoWKInfY=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=CyBbxVYG+hSbQX+0zmBbrAIuJK7/hNmyCNMokZohi49E4t8TckT0LtxGyf4ZPdru7
-	 nx7nob7XOdo1f2aaxTPs0MkQskblZxdmbnohVmVHyfHQUmh+DnhJx/VbRsNPxdhLPa
-	 ORT65ebZstaY3MgSkLhQmSiiyq/NcfZyrpCQsrYbKoxkM8pcRjoEi4SKSP37QrReew
-	 H8PnPa9H1SN5gwTkuETwCnVYsNe++/tuzC7blhZsoG3x7n83zgXqE5bQ5wc74/lJHW
-	 CXqKtKoTpTErrrEwa+KkrrLWW4TIMsJoIS+HVTnb2KLssugzd6GLmdZ6xNmQV3dhTy
-	 qjQO4MLVOPFEg==
+	b=fDqTbPriY1pJoLW6v+YflIUFEF/xP0EFpPRQ2GLOMX3suzj6ENXAnlSr7VMgZBjsH
+	 gsvJzHE0jSzSPmuW2zd4om25W2GcRto5qbnNqnxQNT3T28Y5kEccCYAv00wZu16Mnr
+	 0H7ARhj7Z1MCKnOyEJu0RPYlq9gw8K0amA8LZAAi3db9fBaTQRW0dxTRH75SNsJKbY
+	 fj8gNrkECm+doNZNZQpG8y549pSF9ptcn48SOKQN3RuSB8bVnp/PLL3taZOFo//dEx
+	 jyjhrifnLQy6KgoU32H+XUeHcHWG0oLzFFIuYGmRBltw06sSlPGb6sD5rhqD9mBe7U
+	 bqhZcEdCImCuQ==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id E33BB780043;
-	Sat,  5 Dec 2026 08:12:51 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 1625C780043;
+	Sat,  5 Dec 2026 08:13:01 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:12:51 -0500
-X-ME-Sender: <xms:0w0Ua9OXsEALkcsU1Wp_DveYPMU0CMcs8d_5QTVo7M4dh3bk7LWjWQ>
-    <xme:0w0Ua6wKq_8gZkRPVqc1myJVPuH_tntPLzpUs-Onp027GE0PHgYkKqRs_74r3E72d
-    zEfZhNQaLPctslyhHJeFkNQ59PObWE3aqXUuLxaz3TB-batH_Se_c5B>
-X-ME-Proxy-Cause: dmFkZTG2z1lP+la6ZTh+FeIAPpdva49rz+ZMWlkFNpAYSMiW4Kf0223VUI632ajwD+deSv
-    QSSGr+iYB7MdDLZwl6xQP40Qg6OGe3e0No2qdOpR5mKlhszFOGiV6kaHv0AUQvIwTZ1K7L
-    9NwaFiXVSL9VYHwKdepFNo7b4aKcAcrpCLbDeuAThYEzxnFtjUBriV8S9aYccE6Q+dp8Hi
-    xcxbKadWpvyF+1Tf1mx6Tq3iKUclLku4EQJsb3RfwFG8QznyJsMKRpOglsEZjPmW2C+2c6
-    tQLlBZb1dljSsf32JCOxWeJi/PKrRtbJJnNdeAlZmK0FO+YLQyXPT4y/r22IDwEaJRLfYx
-    Fu46sn3mIzu6LTEKSxRgGXV72tfSzwIfakZI61kZjssRyg1Q2HnNJFiAkjRhgwLzIbu5Tg
-    oqTWh4DN82hoaSvDQ603PaPOns705MZ3sS4Y3LldUK8ns7DnjLDnHJcEBuznnUAGZq/Icu
-    P1YpZJHAtDkkVkDxUA3Ty0BMUxVcDHvaqBkNiWGSLZT6EGrPP++Aa8o26OlDa93USjwKg1
-    aMDs+NQSWp2UKmWeSLpgPXJoRE9mIipGaDMryu4izkyHoIZgu/rfQVgE1il1pV1VJw6/sB
-    n3nUQUiJDRviJKh5eXRCkwznkRMGohGT+ZLupyr2xkftyMOuA/AZDCB08phg
-X-ME-Proxy: <xmx:0w0Ua2FwNYdKLupaZTZdi_63LysxAwVjl06fNovDg6Us2DcL_JY4GQ>
-    <xmx:0w0Ua-S5-E0iBrQhFpDITc76pkX4tspgu43AzSbAo4M8YP9D9pQx0A>
-    <xmx:0w0Ua5EzjYrXFsY3B1TZI7QvkD8BpxXgyD3pAahKYO6X7-EkPD_yeA>
-    <xmx:0w0Ua34y7X6fUc1voqpg2K-K9XIHHNf9Wzuhhi_OfuRrnzLt0r5-AQ>
-    <xmx:0w0Ua2mWENQuc04gLCGH2lC9RTNXXokI5rzIvjCKpvEliMrP_edMSU3b>
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:13:01 -0500
+X-ME-Sender: <xms:3A0Ua5rQJ9ozT9iE1m3VbJuDteJOyt-uAUqNF5sf_MkQnK53eNenFA>
+    <xme:3A0Ua2cB5V1gEHcBcQDKIkroPErVuhOAPp-OwWSDKSah4OqvDkywSG_HzTR94Hrid
+    zsf4fCB6n6cGtEcJJTf5AfhrnxuY3gwiQ7Mk90NM-J95MFrjxDpeYha>
+X-ME-Proxy-Cause: dmFkZTGUUm3XUhpYRRPZLTwGq4gaGfY0eoOdrEPSA13sA0SBnaWsb4ayrS0FPmPFJpFjZq
+    F51kjFsJGThXtSf2qtT3D1NBEG6wv0swdo7Gtk2P8w63vxN9roaCmOQf9ztHfLsrZO7VBk
+    TVZCIquQKPdqu0cuSP6PXrHzEVALC+r5WIZdFawrnqjGaf3Jks93MW31HtOX69d7lp316H
+    3w5dz/gFZOTAqnSXzLohygFlQhk8xx9IkL3qQyBpR5wWsP3yMli4/edLEKpp6YmB6KYmWu
+    r2L9HEhbejcauhIk+Wh4yMUDM0mbat8NUQj9An73XB7SS1f7oWqNGV3qRhcXwu3gB+WlFW
+    qcZF35fJHQ7FmUf+Kgo5EO/3tJbqSzRA57rj7krkq3wMYQV5uUd55xin6H3I1MNibU7qxk
+    gwPq8oqG2vEsyvP9AL/2tocbwkN2OfYa8GvVLMJ53xGs6tVOlrD71OE1cRBxsxZ+gblHWm
+    VPZuyNaywI98bO5m3j3gKrjJazvfzo/fAWgeTq2cjARooAQMB98uxCqm/m1mtnIwDoYbeg
+    /tV1ZgRFUp+f4+ullS82UbTH3KhjIDdaYb+G30/WWdkzW9GtiwoYb6BvT7uQwAGFr5NwRN
+    ybjzXM9yckprgGVSMly25wQ0PETiT79hoYHUoSxU/T56nxUZ1YVSWYFhZAQQ
+X-ME-Proxy: <xmx:3Q0Ua3O5WPyb8FiFV1rEJv_67CuRV26up0UDrm4TuUwJnEMtBqHf_A>
+    <xmx:3Q0Ua3R926KmuDzT9snShT7htRha6lnCgGscaWpRFAF2PpMQaCZvoQ>
+    <xmx:3Q0UayWa6CWT4LjYeK1nQ9tw7y3y_FaYrTCHFrvbhWcXyoC-N-6YtA>
+    <xmx:3Q0Ua4TCLyygR5UDc7aUJR_NeL2y4XKAYGpBD-wPXXEGfOwHhzX1Zg>
+    <xmx:3Q0Ua1urKYI9hchYx6IKz5fnDnTxc3OXpNCwyUhhGn_8d_ficfAVXjjx>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 98347F60088; Sat,  5 Dec 2026 08:12:51 -0500 (EST)
+	id D3FF2F60088; Sat,  5 Dec 2026 08:13:00 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -78,7 +78,7 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AuvvtD4j5FdZ
-Date: Sat, 05 Dec 2026 08:12:31 -0500
+Date: Sat, 05 Dec 2026 08:12:40 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -90,124 +90,48 @@ Cc: akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
  emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
  cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
  mason@kernel.org
-Message-Id: <20261204233428.14861-5-mason@kernel.org>
+Message-Id: <20261204233428.14861-6-mason@kernel.org>
 In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
 References: <20261204233428.14861-1-mason@kernel.org>
-Subject: [PATCH v2 4/8] fork: don't leave stale parent pointers in a new task
+Subject: [PATCH v2 5/8] bpf: Don't start a thread walk at a released task
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-copy_process() causes a use-after-free in BPF programs if the forking
-task's parent is freed during the fork.
+bpf_iter_task_next() can hit a use-after-free if a
+BPF_TASK_ITER_PROC_THREADS walk starts at a released task.
 
-forget_original_parent() doesn't find a new task until copy_process() has
-added it to the process tree. But BPF programs can dereference its
-real_parent before that, in the task_alloc LSM hook and in sched_ext's
-ops.init_task():
+bpf_iter_task_new() doesn't check if the task is on the thread list. If it
+isn't, thread_node.next can point to a freed thread:
 
-    copy_process()                      parent exits
-    ==============                      ============
-    p = dup_task_struct(current, node)
-      /* copies real_parent */
-                                        forget_original_parent()
-                                          /* doesn't find p */
-                                        release_task(parent)
-                                          /* freed after a grace period */
-    security_task_alloc(p)
-      BPF program:
-        p->real_parent->pid
-          /* use-after-free */
+    release_task(A)
+      list_del_rcu(&A->thread_node)  /* A still points to B */
+    release_task(B)                  /* freed after a grace period */
 
-If the fork fails, the same can happen in ops.exit_task(), and later in a
-BPF program attached to free_task(), when the forking task can be gone too.
+    bpf_iter_task_new(A)
+    bpf_iter_task_next()             /* returns A */
+    bpf_iter_task_next()
+      __next_thread(B)               /* use-after-free */
 
-pid_alive(p) catches none of this, as thread_pid is copied too.
+The fix used here is to refuse the walk if pid_alive() fails.
 
-The idle threads from fork_idle() never get into the process tree, but BPF
-programs see them in sched_switch. Their real_parent is init's first
-thread, which is freed if another thread of init calls execve().
-
-The fix used here is to use the forking task as the parent during the
-fork, and init_task if the new task never gets into the process tree.
-
+Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator kfuncs")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- include/linux/pid.h |  1 +
- kernel/fork.c       | 17 +++++++++++++++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ kernel/bpf/task_iter.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/include/linux/pid.h b/include/linux/pid.h
-index 185bf0cde2d14..26eee52fb1e30 100644
---- a/include/linux/pid.h
-+++ b/include/linux/pid.h
-@@ -319,6 +319,7 @@ static inline pid_t task_tgid_nr(struct task_struct *tsk)
-  * @p: Task structure to be checked.
-  *
-  * Test if a process is not yet dead (at most zombie state)
-+ * and no longer being forked.
-  * If pid_alive fails, then pointers within the task structure
-  * can be stale and must not be dereferenced.
-  *
-diff --git a/kernel/fork.c b/kernel/fork.c
-index d55a7d21a8fb2..c99d7147f1f1d 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -928,6 +928,14 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
- 	if (err)
- 		goto free_tsk;
- 
-+	/*
-+	 * pid_alive() has to fail until copy_process() links the task. @orig is
-+	 * a safe parent until then, as it can't exit during its own fork.
-+	 */
-+	tsk->thread_pid = NULL;
-+	RCU_INIT_POINTER(tsk->real_parent, orig);
-+	RCU_INIT_POINTER(tsk->parent, orig);
-+
- 	err = alloc_thread_stack_node(tsk, node);
- 	if (err)
- 		goto free_tsk;
-@@ -2480,14 +2488,12 @@ __latent_entropy struct task_struct *copy_process(
- 
- 	/* CLONE_PARENT re-uses the old parent */
- 	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
--		p->real_parent = current->real_parent;
- 		p->parent_exec_id = current->parent_exec_id;
- 		if (clone_flags & CLONE_THREAD)
- 			p->exit_signal = -1;
- 		else
- 			p->exit_signal = current->group_leader->exit_signal;
- 	} else {
--		p->real_parent = current;
- 		p->parent_exec_id = current->self_exec_id;
- 		p->exit_signal = args->exit_signal;
- 	}
-@@ -2520,6 +2526,10 @@ __latent_entropy struct task_struct *copy_process(
- 
- 	/* No more failure paths after this point. */
- 
-+	/* Not earlier, as nobody updates it if the fork fails. */
-+	if (clone_flags & (CLONE_PARENT | CLONE_THREAD))
-+		p->real_parent = current->real_parent;
-+
- 	/*
- 	 * One for the user space visible state that goes away when reaped.
- 	 * One for the scheduler.
-@@ -2678,6 +2688,8 @@ __latent_entropy struct task_struct *copy_process(
- 	 * can access it concurrently anymore, but prevent later access.
- 	 */
- 	p->mm = NULL;
-+	/* current can exit before p is freed. */
-+	reset_parent_and_leader(p);
- 	WRITE_ONCE(p->__state, TASK_DEAD);
- 	exit_task_stack_account(p);
- 	put_task_stack(p);
-@@ -2718,6 +2730,7 @@ struct task_struct * __init fork_idle(int cpu)
- 
- 	task = copy_process(&init_struct_pid, 0, cpu_to_node(cpu), &args);
- 	if (!IS_ERR(task)) {
-+		reset_parent_and_leader(task);
- 		init_idle_pids(task);
- 		init_idle(task, cpu);
- 	}
+diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+index 2ee7b3b3c10be..a5f0849500715 100644
+--- a/kernel/bpf/task_iter.c
++++ b/kernel/bpf/task_iter.c
+@@ -1145,6 +1145,9 @@ __bpf_kfunc int bpf_iter_task_new(struct bpf_iter_task *it,
+ 	case BPF_TASK_ITER_PROC_THREADS:
+ 		if (!task__nullable)
+ 			return -EINVAL;
++		/* ->thread_node of a released task is stale, see next_tid() */
++		if (!pid_alive(task__nullable))
++			return -ESRCH;
+ 		break;
+ 	default:
+ 		return -EINVAL;
 
