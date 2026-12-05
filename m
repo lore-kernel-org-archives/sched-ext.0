@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478035;
-	b=4jRZQ5gmZyVkV0GdQ3ysOmIeS/53+8MB7bJuTBsZNnpIazWiodhNPvjYKY7Jnnmp53hS
-	 9ET9xdGIAVkgIZLuqzzbDzcS7aiy5i7mrE8y7X6mZukQmJd/C8AgFkxvWaullhPBQwQGS
-	 Q4wSYUFDBSER1Dg5oUeH5Qvrx325wDbLP/JlRHlaB7dUeOnpCcaueL2CnfUMk6TX28CxH
-	 JFR002OQhFdcdG/0O9jKkEr1dPIZlPBYDk7a1tUdbC/OqSPeaRvQU6z6Zhzt+xLbOHpco
-	 NrHiGkyE7rA5GjsAb9JcgI7uG4D9NB00x1kAFMTYZ2hA78rX724Fj6QHgIrmjGIqfcQ==
+	t=1796478851;
+	b=EnsPgjrEzj4Rl9xz+FTXQqBWoisVbCnKz/us+XTa35njvTHkl/2lT58ajWCZcsJm7+JW
+	 C827Mwt8Mow7TiISoIay2B2WP3+vkyfDU0CdScknTPbC9tHjoF6XleEqd64x6NNJNpxOY
+	 hiRaQ5B9VhMhw8fALbYFwOrVpLFcdMaf9mVzK2zwIsGtY7ez+QtktJYGMn5HKSRqKqGph
+	 9FcsFmECgpeqLprVYrcti6sbaMLbjCBsSZ2u+xvmejxUzkMRLGIRc8gUcIr/M0SsTzHZj
+	 a7hqV7ETAp61PJrX8X5HyvuRj84AFrAXyklLXksIAYsaHcp4lHzljQIMV5oAfMfrCIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478035;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=F2EQbb6F/s/juBKaKb7p+1hpTgxsEc7MIK4yu253yQg=;
-	b=IvClsqcGoxKgkswX7P8F8AuSIBjmjIDVD/IFr2hb+DC992KKUW6BPHh8DWIgAZUCfAkS
-	 SCA5q0qBFNkDGY5e9WIMT9w8v/cLxRQB7ZwZ2qE+8cCoAtWNXBpQrBepyxhypQIo+2aJE
-	 ZOSb3F8KNAAhYxzTmDP3k1nMUFyG9B3bN5WC/Q6Ujt6/Rnmmr3i43jlhCN4ok7p8ACKls
-	 ZINBs4TKXDPZqwL0gh+Qj4yuC5S++Q29IuUwBsAUADY5C6Y7imXA34xRnm6TiJ2BK+wLs
-	 UFyUp+85gtmO7ov5LdwSkbxQ7UKDT4ik/YOU93BVNaIhCf3ucYP1/7yiuK+gxG8cfaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478851;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=X6cLzCHN5d39eqammWKprWSROa8C6MWq2lnNRisvKKA=;
+	b=2OB6Sf9BjfRNzkEwLG/tjFJz3iL3/u84ulbZOukB7pPnlq0ucJe1c5E7b9xATgG82IBq
+	 T5xdN3Ou2Ob01ADJ7Ocgy6xwM7M58semj/vi6zQyadgbShx55aZzob3FRcbW+QXcGLAwT
+	 pMUxhz4bdsKlhQxeAy27Q6AuGWY9byG8wScNERPoqNxa1xhkNFu3olgDYPfrY2a3WwKWI
+	 wg1fk1JC9TtZqafyLWmE5xXgdgI1YBeQEvMPH6TRpyR5T8+vhRPa+dlS3HHtQRVj9/REa
+	 MEBKMyEsXkDAyfgShkKTTaAHDHkEH6NYW4bSJW4FvEqnwu5b/WxQd7Ar3101VMCnuTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWzOVGkS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PL0UQdDg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CE3606A322;
-	Sat,  5 Dec 2026 13:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E5A606A322;
+	Sat,  5 Dec 2026 13:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWzOVGkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D9D1F0092B;
-	Sat,  5 Dec 2026 13:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PL0UQdDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0F61F0092B;
+	Sat,  5 Dec 2026 13:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478035;
-	bh=F2EQbb6F/s/juBKaKb7p+1hpTgxsEc7MIK4yu253yQg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dWzOVGkSi+cgP/+MmHMOjZKIilEXc1pIgIg1/uBA/TCwbuxIr4QhU/UBHtFgD6Lfp
-	 nhJLGiwy9IeoLo0LAw6a3vWclknsFp9RIr2JWJRtDSBFTAFeIwuCvsRQJ8Pi7JIxrW
-	 JKZPvawVa1NvLwVIsmDZwmNvj7oDd1stUT2p7/5PgWI4FsqtKaImp+n9/ILmbe1c35
-	 SE8YnwLz1dHIbHH0wBTJVPRGwuJ0YRMWEfvQ5gpzcEW0h7m+h+IAzhTEjGIeMiXNGz
-	 VrGHkoFvdNQgnpSa/UjC4V8UQ2Fl5FeohY1h0CQcQ0emUuDUoVRblxfcaYJKYxiJRo
-	 GYMjKkKRDqrjQ==
-Message-ID: <sashiko-outbox-251594@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/8] drm/amdkfd: fix crashes if a debugged process
- exits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261204233428.14861-7-mason@kernel.org>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-7-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:40:33 +0000
+	s=k20260515; t=1796478851;
+	bh=X6cLzCHN5d39eqammWKprWSROa8C6MWq2lnNRisvKKA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PL0UQdDgAQw+IzrltiGt9Od6V/LqVmNvh38xlQ/eqrg8eIYFD+9XihB/KIs5zJDRn
+	 v66iOyH3waJZvYZtt+6Jy/dDe5PMed8oXsIllj7LsZrHKtWArZf6LMkzNsysWnOudi
+	 Wn21PRdqJFfvJOVhmPB9CJYtmvYq0eFI0nrp4hirf+C+a5d3Wi+LGbq1fLK7G00y1G
+	 99KSiqmtI9zLLJ4qyiuzZ31pXZA3iYj+z0HnG6+GHwbOQ7UJcqQu7yVWq0pdu+jCWj
+	 CIbBPW4NMD0InxdYzPwv9zF4wpvEke4xzJiHbw5Rn8pIjX7jDltpMb9wx/uNd96Q8P
+	 OA3IO6ZGlOz5w==
+Content-Type: multipart/mixed; boundary="===============1278083357336716250=="
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,84 +48,91 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <bc27151c37a65661fc6c3c11299a4db9aaf3ae9f33362f02483549cf1b62b332@mail.kernel.org>
+In-Reply-To: <20261204233428.14861-4-mason@kernel.org>
+References: <20261204233428.14861-4-mason@kernel.org>
+Subject: Re: [PATCH v2 3/8] exit: reset a released task's parent and leader
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
+Cc: akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,viro@zeniv.linux.org.uk,jack@suse.cz,tj@kernel.org,hannes@cmpxchg.org,mkoutny@suse.com,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sched-ext@lists.linux.dev,cgroups@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 13:54:08 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdkfd: missing READ_ONCE() on thread->group_leader in
-  create_process()
---
+--===============1278083357336716250==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit f69fe80acbca9fdd8995442c66a399acab3c12dc
-Author: Chris Mason <mason@kernel.org>
+> exit: reset a released task's parent and leader
 
-drm/amdkfd: fix crashes if a debugged process exits
+TL;DR: Resetting group_leader to the released thread may let a BPF thread walk
+reach a freed task (use-after-free) until a later patch in the series fixes
+it; the commit message also omits this.
 
-This commit caches the target task's mm via get_task_mm() in
-kfd_create_process() and takes the group_leader reference under RCU after
-checking pid_alive() in create_process().
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/a=
-md/amdkfd/kfd_process.c
-> index 336c66d9c5a73..458637a81f66c 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+> --- a/include/linux/sched/task.h
+> +++ b/include/linux/sched/task.h
+> @@ -80,6 +80,17 @@ extern void fork_init(void);
 
 [ ... ]
 
-> @@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct t=
-ask_struct *thread, bool primar
-> =20
->  	kref_init(&process->ref);
->  	mutex_init(&process->mutex);
-> -	process->mm =3D thread->mm;
-> -	process->lead_thread =3D thread->group_leader;
-> +	process->mm =3D mm;
->  	/*
->  	 * Take the reference on the lead thread before the process can be
->  	 * released through kfd_process_wq_release(), which drops it again.
-> +	 * A process that's being debugged can exit meanwhile.
->  	 */
-> -	get_task_struct(process->lead_thread);
-> +	rcu_read_lock();
-> +	if (pid_alive(thread))
-> +		process->lead_thread =3D get_task_struct(thread->group_leader);
-> +	rcu_read_unlock();
+> +static inline void reset_parent_and_leader(struct task_struct *p)
+> +{
+> +	RCU_INIT_POINTER(p->real_parent, &init_task);
+> +	RCU_INIT_POINTER(p->parent, &init_task);
+> +	WRITE_ONCE(p->group_leader, p);
+> +}
 
-[Severity: Medium]
-Can passing thread->group_leader without READ_ONCE() into get_task_struct()
-cause a refcount mismatch and use-after-free?
+Can resetting group_leader to the released thread itself turn a safe BPF
+idiom into a use-after-free?
 
-get_task_struct() is an inline helper that calls refcount_inc(&t->usage)
-(atomic_fetch_add_relaxed()) and returns t.  On architectures where
-atomic_fetch_add_relaxed() has no compiler memory clobber (such as arm64
-LSE), the compiler can reload the unmarked thread->group_leader across
-refcount_inc():
+The verifier treats task->group_leader as RCU-trusted, so a BPF program
+can start a thread walk at the leader:
 
-CPU0                               CPU1
-kfd_ioctl_set_debug_trap()
-  ...
-    create_process(thread, ...)
-      pid_alive(thread) =3D=3D true
-      t =3D thread->group_leader
-      refcount_inc(&t->usage)
-                                   release_task(thread)
-                                     reset_parent_and_leader(thread)
-                                       WRITE_ONCE(thread->group_leader,
-                                                  thread)
-      process->lead_thread =3D
-        thread->group_leader       <-- reloaded without refcount
+    leader = bpf_task_acquire(task->group_leader);
+    bpf_iter_task_new(&it, leader, BPF_TASK_ITER_PROC_THREADS);
+    while ((t = bpf_iter_task_next(&it)))
+        ...
 
-With commit "exit: reset a released task's parent and leader" updating
-group_leader concurrently, a reload leaks the old leader's reference and
-stores the new one without a reference.  kfd_process_wq_release() then
-underflows the refcount, leading to a use-after-free (and a KCSAN data race=
-).
+Before this patch, a released task T whose process was still alive had
+T->group_leader pointing at a leader still linked on signal->thread_head,
+so the walk only visited list members.
 
-Using READ_ONCE(thread->group_leader) here prevents both the reload and the
-data race.  Although the follow-up RFC commit "signal: add
-task_group_leader()" later wraps this access in READ_ONCE(), this non-RFC
-fix should use it directly in case it is merged or backported on its own.
+After this patch T->group_leader == T, so the walk starts at T.
+__unhash_process() has already done list_del_rcu(&T->thread_node), which
+leaves T->thread_node.next pointing at T's old successor S:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204233428.1486=
-1-1-mason@kernel.org?part=3D6
+    release_task(T)
+      list_del_rcu(&T->thread_node)    /* T still points to S */
+      reset_parent_and_leader(T)       /* T->group_leader = T */
+    release_task(S)                    /* S freed after a grace period */
+
+    BPF prog holding T (e.g. tp_btf/sched_switch with prev == T in the
+    do_exit() tail after exit_notify() autoreaped it, or a stashed kptr)
+      leader = bpf_task_acquire(T->group_leader)   /* returns T */
+      bpf_iter_task_next()  -> returns T
+      bpf_iter_task_next()  -> __next_thread(T) returns freed S
+
+This looks reachable for any untraced sub-thread, because exit_notify()
+autoreaps those with release_task(current) while the thread is still
+running the preemptible tail of do_exit().
+
+The commit message only covers lockless parent walks ending early.  Does
+it need to mention thread walks started at group_leader, and that
+group_leader->pid, ->comm and ->start_time, as well as the test
+task->group_leader == task, now describe the thread rather than the
+process?
+
+This is addressed later in the series: 438ba8469d28 ("bpf: Don't start a
+thread walk at a released task") makes bpf_iter_task_new() refuse a task
+that fails pid_alive(), and d4b728aefcfd ("signal: move group_leader into
+signal_struct") removes the WRITE_ONCE(p->group_leader, p) reset.  Until
+438ba8469d28 is applied, this commit widens the BPF use-after-free window.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47525108594
+--===============1278083357336716250==--
