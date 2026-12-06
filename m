@@ -1,89 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568017;
-	b=xEQbbQH/zZLdQaYNNPlyOVTsCm7AV0zZQaANlE+Jf67tnath/1fawcMv3uOuo218dmci
-	 ouRAyLfbjGeTfYLVXoMdmIVc6VGBjnY+0IDh0k0YsldrAYFq9qzmJgsMCJDihAHwivnye
-	 v3DBTn3H0Me4xn2cuKpMpwUMj7wLsKrkFK9aSQTxB9K8gbbvvr40xAP2LBc2lE8n9QEDI
-	 Mm0T1zho8jWqzhCNx99JdHpy+qM2o7UFHKh9phxUQJ5GJsYmzAVGJ+J3JHf+nNRpA15J/
-	 ZhMcvYViaEakCh9ilf0vK7im+WmzzpMnBqWJDY7Loo0lSNtRF7dJZ5j+pCZrpvGsgmA==
+	t=1796569778;
+	b=sJDDzIH57B73ZrgWwapCcqCn4v7H2MMa6NfFLh+H21PmYcwxw17edbLDaVpoE5GeWf5X
+	 dV7rg2VugR4FxbXq4GJcqYfT3lRPtnrLeBafh+VMFGkl6ugWAmSvbPp2kTM+nPzKFHu4l
+	 HTyN8IUMxN+pQxz4hQdG7ExwcUDH/N+EXiZHrc2c2+A1egpMDuvZURLOyEH6pONaGp5rH
+	 muhyJ6hbr0gOAAZuwI8T4L791ZaQfTDsNEtCOW+6VlOXQv7o7eYGozbzZMBA/dgIg59X2
+	 40unWhQYvs12OvQ2xdqZ3XeO9r+6O7ac1shfw8gjz0cuFZcr/iVxNSbNfiSohwYFdyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568017;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Disposition;
-	bh=7+MoBgrlmdRO2e8v4aHkGsWu67Bc0ZVybep14OcXuCY=;
-	b=m29Qi0lbnqGWT+BzcnhPQZcnXnG1XVnwSYn3sV23qUTGZ0pvd07uGp4gS18I1ueX0tDF
-	 QJTC+N2W57ZfAhr339IWXg88kVg8uL4qwZfoDtVTnQBB+VFFHU3/5VC6WBspzXFHbZq/P
-	 e+rC4YJlsptrsQsk+8FqMp4+6JQTAIgdTVecDxjl/e3eLWHAkTWQ92Ra2kHkJIm3TpBgU
-	 VMcDYpP7swaRaaGg07opaUtRiqboYfvvedsmqdcJSEHcZOsrBS9uqgcXJDXl5Ubzw59qe
-	 EAxJhYjPfb3R0QSBWH+txo+OT94SVwCHlSjK418NdyVlVxv4lk9NKA3iFuFBFXAt++g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569778;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=TP18BsGaCj1oTOCqU5AKGVm4NDItDqfL+HgYUq1+fg8=;
+	b=kiVfXb4lZk0GDvQMOqGan/nqySZYwXj0qmc9i5PklRzPq2w0Cn45LamTpmOM8VqKIXft
+	 Q9sXXP/oMOqVedRHtcIulFQ1moMrgsoXnpuPnx36tgSBBWdNoJ8xK6vxePWZANZGkgf3P
+	 pJggnYQMZeG0cZizfoG1QLfq4LL5iyA/yJy0dGib12URi5zsADV4EWv9ZLcqi+KGnns43
+	 qmtJOW02mtmcl787wqTzVqSAsRlBrUQIGWDXOUDfe4Mf6KQbwy1UxOU+G5Y0cPzwDIuT3
+	 05/H/2oIWOAfBe6Fas5XuVvHCK7CbwYsYL/lzZ8SpEwsF6MCmyu3IuUkhSkAthoJPgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TvksPfwo;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUoAal7U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816B7606A31F
-	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 14:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816B7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02ED606A31F;
+	Sun,  6 Dec 2026 15:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TvksPfwo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796568015;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7+MoBgrlmdRO2e8v4aHkGsWu67Bc0ZVybep14OcXuCY=;
-	b=TvksPfwoNuL6JrVSVBAtR0PFxURL6eF9g+X7aTvYj3X8dcuVuCPBTUhSFYzEZNWnEQCyz3
-	QJ8Ay7YSQX8krfARzeP05KUoTGWJO4vrGLX4RgzjB5VFaR5AfLZY6sooQeQ8VoTqVHrgI5
-	nottHP7OYzVThPGaQwASF8BEWzsGOyE=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-587-aN5oaIEmMUOkBp8csXiYtw-1; Sun,
- 6 Dec 2026 14:40:11 +0000
-X-MC-Unique: aN5oaIEmMUOkBp8csXiYtw-1
-X-Mimecast-MFC-AGG-ID: aN5oaIEmMUOkBp8csXiYtw_1796568007
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E701F1955D8C;
-	Sun,  6 Dec 2026 14:40:05 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 735E11955F1E;
-	Sun,  6 Dec 2026 14:39:57 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun,  6 Dec 2026 15:40:05 +0100 (CET)
-Date: Sun, 6 Dec 2026 15:39:56 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-Message-ID: <axVzvMlqygT2xz5V@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-9-mason@kernel.org>
- <axQsx5oQQZVvd39o@redhat.com>
- <axVANhbORkGcrITl@redhat.com>
- <1796557165.1.218.0@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUoAal7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16A931F0093B;
+	Sun,  6 Dec 2026 15:09:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796569778;
+	bh=TP18BsGaCj1oTOCqU5AKGVm4NDItDqfL+HgYUq1+fg8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=fUoAal7UQMvi5jY1CzqvjNqXwQpp4iPL367RXpH4GnJRrEg/VEzawmGO2dFR+YUKL
+	 +yXKx2dOh5z0STweNPYReS6Xc9pBCrbHOq0w7khbOrjQ8/GQci8XnlK9fefvSVZjC8
+	 e+7Ud1h1tE1VY7VWo6wE2F+hU1Y46QmpAhxjpXmK4cOz2eNCkyBX2MAtcuDy2JUUlg
+	 NWqLn5EVRHJhP+FrbJNs8Niyhen/Z0CwtPcrTKtgWLgP90uSCCb46WO/ta87K1W3SF
+	 6exmvuRDcs8A1cW6YrgN8sGy0up1I1rfOnJI+damJTngZswoRJdegMqLHUGMVqOM++
+	 wwcJiwNZaYOTA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 56A5B780043;
+	Sun,  6 Dec 2026 10:09:37 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 10:09:37 -0500
+X-ME-Sender: <xms:sXoVa9Gj74UW4Buv8jQw4r9HvjMdUUe7kA2ICuKvYeHLxERQEyfxtw>
+    <xme:sXoVa9JZcXKvDrv6FiWocDPbO_D3vcnO0Y8__PXCqxOQf-XxcNTWim8w2wZFQmK3H
+    WT49f04tLLFdsB1LnOMtBVH4H8dmyyKpsb3F7I_ZGtEQ85Zv0dbjAJl>
+X-ME-Proxy-Cause: dmFkZTFcfJ7oupgA6iPVY0qVZ0JlBhHzCTtkNG1RA/Grr+bR6TMdkiLXhx0pJIkepuMBaL
+    QJYp5o2cp+uB05wjgUFgyFxUFquluGoS2jDEg8yXYf2W0+QBLCk12fNNuiOCVSj1AWxEcg
+    8IMKzbeJbvkYtjXGBKdpp/H1iGba6WvMR7zlM0NNEeMYmcVNr1/zy1YtP/PTFBJ2kB+ZQr
+    TeJZHCndrJ0+Gry/BQD7U8WqwG3ilFDzZMH+aGNlf4bDtkEx7ya7PoTIPAJmA8lfxjkGKZ
+    HRae3QKLNU5yU2syUHsj/dtvZ5SKUqmpc90TyGP7pOsYDqZCv9qQ9xmFPuGcmIDDu/imo5
+    VxGr/HgIinEBP8B67lirkTTQ7eNUnPl9w1Z4R/QuH5fNYl8UdHJxOA/o1LGHL4kkBGQaY4
+    MZWIN4V7ztaAc7lDj6CQQyi+AHa19BMcifpCtoc/o+BpQ68bcvJ0bn6IBiGtg+YBQCVpcw
+    r6/G0EdWVMHYqD6y4RtPBeoGOmTR6odlpKNoS/lcznYQbNpkZ477k/hQq/vixGBsComoa6
+    aG5oTEuHpzg/JjkZExuvUCXIIrBLm6bbsVGV56zhkPc/Bg+GNUEurS7LW8uuh7j5HOva8n
+    Pv3I7GRl948nu3gtNIegZuuTBoYG3/Sdwc3J5JjQ2kXNH+4c4dELTliRJPtg
+X-ME-Proxy: <xmx:sXoVa3TertFv6i8XTHXAQSHfHxwfKrBlBm9dLE83QEpBsb0q0GSwVA>
+    <xmx:sXoVa_vw0wceXPGmpL_dkMaQye5AB3nP0vu8jEHeSku_ICsdYeUHGw>
+    <xmx:sXoVazTI4xyUgaK9R-LWokBwj1qOtpmJB4QSF4eEPZ-tK8jA-Wu7Xg>
+    <xmx:sXoVa1j_PdyzoXlIAnuHH9_Jfkala_WCvEuh_EuIShIhaU3-UB8Q_Q>
+    <xmx:sXoVaxv4s1wvsCHZxFvSmOwLV44CHdAHNyoXO3OILyr5Y_RzMmF16a9c>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E7CF5F60088; Sun,  6 Dec 2026 10:09:36 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -93,37 +77,66 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <1796557165.1.218.0@kernel.org>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: 50enTJKlTv462mGHR10WtWBaki3SQyl92I_dJ9STkGQ_1796568007
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+X-ThreadId: AOpDtXLsHCTR
+Date: Sun, 06 Dec 2026 10:09:16 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: "Christian Brauner" <brauner@kernel.org>, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Peter Zijlstra" <peterz@infradead.org>, mingo@redhat.com,
+ "Kees Cook" <kees@kernel.org>, viro@zeniv.linux.org.uk,
+ "Jan Kara" <jack@suse.cz>, "Tejun Heo" <tj@kernel.org>,
+ "Johannes Weiner" <hannes@cmpxchg.org>, mkoutny@suse.com,
+ bsingharora@gmail.com, eddyz87@gmail.com,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Message-Id: <ecd5a590-7824-4408-848f-f5776616243b@app.fastmail.com>
+In-Reply-To: <axVzvMlqygT2xz5V@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org> <axQsx5oQQZVvd39o@redhat.com>
+ <axVANhbORkGcrITl@redhat.com> <1796557165.1.218.0@kernel.org>
+ <axVzvMlqygT2xz5V@redhat.com>
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On 12/06, Chris Mason wrote:
+On Sun, Dec 6, 2026, at 9:39 AM, Oleg Nesterov wrote:
+> On 12/06, Chris Mason wrote:
+>>
+>> On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
+>> > OK, this won't work if somebody increments signal->sigcnt, but probably
+>> > __put_task_struct() can check tsk == tsk->signal->group_leader before
+>> > put_signal_struct(). Still not sure...
+>>
+>> The last put_signal_struct() frees the leader, so others can hold a sigcnt
+>> too.  The end of free_task() becomes:
+>>
+>> 	if (tsk != sig->group_leader)
+>> 		free_task_struct(tsk);
+>> 	put_signal_struct(sig);
 >
-> On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
-> > OK, this won't work if somebody increments signal->sigcnt, but probably
-> > __put_task_struct() can check tsk == tsk->signal->group_leader before
-> > put_signal_struct(). Still not sure...
+> Not sure...
 >
-> The last put_signal_struct() frees the leader, so others can hold a sigcnt
-> too.  The end of free_task() becomes:
+>> The catch is that BPF programs can still reach the leader in the meantime, so
+>> its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
 >
-> 	if (tsk != sig->group_leader)
-> 		free_task_struct(tsk);
-> 	put_signal_struct(sig);
+> Yes, this was my main concern...
+>
+> Chris, I can't work today (can't even think) but I'll try to make/send another
+> just-for-discussion RFC. IMO, we also need to simplify the transition from
+> task->group_leader to signal->group_leader.
 
-Not sure...
+Thanks for your help Oleg.  None of these are fixing regressions in 7.4,
+so I don't see any reason to rush.  This is an area the LLMs are likely to
+introduce bugs, and I'd rather take it slowly and get it right.
 
-> The catch is that BPF programs can still reach the leader in the meantime, so
-> its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
+If you've got ideas you want to see sketched out, you can just reply here
+and the bots will do it while I'm driving home this afternoon.  I've got a
+v3 that I'll send Monday morning to address sashiko's rcu concerns, but
+these all feel like merge window instead of late-rc to me.
 
-Yes, this was my main concern...
-
-Chris, I can't work today (can't even think) but I'll try to make/send another
-just-for-discussion RFC. IMO, we also need to simplify the transition from
-task->group_leader to signal->group_leader.
-
-Oleg.
-
+-chris
