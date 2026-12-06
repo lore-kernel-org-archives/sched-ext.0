@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536670;
-	b=DFDCXKKey4tQ80ZsnHn3/5QC3k1QqLKzqaCVR4zsmN5/hK1UcNk30w6XccQ1X2Fz2Q5g
-	 5nVZhMVHuPOFq6AMKP+Eh6BljJCqvFOFcGNdmSpoLqlN4NXdNhW+LtWmSetxGf5e1b8fz
-	 ufyv9n53EywQ6X37pbaFyDBZmOSpFiUEDM6keQ/mWYYGC7sGY/2RuXTj9K4fP+XtGtgwq
-	 jL/hT4ZnuhNW8qq+tWaJyZHgEJEdybDnba2A6LoylKZ/ERw0EPIJKx6hWrjQG9naX4D2e
-	 bRNgZkifT/4NV7+uEN5vaErUGlJfeuZai1MO7DfSfOmm80D2qOdUozZUPfn9W//JnKw==
+	t=1796536768;
+	b=HJ6lGJ2I/P1hrtxyfNy/wKdBzQ+r3O3ToNTK+2BcLfdhAiEiXdwK0t7uXUGCpNsEONr4
+	 B2dzI0NtHb6SL86q0qnQjyXKs2DAlcWboe3s7ahqckZSogXYMDqibLu5Ag+kTpejNGIEm
+	 2c8IFkokjyYauGSjai/t/wMrr2oGOXu1869UyJKXMhYQYYsO088fPjk2V/QKBn2O3ZMan
+	 nDmx3JkGjpmEW2FZKbo5SKWTmxB2AmhSoQ+FIpHlVd9SftWyrdIyPgakEsXicEV1lZ7sA
+	 DiHven5jHSBanam82EULOa85ATDMCF3GC+Y/iYWnFxAaH5ZqVuq85QgF00gAnvqSgaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
-	b=0/hxixYtPv2bHVmPc4pe2HOXjh6eQxPbrDNZoURKHKIe0HPTcs6xHUWJcC88IG9MXMfw
-	 +dUs/AuNHU4rn7KqWKrCscNT3ZzIZ9II48fx90+e3WXrmsgtrcR2VF/+SlqF4US0IFVXZ
-	 6dLcxyso5CIfA/P0BGQ5zWz4dI/s1XGINnwGVHYjQy8r16nHrzkK9DlERnrrzt5s8z4xD
-	 Y2At2QlNw+W6l6YvtsxbnU2hpVVowYsHMFn7d65kahlsXzQfIbrM/D04eKyAcLgBQt/Bo
-	 eXCVM8CHv8Wnw76S80j11xvjb/OqiexvbbaIf5ajbmMbC56glsiL5EPhvk6yoW6EExw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536768;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=N+a0g0RKf+U+Wxq4+b9weTWQlxzXgNSENYm4Y4Mxzo0=;
+	b=fpkSDKf4fkvWiUqZ9WZ8nGSN2tmhwdzlPWWDIWrYFozbZrqL3pCFv2tRmuSlWnQ2EHOL
+	 bGoMcBbkSDHjw68dwNVnBfqKiBEDFUleLmIhtWM1m3DkhJ8JS6ozVvZH7Ho0zwTdC9TgZ
+	 YjZQ84rydErg1C7OltCYxgBoGW12uBNKJMiSa4wiH9Nifj6GGveaqAQOHVaIOA6t0jEp8
+	 8OaBUK7sCXy5MBPwcMgaBIiH5kGUHgnvT97pdqhEriYrgFYrp31ORp2Iw4Jtqr72ALzRr
+	 e6etQeF8TjYBkiHcOpcP8Pjy9+qe9TcARO78UcdY+ixUYQRUAc2+sKUWhFz2RQ3N8WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q67/QvfW";
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmEGWeLS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFFF606B3DB
-	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 05:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABFFF606B3DB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDE5606A321
+	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 05:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q67/QvfW
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1443317a91.3
-        for <sched-ext@lists.linux.dev>; Sat, 05 Dec 2026 21:57:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796536669; x=1797141469; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
-        b=q67/QvfWyi5vRBd6qOr/nxK/ubWO2cS/6ZWbI+dMISjq2qDyJdpwZ9lKkWsVU4nPBV
-         Zp6Aos0Jw1RcAOSNlfyF3wPplGMjScLPoZIwgZFQh3nUAI5E7ZktgFo8WqHhs5yUixjc
-         BhdWcAo01C78LuGigYpdfPY6NCW1yqaCLOguxERRU/opYQ3hEc0Xqng1lj1Q8gc7dlqB
-         8NZf/8ftl8MKsSenwZQea/SQzQp+6yXcX1hCH+qaIPeEoplzKGPfbCbrhkyTOauuOFwO
-         /7+YqQGr4yo9ENcGDQOdyCMw2ROpf7Lj45LRUzHs+Nmy+np6D4doYbeebyRofYhk308c
-         oaKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796536669; x=1797141469;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
-        b=CKm9dgv4yH7yIqgzzraTrMXkbeYGpI01AOja6ciFxBoqZdrqRgUmgcHpN7rykutbkM
-         NcmYurXd2apmBQ2UZvK7JsFc/3JtloHPSJyEP1FXBdmzyG9jqWBxC+Ygdli886LC4uCH
-         ajz4qnvoSBXgpAIr+pYFJwo5i8ZgHAsoKeRFDtYvwihNnwNT4aTbl5iZTpQBXa27cRYE
-         UXGsImnYaa1gpwEM1miOhDFkH4IogJRx1MbtI33qYnDVDWj2p/KCv4hJwOMT0XykMeaA
-         QhDSYDWGDy//OoQPUyGOqZisMCwsJp9gfuYXGo4b9XDGYfe1sMGc0eEO/b+Ye5WRzuzg
-         eMHQ==
-X-Forwarded-Encrypted: i=1; AL+hErFcm2wkx9Iw337wc2Lu/ClGI6A/EpObMNNhU4K4Kpx/lyhFTk+cxL2P7DL36b+Si7q1FwPEiMCMsKc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGEK86kjT6Ghe2/6pyL28CXgIUiKLI1qtkm1c7IU99oM3duZ+sG
-	g3LhNjQ9k/6a3OBuLBNHye8+gC3wLZxiNpAiN0kHTtnoCRrT2AYbbW7T
-X-Gm-Gg: AZFdTZej50S+jsiTgbTsJGj/IhPgo9gMM2JidhA2t62og5QcroBUAsVIqfV/hh3o7Sq
-	55sFQb8hj80Ku6PwHz4UwY+Iq8tWslp+K9rHQCQXaDwrtivRVdBobd0rieQgj00jMxWUz5ZK46B
-	JwBJc6E7hoGLqYXdyHSzzGruM5LCFbFYbL6j4sq14keyvpbXQbQbEiThGJNLUhD2zpQ+1RG53ww
-	GMFufCi9+eW9sttZU6jU9fR39pM0WbEh5JqOzCwPQJo8/j5YYeuXwAnNkcMM1ClzRdJcfNjsidq
-	Uazk9+vlg5nmizo89UmKqzgpF+XT9HPivwm8IBrxSRhpjbbFpAQd65Uj1xolMx/zMRfWI5rKgg6
-	8qwNVLg8yzSsYIf4tJS68wHv0JeBwefyvm8FE6fYK965lROIlKFxVTFXG+8TCoDbbqeFfL6rsgN
-	hqJ/UdlIIV9u8NOI7c8v4SkKtx7fA3SK6w9p00iA9pxFzPBFnIFDU/EwopLilk+49CSbvpdMmoe
-	D3mZCV7xIk/8dXHigKZvC+8P7s1q2hUpJx2mg1HR0GyfitbMPzyvaFPAI150FJN+8G/nLw3kJfx
-	Yz1ez2YoIWzMImzN8z2drfMt+rv/hxmvgVu1xA==
-X-Received: by 2002:a17:90b:1843:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b5e0553bf7mr6942700a91.9.1796536668985;
-        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
-Received: from VM-0-14-ubuntu.. ([124.156.198.44])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660944fsm3604115a91.1.2026.12.05.21.57.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
-From: quzicheng315@gmail.com
-To: peterz@infradead.org
-Cc: arighi@nvidia.com,
-	brho@google.com,
-	bsegall@google.com,
-	changwoo@igalia.com,
-	dietmar.eggemann@arm.com,
-	haoluo@google.com,
-	joshdon@google.com,
-	juri.lelli@redhat.co,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	mgorman@suse.de,
-	mingo@redhat.com,
-	quzicheng315@gmail.com,
-	quzicheng@huawei.com,
-	rostedt@goodmis.org,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	sched-ext@lists.linux.dev,
-	tanghui20@huawei.com,
-	tj@kernel.org,
-	vincent.guittot@linaro.org,
-	void@manifault.com,
-	vschneid@redhat.com,
-	zhangqiao22@huawei.com
-Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after reweighting
-Date: Sun,  6 Dec 2026 13:57:39 +0800
-Message-ID: <20261206055739.472932-1-quzicheng315@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
-References: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmEGWeLS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE84D1F0093B;
+	Sun,  6 Dec 2026 05:59:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796536768;
+	bh=N+a0g0RKf+U+Wxq4+b9weTWQlxzXgNSENYm4Y4Mxzo0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EmEGWeLSW04ioAp5h7CWKTM1eNrfrQ5N8RLx/+9DWm3sdESIAJBi4sUyG8Rvl0jp3
+	 dT6HWvxzt4k9ZTnWOg0rFhnw2dK30a55D0MGrCeVQeQzzJyqrTRYekcm3GVyV0SZ2W
+	 qEFfPYF/F8zSB0il+S74kDcbD6AqoJezZZ33qyJfifAqIePJ1HdG6X5wWDsOImCtfd
+	 7TI7pE4Ajnq2U8yzhtIilq3fda0S8GHHTblhdzavo1jNm6BiXUSrgzzCzVEmBZGTTj
+	 gYD2oQMYKOwepH9/D/4jveBiYYWgx5hdSULxBRz9aGK3Qc2cOnBDuP7IQDFqydvcOV
+	 xZ7AFIY8EoyDQ==
+Message-ID: <sashiko-outbox-252199@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] selftests/sched_ext: Test p->scx.bpf_priv across
+ class changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Changwoo Min" <changwoo@igalia.com>
+Cc: sched-ext@lists.linux.dev
+In-Reply-To: <20261206053728.2026272-6-changwoo@igalia.com>
+References: <20261206053728.2026272-1-changwoo@igalia.com>
+ <20261206053728.2026272-6-changwoo@igalia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 05:59:27 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -118,11 +60,74 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-> Does it make sense to do something like so?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/sched_ext: UAF dereferencing p->real_parent in
+  is_target()
+--
 
-Yes, the helper makes sense to me. One small fix, though: reweight_eevdf()
-should keep update_load_set(&se->h_load, weight), since the new helper updates
-se->load.
+commit 126f4c58d88ef640789b0b03da1a002cdbbc0901
+Author: Changwoo Min <changwoo@igalia.com>
+
+selftests/sched_ext: Test p->scx.bpf_priv across class changes
+
+This commit adds the task_bpf_priv sched_ext selftest to verify that
+p->scx.bpf_priv persists across scheduling class changes, is cleared for
+forked children and on scheduler unload, and rejects writes to other tasks.
+
+> diff --git a/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c b/tool=
+s/testing/selftests/sched_ext/task_bpf_priv.bpf.c
+> new file mode 100644
+> index 0000000000000..8dec22de52888
+> --- /dev/null
+> +++ b/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
+
+[ ... ]
+
+> +/* Whether @p is the test task or its child */
+> +static bool is_target(struct task_struct *p)
+> +{
+> +	return p->tgid =3D=3D target_tgid || p->real_parent->tgid =3D=3D target=
+_tgid;
+> +}
+
+[Severity: Medium]
+Can dereferencing p->real_parent here trigger a use-after-free?
+
+Even with SCX_OPS_SWITCH_PARTIAL, sched_ext_dead() invokes ops.exit_task()
+for every exiting task on the system.  Once release_task() unlinks an
+exiting task in __unhash_process(), its real_parent pointer is no longer
+updated by forget_original_parent(), so the parent can exit and be freed
+before sched_ext_dead() runs:
+
+CPU0 (exiting task B)             CPU1 (parent A)
+do_exit()
+  exit_notify()
+    release_task(B)
+      __unhash_process(B)
+        /* unlinked; B->real_parent still points to A */
+                                  do_exit()
+                                    forget_original_parent(A)
+                                      /* misses unlinked B */
+                                  ...
+                                  free_task(A)
+  ...
+  sched_ext_dead(B)
+    task_bpf_priv_exit_task(B)
+      is_target(B)
+        B->real_parent->tgid      <-- use-after-free
+
+Because struct task_struct::real_parent is listed in BTF_TYPE_SAFE_RCU,
+the verifier emits an unguarded raw load rather than BPF_PROBE_MEM, so
+reading from the freed task_struct triggers a KASAN slab-use-after-free or
+a kernel page fault if the slab page has been unmapped.
+
+Instead of dereferencing p->real_parent, task_bpf_priv_enable() could
+record the child's tgid when cur !=3D p && cur->tgid =3D=3D target_tgid, and
+is_target() could match p->tgid against target_tgid and that recorded
+child tgid.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206053728.2026=
+272-1-changwoo@igalia.com?part=3D5
