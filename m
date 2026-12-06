@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535463;
-	b=ZX0+wZ47oXLeGbwptROJ3YkosbNn1c3oAtl8Y5qe/ikJpNqLcFjEh8kF1L//Tzji3dZW
-	 59KjdmTpRjVO6F2Tze7N0Mo5vXIG5IypJaaOmvn1Yh5EsyRgGqmsrydMNrPkR6ALVbJ3Q
-	 057R/M2oYSQrljd1tsk51kwyW1jlAzs+KRRovcwY+JjfT8u6zReRfSvJoRWC6YWuGRwTA
-	 Vn+qitFQK0D2XzEUssZN4xTIPuou7mQCe6gx/XjPXqdL1jX4TQWcFOM//XPJT628qV2zW
-	 KLVi2CzkW+Tz40CRM7DQSf0R2rUubihZ0O4ZT42KY6Vh1IiHar85QqcWLD7sME8AgOA==
+	t=1796535469;
+	b=OPyuhHpUDN4kGlGwEjwPoe3c6aActv0AEC6a5+xdWmoprCgEnpUh4h0i7BcrAjYffQ9g
+	 1lFiIAPL/X0xbfEtp4yGAMFR0MnnEuut/+NG6toFKV6zImK7ylOsVVoBl2r8l6P2KuoiE
+	 OGMUAlFLTRWKvsNk/HDt5r9XwR8xYu14bZefX5yfolOaIa/BcLkl50uHVHGV/2lqc9U9y
+	 4T/k6YWQ802W97KqpgYBc3CYAZcJp17wUdqj35iLfifkpO2nycTgtQpczYVWb4WC/H1gd
+	 zvo/Tmwe6Sa3s7PmGckO0OIVF78QM5ghvQI/JdLFO/+cX6/0smUfuSt7Ph0+a/rUU5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796535469;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f8hoAK7n83ixMaXqFQC+E9hQpyme7YxC9UktBJQVsrw=;
-	b=fa0lK6IXYZYJBe3VjsmzZyw+RoqCvuLo3p7e17xzklvJOG1Ke5FD61zDHFLqTtsg5OsE
-	 jE030AiyFhuRTTtpWUu8OT3BoWTaj2NcLZbXP6CRGVhOFJr+yC0o0kl9qLeSjmZQzC+FW
-	 +ta74B6Bc6FyK1Yf+/Vkn5aRL0IHai4JE7UYr/rw3F353Y3isxDN0VFkSdL4HUY39dI19
-	 CMPcIoINMW3SqS6xxCeDYA+XdWBlEFtqjukCX35eLWsCm8xpxaN5XNwr8KT0OAlxrurI+
-	 7USH5nep9r6R5YcqmMtDAC4WY3rDDWGtKf6VozJwZWIsr5z1m9lgAEa+BK+NwU3/D8A==
+	bh=bqrCTyaQdkak7PJV8bUd8sUnVaT/XDnp1/Qu9/V98+o=;
+	b=FHyHwvHlEyvWUX2UydXzmyGarTs2iY4/2Rlry5PamVSUM4DimOFxtV/zyp15tiUNveXv
+	 rm/5lJVtuuw1yO0yfucaYj2hvL2AXnLH0C5idZp5V9mIc4p0KMpBwJI7vLfvvgs7nkabl
+	 IBQvsLcZdyuobxPNGQVHGHUIRYaFFHBJspQHZJoMsE+latAFcv4w8HOxsMbedWQZTjw8n
+	 8YIAyEnVYGoktXdo1qpYYw6zwoBLXNnVyzsVGm0r07+GF1DSCGyRmGK/2ZiTexGcTE9LC
+	 ESaBoUm6388cgSsdGKCgBt2jRqP/1MRvqAiy1snu1rmZuo6qNfS2ZiJfW5UCuTN/Arw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CYyDCFCE;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="YfW/bdN0";
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75148606A339
-	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 05:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75148606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C157606A31F
+	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 05:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C157606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CYyDCFCE
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=YfW/bdN0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=f8hoAK7n83ixMaXqFQC+E9hQpyme7YxC9UktBJQVsrw=;
-	t=1796535463; x=2111895463; b=CYyDCFCEkmL2xQevSzTO/B8phrycEpUkIPOFdNLXGOugYjd
-	nWA4Bx3m0UI6UzPqp7PsdpSHLykto/WCkVfmJFutdtKr5WnvfoLAWHF2wdS6DZw5ZvWqXgVP0RoLm
-	VfiMcqIcdCeau2v6aPyc/7EKOmzr61oJ36GTLiWVT4/YdaLJcTjidK/TBog2fmjb0OGAHELxcPzKX
-	ameAfOgznwXO+8GmptzIIed+1cEN2IDBoPfNB90bRnq5I4Umj7BmRKwKf2MzFjvV5rErqIPArH6nb
-	IOlBSuJG2gNEbOpoRNKY8cstTqZ3vdMsprQCSz4bGfmxhaMkDoC0qYrhbtXsW4Xw==;
+	Cc:To:From:From:Reply-To; bh=bqrCTyaQdkak7PJV8bUd8sUnVaT/XDnp1/Qu9/V98+o=;
+	t=1796535468; x=2111895468; b=YfW/bdN0VOkh/q/bJ7RO6MUDwKRJAx1pdEOY/vpWxPa9KJt
+	3bMR7RYoQxVb2ZbLDB6jbGLmNc0YsFzroNwTtxzwt1mDXj5X8tTJaNuSfWc+3+xR/P6vCgbbN1Uhb
+	TFMaw1qVlRm4FJNbRbi8iode3QctQNPKwG/OvqNXz969AYfSsktg8Em+LIPu9hetgK303zAQfAZnD
+	FyiJHzzGZGmH2zlr/17OBe74LwJKgSLH5zKG0A0nVGgfFVvn7B3BYMlWgQGa1PQtnmT691VFNj7Ux
+	u4MHhtSS0CVWckQ2BG2Jjze+PMyAcmqRV4EApY8VQ3G1hIBDVR7dFG05LIjpucFQ==;
 Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xa4wO-00000002dMy-0mDr;
-	Sun, 06 Dec 2026 06:37:40 +0100
+	id 1xa4wT-00000002dNI-1bBt;
+	Sun, 06 Dec 2026 06:37:46 +0100
 From: Changwoo Min <changwoo@igalia.com>
 To: tj@kernel.org,
 	void@manifault.com,
@@ -57,9 +57,9 @@ Cc: david.dai@linux.dev,
 	kernel-dev@igalia.com,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/6] sched_ext: Add scx_bpf_sched_id() and scx_task_sched_id()
-Date: Sun,  6 Dec 2026 14:37:23 +0900
-Message-ID: <20261206053728.2026272-2-changwoo@igalia.com>
+Subject: [PATCH v3 2/6] selftests/sched_ext: Test scx_bpf_sched_id() and scx_task_sched_id()
+Date: Sun,  6 Dec 2026 14:37:24 +0900
+Message-ID: <20261206053728.2026272-3-changwoo@igalia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206053728.2026272-1-changwoo@igalia.com>
 References: <20261206053728.2026272-1-changwoo@igalia.com>
@@ -74,151 +74,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A BPF scheduler can't tell which scheduler instance it is or which one
-owns a task. With sub-schedulers, a task it reaches as a waker, from a
-tracing program or by iteration may belong to another scheduler, and a
-value that scheduler stored in the task means nothing to it.
+Load a partial-switch scheduler. The test task's owner id must equal the
+scheduler's id and be nonzero, before and after the task switches to
+SCHED_EXT, since a task that isn't SCHED_EXT is on the scheduler too.
+Both must read 0 once the scheduler is unloaded. A second instance must
+get a larger id.
 
-Every scx_sched already has an id that starts at 1, increases
-monotonically and is never reused. Add the scx_bpf_sched_id() kfunc,
-the calling scheduler's id, 0 for none. Only the kernel knows which
-scheduler a program belongs to, so it has to be a kfunc.
-
-Add scx_task_sched_id() to compat.bpf.h, the id of the scheduler that
-owns a task, 0 for none. It reads p->scx.sched with CO-RE, but only in
-INIT, READY or ENABLED, as a scheduler owns a task only after
-ops.init_task(). Without CONFIG_EXT_SUB_SCHED, the kernel doesn't set
-p->scx.sched, so the helper returns scx_bpf_sched_id(), the root's id.
-
-scx_set_task_state() now publishes the state bits in one store, as the
-helper reads them without a lock.
-
-Suggested-by: Andrea Righi <arighi@nvidia.com>
 Signed-off-by: Changwoo Min <changwoo@igalia.com>
 ---
- kernel/sched/ext/ext.c                   | 22 ++++++++-
- tools/sched_ext/include/scx/compat.bpf.h | 61 ++++++++++++++++++++++++
- 2 files changed, 81 insertions(+), 2 deletions(-)
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/sched_id.bpf.c        |  43 ++++++
+ tools/testing/selftests/sched_ext/sched_id.c  | 129 ++++++++++++++++++
+ 3 files changed, 173 insertions(+)
+ create mode 100644 tools/testing/selftests/sched_ext/sched_id.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/sched_id.c
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 6e1ce8681352..343d82f328ef 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -784,8 +784,9 @@ void scx_set_task_state(struct task_struct *p, u32 state)
- 	WARN_ONCE(warn, "sched_ext: Invalid task state transition 0x%x -> 0x%x for %s[%d]",
- 		  prev_state, state, p->comm, p->pid);
- 
--	p->scx.flags &= ~SCX_TASK_STATE_MASK;
--	p->scx.flags |= state;
-+	/* One store, as BPF's scx_task_sched_id() reads it locklessly */
-+	WRITE_ONCE(p->scx.flags,
-+		   (p->scx.flags & ~SCX_TASK_STATE_MASK) | state);
- }
- 
- /**
-@@ -11958,6 +11959,22 @@ __bpf_kfunc s32 scx_bpf_task_cpu(const struct task_struct *p)
- 	return task_cpu(p);
- }
- 
-+/**
-+ * scx_bpf_sched_id - Id of the calling scheduler
-+ * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index fe63dbd53f56..ef59c463cd33 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -198,6 +198,7 @@ auto-test-targets :=			\
+ 	select_cpu_dispatch_dbl_dsp	\
+ 	select_cpu_vtime		\
+ 	rt_stall			\
++	sched_id			\
+ 	sub_caps_kfunc			\
+ 	sub_core_caps			\
+ 	test_example			\
+diff --git a/tools/testing/selftests/sched_ext/sched_id.bpf.c b/tools/testing/selftests/sched_ext/sched_id.bpf.c
+new file mode 100644
+index 000000000000..661a61f28343
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sched_id.bpf.c
+@@ -0,0 +1,43 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * A BPF program for testing scx_bpf_sched_id() and scx_task_sched_id().
 + *
-+ * Return the calling scheduler's instance id, 0 if there is none. Ids start at
-+ * 1, increase monotonically and are never reused.
++ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
++ * Author: Changwoo Min <changwoo@igalia.com>
 + */
-+__bpf_kfunc u64 scx_bpf_sched_id(const struct bpf_prog_aux *aux)
-+{
-+	struct scx_sched *sch;
++#include <scx/common.bpf.h>
 +
-+	guard(rcu)();
-+	sch = scx_prog_sched(aux);
-+	return sch ? sch->id : 0;
++char _license[] SEC("license") = "GPL";
++
++UEI_DEFINE(uei); /* Error handling */
++
++/* Results of the last probe() run, overwritten by every run */
++u64 probe_sched_id;
++u64 probe_task_sched_id;
++
++void BPF_STRUCT_OPS(sched_id_exit, struct scx_exit_info *ei)
++{
++	UEI_RECORD(uei, ei);
 +}
 +
- /**
-  * scx_bpf_task_cid - cid a task is currently associated with
-  * @p: task of interest
-@@ -12280,6 +12297,7 @@ BTF_ID_FLAGS(func, scx_bpf_get_online_cpumask, KF_ACQUIRE)
- BTF_ID_FLAGS(func, scx_bpf_put_cpumask, KF_RELEASE)
- BTF_ID_FLAGS(func, scx_bpf_task_running, KF_RCU)
- BTF_ID_FLAGS(func, scx_bpf_task_cpu, KF_RCU)
-+BTF_ID_FLAGS(func, scx_bpf_sched_id, KF_IMPLICIT_ARGS)
- BTF_ID_FLAGS(func, scx_bpf_task_cid, KF_RCU)
- BTF_ID_FLAGS(func, scx_bpf_locked_rq, KF_IMPLICIT_ARGS | KF_RET_NULL)
- BTF_ID_FLAGS(func, scx_bpf_cpu_curr, KF_IMPLICIT_ARGS | KF_RET_NULL | KF_RCU_PROTECTED)
-diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
-index 3520a749f8ce..4d2298bd7ac5 100644
---- a/tools/sched_ext/include/scx/compat.bpf.h
-+++ b/tools/sched_ext/include/scx/compat.bpf.h
-@@ -487,6 +487,67 @@ static inline void scx_bpf_task_set_lazy_resched(struct task_struct *p, bool laz
- 		scx_bpf_task_set_lazy_resched___new(p, lazy);
- }
- 
 +/*
-+ * v7.5: Add scx_bpf_sched_id(). Ids start at 1, increase monotonically and are
-+ * never reused. 0 means no scheduler, including on kernels without the kfunc.
++ * Read this scheduler's id and the id of the calling task's scheduler. Only
++ * BPF_PROG_TEST_RUN from the test runs this program, synchronously in the
++ * test task, so the current task is the task under test.
 + */
-+u64 scx_bpf_sched_id___new(void) __ksym __weak;
-+
-+static inline u64 scx_bpf_sched_id(void)
++SEC("syscall")
++int probe(void *ctx)
 +{
-+	if (bpf_ksym_exists(scx_bpf_sched_id___new))
-+		return scx_bpf_sched_id___new();
++	struct task_struct *p = bpf_get_current_task_btf();
++
++	probe_sched_id = scx_bpf_sched_id();
++	probe_task_sched_id = scx_task_sched_id(p);
 +	return 0;
 +}
 +
-+struct scx_sched___task_id {
-+	u64 id;
-+	struct cgroup *cgrp;
-+} __attribute__((preserve_access_index));
-+
-+struct sched_ext_entity___task_id {
-+	struct scx_sched___task_id *sched;
-+	u32 flags;
-+} __attribute__((preserve_access_index));
-+
++SEC(".struct_ops.link")
++struct sched_ext_ops sched_id_ops = {
++	.exit			= (void *)sched_id_exit,
++	.flags			= SCX_OPS_SWITCH_PARTIAL,
++	.name			= "sched_id",
++};
+diff --git a/tools/testing/selftests/sched_ext/sched_id.c b/tools/testing/selftests/sched_ext/sched_id.c
+new file mode 100644
+index 000000000000..f0568b2c5f0d
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sched_id.c
+@@ -0,0 +1,129 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Id of the scheduler @p is on, see scx_bpf_sched_id(), 0 if @p is not on any.
-+ * Unless @p's rq lock or pi_lock is held, @p may move to another scheduler
-+ * right after.
++ * Test for scx_bpf_sched_id() and scx_task_sched_id().
++ *
++ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
++ * Author: Changwoo Min <changwoo@igalia.com>
 + */
-+static __always_inline u64 scx_task_sched_id(const struct task_struct *p)
++#include <bpf/bpf.h>
++#include <sched.h>
++#include <scx/common.h>
++#include <unistd.h>
++#include "sched_id.bpf.skel.h"
++#include "scx_test.h"
++
++#define SCHED_EXT	7
++
++static int set_policy(int policy)
 +{
-+	struct sched_ext_entity___task_id *scx = (void *)&p->scx;
-+	struct scx_sched___task_id *sch;
-+	u32 state;
-+	u64 id;
++	struct sched_param param = {};
 +
-+	if (!bpf_ksym_exists(scx_bpf_sched_id___new))
-+		return 0;
-+
-+	/* A sched owns @p only after ops.init_task() */
-+	state = READ_ONCE(scx->flags) &
-+		bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_STATE_MASK);
-+	if (state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_NONE) ||
-+	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_INIT_BEGIN) ||
-+	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_DEAD))
-+		return 0;
-+
-+	/*
-+	 * Without CONFIG_EXT_SUB_SCHED, which @cgrp comes with, the kernel
-+	 * doesn't set p->scx.sched, and the root is the only scheduler.
-+	 */
-+	if (!bpf_core_field_exists(struct scx_sched___task_id, cgrp))
-+		return scx_bpf_sched_id();
-+
-+	/* Sleepable programs aren't in an RCU read section */
-+	bpf_rcu_read_lock();
-+	sch = scx->sched;
-+	id = sch ? sch->id : 0;
-+	bpf_rcu_read_unlock();
-+	return id;
++	return sched_setscheduler(0, policy, &param);
 +}
 +
- /*
-  * v7.1: New scx_bpf_dsq_reenq() that allows re-enqueues on more DSQs. This
-  * will eventually deprecate scx_bpf_reenqueue_local().
++/* Run probe() on this task and return its result */
++static int probe(struct sched_id *skel)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts);
++
++	return bpf_prog_test_run_opts(bpf_program__fd(skel->progs.probe),
++				      &topts) ?: topts.retval;
++}
++
++/*
++ * Load a scheduler, move this task onto it and return the scheduler's id, after
++ * checking that the task reports the same owner and that both read 0 once the
++ * scheduler is unloaded.
++ */
++static enum scx_test_status load_and_check(u64 *id)
++{
++	enum scx_test_status status = SCX_TEST_FAIL;
++	struct sched_id *skel;
++	struct bpf_link *link = NULL;
++
++	skel = sched_id__open();
++	SCX_FAIL_IF(!skel, "Failed to open skel");
++	SCX_ENUM_INIT(skel);
++	if (sched_id__load(skel)) {
++		SCX_ERR("Failed to load skel");
++		goto out;
++	}
++	if (bpf_program__assoc_struct_ops(skel->progs.probe,
++					  skel->maps.sched_id_ops, NULL)) {
++		SCX_ERR("Failed to associate probe with sched_id_ops");
++		goto out;
++	}
++
++	link = bpf_map__attach_struct_ops(skel->maps.sched_id_ops);
++	if (!link) {
++		SCX_ERR("Failed to attach struct_ops");
++		goto out;
++	}
++
++	/*
++	 * Step 1: Under %SCX_OPS_SWITCH_PARTIAL, a task that isn't SCHED_EXT
++	 * is on the scheduler too. The task must report the scheduler's id
++	 * before and after switching to SCHED_EXT.
++	 */
++	if (probe(skel)) {
++		SCX_ERR("Failed to probe");
++		goto out;
++	}
++	*id = skel->bss->probe_sched_id;
++	if (!*id || skel->bss->probe_task_sched_id != *id) {
++		SCX_ERR("sched_id=%llu task_sched_id=%llu",
++			(unsigned long long)*id,
++			(unsigned long long)skel->bss->probe_task_sched_id);
++		goto out;
++	}
++	if (set_policy(SCHED_EXT) || probe(skel)) {
++		SCX_ERR("Failed to switch to SCHED_EXT and probe");
++		goto out;
++	}
++	if (skel->bss->probe_task_sched_id != *id) {
++		SCX_ERR("On SCHED_EXT: task_sched_id=%llu",
++			(unsigned long long)skel->bss->probe_task_sched_id);
++		goto out;
++	}
++
++	/* Step 2: Both read 0 after the scheduler is unloaded */
++	bpf_link__destroy(link);
++	link = NULL;
++	if (probe(skel) || skel->bss->probe_sched_id ||
++	    skel->bss->probe_task_sched_id) {
++		SCX_ERR("After unload: sched_id=%llu task_sched_id=%llu",
++			(unsigned long long)skel->bss->probe_sched_id,
++			(unsigned long long)skel->bss->probe_task_sched_id);
++		goto out;
++	}
++
++	status = SCX_TEST_PASS;
++out:
++	set_policy(SCHED_OTHER);
++	bpf_link__destroy(link);
++	sched_id__destroy(skel);
++	return status;
++}
++
++static enum scx_test_status run(void *ctx)
++{
++	enum scx_test_status status;
++	u64 id1 = 0, id2 = 0;
++
++	status = load_and_check(&id1);
++	SCX_EQ(status, SCX_TEST_PASS);
++
++	/* Step 3: A new instance gets a larger id */
++	status = load_and_check(&id2);
++	SCX_EQ(status, SCX_TEST_PASS);
++	SCX_GT(id2, id1);
++
++	return SCX_TEST_PASS;
++}
++
++struct scx_test sched_id = {
++	.name = "sched_id",
++	.description = "Verify scx_bpf_sched_id() and scx_task_sched_id()",
++	.run = run,
++};
++REGISTER_SCX_TEST(&sched_id)
 -- 
 2.56.1
 
