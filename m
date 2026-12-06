@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796544959;
-	b=PhjRR4yqJOgaIqNU8RMEhIO/bT+mXPNcG6OZ/wcLI/E8CvQFKhYRcoOrG5x5C793wvV3
-	 VCKyog00t5Kq8RjV3BhlDHEJDWQIMKgMx0Woki/BeeMYdmNP6WLn9HsbhpaX/uo4YYOIG
-	 I/b5gmg2yep1w0jtgJ37ZUCqavEzWcBUTMjZbGcrbPcm4PwO06s/K2GdDn5jo7fwx1zwn
-	 1z2uqz+tfhYeJun1GTh6Zds3m3o24CbI0moZLAz2n+SlcPaYbCVGnWJI3dMIMKApPnlbP
-	 8Zu+PFOI6DHza3AEe0HG85DpCsZejvx9IAOPbb9fYyCbR2UPa1KTb96rjd+u6k6AlxA==
+	t=1796554458;
+	b=E2/iYvRmlSXktO+V8IHMdqGSvcbMriUt+VWOXVtKfaHnjU3DSTsGzO6ECgr7MAQjEbmW
+	 niKFrWxQ5IFKmZMXDAGI6AtieHBgtMBSyZHnUxLSBRVWjW0eQew8+uVJYaPQIWxDszPBa
+	 UkVmoFBeOJ5R2/3sIGeYX8Kb+zCWxo77QAjMM+xXlija32gK7OUuDHE1z/znhyMVgEV4y
+	 plwo9SHW6zSvtrdGjKq42gEgk8KO/lwXnglpsxX18qA0eG4G1u6azA3qwvxZd5NGWqNnY
+	 ywZpDepuG9eglCFA5J7rgelHRrGhGAa5IF9B8ausqKciUr622cU6wtAtZhx/QH1Wu2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554458;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,71 +24,71 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xll8GQh4ihWkjXH+u0xC32dln74ubqmQNbT7o2dExzI=;
-	b=hGlcl3ByH4w9ybAZLtO++odAl8WSIPN50cTI/FSVYjYg/Tzed6JbeRLWk62Ry/ObjYSp
-	 2JVMUVCxcJVGQw5JRQ8AKHlhvH6IMFpPoa3DpQcJw9wOg7u6a1POBFQ9FCpWHCtNWrAcU
-	 RdV0FELmu+Vag/vWbP3l2MgP/rIO+FT2nBFv2MkP7DQoiaNZiG/cBNvCYZWyzjSma1rlf
-	 FJ7je/3VG6FyLzt7NNLAEUlmYSRuVsaTJX026fhqdK/x2MXwUkmbiEmiGMmKylsVR/7Sz
-	 Uut+TMlekpFexNjlTWSObKxjGNo/OMavjFUohBw/C/X49YjX0DRwjmWGQ5jpSHywgHQ==
+	bh=7PhlSKbN0dueOuVSTiQNoHR2vA7VcYFEa5qxHnwgrJk=;
+	b=PEB+RbTCsg1mJS5nDdX1OtpRvNH6pM5Zp6qnTcEFPzqvX5E7SAkFzAFa4/ngTZT8NvBs
+	 W6sKbzihJJjDQN8gr18H91gcux0Sa2tW58gop91tRaAEypGQd+//TQ4YksWJyGMG5gFgz
+	 N8dgD5aD93o1J2uex2Lq3MFkDw/PJ8vnvP7DVwC07sdeb2/UpNWGiGcxt353hURS9iKRP
+	 ALC7yZ9tSt2K+c5Hnu/6KE89DogwMh51Mf1ttZI3S02gxE+evfcZHwvdQ37QLyBfcOxHv
+	 gBfP+qiJAeZEgp6b3/LAZPCBFoNTOsw84E+qAPUX/oEMnRMRZ/a3acx7tZPSWY97ZMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rSv68NP7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.50
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012050.outbound.protection.outlook.com [52.101.43.50])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hKjc6Cqq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011022.outbound.protection.outlook.com [40.93.194.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6C0606A321
-	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 08:15:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA6C0606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFCD606A321
+	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 10:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFCD606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rSv68NP7
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hKjc6Cqq
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UzhsTkhindBKkbF2+8PuuAGuDR0/Bq+EgGhcii8Yhg1jl7EKNJHmtWmtdSS3owMiEL09lpCGWOL+aqmR+5vruSxImxGeoxHNfEs+if6RSSHIy6N3jSkww5sWlXlkrGvDaFCpDZqQQyUR7ruhkOR4Oh/E996mKs/XFwFrkabjFxBwhwVnran0z3sVRLTCcqFnDLSoaVcu+9VZLhZHht0M2I0MooohxbLM/+/QCFxZGw+ek/zXSVA5kMU/g9iIMWq+JjMnBq43Kk8BMrgzm9zB8xtIlf58aN/jxvZp0sxM2kEIpoJfHDhCVQZPOQNjEUytXQts4lCbHaPFsiAwC685xQ==
+ b=fXPflp3lgwNUHeGZuCokNDPx1P3V05a9Y3t/C0QBC3tWJApYxLF0FD1cXySmDUIzM3Blxgnk1bWiexqLi5/BDsyA1OBhydOAWsQ43Hk8VMyUvL0BjpMfiZd4XEkHYvfzvXMJR0XNw3m89yq0ZUx+WRNNp9ibd8k9l7UjwOiYF0WH0njyyYrMpY2a85p4Qth+1Ww6POtBV4OT0uoQqMiwkeDaYbSnJvliqo+PZ5xHqjfodbxCLr8tZ7jhrXuq6greccFc8oazyO5DWlXhJmR9mhM39cQHxX94l6l9Nfy+HETd5W/CY6dxjcU6Z3oqBhCySA/8IBfXv9gWWWeWaPd95Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xll8GQh4ihWkjXH+u0xC32dln74ubqmQNbT7o2dExzI=;
- b=OlysVcqfTDFoga3TcdNmsLa4KcK0rqPOHLY0Hzp473Is+AIJ0GuQb/GQ3E4Bar3ysAgp5g/ByaY0e/GBRNjCsM00B+WjzwzP7lJSQ3ClTQZ+drxguoLYbpB/ZPwnl8qTbXwUCmeCSbdfv3RH3OIAavKuNbX3dayckzoo5JZ2v7MU/2AKodcouUnlo1BOYceU3P5KJDUgRLkVAd3HAzPEFu+YNvNoNXWqEGZQG3pfU/boFhdbi613V2I9KpRIVadBli+3bsRV2sP4mdvmxqr4PjNHMurss+/j9v30biwcZ3+eSCIFqE+uDmsu6LEIesd8+idZSj7EyLMBEAFvwAL0xw==
+ bh=7PhlSKbN0dueOuVSTiQNoHR2vA7VcYFEa5qxHnwgrJk=;
+ b=WwgQZMB7uldw6feFR/jTwlW4UsOSo8GKjpZuty6ukV+XJZc+7+Hz/6VATt8Di9WiE6DPcEV/i3wK2+hmgMBYH8LJAH+80WCuGbOREHFUAzfpIcsiy6n/RV4nqWpsjpHz8YY8JhOjewRu+VgwOnL0tHLcbGWRiYQmJCNT1c6qPgvs4lAzAhFNr8fEMqViq95S+Gg5KlCYO+c/l8t2NGjtacC56RQrq5k51f0NHzVv16HZAybTCJYtEvuSKGTdFVQC7avgZLK/dZIybkXTvBLfB3auoJQV/N44OZZZYdbW46a4E//DbJYniKAVlysWDdA8tkW+6d3zLPVmJ26NwEG/BA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xll8GQh4ihWkjXH+u0xC32dln74ubqmQNbT7o2dExzI=;
- b=rSv68NP7asKwDe9t58uAp4MoCd9zHDuAA9AKPJ069V0/BlBudzk+XV6G/iog/BCflt6q9A9CFVl4HnIbbfDVWnKqkefMJRdTA58A6iQA+qISClPjex/JMzvdxcLaG6zSfwOZ8N5g/QsOVJKvzTVXnKfEqqzrgN4VpwnzFE7up4/qmLmBaiuldnzkURh+sMvhx2nErP/u0IPZ9bOryW8UttUQsrY1CiPhuncQk7RjKxaKXM5STB+NnfEZ1vvUUyd25a/DxA+4fQ3oSBUP+0N5n7OtpHxztvNPCmNQMd+M1p/TwurKneRIQfw1eZdrhk7UnnoQrxjcnB4x4p5a4o8nLg==
+ bh=7PhlSKbN0dueOuVSTiQNoHR2vA7VcYFEa5qxHnwgrJk=;
+ b=hKjc6Cqqw7ZfwcPuItp+F5M3KtwWuGmuEdDf9+vWO/QmxhyG47Dn/IJH0CrFtPNGaJjkxdSblKxjK3Zew86zzgMg7nhaP2MLCl0RhNPmi3RJisIF2XH0VaqIkCuqU7KC8FLilu6NC6nfEARfAWwAlPnQkKaqgqSn0Rtr7CZTvy2eHXgO+r4TfOsaodxIItw97uApf9zy5Y35718IPCFdnm5885h1dKSeEDfvSSWXoLcTZLFZx/sX/dcSgCWWrPJiB7B4Rgr4PctoQtGMuESps27Y7/rxSOAQ6IPTbPRpWnuRFFBP9h/GE3bPZxOTWo4qtXzsjqhciTKitb41FC5/8A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CH8PR12MB999203.namprd12.prod.outlook.com (2603:10b6:610:35a::19) with
+ by PH8PR12MB7255.namprd12.prod.outlook.com (2603:10b6:510:224::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 08:15:54 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sun, 6 Dec
+ 2026 10:54:12 +0000
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
- 08:15:54 +0000
-Date: Sun, 6 Dec 2026 09:15:40 +0100
+ 10:54:11 +0000
+Date: Sun, 6 Dec 2026 11:54:00 +0100
 From: Andrea Righi <arighi@nvidia.com>
 To: Changwoo Min <changwoo@igalia.com>
 Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
 	Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
 	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/6] sched_ext: Add p->scx.bpf_priv for O(1) task
- context lookup
-Message-ID: <axUZhLr1U3X_tB5H@gpd4>
+Subject: Re: [PATCH v3 1/6] sched_ext: Add scx_bpf_sched_id() and
+ scx_task_sched_id()
+Message-ID: <axU-yNX826E2RNzX@gpd4>
 References: <20261206053728.2026272-1-changwoo@igalia.com>
- <20261206053728.2026272-4-changwoo@igalia.com>
+ <20261206053728.2026272-2-changwoo@igalia.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206053728.2026272-4-changwoo@igalia.com>
-X-ClientProxiedBy: MI1P293CA0006.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:2::16) To BN9PR12MB5179.namprd12.prod.outlook.com
- (2603:10b6:408:11c::18)
+In-Reply-To: <20261206053728.2026272-2-changwoo@igalia.com>
+X-ClientProxiedBy: MI3PEPF00007537.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4c9) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -99,301 +99,151 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CH8PR12MB999203:EE_
-X-MS-Office365-Filtering-Correlation-Id: 807965cd-5c09-4ef4-77e3-08df53712571
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|PH8PR12MB7255:EE_
+X-MS-Office365-Filtering-Correlation-Id: e18a4479-80df-49b9-7f0a-08df5387422b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|261021121427099003|261021135927099003|22082099003|18002099003|261102123227099003|56012099006|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|4143699003|5023799004|261009223027099003|22082099003|18002099003|56012099006|10067099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261026140227099003|261026121527099003|261021135927099003;
 X-Microsoft-Antispam-Message-Info:
-	wz/W1Ar+PnJqvN429Izko0Bee6ttOG9K8TwkZqBcCALIpqotyzZzGGohcGQrsRKmDJDWVX7UiEt3IpZOMH2tT/weej+htpWxIeuHU3CHluVuEPHd/mB+PVv18MCozPZKbbLgwdkTWGcRHrJ1/MAGibTqNyMF3+rq/q20s2IPwI95kjXijnD4nVyQTqTDWpSaRte2xQcadF2/BmhADuMvlRivy88jqLBv4niVkVVrYmVcrf9djemtQXe2vo1+iaZidu02mowg2/GEU4GeOQmesct9h1Zbita5Unin900bXNGyNBwzYNy1bb2taq2HoneQEshgBpk5kX1hz1JmUnTiFK4RR84X1iCCn/xtKrfQbeZKhdeccxOF3dYxB6It1nFPio60Pn++3g6bEYPjfBdQADxtjlV1RgnjLP7u3RhwFXCJHIZww+dTwfLzLF0jmAwTQe6xSuiff+7qb3yFo+DPssS4riSlvM2bbjlsgX1Wdwlz9WFqP7TvHKumg+0DH8GiRnL9se9SJoR0+AkOpCb1rSoIVLGFOl4Uy1yjHYlC8x5+vzRtyKOFa/oFmXmOvuYO08vrt1tvez7cvVUK4Jh9PncaxSS4aMli9fxoYgSkj6vmfYXp2hiN6iSkiGm9JywRXrcmtiLd2D+lNJ7WKOKvojjpTdDHtH4cXQ47i9VGBR8=
+	9A6nbsHVKkIlQWksyW5i5ksDwBhlaFSBgTWhySFu+ZNE79FQh273ntbt/Tv/A0Kjq2lJL26fh2EMj6xGEqfBhDUZZE+NiMeJn2Q75bJgyZpIzjejH0R3xN4G/c3CMYV1gQRNBh4wa8ATCL+bdmq5YSjvLdMAGYsnTaEf6I4kfmzupJx55Sx7a8uFs9adas/74wQdgx+1CxWV/nCS2viI5NKePx/oDjPvyUjBecyS1FO+Lps91rVhLRcWAzaFfvek9R3Swpk/X2HrZxjQkJJ+LBTBct5TKF5g0FShsPrAJUjtG9vAP1E14UmTzWHGnYzxc1kOPBiXkHp3FhxX9Uof9PvlIaNovs+BfR5fvrmWLL/RtUdifRYTFPt5vUzNDcFGsTrp9weVPzER803qegH3kLS8YvzpQ0RTT87tryPzTk5VNbYzsUhPAGFOxGVz3N4u7P9U5rFBm9+fgYGRMzBjRUe99PZgQYXEyvknFlHC5Jiub3YLrMi84vett4kMxSBenVLNsZmM9/VgWIkCI8qh/8HaIixUpO6kfhsBaBA+CtDDnYl/71xNHSL3t+CPSd0ryNGoWMXRYtbLuPYtMqDh5JVZ5YW/9ymfLr5BdrDuXoWAz1CsI3Xm+80+2vzeErfYeT14qKjxiJ6f7ek1Ef2gxv5riRz59+5P9yAfE5FgL9s=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021121427099003)(261021135927099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(4143699003)(5023799004)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261021135927099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?R7VW3d3EjjylP7x6aF63I2Ehnt47uT8omaWNl4q33L9Je68uMiJ82PX7Tmir?=
- =?us-ascii?Q?p77iSGhWSgGWyJ05lakX97W2EQJy/CBqOQSGcyQIiSCNX8DZPDQAyD+8EqyP?=
- =?us-ascii?Q?ri8PNsviZlpyEHnIc/tLtGNz/lwKDpgwtrZir1WoNu6p7yGxUTh+nDhaKlgG?=
- =?us-ascii?Q?XEN16bGpl3pQa9VkOmdSJLjg5tpglmHnbKxI6O+kHDinrzoe0md0xydk8Fl0?=
- =?us-ascii?Q?il3kRLi7BborTF6DQ2O/jWae6By/99Z4KDWs+mCfDHmXjGGjIfHJOhZ+C0SW?=
- =?us-ascii?Q?kCx/vusLYFExbj2sCIOmePiQdijl+wGQhVVPg39b1DjnL3O4QjeTE9bAk15V?=
- =?us-ascii?Q?UzZo+W1KvL0ygEuPly1ov4ptTPr/zq3hlKUmvUkR/OxWjMwLIUPVibQc0wb6?=
- =?us-ascii?Q?TMU7Zf5qedoCmV6V9q0cxcmpSdW10qD7B4hVn1jnyRDolkX19Hg8kgyCEkE9?=
- =?us-ascii?Q?srZYhvQc9lG9hwReAlimynEpj0+AaXrI8cDc6LQjefK0/5rxTgdXNcZ1o+5Y?=
- =?us-ascii?Q?mu80dRFbhfkfiV03RPIT98QtGxNx29hE/8CJN7CM1qvHd4I+Ehu9M3a0XkZp?=
- =?us-ascii?Q?ptKY7v7+zz/25LWZOdLdoZDySGRL0obvw8OUMMVaHH/GgEFRn7wzWx/evA1w?=
- =?us-ascii?Q?rY2txzN2x12e0vLjLLTbTS4QhyxUNLLapkXPdvcQpWnPMCwotmk+QwBIs5BV?=
- =?us-ascii?Q?VLs7XDrPl2hzGiXzrIcHIichOl+qu7+tVsGdaARMFzbwZRMM/5irmTPiySro?=
- =?us-ascii?Q?HhdOm8ULxn6QGkFU4AKVnHqrBEODSNBWGLDl9+bmbcfHnK0MOvGz7gjEymvg?=
- =?us-ascii?Q?0fKLU2d68pRiLtqXpsKAibwjgoafHkzRhH8sx/pXrvsd8RGqX4ENUcyfhqNu?=
- =?us-ascii?Q?KOhKFBrBP4FTn1j3X5F5f2XeOmyn85sFSQl6YdDX9gO41+TVSdOK01tIMlwo?=
- =?us-ascii?Q?Z9/7zH2exkq0FfLeTzY8PmRMeVUOJdas+H8tNIbk9e+V9drGnB3JA0iUWoho?=
- =?us-ascii?Q?xqDsEAi4CwQRmHrLB33yHLdVEr2FG03EkGcLQf8VmEVIQZSHvDc5zG6dRRrk?=
- =?us-ascii?Q?F2ExOEdQ6H1BjbQdWmo2SlzEwQIhbyvTd8T16n19NjCLuqH3kkMUJHDeWhrI?=
- =?us-ascii?Q?Q+hLMVjELMDAWX/lTPbj/xVxpfywxCHMvepCDFDM9J4+UjjqIPEF3b3EuQQn?=
- =?us-ascii?Q?90xPlELf6GZ0E0vLoGIKT1s4qOdv1Ae0IHkeb44B3Uw7fjW5fwSzH9QbiE3i?=
- =?us-ascii?Q?BwIc0Cj6C5TBl2sTcxbIoftb+TVQya8bhg0GIJ/g6xWf/N9J1A8NWKwofepb?=
- =?us-ascii?Q?o0ZqzgNgZi90QqmnJZ8R+leIBMjv4UNgP2N2Fn4B8izx8vxu7+psb3U6CREF?=
- =?us-ascii?Q?r+FrBEsfw1uRcsgyLm/exvRVYKsnEPhX7ZHNhRJXGUCq1eU7U5Lq7P2RkQBG?=
- =?us-ascii?Q?pU3gFWNZsnysT4jgIFvgMV+KD0LQ8CaLRz4Aw0DYStmnHUypqjPXWvEOR6qI?=
- =?us-ascii?Q?rkXz2Yvbff4Yb5NGNTSHl7GYkos9ZzMozynvfEt05480anCs221+hGGFZbJ1?=
- =?us-ascii?Q?KzxyoKLGptKfYdCpZGWymkX9o+DeEz/B/hBuflBbTjY1SbxGxA1K+I2xrDzc?=
- =?us-ascii?Q?pQVA8mmUdD2zy9PP4YDNDP4PDPUofucGmrU8mtJ1Ra0V3ttx36kXlTDvEC91?=
- =?us-ascii?Q?bCqT94omgs+qRJ9yfIHVfcRLbgTlOY/9npbPL2+TRbuNSbOHy+3kV4Trz2fE?=
- =?us-ascii?Q?3m0mI18psw=3D=3D?=
+	=?us-ascii?Q?48caeet1LY+zLIZsKdXr2ZYonmuIYNMpraObT/aGafw4AmYdSI0JjuKDEKAc?=
+ =?us-ascii?Q?EgCoBs9K90oJXBPcAxz8Qzt+E6AsvJXgt+LmE0xS04IMfMt7xeJu58CfZ7KU?=
+ =?us-ascii?Q?d4KrJgN1+2dVUj9wqaRjByAIPw/d6yfAndnnuEMbk2a0E/4IB1U+WEpcSW2l?=
+ =?us-ascii?Q?m4f8Fq5ziAQlcqP91DD/BDy7nEOJ2v3K3we+sEjw3Mj0B+rhSRdTJUXyNcAm?=
+ =?us-ascii?Q?t4BhLUa1cKe6f3cOHvdl2q7080ML1uL7SJRRCu22O1ZqqnZcsZnZugT0OhFV?=
+ =?us-ascii?Q?7gW2zn3qdfP/TFZ/mCm192t6XdrpExNkoT7REOgLLXU5bVRr7JwvM6eXMWP2?=
+ =?us-ascii?Q?8tI2UUaI3TclYxW5tzH/gj8r3dOFGCT85uuEfDXse4npm6Ti+vQmBZG7DAzt?=
+ =?us-ascii?Q?Am6IYlFiCJE+3MrtIRtA/4hv/ncbu+W0xngX32D6wyoOHf4zgiyuxpmyPjD9?=
+ =?us-ascii?Q?RsQgy0tuGueZ4uCgYAaWdNl/qa0csugInbXgK3NJLd0VZCYD2qUKzWBcUptz?=
+ =?us-ascii?Q?qMsLaQGGehG2e9YbNUXKbUHCVbnBrn51EE06onXy2QCxjEpclMgnHbpHAy+9?=
+ =?us-ascii?Q?kYzKWEwr23uAAjCZ9lUMqxHyTXKAU0zHmiAoAQYpmyD3r/cO9FhlYRHs+dVN?=
+ =?us-ascii?Q?HwmA8sNNP2kg7cyJgtvX0Kb0QJDFTLPnfL7xXSmih3toL+4WRFz+w2i/v3+t?=
+ =?us-ascii?Q?T6hFcTlqUqKLnOJhZeGThdKuv1XJbo5ZVVx3y3Sytft9nbfUm/6cyRkMRyY5?=
+ =?us-ascii?Q?QJREoguiYHFebfRIw8oAPfJ2dztaVj36HvLuC0flz01qLHDS8wHWXiVRmgC1?=
+ =?us-ascii?Q?iNxtdbVCadw1gllT2kR+6mDREGCATr9PjTxQ5Im6B1n4zg670ScyuNwazd+7?=
+ =?us-ascii?Q?oYgT0bEYEG+hkzzbQt2gQUs/nPZLRDqTju1qwphte0iWn9I8wDnO15OTOdPn?=
+ =?us-ascii?Q?i4nLI1c4kumAgdpNNxIZ46kXj19IgdYWNabU6xXN6b7QRITK9eBWhSt/6Q1D?=
+ =?us-ascii?Q?uQY6rrf9JKi4h9nYDTlUTDhslZOCIgJSff42YsTvnQEjGDuxjqcjyn46yjaM?=
+ =?us-ascii?Q?TQS9g5Pq/DDXe8dCNPzbCL0O87+NYmZNE/Q6YegpGU5mc802+PBv5eaWsnvz?=
+ =?us-ascii?Q?3FpStl26k1m237oUhI2r+ivOnJdZwj100QPyVDxGYF/2f5UJ2JcRwUFzXCff?=
+ =?us-ascii?Q?ljKrWDH+IiW80XsAeDDTGvQFv7PymwWDMLwH/12pfQEhETUwPKhj7+0UK/x4?=
+ =?us-ascii?Q?EILVnD30lzZnqdGMVVHZHsKhRB+pr47YQBzvgpoxvX/4IjPZ6uIzMDT4OhoP?=
+ =?us-ascii?Q?a20ebyT1tWx/ZtfwCTGqhXsnhOgOZ/nTszjICqeweju8kI68/lvnH3Vh+GCF?=
+ =?us-ascii?Q?sprfr8ext0I61E/s1/MdVfHkXZkjoVZHgWGCLxSecE8TNnFZG1Qz1zSGZCYX?=
+ =?us-ascii?Q?cMMmFeuGnKTv8LLaYzGoI4lezDXUDEH4U6nzEVqeVmQ5Kfwpahj/WyP+9jEk?=
+ =?us-ascii?Q?AEXBCZDlUDMnNyRXAZE+bBKCvS9J0vrIxRM7Icfnz55I/Iw+kuinWoWzV5ZH?=
+ =?us-ascii?Q?kijfDK9iVpTNiR6yg7Ke/o3VEZsstXV9ebKGsRXQPn68HMYzd1tP1eN6hkgQ?=
+ =?us-ascii?Q?07A8uuy8tqOXC9LAeTCH7a1GAz+oKwhusbYSgBwnARS3ERWa2vZjgQicPlTF?=
+ =?us-ascii?Q?HaI9Eu98rORCDrLglnfTb3CBJ6sBaP9sl4rPz5FJpA2NaXcwy2B9+ZAFgjod?=
+ =?us-ascii?Q?JWdBxf7gqg=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 807965cd-5c09-4ef4-77e3-08df53712571
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5179.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e18a4479-80df-49b9-7f0a-08df5387422b
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:15:53.9383
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 10:54:11.0622
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0fWxJW5o86ObgVTe+fxl+xXQVBEwwdddVfuRo8mfPS6636rHL6roU/ZJ8I7xzV9wpzyiz4gLZGdDPp1tKEaZPQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB999203
+X-MS-Exchange-CrossTenant-UserPrincipalName: MyKOX7LvGCXv2hxYAAD8sATo/AJFVJM0jOXqJhSGqudSbO6pLDGXL/YChq1k+zKYwl/s3RAgIuMVBsAX0nSihA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7255
 
-Hi Changwoo,
-
-On Sun, Dec 06, 2026 at 02:37:25PM +0900, Changwoo Min wrote:
-> BPF schedulers keep their per-task context in task local storage, or in
-> an arena allocation reached through it, and pay a bpf_task_storage_get()
-> call per lookup.
+On Sun, Dec 06, 2026 at 02:37:23PM +0900, Changwoo Min wrote:
+> A BPF scheduler can't tell which scheduler instance it is or which one
+> owns a task. With sub-schedulers, a task it reaches as a waker, from a
+> tracing program or by iteration may belong to another scheduler, and a
+> value that scheduler stored in the task means nothing to it.
 > 
-> Add p->scx.bpf_priv, an opaque u64 that the task's scheduler sets with
-> scx_bpf_task_set_priv(), typically to an arena pointer to its context.
-> Any BPF program reads it with a plain load.
+> Every scx_sched already has an id that starts at 1, increases
+> monotonically and is never reused. Add the scx_bpf_sched_id() kfunc,
+> the calling scheduler's id, 0 for none. Only the kernel knows which
+> scheduler a program belongs to, so it has to be a kfunc.
 > 
-> The value belongs to the scheduler that owns @p, from after
-> ops.init_task() until ops.exit_task(). The kernel clears it after
-> ops.exit_task(), so it never reaches the next scheduler. It isn't reset
-> with the other task fields when @p leaves the ext class, as the
-> scheduler still owns @p then.
+> Add scx_task_sched_id() to compat.bpf.h, the id of the scheduler that
+> owns a task, 0 for none. It reads p->scx.sched with CO-RE, but only in
+> INIT, READY or ENABLED, as a scheduler owns a task only after
+> ops.init_task(). Without CONFIG_EXT_SUB_SCHED, the kernel doesn't set
+> p->scx.sched, so the helper returns scx_bpf_sched_id(), the root's id.
 > 
-> scx_bpf_task_set_priv() checks the ownership under @p's locks, so a
-> write can't race @p's move to another scheduler. Like
-> scx_bpf_cpuperf_set(), it works from an op called for @p, which holds
-> one of those locks, or with no lock held, where it takes them. It fails
-> from any other op, and tracing programs, which may run under any lock,
-> can't call it. For lockless readers, the store is ordered after the
-> stores that set up what the value points to.
+> scx_set_task_state() now publishes the state bits in one store, as the
+> helper reads them without a lock.
 > 
-> With sub-schedulers, a task that a scheduler reaches as a waker, from a
-> tracing program or in ops.init_task() may belong to another one. A
-> reader holding the task's locks compares scx_task_sched_id() with its
-> scx_bpf_sched_id(). A lockless reader tags the value with its id
-> instead, since only the owner stores and the kernel clears the value
-> before the task moves.
-> 
+> Suggested-by: Andrea Righi <arighi@nvidia.com>
 > Signed-off-by: Changwoo Min <changwoo@igalia.com>
 > ---
->  include/linux/sched/ext.h                | 11 +++
->  kernel/sched/ext/ext.c                   | 89 ++++++++++++++++++++++++
->  tools/sched_ext/include/scx/compat.bpf.h | 24 +++++++
->  3 files changed, 124 insertions(+)
-> 
-> diff --git a/include/linux/sched/ext.h b/include/linux/sched/ext.h
-> index f3564581c317..a1793ab5f0c3 100644
-> --- a/include/linux/sched/ext.h
-> +++ b/include/linux/sched/ext.h
-> @@ -277,6 +277,17 @@ struct sched_ext_entity {
->  	 */
->  	atomic64_t		slice_oob;
->  
+...
+> +/*
+> + * Id of the scheduler @p is on, see scx_bpf_sched_id(), 0 if @p is not on any.
+> + * Unless @p's rq lock or pi_lock is held, @p may move to another scheduler
+> + * right after.
+> + */
+> +static __always_inline u64 scx_task_sched_id(const struct task_struct *p)
+> +{
+> +	struct sched_ext_entity___task_id *scx = (void *)&p->scx;
+> +	struct scx_sched___task_id *sch;
+> +	u32 state;
+> +	u64 id;
+> +
+> +	if (!bpf_ksym_exists(scx_bpf_sched_id___new))
+> +		return 0;
+> +
+> +	/* A sched owns @p only after ops.init_task() */
+> +	state = READ_ONCE(scx->flags) &
+> +		bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_STATE_MASK);
+> +	if (state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_NONE) ||
+> +	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_INIT_BEGIN) ||
+> +	    state == bpf_core_enum_value(enum scx_ent_flags, SCX_TASK_DEAD))
+> +		return 0;
+> +
 > +	/*
-> +	 * Opaque value owned by the task's scheduler, typically an arena
-> +	 * pointer to its per-task context. The kernel never dereferences it.
-> +	 * Set with scx_bpf_task_set_priv() while @p is on the scheduler,
-> +	 * from after ops.init_task() until ops.exit_task(), and cleared
-> +	 * after ops.exit_task(). Any BPF program can read it, so a tracing
-> +	 * program can reach the context of the current task with a single
-> +	 * load.
+> +	 * Without CONFIG_EXT_SUB_SCHED, which @cgrp comes with, the kernel
+> +	 * doesn't set p->scx.sched, and the root is the only scheduler.
 > +	 */
-> +	u64			bpf_priv;
+> +	if (!bpf_core_field_exists(struct scx_sched___task_id, cgrp))
+> +		return scx_bpf_sched_id();
+> +
+> +	/* Sleepable programs aren't in an RCU read section */
+> +	bpf_rcu_read_lock();
+> +	sch = scx->sched;
+> +	id = sch ? sch->id : 0;
+> +	bpf_rcu_read_unlock();
+> +	return id;
+> +}
 
-As reported by sashiko, on 32-bit architectures a u64 store/load isn't
-single-copy atomic, so a lockless reader could see a torn value. Arena
-pointers don't exist on 32-bit anyway (arena is 64BIT && MMU only), so
-maybe we can simply restrict bpf_priv to get/set 32-bit values there and
-add a check like this in scx_bpf_task_set_priv():
+About the sashiko report on this one, I think it's mostly irrelevant in
+practice. The doc already says the result is only stable with @p's rq
+lock or pi_lock held, and lockless users are supposed to tag their
+values with scx_bpf_sched_id() anyway.
 
-	if (!IS_ENABLED(CONFIG_64BIT) && unlikely(upper_32_bits(priv))) {
-		scx_error(sch, "bpf_priv 0x%llx exceeds 32 bits", priv);
-		return false;
+That said, the !CONFIG_EXT_SUB_SCHED case is easy to close: if we move
+bpf_rcu_read_lock() up to cover the state check as well, the
+synchronize_rcu() in the root disable path guarantees that a reader that
+saw an active state can't see the next root.
+
+Something like this:
+
+	bpf_rcu_read_lock();
+	state = READ_ONCE(scx->flags) & ...;
+	if (state == NONE || state == INIT_BEGIN || state == DEAD) {
+		id = 0;
+	} else if (!bpf_core_field_exists(struct scx_sched___task_id, cgrp)) {
+		id = scx_bpf_sched_id();
+	} else {
+		sch = scx->sched;
+		id = sch ? sch->id : 0;
 	}
+	bpf_rcu_read_unlock();
 
-Thoughts?
+	return id;
+
+The scx_punt_task() case can't be fixed this way (no grace period
+there), but it's harmless, only the punt target can be misled and it's
+already bypassed and dying.
 
 Thanks,
 -Andrea
-
-> +
->  	/*
->  	 * Sub-sched cap rejected reenq context, valid only while
->  	 * %SCX_TASK_REENQ_CAP is set. @reenq_reason_caps is the SCX_CAP_* bits
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index 343d82f328ef..4f575a19df76 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
-> @@ -4833,6 +4833,12 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
->  	 * ops.exit_task() can still write them while @p is on @sch.
->  	 */
->  	scx_reset_task_fields(task_rq(p), p);
-> +
-> +	/*
-> +	 * Not in scx_reset_task_fields(), which also runs when @p leaves the
-> +	 * ext class. The value stays until @p leaves @sch.
-> +	 */
-> +	WRITE_ONCE(p->scx.bpf_priv, 0);
->  }
->  
->  /*
-> @@ -10912,6 +10918,84 @@ __bpf_kfunc bool scx_bpf_task_set_lazy_resched(struct task_struct *p, bool lazy,
->  	return true;
->  }
->  
-> +/**
-> + * scx_bpf_task_set_priv - Set the BPF scheduler's private value of a task
-> + * @p: task of interest
-> + * @priv: opaque value to store in @p->scx.bpf_priv
-> + * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
-> + *
-> + * Store @priv in @p->scx.bpf_priv, where any BPF program can read it with a
-> + * plain load. The calling scheduler can set it while @p is on it, from after
-> + * ops.init_task() until ops.exit_task(), whatever @p's class. The kernel
-> + * clears it after ops.exit_task().
-> + *
-> + * @p may be on another scheduler, e.g. as a waker, in a tracing program or
-> + * in ops.init_task(), and the value is then that scheduler's. So check the
-> + * owner before using it. With @p's rq lock or pi_lock held, compare
-> + * scx_task_sched_id() of @p, in compat.bpf.h, with scx_bpf_sched_id().
-> + * Without them, @p may move in between, so tag the value with
-> + * scx_bpf_sched_id() and check the tag.
-> + *
-> + * Can be called from an op called for @p, or with no rq lock held, e.g. from
-> + * an unlocked op, a BPF timer or a syscall program, in which case @p's locks
-> + * are taken. Fails from any other op, such as one called for another task.
-> + * Tracing programs can't call it.
-> + *
-> + * Return %true if @priv was stored, %false if @p is not on the calling
-> + * scheduler or the caller is an op not called for @p.
-> + */
-> +__bpf_kfunc bool scx_bpf_task_set_priv(struct task_struct *p, u64 priv,
-> +				       const struct bpf_prog_aux *aux)
-> +{
-> +	struct scx_sched *sch;
-> +	struct rq_flags rf;
-> +	struct rq *rq = NULL;
-> +	bool locked, ret = false;
-> +	u32 state;
-> +
-> +	guard(rcu)();
-> +	sch = scx_prog_sched(aux);
-> +	if (unlikely(!sch || !scx_kf_allowed_ctx(sch)))
-> +		return false;
-> +
-> +	/* Fast path, rechecked under @p's locks below */
-> +	if (!scx_task_on_sched(sch, p))
-> +		return false;
-> +
-> +	/*
-> +	 * @p's owner and state change only under both @p's pi_lock and rq lock.
-> +	 * An op called for @p holds one of them, the rq lock or, for
-> +	 * ops.select_cpu(), the pi_lock. Any other lock doesn't pin @p, and
-> +	 * taking @p's locks under it can deadlock, so restrict the call to @p's
-> +	 * own op when a lock is held.
-> +	 */
-> +	locked = p == current->scx.kf_tasks[0] || p == current->scx.kf_tasks[1];
-> +	if (!locked && (scx_locked_rq() || current->scx.kf_tasks[0]))
-> +		return false;
-> +
-> +	/* If no lock is held, pin @p by taking its locks */
-> +	if (!locked)
-> +		rq = task_rq_lock(p, &rf);
-> +
-> +	/* The sched owns @p from after ops.init_task() until ops.exit_task() */
-> +	state = scx_get_task_state(p);
-> +	if (scx_task_on_sched(sch, p) &&
-> +	    (state == SCX_TASK_INIT || state == SCX_TASK_READY ||
-> +	     state == SCX_TASK_ENABLED)) {
-> +		/*
-> +		 * Lockless readers may dereference @priv. Order the stores that
-> +		 * set up what @priv points to before the store that publishes it.
-> +		 */
-> +		smp_wmb();
-> +		WRITE_ONCE(p->scx.bpf_priv, priv);
-> +		ret = true;
-> +	}
-> +
-> +	if (!locked)
-> +		task_rq_unlock(rq, p, &rf);
-> +	return ret;
-> +}
-> +
->  void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags)
->  {
->  	struct scx_sched_pcpu *pcpu;
-> @@ -12267,6 +12351,7 @@ BTF_KFUNCS_START(scx_kfunc_ids_any)
->  BTF_ID_FLAGS(func, scx_bpf_task_set_slice, KF_IMPLICIT_ARGS | KF_RCU);
->  BTF_ID_FLAGS(func, scx_bpf_task_set_dsq_vtime, KF_IMPLICIT_ARGS | KF_RCU);
->  BTF_ID_FLAGS(func, scx_bpf_task_set_lazy_resched, KF_IMPLICIT_ARGS | KF_RCU);
-> +BTF_ID_FLAGS(func, scx_bpf_task_set_priv, KF_IMPLICIT_ARGS | KF_RCU);
->  BTF_ID_FLAGS(func, scx_bpf_kick_cpu, KF_IMPLICIT_ARGS)
->  BTF_ID_FLAGS(func, scx_bpf_kick_cid, KF_IMPLICIT_ARGS)
->  BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued, KF_IMPLICIT_ARGS)
-> @@ -12330,6 +12415,9 @@ static const struct btf_kfunc_id_set scx_kfunc_set_any = {
->   * when scx_locked_rq() returns NULL. Taking it while the context already holds
->   * an rq lock, the same one or another cpu's, can deadlock.
->   *
-> + * scx_bpf_task_set_priv() takes the task's pi_lock and rq lock outside an op
-> + * called for the task, with the same deadlock.
-> + *
->   * scx_bpf_destroy_dsq() takes a user DSQ lock. So do
->   * bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy(), the latter only
->   * after a successful next() has linked the cursor. A tracing program can
-> @@ -12347,6 +12435,7 @@ static const struct btf_kfunc_id_set scx_kfunc_set_any = {
->  BTF_KFUNCS_START(scx_kfunc_ids_no_tracing)
->  BTF_ID_FLAGS(func, scx_bpf_cpuperf_set, KF_IMPLICIT_ARGS)
->  BTF_ID_FLAGS(func, scx_bpf_cidperf_set, KF_IMPLICIT_ARGS)
-> +BTF_ID_FLAGS(func, scx_bpf_task_set_priv, KF_IMPLICIT_ARGS | KF_RCU)
->  BTF_ID_FLAGS(func, scx_bpf_sub_grant, KF_IMPLICIT_ARGS)
->  BTF_ID_FLAGS(func, scx_bpf_sub_revoke, KF_IMPLICIT_ARGS)
->  BTF_ID_FLAGS(func, scx_bpf_destroy_dsq, KF_IMPLICIT_ARGS)
-> diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
-> index 4d2298bd7ac5..e8cb5f35eed0 100644
-> --- a/tools/sched_ext/include/scx/compat.bpf.h
-> +++ b/tools/sched_ext/include/scx/compat.bpf.h
-> @@ -487,6 +487,30 @@ static inline void scx_bpf_task_set_lazy_resched(struct task_struct *p, bool laz
->  		scx_bpf_task_set_lazy_resched___new(p, lazy);
->  }
->  
-> +/* v7.5: Add p->scx.bpf_priv and scx_bpf_task_set_priv(). */
-> +bool scx_bpf_task_set_priv___new(struct task_struct *p, u64 priv) __ksym __weak;
-> +
-> +static inline bool scx_bpf_task_set_priv(struct task_struct *p, u64 priv)
-> +{
-> +	if (bpf_ksym_exists(scx_bpf_task_set_priv___new))
-> +		return scx_bpf_task_set_priv___new(p, priv);
-> +	return false;
-> +}
-> +
-> +struct sched_ext_entity___bpf_priv {
-> +	u64 bpf_priv;
-> +} __attribute__((preserve_access_index));
-> +
-> +/* p->scx.bpf_priv, or 0 on kernels without it */
-> +static __always_inline u64 scx_bpf_task_priv(struct task_struct *p)
-> +{
-> +	struct sched_ext_entity___bpf_priv *scx = (void *)&p->scx;
-> +
-> +	if (bpf_core_field_exists(scx->bpf_priv))
-> +		return READ_ONCE(scx->bpf_priv);
-> +	return 0;
-> +}
-> +
->  /*
->   * v7.5: Add scx_bpf_sched_id(). Ids start at 1, increase monotonically and are
->   * never reused. 0 means no scheduler, including on kernels without the kfunc.
-> -- 
-> 2.56.1
-> 
