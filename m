@@ -1,57 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536600;
-	b=DfZ6NxM3d3jzc+sepDLj2eqz/oT+DbIJCH4JTzMNDp8A69rsdY05wGLoJn+68NZEKIux
-	 MPmnvVREgvejxXlk6J3wlA2FZZjwxZmYS75Adt4lWYbP/NXEsnMKHMCLCePu2aEGfztyW
-	 mQZcoecBqBixUEjHjdiVUrgDEqrWzuaNpJuNnQnm5Ftaqq1n7C9G5Be9U2nAhS5H6/F6v
-	 o4n57zt+GK5+FfM8gyfslkszkV5MgTiv5d63gxRssePE0TOG5BTtBKb3Z5vEp+bJwb+ri
-	 0EHZMTl1WN9aaSlVrGgmuvO71dTy6qj239Qx/RiZ5oegVHlxz196OyIQaD24zDd+dkg==
+	t=1796536670;
+	b=DFDCXKKey4tQ80ZsnHn3/5QC3k1QqLKzqaCVR4zsmN5/hK1UcNk30w6XccQ1X2Fz2Q5g
+	 5nVZhMVHuPOFq6AMKP+Eh6BljJCqvFOFcGNdmSpoLqlN4NXdNhW+LtWmSetxGf5e1b8fz
+	 ufyv9n53EywQ6X37pbaFyDBZmOSpFiUEDM6keQ/mWYYGC7sGY/2RuXTj9K4fP+XtGtgwq
+	 jL/hT4ZnuhNW8qq+tWaJyZHgEJEdybDnba2A6LoylKZ/ERw0EPIJKx6hWrjQG9naX4D2e
+	 bRNgZkifT/4NV7+uEN5vaErUGlJfeuZai1MO7DfSfOmm80D2qOdUozZUPfn9W//JnKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536600;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=A1wt3zwkkFdCgW3XHD1j3g99Uqo3FmUDO6zvsJqtZ5o=;
-	b=n/1b32B3SAGmghDIyUdRbwMQ+naroua/Kgrc07Yvzg38s81FxGxdlEi3r58LqtN+VpNh
-	 /cr+1xVu7HBRjQDzxWcAA+0imrcVpo4gPySv7RsgMgaEXkzOQO0Qy/ztTELxlkP9jwUgy
-	 iWE3Z9/e4eMXHZlua56gZABX9UzUFpQyr5GIXMXTbF/viqUI0/TEF7GMHST53xg+013GQ
-	 GL3XRSoC+CTqdOjXy9eipZuW+ZbQP+o2Y0El/KypkvBbBi8CgxLcGELJRwUtiEEBTDh9a
-	 03N2wZxOSBhZte4C1tjQLilMuTrsPgqg4RhlrNo1f4G+0TSkninzJNppEEtk/Jcg74Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
+	b=0/hxixYtPv2bHVmPc4pe2HOXjh6eQxPbrDNZoURKHKIe0HPTcs6xHUWJcC88IG9MXMfw
+	 +dUs/AuNHU4rn7KqWKrCscNT3ZzIZ9II48fx90+e3WXrmsgtrcR2VF/+SlqF4US0IFVXZ
+	 6dLcxyso5CIfA/P0BGQ5zWz4dI/s1XGINnwGVHYjQy8r16nHrzkK9DlERnrrzt5s8z4xD
+	 Y2At2QlNw+W6l6YvtsxbnU2hpVVowYsHMFn7d65kahlsXzQfIbrM/D04eKyAcLgBQt/Bo
+	 eXCVM8CHv8Wnw76S80j11xvjb/OqiexvbbaIf5ajbmMbC56glsiL5EPhvk6yoW6EExw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXNGLEUK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q67/QvfW";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1235E606A31F
-	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 05:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFFF606B3DB
+	for <sched-ext@lists.linux.dev>; Sun,  6 Dec 2026 05:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABFFF606B3DB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXNGLEUK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4094F1F0093B;
-	Sun,  6 Dec 2026 05:56:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536599;
-	bh=A1wt3zwkkFdCgW3XHD1j3g99Uqo3FmUDO6zvsJqtZ5o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BXNGLEUK0J1G2rQNQpzeA+bWs1nkspsrCGKxBJ1jQwWzdhHZCWRIWF7OGrmAfhDpz
-	 UJ2UveJW6KVf9u+H+l7fqND6yF2EeO1SGmZfGmv4H+FDZdSqfWHcw8th3GZXMx4bS+
-	 2wLnnjAtV4TLAyQefibcjYj2DsKF9PeKaxtDV/bmAkVmvPtzkKbNrcAUwFCvQ1WrrW
-	 f0KR8m8mWs2/MEEwns/gl/AolcrTc0a8aEvDrF94BYU7JJFI5bYMviNEVJX5gfj9g4
-	 TS1AAsG9dtZsRuCXdtJ2Y7RkC0lno+roHfYpObSQ1FU1T05twbXqlL7JsqXOI4FMGr
-	 IDEGW5f59c+dA==
-Message-ID: <sashiko-outbox-252196@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/6] sched_ext: scx_qmap: Cache task_ctx in
- p->scx.bpf_priv
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Changwoo Min" <changwoo@igalia.com>
-Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261206053728.2026272-5-changwoo@igalia.com>
-References: <20261206053728.2026272-1-changwoo@igalia.com>
- <20261206053728.2026272-5-changwoo@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 05:56:36 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q67/QvfW
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1443317a91.3
+        for <sched-ext@lists.linux.dev>; Sat, 05 Dec 2026 21:57:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796536669; x=1797141469; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
+        b=q67/QvfWyi5vRBd6qOr/nxK/ubWO2cS/6ZWbI+dMISjq2qDyJdpwZ9lKkWsVU4nPBV
+         Zp6Aos0Jw1RcAOSNlfyF3wPplGMjScLPoZIwgZFQh3nUAI5E7ZktgFo8WqHhs5yUixjc
+         BhdWcAo01C78LuGigYpdfPY6NCW1yqaCLOguxERRU/opYQ3hEc0Xqng1lj1Q8gc7dlqB
+         8NZf/8ftl8MKsSenwZQea/SQzQp+6yXcX1hCH+qaIPeEoplzKGPfbCbrhkyTOauuOFwO
+         /7+YqQGr4yo9ENcGDQOdyCMw2ROpf7Lj45LRUzHs+Nmy+np6D4doYbeebyRofYhk308c
+         oaKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796536669; x=1797141469;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
+        b=CKm9dgv4yH7yIqgzzraTrMXkbeYGpI01AOja6ciFxBoqZdrqRgUmgcHpN7rykutbkM
+         NcmYurXd2apmBQ2UZvK7JsFc/3JtloHPSJyEP1FXBdmzyG9jqWBxC+Ygdli886LC4uCH
+         ajz4qnvoSBXgpAIr+pYFJwo5i8ZgHAsoKeRFDtYvwihNnwNT4aTbl5iZTpQBXa27cRYE
+         UXGsImnYaa1gpwEM1miOhDFkH4IogJRx1MbtI33qYnDVDWj2p/KCv4hJwOMT0XykMeaA
+         QhDSYDWGDy//OoQPUyGOqZisMCwsJp9gfuYXGo4b9XDGYfe1sMGc0eEO/b+Ye5WRzuzg
+         eMHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFcm2wkx9Iw337wc2Lu/ClGI6A/EpObMNNhU4K4Kpx/lyhFTk+cxL2P7DL36b+Si7q1FwPEiMCMsKc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGEK86kjT6Ghe2/6pyL28CXgIUiKLI1qtkm1c7IU99oM3duZ+sG
+	g3LhNjQ9k/6a3OBuLBNHye8+gC3wLZxiNpAiN0kHTtnoCRrT2AYbbW7T
+X-Gm-Gg: AZFdTZej50S+jsiTgbTsJGj/IhPgo9gMM2JidhA2t62og5QcroBUAsVIqfV/hh3o7Sq
+	55sFQb8hj80Ku6PwHz4UwY+Iq8tWslp+K9rHQCQXaDwrtivRVdBobd0rieQgj00jMxWUz5ZK46B
+	JwBJc6E7hoGLqYXdyHSzzGruM5LCFbFYbL6j4sq14keyvpbXQbQbEiThGJNLUhD2zpQ+1RG53ww
+	GMFufCi9+eW9sttZU6jU9fR39pM0WbEh5JqOzCwPQJo8/j5YYeuXwAnNkcMM1ClzRdJcfNjsidq
+	Uazk9+vlg5nmizo89UmKqzgpF+XT9HPivwm8IBrxSRhpjbbFpAQd65Uj1xolMx/zMRfWI5rKgg6
+	8qwNVLg8yzSsYIf4tJS68wHv0JeBwefyvm8FE6fYK965lROIlKFxVTFXG+8TCoDbbqeFfL6rsgN
+	hqJ/UdlIIV9u8NOI7c8v4SkKtx7fA3SK6w9p00iA9pxFzPBFnIFDU/EwopLilk+49CSbvpdMmoe
+	D3mZCV7xIk/8dXHigKZvC+8P7s1q2hUpJx2mg1HR0GyfitbMPzyvaFPAI150FJN+8G/nLw3kJfx
+	Yz1ez2YoIWzMImzN8z2drfMt+rv/hxmvgVu1xA==
+X-Received: by 2002:a17:90b:1843:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b5e0553bf7mr6942700a91.9.1796536668985;
+        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
+Received: from VM-0-14-ubuntu.. ([124.156.198.44])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660944fsm3604115a91.1.2026.12.05.21.57.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
+From: quzicheng315@gmail.com
+To: peterz@infradead.org
+Cc: arighi@nvidia.com,
+	brho@google.com,
+	bsegall@google.com,
+	changwoo@igalia.com,
+	dietmar.eggemann@arm.com,
+	haoluo@google.com,
+	joshdon@google.com,
+	juri.lelli@redhat.co,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	mgorman@suse.de,
+	mingo@redhat.com,
+	quzicheng315@gmail.com,
+	quzicheng@huawei.com,
+	rostedt@goodmis.org,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	sched-ext@lists.linux.dev,
+	tanghui20@huawei.com,
+	tj@kernel.org,
+	vincent.guittot@linaro.org,
+	void@manifault.com,
+	vschneid@redhat.com,
+	zhangqiao22@huawei.com
+Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after reweighting
+Date: Sun,  6 Dec 2026 13:57:39 +0800
+Message-ID: <20261206055739.472932-1-quzicheng315@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
+References: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,109 +118,11 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] sched_ext: scx_qmap: unverified bpf_priv tag collision in
-  lookup_task_ctx()
---
+> Does it make sense to do something like so?
 
-commit 5c944365906adb946e34a37a4704476bce3c8842
-Author: Changwoo Min <changwoo@igalia.com>
-
-sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-
-This commit caches each task's task_ctx arena pointer in p->scx.bpf_priv
-tagged with scx_bpf_sched_id(), so lookup_task_ctx() can avoid a task
-storage lookup on the fast path.
-
-> diff --git a/tools/sched_ext/scx_qmap.bpf.c b/tools/sched_ext/scx_qmap.bp=
-f.c
-> index 3951f1f6e3c6a..90237a1ce38aa 100644
-> --- a/tools/sched_ext/scx_qmap.bpf.c
-> +++ b/tools/sched_ext/scx_qmap.bpf.c
-
-[ ... ]
-
-> @@ -256,12 +257,49 @@ static s32 pick_direct_dispatch_cid(struct task_str=
-uct *p, s32 prev_cid,
->   */
->  #define QMAP_TOUCH_ARENA() do { asm volatile("" :: "r"(&arena)); } while=
- (0)
-> =20
-> +/*
-> + * p->scx.bpf_priv caches @p's task_ctx so that lookup_task_ctx() takes =
-a load
-> + * instead of a task storage lookup. The field holds whatever the sched =
-owning
-> + * @p stored, and a qmap sched also sees tasks of its sub-scheds, e.g. in
-> + * qmap_core_sched_before() and qmap_dump_task(). So the cached value ca=
-rries
-> + * this sched's id as a tag:
-> + *
-> + *   task_ctx_key
-> + *     63-32  upper 32 bits of the arena's pointers
-> + *     31     1, TASK_CTX_TAG_BIT
-> + *     30-0   id from scx_bpf_sched_id(), 1 <=3D id < 2^31
-> + *
-> + *   p->scx.bpf_priv
-> + *     63     1, TASK_CTX_TAG_BIT
-> + *     62-32  id
-> + *     31-0   lower 32 bits of @p's task_ctx pointer
-> + *
-> + * The arena never crosses a 4G boundary, so all its pointers share the =
-upper
-> + * 32 bits. Ids are never reused, so a value left by another sched, incl=
-uding
-> + * one that has since unloaded, never matches. An arena pointer is a use=
-r space
-> + * address, whose most significant bit is always zero. Bit 31 of the tag=
- is the
-> + * most significant bit of p->scx.bpf_priv, and setting it to 1 makes the
-> + * cached value an invalid user space address, for foolproofing.
-> + *
-> + * qmap_enable() sets the value. The first call also sets task_ctx_key, =
-which
-> + * then never changes. qmap_exit_task() clears the value before freeing =
-the
-> + * task_ctx, as the kernel clears it only after ops.exit_task().
-> + */
-> +#define TASK_CTX_TAG_BIT	(1U << 31)
-> +
-> +static u64 task_ctx_key;
-> +
->  static task_ctx_t *lookup_task_ctx(struct task_struct *p)
->  {
->  	struct task_ctx_stor_val *v;
-> +	u64 key =3D READ_ONCE(task_ctx_key);
-> +	u64 priv =3D scx_bpf_task_priv(p);
-> =20
->  	QMAP_TOUCH_ARENA();
-> =20
-> +	if (key && (u32)(priv >> 32) =3D=3D (u32)key)
-> +		return (task_ctx_t *)((key & ~0xffffffffULL) | (u32)priv);
-
-[Severity: Low]
-Can lookup_task_ctx() return a bogus arena pointer when a non-qmap
-sub-scheduler writes an arbitrary u64 to p->scx.bpf_priv?
-
-p->scx.bpf_priv has no kernel-enforced tagging format, so a sub-scheduler
-can store a value whose upper 32 bits match TASK_CTX_TAG_BIT | id (for
-example, 0x80000001 when scx_qmap has id 1).
-
-When qmap_core_sched_before() runs on that task, lookup_task_ctx()
-reconstructs an unvalidated offset in scx_qmap's arena instead of returning
-NULL.  Dereferencing it then reads unrelated arena memory (corrupting
-core-sched ordering) or faults to 0 on an unmapped page.
-
-The comment and commit message also overstate the guarantee, since non-reuse
-of scheduler ids only prevents collisions between schedulers using this
-tagging layout.
-
-Checking scx_task_sched_id(p) against scx_bpf_sched_id() under the rq lock
-(as documented on scx_bpf_task_set_priv()), or validating that the pointer
-lies within qa.task_ctxs, would avoid false matches.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206053728.2026=
-272-1-changwoo@igalia.com?part=3D4
+Yes, the helper makes sense to me. One small fix, though: reweight_eevdf()
+should keep update_load_set(&se->h_load, weight), since the new helper updates
+se->load.
