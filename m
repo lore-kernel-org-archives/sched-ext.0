@@ -1,64 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650989;
-	b=bhzOfyYy3rnjMpHvybS92/Ud8iT6rxeNvT0kvnMFvxHkYLh8M3Lc33rYbOdIjrNS4I0O
-	 8ZoSFSem52nTtACxtfnVO1W426l0pJdFOea148Ri4ps9V5GZLWq+EKBx/VrmwvM1S0ACa
-	 SLi6YEWxSpmDPQoKSN40n6gxQ+U6Ao0nGYVYbyaEJLGK6SSIUiSFkSmOgfSfjqKiUUJFd
-	 U+h5qkw4ltf/4g78X5waHyYtyImkAGfsURj58m8QLRsfI/aENZqF4z6fXtELvifkaO9ze
-	 0ZMjqOQynmBfAt23Vu8EcSYhd87jIEFa0QXPkspgF92GZY4xmsQfJSsmCLh8IeqV6sg==
+	t=1796651718;
+	b=rWWRWASK39q2T0XIVn4Ovjw+A3OYQzvFB4FqKlDP1CdON7s5OxHPxc8u/FL6qq2ee5xt
+	 +7wCXhb7WukaK7uzp2+b1x/ccjMSc8hA6+4oMArWrMV+90XRzBw85I/36o4EO2eyBkOKl
+	 8miYCCl5XM284w2Vw0zx3UgduhJ1khoAhCKxxJMJ/mBk9jMPVYSNSxtGLNvI+E2DGjpsQ
+	 fLGYsqDgycoFsKFt2VWFDaNqKE/n/D/1wekT/vNEikdh8odP9dcHpZBJ7CWDbiq9Xt4u/
+	 rNdjjRAsFDxNNwGTcV2Hq9MBZO33AR+49tv0fp0s83txBMybDfLFtq8HGuLkyxkAGeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650989;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=LJ7yZobE+DPeFpmEx3OaHJzm9KbP0SiT3qNY8YQ009U=;
-	b=NyDjZtgXKdniiXOF/FJZhqxYs2H5eaNnM5aSCZPwTO7nE+PUUH0mcOwGCfSBygWaHAKi
-	 UuJkwZdV7kdeqndGe2rNmaK+mOmd8qwH8AaGHzEg4NX0WCnNpv+hHD2yQahNCy/wKXdgM
-	 P6m4WWoTr1wZ9ZbYIdnnTp6Dhnfio80MydPQ4KEO2GOGi8fgSAYuwxJdddQNrs3/x/0DN
-	 6GHpmcI3qnNrPkCUiiV7hoVQYhGdK5Hk8OWABex8gpR22su5SZnGpPBBtdt8SEisW7KlL
-	 s6IsJbQCHJzoQHEEoUGDjAMB3Pv9RIrR/KxLoNeXyYfj/JpmpMEvKVHzYm2YB5wJHcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651718;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
+	b=2qlmlbVFExB77DCHGmO7YV++sgXmu9HJNmtRh0VUeX3KuniclZmVY/291+vNrRp46Mou
+	 0Gj+T0N8qlqSjAb0EghPrDCjgsZvpLonRPnEHKTmmT7tFqBNsMrg2FHvRnI6xSaVtvgb9
+	 gqQ/94+Syuvy8vNxn1elra0o0t9b2xcGpqYJB3GmNCPJromeWRf9Onga2A+HLbVRQZd8p
+	 VS1Ctn7aY8zvJOQyxFq+mL2oXz2864FD/Ko28w+H72yvLcLh+UrjZf70VukYfuohpl3Rw
+	 g8D6qvDOOnNHRFw4C1r0wdu9Xo5M+NsgmdCWyEIkj4PTnTIRF7S4k1qnTdF3WORLgSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ZbSuR9fQ;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D1C606A695
-	for <sched-ext@lists.linux.dev>; Mon,  7 Dec 2026 13:43:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D1C606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D72606A337;
+	Mon,  7 Dec 2026 13:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=ZbSuR9fQ
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7C086C098B;
-	Mon,  7 Dec 2026 13:42:59 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id CA68C6000B;
-	Mon,  7 Dec 2026 13:42:56 +0000 (UTC)
-Date: Mon, 7 Dec 2026 08:42:55 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, LKML
- <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun Heo
- <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi
- <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, Thomas Gleixner
- <tglx@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
- renice under SCX
-Message-ID: <20261207084255.0a00f223@gandalf.local.home>
-In-Reply-To: <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
-References: <20261204093507.424049cf@gandalf.local.home>
-	<20261206072525.GA1047183@killaraus.ideasonboard.com>
-	<20261206184055.541468d0@robin>
-	<CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C931F00A07;
+	Mon,  7 Dec 2026 13:55:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651718;
+	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=CLfFacNE8yO+eMOem56MhvMlGoLtEKO1uKcwjDSKGw+930VBbE77r6tOs0kBhHEYI
+	 kigd66nB7/nGgIZaowNsIiro8PclA+5b6GVQUVj1VatIvfdXRHtak45yv2X8S3GLIj
+	 h8KmaiEfMmziF7+1O1yCsK0vAda7B6fWoD1ijjHDoLV2mcxzMSoD35uZLOaKE91Hjs
+	 FeaThni+2w5ftO24b8380a7LZ+lf7sHgSgwB6RbzqYmvswDNmorVqML/WPJYPhN1Ny
+	 SnydJYBfoAu3z4/Tt7Lkxl7XTV4yM2hNlSJYkatYV/4r3wCu/ZUFoFScmFME/LfC3/
+	 lxcZPr18u+nSw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 774F8780043;
+	Mon,  7 Dec 2026 08:55:17 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:55:17 -0500
+X-ME-Sender: <xms:xboWa2lc2GCWGfKOes_QTfTL3P98q-Hv2n7O05OQmM_FFGIV9Vo9vA>
+    <xme:xboWa4qCgLmGxpaxCYf4h8z382e5hL1tn8D17YIPtriWuHF2UtKUnZKiCzrMwlPGO
+    GR3n4N75NAfajYjevzOxOsLsZeV62kNBKR4tK_W1iv0HN1G1TIB734>
+X-ME-Proxy-Cause: dmFkZTENuoeyBEXF/SQ6CW261cBlMxU+y9T2p+HB/Di3VpdWFC4XeIc590bdIQ70CD6Dvz
+    K8Xxi1Bj8VEdHPZCxBu5KUZyzQAvDcNQcGnaAuOynXCmWYi2x4DfJG7f74gSAUlHiqm6ty
+    +CPRTPhlTSUndRWirr3fWSpII1FBj479Q1WR23IIEdEc93/P06oiR/XYNuWj2cV9Gd+t9W
+    fTP+ykhk+1bs1K0rz3mY1fs7ofvzZ7BJMVrvN81+Z2J5tTiJ/cecshdZoYKsqm236gYFKn
+    O2McfqmBbDiJyq02waRlDyapHH1OGmS/XMRFExe+PbHRTxrdyEkMFi3FKvxBuJ0i1Pg/mg
+    MhIyEB+i/B+nHREnl7a3Dw8csHpXHjc7RpEjMkLwl6N44FCtIEZ1cOVxf6L/HA1kZObzZ+
+    RlgPSWXnT+1JGlI3F6jRkWXSgz7NQ6WUMEpSuM9cCYbbypEd8+hmi5VhRqtpC+LohLArT3
+    kKluVg0Io8O4SpqMdNK645kxofQperRsEZ7JnEdRqBQ14fDD4QsCLw3zrtJk7AoidSrmPM
+    XHyOn7llfGVXZW5NDzyF36DoWYP1aOsYMAHfbQAB4j1N58uIv2TXjDewM8QvQxWvCteeJG
+    bpVzWAi65sNaraWMgk42RXYbY0q58VO72AwRkjoLgQ8WzDl1NWfst2lf89Uw
+X-ME-Proxy: <xmx:xboWa67XSOwyUI7TH-mTlGk3xBdO-wxDUkR76W1C6khWmCePVvggWw>
+    <xmx:xboWa2PNK2K8tUhorDJtgSWcVgRH4WTKxWcFlDpt86LzKx64tT3xfA>
+    <xmx:xboWa4LCRHViqaalVJv2yyfYeExdqoeDVoC1oiohGS3ifWqB2WCYQA>
+    <xmx:xboWa0GzDDrvEVJwsGWJfbGetjhYtiBcmHAweRRPtUlPCSs-zQwJFA>
+    <xmx:xboWa7zV8VtpJthbBJaQw6uLL9nF9FBI4Q5wEXoOVnmyeYOUvbdQKaEy>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 34D6BF60088; Mon,  7 Dec 2026 08:55:17 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -68,103 +77,50 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-ThreadId: AR6ku7CceNdF
+Date: Mon, 07 Dec 2026 08:54:57 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Felix Kuehling" <felix.kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Message-Id: <1796578874.1.2887.0@kernel.org>
+In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axWGOnzsTXMjcyRj@redhat.com>
+Subject: Re: [PATCH] introduce signal_struct->group_leader
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: e934mxtey946hbagp1hutouaf3zu44y5
-X-Rspamd-Server: rspamout08
-X-Rspamd-Queue-Id: CA68C6000B
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18HMiYRPex3hegv9W+Myw2/XoJlgk2pPGc=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=LJ7yZobE+DPeFpmEx3OaHJzm9KbP0SiT3qNY8YQ009U=; b=ZbSuR9fQhLzHh3OHnEQF2FRMx7kugAWGy8gwpJL6YsJppeeT2pgCdr3vus2U/6nb8I2DaWHLL3SrRvE3+XmP2cJKbYA+qgXbhUy5C922ItddhPuAboQQFgUkyu84OjUiA5RmJ1ALCyhpq7T2QnqFCI8rfJce0gsFaIy+bF9XRcs=
-X-HE-Tag: 1796650976-705358
-X-HE-Meta: U2FsdGVkX1/9+0x4E3e+RmBO2poXV2WaAJpaHIrwb5XdRoyRpn8iQDAFXygRSwDvgSmgWn5u0JobAQkDKtZudSJNjU1g/OwtUMlMSONyLXo5T7Kz3coWqV/gYwuvlV/VYMprFZU+q77dRc4XefBdAJekkwUUlO3uBedG3+oSofZAntUHQnudobOMEypNIJ0d7ctw8kQTKrKp9B00uLJhrpnM/44p0HMpvPwErx322VulhUp4RXgX/AP9oakljtbifCeYbNo7fRRATAMBlRZ0gk27WwQEaLKcj8rX3P2V8OwccDMldH8fQfjoKhc4xPGjvaBnBf2B1Fpt0qm7Jbx5oc964VXy2EbsSqvhV9s7b8ejAzobI8lJwiEUnnImqjPkkdUX+TXPk0cvIzG5hRH+ht1tx9JPibc4ovEaJj4OkR+KDAMAscJwpi8vqMBsN2eN
 
-On Sun, 6 Dec 2026 16:21:54 -0800
-Linus Torvalds <torvalds@linux-foundation.org> wrote:
+On Sun, Dec 6, 2026, at 10:58 AM, Oleg Nesterov wrote:
+> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+> free_task() to ensure that signal->group_leader still has ->cgroups
+> even if it has alredy exited/reaped but there is another reference
+> to its sub-thread which keeps ->signal.
+>
+> Is it fine? In particular in the err paths in copy_process() ?
 
-> On Sun, 6 Dec 2026 at 15:41, Steven Rostedt <rostedt@goodmis.org> wrote:
-> >
-> > I don't find it negative. What bothers me is that I do not feel that I
-> > am the author of code created from AI. It really did all the thinking
-> > for me. I was just mentoring it. It found the bug, it created the test
-> > case, it verified the bug was legit, it created the patch, it made the
-> > change log, it made the commit. All this while I just watched the token
-> > counter go up. I did have it make a different change than its original
-> > one, but that's what I do with junior developers too.  
-> 
-> I really think people need to just accept that this is the new reality.
+The error paths look fine, ->exit_state is 0 there.
 
-I basically said the same thing in the email you replied to but cut off:
+The use-after-free that sashiko found is real.  The bots hit it in
+css_task_iter_advance() with KASAN, and it's gone if __put_task_struct() calls
+free_task() before put_signal_struct().
 
-    The second part is about how I feel that I should be doing this for new
-    developers and not for a bot. But that genie has already left the
-    bottle. Resistance is futile. There's really no going back. It's just
-    too easy to create code this way and trying to stop it is like using a
-    plunger to stop a leak in the Hoover Dam. It's pointless.
+> Is it enough?
 
-> 
-> I realize that some people are still in denial, and think that LLM's
-> are hallucinating and making stuff up based on random pattern
-> matching, and think that they are just doing predictive text entry on
-> steroids.
+BPF task storage can't wait for the last thread.  If a BPF program keeps a
+thread in its leader's task storage, neither of them is freed until the map is
+gone.  It works if __put_task_struct() frees the storage, and
+bpf_task_storage_get() refuses tasks with a zero ->usage.
 
-This reply seems really out of context to the email you are replying to.
-I'm actually saying that the AI agent I'm using (which happens to be Claude
-Max as Anthropic granted me pretty much unlimited use to do my project). It
-is very competent. Which is the point of why I don't want to add myself as
-author, because all the credit really goes to the AI agent, not to me.
+The bots didn't find anything else.  The ptrace, pidfd, cgroup and BPF
+selftests work as before, with KASAN and lockdep.
 
-> 
-> But those days are gone.  Sure, you can use weak models, and you can
-> give even good models bad input and bad prompts: garbage in, garbage
-> out.
-> 
-> And nobody claims they are perfect, but neither are humans.
-> 
-> And yes - those LLM's are still technically doing pattern matching.
-> And you can argue that the steroids have just gotten much stronger and
-> bigger.
-> 
-> As do you. Every day.
-> 
-> So the important thing wasn't that "the LLM did all the work".
-> 
-> The important thing was that you reacted to the problem and asked it
-> to do so and got the result.
-
-Actually I did no such thing! I didn't know anything about the problem. I
-didn't prompt it to find a problem. It really did ALL THE WORK!
-
-I'm having it work on my scheduler governors, and in doing so, it informed
-me that it found a bug in the upstream version of sched_ext reweight logic.
-It asked me if I wanted to make a patch to send upstream for stable. As the
-kernel I was working on was 7.2, I asked it, "Is this still a bug in
-mainline?" and it checked out your tree, came back and said "yes".
-
-The AI was actually prompting me! It was asking if I wanted to send it to
-stable, and it was telling me how to do so. It was telling me to use
-get_maintainers.pl, it even found a few authors of the code that were not
-listed and probably should be Cc'd too.
-
-I'm saying this is way beyond a tool like Coccinelle. This found a bug I
-wasn't even looking for and suggested to me I send it upstream.
-
-Code being created by AI is not the same as code created by humans. I'm
-advocating that authorship really belongs to the AI and not to the one
-submitting it. Yes, the one submitting it is ultimately responsible for the
-code. But you are saying that tools can't be the author. I'm saying it damn
-well can be. It just can't have the Signed-off-by.
-
-I just called out someone for sending me an AI fix that they obviously
-didn't know the code. The patch was technically correct, but it was
-removing things that were done for a reason that a bot wouldn't know about.
-The person sent me a private email to apologize and said they didn't even
-know C. They just wanted a patch in the Linux kernel. They did say they
-will learn the language and hopefully submit something themselves in the
-future. They told me they just told the AI to find something and create a
-patch. I can't see how that could be "authorship" of the resulting code.
-
-At least with Coccinelle, you know what you are looking for to fix.
-
--- Steve
-
+-chris
