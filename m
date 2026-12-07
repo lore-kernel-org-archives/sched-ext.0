@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680041;
-	b=TxpUeu6V4TgzgNppjAfemPthO0FSYkL6Zz7myevgfTeOU/31YTSHM5qljQM4nR/N3M87
-	 DhjtEPMCcFcXSh0Fi9Oc/hHbZylUyzYzcs7wnJHTeEOYQZoHm2oYU4hf31VWv7tZquAlq
-	 Btov9mrvUgC3dhl38D+jM13wopsAWka598Oddn0ktdH5/O2A4H5bhZ0bRLXKdgNqvf9+2
-	 BKc/6AWk9Fsd6ggHV/lFUwvI5XWoqv2dniukF+BdXGuHq/wqPbVL5/xUtX+3rLxt1VKe3
-	 dNV9ZMNrAJjmWi3KXngbP+kNf03S5jQ1Txjk5l8KoMo3CBe9Q5gJnPyz4NO8DXm8Qsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680041;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Peb6lGp9gfQxt4QlQqymIddK9p8R2Ws4F1XL5hPegsk=;
-	b=D4L7Ht37/NfUKn6u7V9m1NtbjvTEznvwp9R/YxFhQ3qXRkq7SA9dIxt/eNVQD2zauIOs
-	 UGtnTzrFfHgS+iiH6FqJ7e6nBtTPlD02hK+QPmKmakOKt1EkISos9pQ4gZJZevqreBzJF
-	 Svu/IAJ0Nwym2uu0+HTcOhZvecU4Z0tMyUPRKzRoXSMFp3Wa/ja1GE61zinjJMz/LNj9Y
-	 BksUQWnE1peopMu7r7ooUi3er13JCxDWtjGtH9JgPoUe5dyUotcdbtyzoAohUvC5wWgbX
-	 J7krfeyoFTxAwyCoo1Q9SPUpbg2bXB7sYBkzkpC42Ga9kewNtry414VdZE5IomEa4kA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7vOlAs3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796681946;
+	b=GeXkQm2U7j6EJ9LdKB/rEetjmeJtP0pjphd757Z48JZeogjejLYgv+t/OWtaIq+pel4v
+	 zX+3qrLly+jmcHk4bzOgHPjBH12wHaHSfH3IJaEVkIoQvqNea8VzZiosY/3o8xEp2QKED
+	 JqUljmAelRWiv2AKIOQljaugOawedMAasS+fdn0JOcVG4KDWbzQflUZiAA8Ech8vngs/j
+	 cPJ84dcw90tv6Ka0lZGXuSBPXLXjCkeqQg74thGhBP/TlNmfb4pn0PrFDuSD26WsxekCk
+	 sLg4Ft648A8FCQ/aHd6JldWWM00QDk9GOQKGCA91TCSnyJcnqYWia873zHPVwI+a5+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681946;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
+	b=JSsioAPSMNBze83rKArsEENN860MCgmtLkfEy7YnrtWTHtlH8dGJwqBCOHjWT7bMxdQ3
+	 SXJDcceCa2LmkJeqy49lpH0TNQabiPwIBH1tAaI6xOK7aci7okEuacyePR8RUxaGO25TM
+	 HuxPCkBDrnwc28zPVsPxNQLumSfNFwL95ArqygvnAekr95UC6z6uT0TvSGXjj3G3Q4YrP
+	 h2WGw/cs+6WWoZN5w+ceiy9a9BQipiOXWuqfasJBcR4Ph/DXBXmG3PbaXX8I5awFYpDtY
+	 82aINAqmVvcqm+jQbEse+Zmc4AEWD/Bvb5E0cweWXAETdRIoacnENVxPD5bdgIMGRGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epYgZ6Ao;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.35
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010035.outbound.protection.outlook.com [52.101.56.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1C9606A31C;
-	Mon,  7 Dec 2026 21:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DCC606A330
+	for <sched-ext@lists.linux.dev>; Mon,  7 Dec 2026 22:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DCC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7vOlAs3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3FF1F00A07;
-	Mon,  7 Dec 2026 21:47:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680041;
-	bh=Peb6lGp9gfQxt4QlQqymIddK9p8R2Ws4F1XL5hPegsk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=j7vOlAs3SVvh08vaL7Vz0OOICscr28OuARYQxBptgyeYjM+CL54Gmbj7ASq+cGm5m
-	 6MCpVdCQR6Gwckw7LkjRwuePGggPsdUJ92NEH7hkg8WDZHX+j06wZZgpL/0o01h5Gx
-	 HlaMopKXajTyEfPaIsvrGi50IQh5tGgUOevQZa623Ghxj1+PZB0y3tU2JcduISGFIG
-	 8p98DKVDsaXk2iX9/Ll5Iyl6WNADrOelMKHtVGuYtFQoLTUedGCO5V2TwODGCexD1r
-	 WF+BhwNzquutEYrQ0m4OtSTwTlnZnZDt55TWWk0VZZev5ooE859svYQeHSjahqwUyB
-	 beJiQs9WlgJwg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id E734E780043;
-	Mon,  7 Dec 2026 16:47:19 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:47:19 -0500
-X-ME-Sender: <xms:ZykXa4da5hsjhTKH_1TTlE0pjxMGXJBREga3j_ixelJhbgb6NmUrwg>
-    <xme:ZykXa1CpbDh1Ldp7lUd6EeBxRx0c6J6A2LO93u3T20T7k3ofL7_eiHKp8MWPr2Djx
-    nQHE5JPP_zfV7Kx3Uttq7TVAkPh1MjqIiaG860UiTAA_bpHCjT5B00>
-X-ME-Proxy-Cause: dmFkZTFIvAVLycLPWE37xVcinxZRX5/QWH+60Nc6xONrmEdasUZGiudEYwBndkMR13mVLN
-    XVDKEJHTMMZ9ncocvKjZYnWTTsuPlFFRGkHZ2lGRKJv3M5czwAOtZ6RmiGZ1XTikJvjP3I
-    JeCLvy1gVot9J5EfIbStiC04gTu5tgeafJWmxPhcEEPmQTTE0u1XNHknPB6hVNACE5bjLY
-    P+xICQh3Z39BVqethSCsgF+Xdl0tuTm9g/Ugzja45KbPpBKyckGYIqHjg5ORbRaAoke7hu
-    3ts4nKyQhbdmRtEPswZwvipES1sgAIjNGqI3bKPMIKIdScinxsZtCh5v41KtLqJtja4XTU
-    M+Ih5gfU11MVoqVwN7jV/b6C4mxoz12OUL4a+zUzymjv3MPXH/5AnFQTf2RHvFU3bwPlUR
-    NSh58nc0w4i0XBAUm+SmfjZ+S0Brn6TS/aSxUI9Kv8wSvdpm8IX0tQo670AJ1XqtfPGGH7
-    amOfjTHQHkHlV7nBZfhWMGsjznjc/kqAQpeA9gSW3bLvJJuVHeKTH1mUomOoqrlvP5Bc/g
-    7XfHKPjB0A6m2hk2TCQRNl6sEYbmHbaq2yh2AQrofWtghd6SX3Rtc6erQ0wXHgTK8wW5uV
-    bLS40tuEiRgE+Jc6aZwiy5D6GARxu+OVxkZTW92+wcnm0UO1WIGf6yerEufw
-X-ME-Proxy: <xmx:ZykXa-pwqgAi_Im1htor3vcm7A7--3wQoZxaZRBGDfzcM1SfOu9YtA>
-    <xmx:ZykXa9ZYL6-0EuUyb3d7-bEJvVm8Qx7iinUqkImyh69Z94fTuQCo0g>
-    <xmx:ZykXa8FGBshL-eB_73j3WL3Gh6j54j_b4UhFsaKhwZ9ENPaj_gKh5w>
-    <xmx:ZykXa1wcyKu98fxfrVpXfsZt2v08INHx3-IM8KIyFMVHW393qwMYqQ>
-    <xmx:ZykXa9D9ULWa73zplMExQa1pqHKhXHB47niUhMaN0_80cATk-mbRVA1H>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id B3087F60088; Mon,  7 Dec 2026 16:47:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epYgZ6Ao
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YipnpYK3uT8jjeYBh1BJR6RapiJjeJ36e+Jm9LTcEQ0v4rIjV/KmtF/dzXTSN896lcYJpsKjDrk1ScUSxJpWaH0kY9NIG0yepnxwgnAYSwgTw8PcrSQpI3MUWLQ5oVwwQ3f3QAcU9YUVOGXuAr+FqWNwCSgedwHcGCP22HO0q6VUZ5766+4vDLzNWLRLDsRpyE8ZVob731BgWstL9318Ol0CyvYcZZY4VuRTD4uZp52leLzw1osJqDaeImCADfqBww2IP355tEEzCx8+p/1GbbATzAziC/wCNuQLfpMb+JuOe7jDULcjmwIBFcj3luECS1l/GcCPQsL3b07JUEQkDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
+ b=NxDTpzvgzOSdU8z/6eZmulrvNaCC7IVhy7Z2IPH7ga2rfQgIhUXSW4NYjkmKhlWckoQ1iJLdWKgEW4HzKvFuCDhtmKYWBeyk5Lpi3Cs7rNqzyZ1IIlBSJm7l6vLTwNzwgSj5cKbgxdPC3LCBUTgUzlWTnX2R5r6ndfHXN8wrLhGxgOzEBydN50WTh2d0qUICr+H3Mvj0FiumiSktLONPjKGPy/7TnUFJLlA4VKlIwhvLGUEM9Fsq3zUc/ZkadZHo/+00gJ9KbzwAsOiN3aZLa1jhBgG3s1ZgWPkQwK3sfVWHCth5ofFgDJolrCQ0KawvyDDKYnxN+2xEBi9mjJ2wCQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aUeT8uY5VEcmsw5Lo0gjOzyu3z0zo+g3bURiZaVoRUY=;
+ b=epYgZ6AorpEVa4+CpGcu+VRkkZWHbM1YQilnMurPNbZ4mfzBJh2HtUq9ej7siPKqiILVK7X0CAmsZG3K56QlIDzZswJ6MhKum+05LTQkKZB3JlruU6rxZBoFsjjrqv7jd14blsxw8xsuuc4Hmi9lxGCptChINEnNutzqcXx7a+w=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by IA0PPF7D094C5BF.namprd12.prod.outlook.com (2603:10b6:20f:fc04::bd4) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 7 Dec
+ 2026 22:19:01 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 22:19:01 +0000
+Message-ID: <7288e39e-e389-49af-bc16-e96905e2a368@amd.com>
+Date: Mon, 7 Dec 2026 17:18:59 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/7] drm/amdkfd: fix exit races in kfd_create_process()
+To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+ peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org,
+ bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
+ yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org,
+ kgdb-bugreport@lists.sourceforge.net, sched-ext@lists.linux.dev,
+ linux-mm@kvack.org
+References: <20261207195925.14861-1-mason@kernel.org>
+ <20261207195925.14861-5-mason@kernel.org>
+Content-Language: en-US
+From: "Kuehling, Felix" <felix.kuehling@amd.com>
+In-Reply-To: <20261207195925.14861-5-mason@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT3PR01CA0025.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:86::29) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -77,429 +105,217 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIz4UmlSrrao
-Date: Mon, 07 Dec 2026 16:46:59 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org, mason@kernel.org
-Message-Id: <20261207210718.14861-7-mason@kernel.org>
-In-Reply-To: <20261207195925.14861-1-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
-Subject: [PATCH v3 6/7] bpf: don't trust a task's parent and group leader
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|IA0PPF7D094C5BF:EE_
+X-MS-Office365-Filtering-Correlation-Id: 582988b3-d889-42ca-13cd-08df54b0188a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|5023799004|6133799003|261009223027099003|22082099003|18002099003|10067099003|261021121427099003|56012099006|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	4ZPhqISi2gBUiRpQGTKrGi1PfCKuksa6D7mnk3DOIHrFlv8sEdSD+3751w18yqYom4xp5m6GN+7KRsAEUWwSLau7pzrsaPAzS/HaOe+4KOM14xTl97N3/M6O4WndvP5OJobKr+jwQmrC6tZDO0kXi8kF4O0r79d/7jrvw7qlfUWvWW8vjYdjlX3Xnt2Sz1Q+FL07VGw9GLvyzWuAfXPYDMB84ZZZcPJs9gCH6YWxFdrkL53lwdDGItq8uQdSKmRSEMOedhmqDe9m210VnaR96sG51Em9iGa65uSnjwdQBxj124ue9fnvFcRTiaHuUH1Qqim7lEgXFeWI9a70MFyyxD3FnYWcXMFMb0LUlN5JeB0nQCDeu4BW7dKyOw3DveDT6ZdBY2pVHbrCDSvj/Vl65e9AKnIhGXHgbOTatdPiNiGvFR83yBn/RDw5XG17pIQ8giRSi+AETv4uCRBy2xn50iGRy88HYoTJDwLybWyy7pnFIAZ7TkQ2b7FTYmoZf+tE2Z5Q3/0OQygDX+yRDo9wbvqy5dWD1N+MUcMvHerouSPaPLF7oIda0K02torSRN78G/b6AF2jNV/noHoipfS6XylCBQlfsPg1W57/b3Gblw/dUW3fys3nbo4eJYZ1KE6HhHNv1DQyn5/Fb+odli7TU1Y++QOLRUKTlSNKM6t1sxA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8SPRMB0063.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261021121427099003)(56012099006)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TlFPdUxTR1VobW9JY0oyQmh0Yno1VWY0UUN3YWRBRnJabHJHL0dFWUxzeWd3?=
+ =?utf-8?B?VjlWeC9ENWs5anVId1R2U0d1ajM3RXd3cThXeEI4UzVyc0s0bVcvN3JsaHgx?=
+ =?utf-8?B?ek04U0premMvU3lvN0pDYjJDK2x2bU1ybkw2TE1DYlJTR2pVSC9jek02TmRt?=
+ =?utf-8?B?Rmwxbmtua1QwdVFoNXl6bmZraE9MN0F3a09ZRzVpcWtUWmdRNFJIRU5aYkFi?=
+ =?utf-8?B?YmlMaUpVSGZFM2ZPc2V2TnJ2WFdFUGNoMHFLNWVzYUJVY0U2aTA1aVJ1Mlpk?=
+ =?utf-8?B?SUZyOEh2VWRtY0pvaTBmaCsrRjlwMG9NNnkzeTIwK09uZWtIaXdvVWswVSth?=
+ =?utf-8?B?VFVkeXZ5MTlmclJGL21iaGRMeGEvRXlxVXJWMlNYc2gvL1JGSWozc3I3b3ll?=
+ =?utf-8?B?QUhwS0F2T1ZNMFNTUFF6YXhDVlZIQ1ZGZzVmdGdEL2tpcmhTRDlNakpNandi?=
+ =?utf-8?B?UWM0cEdBdVRLWWlSMjFwdDNPNDhSVndzNWplTHJWSXVHS1VDV0FneStQVmFq?=
+ =?utf-8?B?WHJndFVLNUVVa1FxVHhydUlsOUc5UFUxaU4weFNoU2kxZGI4ck9nZE5TMWtQ?=
+ =?utf-8?B?WEdFblJxNVQ0aGluc0wxc1FTb0xxZmczanlvS1V5cHhXaFFxY0NlTjNpcmpP?=
+ =?utf-8?B?U3Y2cnMwVXpkUzVncERXd0wyY0dsNi9xZURIdWdVT3FDNFEvNnhXUkFaa1Rp?=
+ =?utf-8?B?L3Y4bWU0V3J6S3IyVldtMW9xcW1ENVByZTRVT3FTQ1htamVFRDRma0MzdVVo?=
+ =?utf-8?B?V1NVdjJSb0RVbE1lRndEd0xmSXhRZFlzOVdlZFcyS000TGdTc3cwdHl0VjJz?=
+ =?utf-8?B?ZEpqS0hmQjJ1aVVoeTNGVm5EZjFPZUVod3JpQmZ1azlLUmZsK2l0Y0JRRFNQ?=
+ =?utf-8?B?ZkRFNmozdDJURDV1cDNUZUZHN1NSMTZFY2VvMHlyM21TbHBIeEkwNVgxakdP?=
+ =?utf-8?B?eXZFdFlhZTcvNFRGVWx6WTIyb2Zvc2xXeW43Yis2elFOTUVrbUlTbk9pQVhM?=
+ =?utf-8?B?NXBLaUVlbjRHSVhROCtwR3ErQ0NaeENZZHgxVHJ5c2lDRTZhSFhCOUlGSnQ0?=
+ =?utf-8?B?ZlpwM0NrOWJyZzFXKy8rMlZab09LenZrSXYrSnV0UGRIeVVDU1JWTkVGTDBX?=
+ =?utf-8?B?Vk01MVozeVU3UVVZTDFVNXpBZ0c1c3E2VHY1ZHN4UzFwcFlJSFNEVWNKN213?=
+ =?utf-8?B?ckhkQ1hnak85QXJycm9UMGV3QkRaS1RPRFVmYXZpTS9zOUJ1d1VGczU0NHVZ?=
+ =?utf-8?B?ZW1BTWpUMkJlcFVqeGxJY0VaL1crTWIvYk1ZZ0tkcDlrVnQzdlBHYVFSK3FX?=
+ =?utf-8?B?aFhFdVNVelhDRGJidmYyNDk3amZscjBleCs5MHAwNG94R2VyU1dVQjUvWFYy?=
+ =?utf-8?B?WjVqYlZUSjVpNE55YUFDY3N3Nyt5QklMN1VGSHRnTllmOWVMYmFjUHU0V1pp?=
+ =?utf-8?B?S1czT3d1YUlXcTFxaHlyMVRTZEVPNG04VGZGWHFGQS9iR3pFZkhPdWFuYnFn?=
+ =?utf-8?B?OTB0Kzg1TE9MNUVQL05wNTVwVzQ1MGxOL01kTlpZWWdtZ0VSc3phOWs4T3NZ?=
+ =?utf-8?B?L0ZxVWVpR3Ewc3JuOHlIZkFHcGl4bWI5WXEwNjJqVTBPbGdnd2VJTU9NRUtt?=
+ =?utf-8?B?SmZsakFuN05vU05ha3RlUk9UaktXRDFHL1ZRVjlsWFdBeDdPKzdsL3FxNWJ5?=
+ =?utf-8?B?VzVjL3k0b21DUHFQWERvakR4TDBlZWJZWis5amQ2TVdrMmg0dEFXWmVOeEtQ?=
+ =?utf-8?B?TzdURjF2SEpYRlJONCtYclJQRUJvR2xJWG0rM3lsbFRyZ0FUaUVQOWt6aGZS?=
+ =?utf-8?B?eU5xNDRUcEpiaVVDM3hYZWxjR1h5MFNaTnZSMmE4NU9mZENDYzFzdkZjL3dx?=
+ =?utf-8?B?aU9VbXZsQUhYTlhVZEN4R0tFa0dUYkdSaTZjYmFCNFAwV3hCeU9KRXpDZ0xJ?=
+ =?utf-8?B?eUVKYU9SSW9ZYzc4bHNHSDVZL0paY2YvZGhuTDlpUkhLWmlFYlAyRFlFQ3hL?=
+ =?utf-8?B?bHZIWGJNK3BnamJpY0E5UkduR2NodE93ZGZMUENOKzVqaUY1WlVTMEVWamZy?=
+ =?utf-8?B?QklFd2hhbVJXd1JsdDlGR0Q4ZTVoVkJ4Vk85alhLaVFMbUN5YlBVVzd0aU1i?=
+ =?utf-8?B?RHRQM3loa1MvN0tCRlRUNUc3SDB5OVd4b29kRVZOSkNoV3hTd0xmcVYxTCsx?=
+ =?utf-8?B?bENJL3ZXWkV5Q09WTk5nV2J4d0hlcVB2dVlBTnM0MjRlSmhGZUFhQXA3dXp2?=
+ =?utf-8?B?YlgxM0Nneit0VGZ1UGliZEpSNWswU3lQYmZCTFlBalVYSENtaXZBdlZBMlFp?=
+ =?utf-8?Q?l0bCp8qy+HNrTJO4g5?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 582988b3-d889-42ca-13cd-08df54b0188a
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:19:01.4572
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5tB0nBHEy11r4JMVEoGZl4dTrYRSH9U6btUTDVExn2wklN8gk47qPNCcVtuEOTb/vz7/QfLv8iMBbv2JCQeChw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF7D094C5BF
 
-BPF programs cause a use-after-free if they use the parent or group
-leader of a task that has been reaped.
+On 2026-12-07 16:46, Chris Mason wrote:
+> KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
+> debugged process exits at the same time.
+>
+> create_process() takes a reference on the debugged thread's group
+> leader. But nothing keeps the leader once that thread has been reaped,
+> so it may already have been freed. kfd_create_process() also reads the
+> thread's mm several times, although an exiting thread sets it to NULL.
+>
+> The fix used here is to read the leader and the mm only once, and to
+> take a reference before they can go away.
+>
+> Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-The verifier treats these pointers as valid in an RCU section, so
-helpers and kfuncs accept them. But nobody updates them once the task
-has been reaped, so they can point to tasks that were freed long ago.
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 
-The fix used here is to mark real_parent, parent and group_leader as
-untrusted, so that programs can only read through them.
+Thank you!
 
-Programs that pass them, or a pointer read through them, to a task
-helper or kfunc no longer load. They have to look the task up first. The
-new bpf_task_from_pid_rcu() does that in all program types, and takes no
-reference.
 
-Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- Documentation/bpf/kfuncs.rst                  |  7 +++-
- kernel/bpf/helpers.c                          | 28 +++++++++++++
- kernel/bpf/verifier.c                         | 26 ++++++++++--
- .../selftests/bpf/prog_tests/task_kfunc.c     |  2 +-
- .../selftests/bpf/progs/rcu_read_lock.c       | 42 +++++++++----------
- .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
- .../selftests/bpf/progs/task_kfunc_success.c  | 19 ++++++---
- .../bpf/progs/verifier_global_ptr_args.c      |  7 +++-
- 8 files changed, 97 insertions(+), 35 deletions(-)
-
-diff --git a/Documentation/bpf/kfuncs.rst b/Documentation/bpf/kfuncs.rst
-index 31389dd5c9f6d..a93ee23153140 100644
---- a/Documentation/bpf/kfuncs.rst
-+++ b/Documentation/bpf/kfuncs.rst
-@@ -94,8 +94,6 @@ or
- 	BTF_TYPE_SAFE_RCU(struct task_struct) {
- 		const cpumask_t *cpus_ptr;
- 		struct css_set __rcu *cgroups;
--		struct task_struct __rcu *real_parent;
--		struct task_struct *group_leader;
- 	};
- 
- In other words, you must:
-@@ -916,6 +914,11 @@ Here is an example of it being used:
- 		return 0;
- 	}
- 
-+bpf_task_from_pid_rcu() does the same without a reference:
-+
-+.. kernel-doc:: kernel/bpf/helpers.c
-+   :identifiers: bpf_task_from_pid_rcu
-+
- 4.2 struct cgroup * kfuncs
- --------------------------
- 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 0f4a709682406..542f62fbb25a7 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -3068,6 +3068,33 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
- 	return p;
- }
- 
-+/**
-+ * bpf_task_from_pid_rcu - Find a struct task_struct from its pid by looking it
-+ * up in the root pid namespace idr. This takes no reference, so the task is
-+ * only valid until the end of the program's RCU read-side critical section.
-+ * @pid: The pid of the task being looked up.
-+ *
-+ * Programs can only read through a task's real_parent, parent and group_leader.
-+ * With this function, they can also pass these tasks to kfuncs and helpers. For
-+ * example, this checks a task's process and all parents of it::
-+ *
-+ *	t = bpf_task_from_pid_rcu(task->tgid) ?: task;
-+ *	bpf_repeat(100) {
-+ *		if (!t->pid)
-+ *			break;
-+ *		p = bpf_task_from_pid_rcu(t->tgid);
-+ *		if (p)
-+ *			check(p);
-+ *		t = t->real_parent;
-+ *	}
-+ */
-+__bpf_kfunc struct task_struct *bpf_task_from_pid_rcu(s32 pid)
-+{
-+	/* For lockdep. The program is in an RCU section already. */
-+	guard(rcu)();
-+	return find_task_by_pid_ns(pid, &init_pid_ns);
-+}
-+
- /**
-  * bpf_task_from_vpid - Find a struct task_struct from its vpid by looking it up
-  * in the pid namespace of the current task. If a task is returned, it must
-@@ -5289,6 +5316,7 @@ BTF_ID_FLAGS(func, bpf_call_rcu_tasks_trace, KF_IMPLICIT_ARGS)
- BTF_ID_FLAGS(func, bpf_dynptr_from_file)
- BTF_ID_FLAGS(func, bpf_dynptr_file_discard, KF_RELEASE)
- BTF_ID_FLAGS(func, bpf_timer_cancel_async)
-+BTF_ID_FLAGS(func, bpf_task_from_pid_rcu, KF_RET_NULL | KF_RCU_PROTECTED)
- BTF_KFUNCS_END(common_btf_ids)
- 
- static const struct btf_kfunc_id_set common_kfunc_set = {
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 85fec1f389277..050df2d26601f 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -6520,8 +6520,6 @@ void bpf_adjust_func_ptrs_after_remove(struct bpf_verifier_env *env, u32 off, u3
- BTF_TYPE_SAFE_RCU(struct task_struct) {
- 	const cpumask_t *cpus_ptr;
- 	struct css_set __rcu *cgroups;
--	struct task_struct __rcu *real_parent;
--	struct task_struct *group_leader;
- };
- 
- BTF_TYPE_SAFE_RCU(struct cgroup) {
-@@ -6613,6 +6611,13 @@ BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct vm_area_struct) {
- 	struct file *vm_file;
- };
- 
-+/* These can point to freed tasks, so programs can only read through them. */
-+static const char * const untrusted_task_ptrs[] = {
-+	"real_parent",
-+	"parent",
-+	"group_leader",
-+};
-+
- static bool type_is_rcu(struct bpf_verifier_env *env,
- 			struct bpf_reg_state *reg,
- 			const char *field_name, u32 btf_id)
-@@ -6665,6 +6670,17 @@ static bool type_is_trusted_or_null(struct bpf_verifier_env *env,
- 					  "__safe_trusted_or_null");
- }
- 
-+static bool is_untrusted_task_ptr(const struct btf *btf, const char *tname,
-+				  const char *field_name, u32 btf_id)
-+{
-+	const struct btf_type *t = btf_type_by_id(btf, btf_id);
-+
-+	/* Compare names, as a module's BTF can have its own task_struct. */
-+	return !strcmp(tname, "task_struct") &&
-+	       !strcmp(btf_name_by_offset(btf, t->name_off), "task_struct") &&
-+	       match_string(untrusted_task_ptrs, ARRAY_SIZE(untrusted_task_ptrs), field_name) >= 0;
-+}
-+
- /*
-  * The member holds the kernel address of arena memory, which the rewritten
-  * load turns into an arena pointer, see arena_member_fixup(). NULL needs no
-@@ -6819,9 +6835,11 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
- 	if (ret != PTR_TO_BTF_ID) {
- 		/* just mark; */
- 
--	} else if (type_flag(reg->type) & PTR_UNTRUSTED) {
-+	} else if (type_flag(reg->type) & PTR_UNTRUSTED ||
-+		   is_untrusted_task_ptr(reg->btf, tname, field_name, btf_id)) {
- 		/* If this is an untrusted pointer, all pointers formed by walking it
--		 * also inherit the untrusted flag.
-+		 * also inherit the untrusted flag. Those in untrusted_task_ptrs always
-+		 * get it.
- 		 */
- 		flag = PTR_UNTRUSTED;
- 
-diff --git a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-index 30d403028f984..b75fac0207530 100644
---- a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-@@ -175,7 +175,7 @@ static const char * const success_tests[] = {
- 	"test_task_from_pid_arg",
- 	"test_task_from_pid_current",
- 	"test_task_from_pid_invalid",
--	"task_kfunc_acquire_trusted_walked",
-+	"test_task_from_pid_rcu",
- 	"task_kfunc_acquire_after_spin_unlock_non_sleepable",
- 	"task_kfunc_acquire_after_spin_unlock_explicit_rcu",
- 	"task_kfunc_acquire_after_spin_unlock_preempt_disabled",
-diff --git a/tools/testing/selftests/bpf/progs/rcu_read_lock.c b/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-index cdb255addbc30..46a25b4f6b3c9 100644
---- a/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-+++ b/tools/testing/selftests/bpf/progs/rcu_read_lock.c
-@@ -36,6 +36,8 @@ void bpf_rcu_read_lock(void) __ksym;
- void bpf_rcu_read_unlock(void) __ksym;
- struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
- void bpf_task_release(struct task_struct *p) __ksym;
-+struct task_struct *bpf_task_from_pid_rcu(s32 pid) __ksym;
-+u32 bpf_cpumask_first(const struct cpumask *cpumask) __ksym;
- 
- SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
- int get_cgroup_id(void *ctx)
-@@ -71,7 +73,7 @@ int task_succ(void *ctx)
- 
- 	bpf_rcu_read_lock();
- 	/* region including helper using rcu ptr real_parent */
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	ptr = bpf_task_storage_get(&map_a, real_parent, &init_val,
-@@ -90,12 +92,12 @@ out:
- SEC("?fentry.s/" SYS_PREFIX "sys_nanosleep")
- int no_lock(void *ctx)
- {
--	struct task_struct *task, *real_parent;
-+	struct task_struct *task, *last_wakee;
- 
- 	/* old style ptr_to_btf_id is not allowed in sleepable */
- 	task = bpf_get_current_task_btf();
--	real_parent = task->real_parent;
--	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-+	last_wakee = task->last_wakee;
-+	(void)bpf_task_storage_get(&map_a, last_wakee, 0, 0);
- 	return 0;
- }
- 
-@@ -109,7 +111,7 @@ int two_regions(void *ctx)
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_unlock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -125,7 +127,7 @@ int non_sleepable_1(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -144,7 +146,7 @@ int non_sleepable_2(void *ctx)
- 	bpf_rcu_read_unlock();
- 
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -160,12 +162,11 @@ int task_acquire(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 
--	/* rcu_ptr->rcu_field */
--	gparent = real_parent->real_parent;
-+	gparent = bpf_task_from_pid_rcu(real_parent->real_parent->tgid);
- 	if (!gparent)
- 		goto out;
- 
-@@ -215,7 +216,7 @@ int non_sleepable_rcu_mismatch(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	/* non-sleepable: missing bpf_rcu_read_unlock() in one path */
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -236,7 +237,7 @@ int inproper_sleepable_helper(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	/* sleepable helper in rcu read lock region */
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	regs = (struct pt_regs *)bpf_task_pt_regs(real_parent);
-@@ -278,7 +279,7 @@ int nested_rcu_region(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -297,7 +298,7 @@ int nested_rcu_region_unbalanced_1(void *ctx)
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -318,7 +319,7 @@ int nested_rcu_region_unbalanced_2(void *ctx)
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	if (!real_parent)
- 		goto out;
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -331,13 +332,12 @@ out:
- SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
- int task_trusted_non_rcuptr(void *ctx)
- {
--	struct task_struct *task, *group_leader;
-+	struct task_struct *task;
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	/* the pointer group_leader is explicitly marked as trusted */
--	group_leader = task->real_parent->group_leader;
--	(void)bpf_task_storage_get(&map_a, group_leader, 0, 0);
-+	/* the pointer cpus_ptr is explicitly marked as trusted */
-+	(void)bpf_cpumask_first(task->cpus_ptr);
- 	bpf_rcu_read_unlock();
- 	return 0;
- }
-@@ -349,7 +349,7 @@ int task_untrusted_rcuptr(void *ctx)
- 
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	bpf_rcu_read_unlock();
- 	/* helper use of rcu ptr outside the rcu read lock region */
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-@@ -364,7 +364,7 @@ int cross_rcu_region(void *ctx)
- 	/* rcu ptr define/use in different regions */
- 	task = bpf_get_current_task_btf();
- 	bpf_rcu_read_lock();
--	real_parent = task->real_parent;
-+	real_parent = bpf_task_from_pid_rcu(task->real_parent->tgid);
- 	bpf_rcu_read_unlock();
- 	bpf_rcu_read_lock();
- 	(void)bpf_task_storage_get(&map_a, real_parent, 0, 0);
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_common.h b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-index a0c599b58c290..ce8bc976c6d1e 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-@@ -35,6 +35,7 @@ struct {
- struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
- void bpf_task_release(struct task_struct *p) __ksym;
- struct task_struct *bpf_task_from_pid(s32 pid) __ksym;
-+struct task_struct *bpf_task_from_pid_rcu(s32 pid) __ksym;
- struct task_struct *bpf_task_from_vpid(s32 vpid) __ksym;
- void bpf_rcu_read_lock(void) __ksym;
- void bpf_rcu_read_unlock(void) __ksym;
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-index 6545b124dee14..3ba739f308377 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-@@ -352,17 +352,24 @@ int BPF_PROG(test_task_from_pid_invalid, struct task_struct *task, u64 clone_fla
- }
- 
- SEC("tp_btf/task_newtask")
--int BPF_PROG(task_kfunc_acquire_trusted_walked, struct task_struct *task, u64 clone_flags)
-+int BPF_PROG(test_task_from_pid_rcu, struct task_struct *task, u64 clone_flags)
- {
--	struct task_struct *acquired;
-+	struct task_struct *leader, *acquired;
-+
-+	if (!is_test_kfunc_task())
-+		return 0;
- 
--	/* task->group_leader is listed as a trusted, non-NULL field of task struct. */
--	acquired = bpf_task_acquire(task->group_leader);
-+	leader = bpf_task_from_pid_rcu(task->tgid);
-+	if (!leader || leader->pid != task->group_leader->pid) {
-+		err = 1;
-+		return 0;
-+	}
-+
-+	acquired = bpf_task_acquire(leader);
- 	if (acquired)
- 		bpf_task_release(acquired);
- 	else
--		err = 1;
--
-+		err = 2;
- 
- 	return 0;
- }
-diff --git a/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c b/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c
-index 4c55b70df0724..067a21e20445c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_global_ptr_args.c
-@@ -11,6 +11,7 @@
- 
- extern struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym __weak;
- extern void bpf_task_release(struct task_struct *p) __ksym __weak;
-+extern struct task_struct *bpf_task_from_pid_rcu(s32 pid) __ksym __weak;
- 
- __weak int subprog_trusted_task_nullable(struct task_struct *task __arg_trusted __arg_nullable)
- {
-@@ -318,10 +319,14 @@ __msg("Caller passes invalid args into func#{{.*}}")
- int memrcu_to_trusted(void *ctx)
- {
- 	struct task_struct *cur = bpf_get_current_task_btf();
-+	struct task_struct *parent;
- 
- 	if (!cur)
- 		return 0;
--	return subprog_trusted_task_nullable(cur->real_parent);
-+	parent = bpf_task_from_pid_rcu(cur->real_parent->tgid);
-+	if (!parent)
-+		return 0;
-+	return subprog_trusted_task_nullable(parent);
- }
- 
- __weak int subprog_char_untrusted(char *p __arg_untrusted)
+> ---
+>   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
+>   drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
+>   drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
+>   3 files changed, 24 insertions(+), 14 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> index 3984b2c3bf45d..a46a4e498ac51 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> @@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+>   		return -EINVAL;
+>   	}
+>   
+> -	process = create_process(current, false);
+> +	process = create_process(current, current->mm, false);
+>   	if (IS_ERR(process)) {
+>   		mutex_unlock(&kfd_processes_mutex);
+>   		return PTR_ERR(process);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> index 70d67f9d8cd75..e70d47ec8617d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> @@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
+>   };
+>   bool kfd_dev_is_large_bar(struct kfd_node *dev);
+>   
+> -struct kfd_process *create_process(const struct task_struct *thread, bool primary);
+> +struct kfd_process *create_process(const struct task_struct *thread,
+> +				   struct mm_struct *mm, bool primary);
+>   int kfd_process_create_wq(void);
+>   void kfd_process_destroy_wq(void);
+>   void kfd_cleanup_processes(void);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> index 336c66d9c5a73..6d35dd7db4c6f 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> @@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
+>    */
+>   static struct workqueue_struct *kfd_restore_wq;
+>   
+> -static struct kfd_process *find_process(const struct task_struct *thread,
+> -					bool ref);
+>   static void kfd_process_ref_release(struct kref *ref);
+>   
+>   static void evict_process_worker(struct work_struct *work);
+> @@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
+>   struct kfd_process *kfd_create_process(struct task_struct *thread)
+>   {
+>   	struct kfd_process *process;
+> +	struct mm_struct *mm;
+>   	int ret;
+>   
+> -	if (!(thread->mm && mmget_not_zero(thread->mm)))
+> +	mm = get_task_mm(thread);
+> +	if (!mm)
+>   		return ERR_PTR(-EINVAL);
+>   
+>   	/* If the process just called exec(3), it is possible that the
+> @@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+>   	}
+>   
+>   	/* A prior open of /dev/kfd could have already created the process.
+> -	 * find_process will increase process kref in this case
+> +	 * kfd_lookup_process_by_mm will increase process kref in this case
+>   	 */
+> -	process = find_process(thread, true);
+> +	process = kfd_lookup_process_by_mm(mm);
+>   	if (process) {
+>   		pr_debug("Process already found\n");
+>   	} else {
+> -		process = create_process(thread, true);
+> +		process = create_process(thread, mm, true);
+>   		if (IS_ERR(process))
+>   			goto out;
+>   
+> @@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+>   	}
+>   out:
+>   	mutex_unlock(&kfd_processes_mutex);
+> -	mmput(thread->mm);
+> +	mmput(mm);
+>   
+>   	return process;
+>   }
+> @@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
+>    * On return the kfd_process is fully operational and will be freed when the
+>    * mm is released
+>    */
+> -struct kfd_process *create_process(const struct task_struct *thread, bool primary)
+> +struct kfd_process *create_process(const struct task_struct *thread,
+> +				   struct mm_struct *mm, bool primary)
+>   {
+>   	struct kfd_process *process;
+>   	struct mmu_notifier *mn;
+> @@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+>   
+>   	kref_init(&process->ref);
+>   	mutex_init(&process->mutex);
+> -	process->mm = thread->mm;
+> -	process->lead_thread = thread->group_leader;
+> +	process->mm = mm;
+>   	/*
+>   	 * Take the reference on the lead thread before the process can be
+>   	 * released through kfd_process_wq_release(), which drops it again.
+> +	 * A process that's being debugged can exit meanwhile.
+>   	 */
+> -	get_task_struct(process->lead_thread);
+> +	rcu_read_lock();
+> +	if (pid_alive(thread))
+> +		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
+> +	rcu_read_unlock();
+> +	if (!process->lead_thread) {
+> +		err = -ESRCH;
+> +		goto err_lead_thread;
+> +	}
+>   	process->n_pdds = 0;
+>   	process->queues_paused = false;
+>   
+> @@ -1816,8 +1824,9 @@ err_init_apertures:
+>   err_process_pqm_init:
+>   	kfd_event_free_process(process);
+>   err_event_init:
+> -	mutex_destroy(&process->mutex);
+>   	put_task_struct(process->lead_thread);
+> +err_lead_thread:
+> +	mutex_destroy(&process->mutex);
+>   	kfree(process);
+>   err_alloc_process:
+>   	return ERR_PTR(err);
