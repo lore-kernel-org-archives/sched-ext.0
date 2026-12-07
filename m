@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680000;
-	b=OBFED4eTVm4fRgNHKlLrhZeS7EkwP6EoqaWm01j3p6DdfrziQhewUKnmGKbTEtdQGWLR
-	 WGXaIsQOxFNAqE1G2YvZPlv15/9Z0wDk5o8dPEur8NE4E2rP3mT88xVm1YIFMXUZmShXS
-	 OTYcySuU9whCBOrqof3wppzYfgP01CKFr9yKNYC22p/dUtABSkP9FbnpGcxrifi2Bxk8c
-	 aeYQdAZk41A1zbTz4y76O77BQCjxz43MC3LXYVxZjaQlH+3+pbYPrcECs8RroBb+5nPfX
-	 gqNV5V9p9XKg1wTK4RxxSdVTToR1WrWgshKc/rbMiKcxJxr1bYBpa/ZukFAOfpIGhjA==
+	t=1796680005;
+	b=ySWB5MSQyYPp987A1vDDia+bSTYo0sLaS6jluymS6JT0sDntnACDmWwgAiOHcubR5jm4
+	 Ml7+DHc+c/NBV8kLxVrBBTp0ri1KOEXCBR4lncqeLEMMs3mAhRNI4/fNG5uj+uYN/ONcX
+	 XRJl80QQAX8mdLl1cda9SOHINi1DOY5QB4CdO4yeJgFdA30B1poqkAFH91O4C1uFKUkgH
+	 RxufuU0CoF2jbEPq1/bthimdAqyjUo5KzNTfBTbqJs/66RWU5UBidCw8CnSUgZJNHATdh
+	 yN+Br+f10nVFDtMSLvzf19Vuw7eGn7TOnXNgVNfnWrAUK89iowbUQwIOEXEgfKpLAkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680005;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=f5PErsi3ofjzGDeXDpj1X/xxJhqG6fxdXnNYyvmEXeE=;
-	b=MXbzgR8cQ5mjaiR64vfFGPk/oisY6u4RTCgy+gVX7Vz7jfGNeRCLuvBhMclqve4oGnUZ
-	 chkOrSL3dKOBAnA89pIX9ZMsRE7iKKigRx5o0Q8l+JW/0zcpuui8ynYzgniEkJ64v0CYi
-	 wu0qn4QpYIV6MH+UMrOXwSheRUAq8sGerGrsrHOj24bznsq8f8zgFnI9gBOiLYKlTllb0
-	 eTQTUHjOTrl/wyN4a2Y+2fOOg9JhZUByxQd28+q9Nv58L/+HaBQbpoFhAdm9oW5eE4Zpf
-	 INEys93vzqo8GpugWXw1FTov5/x6y6o8/X4g7r95F7kls3+n84hSvIl3UuTyEfE/OJA==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=68ElJKDtRq5s6gU/NfOfdPRDykXShyjIpr56kYRARtA=;
+	b=tQbMa30ZvbLLzXIWSoLSzN/yjivX+bm0A/+6wklOwndXJfreqE7w+V4stgdVm2SBAT6s
+	 8HeG5shBdv4qjSVoTqoIwduK8Kfi1LDvD/c2v2E0hFoUbvaox2FMMqAFjnxBZkxqK1nPh
+	 4m9p+fbAk7YFEM7CZBmy96lpELzAXbvIjYLcu1lnQworjO3VcpWkpbIarB60iWFsp3uvh
+	 CY0RFTeiE2TXIwzZ9aaOP9Q8zJyxmlhi6tpcSRzK7eEXmfppJ2E0AanBd+2vp+ZQOh0fl
+	 oEFb38eJVOuoqzvgmF/veInnhLxTCDG1xGOk6NEzeaie+HfQFcYmOUeWUW2AwBsze4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmKam0IW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYZ5t0c0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403DD606A31C;
-	Mon,  7 Dec 2026 21:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDEC606A687;
+	Mon,  7 Dec 2026 21:46:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmKam0IW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4CA71F00936;
-	Mon,  7 Dec 2026 21:46:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYZ5t0c0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B381F00A04;
+	Mon,  7 Dec 2026 21:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680000;
-	bh=f5PErsi3ofjzGDeXDpj1X/xxJhqG6fxdXnNYyvmEXeE=;
-	h=Date:From:To:Cc:Subject;
-	b=hmKam0IWSvI2kZeZZM71tGi1ONGA/vDX0md91Uo9pCQJwpPCQkqfKVIihyKoaNADA
-	 bHptstZZaDAk1n+LKmHdfy6Lo21biXbOvsFhXUx2sXMsLEjKSUco/wDIAwDhKGh0rX
-	 TEHIxPAc/KFD3YavnrKPg5XWTWOcZYzbLuUs7RlATc7cMczITPgxT1emagMDXZXoi/
-	 yfU2LwNcJ8/N0eEcoDqkE5RqwTveSiwQcto/j6pM6TPwXmONOWIpoEqO6dOZU/tiWY
-	 A6jPjwd7JNanVMYpES5T89OYZ3Q7pQHcXtHQfvp6938Xjh84RW+de0t909ykjVEIi+
-	 3zEZ88ilJi9sg==
+	s=k20260515; t=1796680005;
+	bh=68ElJKDtRq5s6gU/NfOfdPRDykXShyjIpr56kYRARtA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RYZ5t0c0VJdtkA6yRZGjbef/xrD/Pm8PDWGiIl+TgQuU3D51l//2NJXHPD1vng+rJ
+	 8jLH2Mucj+iPo8P1qqYn/Fb35om7cI5eJHj7uHgeOTp2DXwjOeUIuzwYFJqGjtLK4c
+	 UaUaQN9rIdw5EXajO2ca8U2tKHMzJVIt+fbRJUW5g4MAVJLxHkNZ1Hax/3gKifWCNK
+	 967u9Wb0xeIVmhJMu17kdS1xNJo1agBfHGy3Udv385y/7Cy50qhMo6csHXQe27nIO8
+	 UHlCJeVAbK1kwPzU4CvLHslkallWF2YMlGp/f6GshNNwOJu9hn9S+VtnF9mPtY1HvD
+	 qnmhYwY5nMb/Q==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 44C60780043;
-	Mon,  7 Dec 2026 16:46:39 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 7B657780043;
+	Mon,  7 Dec 2026 16:46:44 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:46:39 -0500
-X-ME-Sender: <xms:PykXa4LwUekUk7qux4WxWBixQCwdxVM4BnMCdykBKmljamryVbz2tw>
-    <xme:PykXay8HX0Wm-8HRDLEVLGmwcHlbjnStLJ2B1Npvtq4wzAYeU2e4Js4inmfnHuG3D
-    Sk3p3UCFjhasaPv2Wa5jWO9y8bFKOIZyiPwPGReaaKslJjMWWJdKcY>
-X-ME-Proxy-Cause: dmFkZTEzxXwVFBcLNRygddJAYdQrDfBZWyxd0/83Ff1H73Qox36lQOGAAwYpsM6rusg17M
-    kCOjdovadtKX8H2soi+4ICbW+z+kZXj76s+A7MqV968plCeqlmXPqAlYFDGtKVKRxw53k5
-    FW9TmtMZ6URC1PuXLuF9LOWyP4zmZxaICgHidhrNWGm8XBkUEr1UNifQY+5kIpd1+ZAEKx
-    c0a0K3DJQ527lRK/gW+AYxVXf+3GEN4dwKackfKnEXWTCdu2GGNYkm9surPRUS3Oi60325
-    y89kGFJVvfex6knIQVDEg5+kDhgcMihyfuo+w/UWq+jH3Kr3ffSFKXr75JRCwdid7cEBRn
-    lrqsYaKHo58ynDSRasmDf5g2kGFTjYmjdqWCLmmKqZHko5rCa8KjfBoymF4iWS62MGHPSl
-    8R/9MauFTMK6gs+0ihnadJS6NsGHjQWigoeQeP/ZIuBskUC3alL+MVlyJNa0B5GGzQEhF/
-    9j/R3GuwEsUg/SAoUhUmoChpR6WLQ6CQtLHKQDYahdcbqRnyTZbiiGdqVvt7EMHJNe96Qt
-    gQMQD35uTwvXVNx66K0bMG0AdNbkVvqPZ7mPh3uovHyOMicqY3ixzqNMIxfvGM/PUJA/oW
-    /1h7IEbbcJsCt/QpDPhXI+Ou1Dqe4v/bY4A47W6C+M+Ok0Ahw0+cMGjY/GNA
-X-ME-Proxy: <xmx:PykXa-XfQIsVVuyYMPMwdm-I3NQiTqfwW77dHZad4aCf5CGvZnTKjQ>
-    <xmx:PykXa7UbVtKd16-SnOjce84lK5YO_DU3d04cqs1WF9zniqA1jFOFiA>
-    <xmx:PykXa7SZL5odeuzHL2O1dpL6MwZNNmJWOcB1q6cHVSIwsA5gEJde7Q>
-    <xmx:PykXa9O_6nnp18qRvpnQMA4Xmjd8B2siL4lP8quPaOhyQyHmZlsBDQ>
-    <xmx:PykXa3uBoXwFPGMTrIWYcRsKRoekW3M8tYSJJJFrNgOL87vY1nZjZgE3>
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:46:44 -0500
+X-ME-Sender: <xms:RCkXawV2AsaL1jEOurA_zirNE0nLqlO8LINDCZPuutazTzIvWlwSWA>
+    <xme:RCkXa_aRP4Od8K8a6XJBPDJXwuL01elURqCabLbX0ppQpgsAl8j04j7Xww2nBW8Uf
+    B5qKI83TWx37igKxxrOV1iYtgAtgsTSea7tMY65-i8WkmZe_iG23dc>
+X-ME-Proxy-Cause: dmFkZTFCbm54guxZr1FjKP+mPQ6wfhZ0uJ5UKpKjudc6fQUQDqKh2POLXuBxmOgQWYQA1m
+    ZyOF5eMWLoW5nPKcoUNtlcFfgWvNaXDGpKolZE2UoNMGpzN2Ys8C5EWGV8MHc55V3TEtEX
+    Fp/FkPV3v6QleN4Wc0ITt8f5uqEpHl7Elicz5ZszhbMKYHqzZBGqErHu96WfzAuS2UpsoT
+    BzYJ8f1ZwgBS1Ub7aGHueVe/1bm/DnNrdEBBUyw4axe45jlWChWQ9oG2Wm8lXeAgyF7RoH
+    Y/yZfikZoQXbvX97L7WPiGcGM4A0DZnSEB89j68hirVKGBzahS8EChssIbTvz7SnFrG+Cr
+    yjsMB6vCEZNuDGHP3rFkLbFO2rLC9sq5lrTcoGnru8SWzacV3OALxKotafxi1+Ta0cd7Hq
+    x2LDAR5S3kSqdhikvCvcBAyZh+9zgZb1/Uli0uBlNf1Zv8z5J8hjknwOHQ19HJQgvRR9KN
+    85Jjhz4aV1VqF0ozP8toYLAFBGfnPMpSDUKUvdKhdJXRQ+0p6TdcdnK4lfVNZzRLvKsFEF
+    Oj+6DOiZm9ccQuDIO6uAcWS78xPSfESKmquYN8HeQ1RyMMrLmu4jW8d/iBEHpSXCuIEga3
+    jfI8Ir4KuyP9JNIsd8BDzLO+DFvKdXk4LHGL6LdtXEWiCxlde672ersf71SQ
+X-ME-Proxy: <xmx:RCkXa3yDdMgCZA-gbVWyQTS7C3rEEhhMWsxCMME7gXySROQdkvCbTw>
+    <xmx:RCkXa2-T0vMyV2GGuZrKt8JeRgY6rEP2ePr9pTLmmeouJBSefARvAA>
+    <xmx:RCkXa3IWEXOG_fauWjeKv_6mqQoH9QmVtoDz_nmC8oAi4riWmqysBg>
+    <xmx:RCkXay49W8DOC8uR823mniaZ9jKvc89cu2mgNu-NHS53f5vd9k9ENA>
+    <xmx:RCkXa0vQS4EdNOsfzzpsRaq-AXM4yPatSMuIOeeDm53rH_gyXCHHukcZ>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id F1A96F60088; Mon,  7 Dec 2026 16:46:38 -0500 (EST)
+	id 3822DF60088; Mon,  7 Dec 2026 16:46:44 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -78,7 +78,7 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AIz4UmlSrrao
-Date: Mon, 07 Dec 2026 16:46:18 -0500
+Date: Mon, 07 Dec 2026 16:46:23 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -90,72 +90,57 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
  sched-ext@lists.linux.dev, linux-mm@kvack.org, mason@kernel.org
-Message-Id: <20261207195925.14861-1-mason@kernel.org>
-Subject: [PATCH v3 0/7] bpf, fork: fix use-after-frees on task pointers
+Message-Id: <20261207195925.14861-2-mason@kernel.org>
+In-Reply-To: <20261207195925.14861-1-mason@kernel.org>
+References: <20261207195925.14861-1-mason@kernel.org>
+Subject: [PATCH v3 1/7] bpf: don't let the task iterator reach freed tasks
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hi everyone,
+BPF's open-coded task iterator causes a use-after-free if it starts at a
+task that has been reaped.
 
-This is v3 of the AI generated fixes for stale pointers in task_struct.
+bpf_iter_task_next() follows that task's thread_node. But nobody updates
+it once the task is off the thread list, so the next thread may have
+been freed. The same goes for a new task that isn't on the list yet: its
+thread_node is a copy of the forking thread's.
 
-A task's real_parent, parent and group_leader can point to freed tasks once the
-task has been released, or while it's still being forked.  v1 and v2 changed
-fork and exit to keep these pointers valid.  v3 leaves them alone, and fixes the
-code that follows them at the wrong time instead.  It takes no references and
-pushes all the work into bpf programs instead.
+The fix used here is to return only the threads that the process still
+has, or only the task itself if it is still being forked.
 
-- Patch 1: BPF thread walks.
-- Patch 2: idle tasks, which never get a new parent.
-- Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
-- Patch 6: the BPF verifier doesn't trust these pointers any more.  Programs can
-  still read through them, but have to look up a task before they pass it to a
-  helper or a kfunc.  bpf_task_from_pid_rcu() is new, and does that.
-- Patch 7: selftests for patch 6.
+Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator kfuncs")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ kernel/bpf/task_iter.c | 4 ++++
+ kernel/fork.c          | 2 ++
+ 2 files changed, 6 insertions(+)
 
-The downside is that patch 6 breaks BPF programs that pass these pointers on.
-In the tree, that's eight selftest programs, which patch 6 changes.  Outside of
-it, scx_layered has to change one line.  I don't know how hot this path is for
-sched_ext, so I'll let them yell if this is a terrible mistake.
+diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+index 2ee7b3b3c10be..8cead81be5867 100644
+--- a/kernel/bpf/task_iter.c
++++ b/kernel/bpf/task_iter.c
+@@ -1155,6 +1155,10 @@ __bpf_kfunc int bpf_iter_task_new(struct bpf_iter_task *it,
+ 	else
+ 		kit->task = &init_task;
+ 	kit->pos = kit->task;
++	/* The next thread of a released task can already be freed. */
++	if (!pid_alive(kit->task))
++		kit->pos = list_first_or_null_rcu(&kit->task->signal->thread_head,
++						  struct task_struct, thread_node);
+ 	kit->flags = flags;
+ 	return 0;
+ }
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f26117..000afd2450fd2 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -968,6 +968,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+ 	tsk->task_frag.page = NULL;
+ 	tsk->wake_q.next = NULL;
+ 	tsk->worker_private = NULL;
++	/* __next_thread() returns NULL until the task is on the thread list. */
++	tsk->thread_node.next = &tsk->signal->thread_head;
+ 
+ 	kcov_task_init(tsk);
+ 	kmsan_task_create(tsk);
 
-Changes since v2:
-
-- Patches 1, 2 and 5-7: new.
-- Patches 3 and 4: were patches 1 and 6.
-- Dropped everything else.
-
-v2: https://lore.kernel.org/all/20261204233428.14861-1-mason@kernel.org/
-v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
-
-This is on top of v7.4-rc6.
-
-Chris Mason (7):
-  bpf: don't let the task iterator reach freed tasks
-  fork: make init_task the parent of idle tasks
-  tsacct: don't read the leader of a reaped thread
-  drm/amdkfd: fix exit races in kfd_create_process()
-  kdb: don't read the parent of a reaped task
-  bpf: don't trust a task's parent and group leader
-  selftests/bpf: test untrusted task pointers
-
- Documentation/bpf/kfuncs.rst                  | 10 +++-
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
- drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++++++-----
- kernel/bpf/helpers.c                          | 32 ++++++++++++
- kernel/bpf/task_iter.c                        |  4 ++
- kernel/bpf/verifier.c                         | 31 ++++++++++--
- kernel/debug/kdb/kdb_main.c                   |  2 +-
- kernel/fork.c                                 |  4 ++
- kernel/tsacct.c                               |  6 ++-
- .../selftests/bpf/prog_tests/task_kfunc.c     |  3 +-
- .../selftests/bpf/progs/rcu_read_lock.c       | 42 ++++++++--------
- .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
- .../selftests/bpf/progs/task_kfunc_failure.c  | 49 +++++++++++++++++++
- .../selftests/bpf/progs/task_kfunc_success.c  | 39 +++++++++++++--
- .../bpf/progs/verifier_global_ptr_args.c      |  7 ++-
- .../bpf/progs/verifier_kfunc_prog_types.c     | 12 +++++
- 17 files changed, 229 insertions(+), 51 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
