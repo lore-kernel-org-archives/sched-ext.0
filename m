@@ -1,68 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666024;
-	b=aL4GNHsBgnaPtwyC7ujt1mmgKcZz2AohLx58/f7Gj+gEiJBYiFNJV6NILko6HccqJNA3
-	 jbVqmYrM9FLj1m/TZBP6JE1KzPna7gDlJMvqH9dV5zZ4UuMMmtEZyuFrnBdSuQZ7+ybZ/
-	 cjg08ydBogMEY+X8TDHhstMjohvQaAGLmsck48TWDbeAmevTMTJNVPJ8kiwtUbfGEPneV
-	 +RAe4ZZ2+4HEK7Bf1E/zeky614UGr5wgd6vpbGFIZVzl1yV9RTWVkpRbmyL6RPFQCFm0c
-	 a5QzoVMbDzDJZGSX0kCzcuIrbUgHc/eM5w7pFPENTIq2faw19M+7BUoDkMiemEpaPrw==
+	t=1796666800;
+	b=bKIoujb9Qa2P20IcYV5elvf2PuKql0PfEPhgj/AcRqshi/VBDLanlJ7qVnO7fCbHoXxp
+	 0mQnKxkoJMYa1iURGRkWIJV6QOz9PF/PgYgK7hTqTt5xB6Phhh2coqpv+0IjMjQnW8U/B
+	 tCU3f4ubkhVwbrxESb/+OAeCKKvwpjHmlyFber4d6pIV7v1BqL0HYZ5f1dywqYq3wLeNW
+	 DJ5dCDB5YoXyVeo3vKPriW2/DXoxn6L43JwE1j2fmE8MAP0iztYi9Ashf/0i4y6vx+dfs
+	 zX++Nfridt8jc7zQ+G1/poimxUWQu0eMZQinEafjyKfmTKE+sGTAbmhcWvI8Zjv2eZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666024;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=WGRjn7yIEl6m0l8/OaYx4uD2cBYyapHoCB+upAUmG1c=;
-	b=TXF33qzsZh1mmtvFg/5F1q3lNlIs1inLdN+78IvplK3HcToHLW6bM6LNVDWfuf9uxKM2
-	 xBxqnSsW8bmX6tD+coIQf+rwuFsj27y6eD15AXHQzbEzFRLGkmclDpAsqt33JpDYzWKrD
-	 FGRJRpivRL8vs3gLMjzUWRI6GIX1loCRgoB0BnK8b6D9kUPxZLOZ0ntmy3SsjGQywneVT
-	 3brHj6UgKdmuA0hNaoRTZs0Q2TZs+RvxVqv6jXYtBIkwqsmP4v07f4CxnvW530WDsZayD
-	 +KWFGN56Gwp04iTNecRLDZ+RbdADHaDO5tM/MD7vQU6knwrsc+6QO/iFX9rqPPqPVBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666800;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pL/H8DJh3m+tv4V5mie576MCRuaZZEPH75l1rySWV/o=;
+	b=y16Kh3uSkQaayUZCqvjjn90veC2By2ccEVq242EwWAnffVfEVWy6eZFfwe1BjYriOn7K
+	 62b9fWJDRctb+rfkkT/7Uz2WKNEeDpCvci61v1X92e/iI2gbNV+Fxg/J6en8PFSI80DJI
+	 xqwjItzXeevEy6hW86TIF/TczVkRSvSF/6oJkhR2IEWu3+H7aHCQ04cDzAvf877yF7UCA
+	 sIv391U7i5EFPs/PX/jn9zPCUX9EaEfg8/AEKGjwDEICGjdNpEZsG8OWAH1ihUW05B3C4
+	 fvQ556Ka4EQuO+myezkE5WBKgi2hdZ6LW3iCYZ1Gn+WHDg0qkFhhY10tvDvhPtXdeXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=oElQCMAm;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=br+SDcnA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42EB5606A32D
-	for <sched-ext@lists.linux.dev>; Mon,  7 Dec 2026 17:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42EB5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41BA606A330;
+	Mon,  7 Dec 2026 18:06:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=oElQCMAm
-Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 957BB120A73;
-	Mon,  7 Dec 2026 17:53:29 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id 829B220025;
-	Mon,  7 Dec 2026 17:53:26 +0000 (UTC)
-Date: Mon, 7 Dec 2026 12:53:19 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, LKML <linux-kernel@vger.kernel.org>,
- sched-ext@lists.linux.dev, Tejun Heo <tj@kernel.org>, David Vernet
- <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min
- <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
- <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Jonathan Corbet
- <corbet@lwn.net>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha
- Levin <sashal@kernel.org>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
- renice under SCX
-Message-ID: <20261207125319.61965ab9@gandalf.local.home>
-In-Reply-To: <axbtv-Pb6v4qvH07@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=br+SDcnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E5551F00A06;
+	Mon,  7 Dec 2026 18:06:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796666799;
+	bh=pL/H8DJh3m+tv4V5mie576MCRuaZZEPH75l1rySWV/o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=br+SDcnAMx0WoU8ecgjZUd3FOLaLjkh0yJMxe//jUA6SNx/2aBaGAWhj6T87HJkIl
+	 ebfGFjz2M9QDKHDuzbvxacS5vauyhj8rmqMdmwKfPT3tMlQdBjpxjA3DZEXjLQEm2R
+	 FguVGOiPKYxN0DKaEEe4lGJlQOmw5o93wirPR8poatgFwT3FSPEHy6xbtQMfJq8jUt
+	 h5ezCx+qbi0xkjgx2nK98UX0s1qH0snO9wl1ykYszJkSeyM+pVt1uqIb3LQwnyEOtQ
+	 eGJxLtRl2tv7FW8Ep/3VNlBPca1QV0dYEQvasAeTmEtKiri95Cbwzwr98ErTKgXryc
+	 zkwPX9Sq++zvQ==
+Date: Mon, 7 Dec 2026 18:06:33 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, 
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	Thomas Gleixner <tglx@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
+ under SCX
+Message-ID: <axb0aKbLk-kXzDk4@gremlin>
 References: <20261204093507.424049cf@gandalf.local.home>
-	<20261206072525.GA1047183@killaraus.ideasonboard.com>
-	<20261206184055.541468d0@robin>
-	<CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
-	<axZ75jXxF8qStvdo@gremlin>
-	<20261207123009.4973d368@gandalf.local.home>
-	<axbtv-Pb6v4qvH07@gremlin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+ <20261206072525.GA1047183@killaraus.ideasonboard.com>
+ <20261206184055.541468d0@robin>
+ <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
+ <axZ75jXxF8qStvdo@gremlin>
+ <20261207123009.4973d368@gandalf.local.home>
+ <axbtv-Pb6v4qvH07@gremlin>
+ <20261207125319.61965ab9@gandalf.local.home>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -72,43 +69,29 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 829B220025
-X-Stat-Signature: ftcjimj3n3xz5mihdnmp8btoztz6jujp
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/PBpXKPKZ+vifmit26pjUuN/fvgzWD2J4=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=WGRjn7yIEl6m0l8/OaYx4uD2cBYyapHoCB+upAUmG1c=; b=oElQCMAm5tjuHstVMGh6+1CWQiiUVgclMGr6NpzabXkEtPNxEaBRq8xh9CzuNmzcCOpq+cbjR+wlt6hL4BW3YOOWQW+FOOHT0qj5yboqJNDlKKbigDX6Sy8dn/klCaR0zpt/oUbDBuGfa1CfvpKS7eh+RSLxQtxROBfI5+dJx7U=
-X-HE-Tag: 1796666006-195329
-X-HE-Meta: U2FsdGVkX182eRmeZPQVgkNPrbqoXy2xMRYxLCWlks1m+tXaOHq48m3rZuIhZ0jXYQhAszrLQYulq9oL0vnNPRbHpKm2qBmK9LNkso2VFc1vdH/j0Rw1w2c1wn+biJN7E4OtKptzn8kmFJ/0dOtjaH/cWd/MKgiW3A3lmFwvSbdhsgCRxDWLklo1ftJncEF0pbksSX71J2Qh8M4asooF6BQPBlJ8AYw3OzpaFOLkWwCz7Dob3KjEnBvESAYO7iiplhuzlClICDpQKlD/ZkTQwTmaCrVXFDdM+D1dTIl9D6nBJ0vmT8MlLFoiOYNyTnkgE/MWrRX1f7WkSsTCIApYUjXUFX6OlRPS
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207125319.61965ab9@gandalf.local.home>
 
-On Mon, 7 Dec 2026 17:41:57 +0000
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+On Mon, Dec 07, 2026 at 12:53:19PM -0500, Steven Rostedt wrote:
+> I'm mostly talking about new contributors. I rather have someone
+> contributing that has a vested interest in our project. There's way too
+> many AI vibe coders that just want to check off a box to have their name in
+> the Linux kernel.
+...
+>
+> I'm talking more of these people that spit out a bunch of patches and use
+> my reviews to simply feed their AI bots to do things better. I'm not sure
+> the people I'm talking with are even reading what I wrote. That just makes
+> me feel sad :-(
 
-> > Having people who understand the code and use AI is so much better than
-> > those that do not understand the code. Unfortunately, I think the only way
-> > you really can understand the code is to work with it manually without AI
-> > assistance. It's fine to have AI review your code, but if you are not
-> > making the modifications yourself, you are likely shutting off your brain.  
-> 
-> Asking smart people to not use tools as they like is silly IMO. And it's an
-> unwinnable arms race to try to identify it, long-term.
+I mean yes, it's pushed me to the point of dropping all my reviewerships,
+but where have you been the entire-rest-of-2026? :)))
 
-I'm mostly talking about new contributors. I rather have someone
-contributing that has a vested interest in our project. There's way too
-many AI vibe coders that just want to check off a box to have their name in
-the Linux kernel.
+Been a daily reality in mm for months + months.
 
-There's no skin in the game from those that send AI fixes for the Linux
-kernel. Sure, if someone with other credentials (like contributing to gcc,
-clang or Rust) were to come in with AI code, I'd be happy to help them. For
-people I've never heard of, I rather have them learn to write code by hand
-than to just feed me their AI output.
+That's why I've pushed hard on this stuff on AI threads, not _just_
+masochism ;)
 
-I'm talking more of these people that spit out a bunch of patches and use
-my reviews to simply feed their AI bots to do things better. I'm not sure
-the people I'm talking with are even reading what I wrote. That just makes
-me feel sad :-(
-
--- Steve
+--
+Cheers, Lorenzo
