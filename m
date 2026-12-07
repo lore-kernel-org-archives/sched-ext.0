@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651718;
-	b=rWWRWASK39q2T0XIVn4Ovjw+A3OYQzvFB4FqKlDP1CdON7s5OxHPxc8u/FL6qq2ee5xt
-	 +7wCXhb7WukaK7uzp2+b1x/ccjMSc8hA6+4oMArWrMV+90XRzBw85I/36o4EO2eyBkOKl
-	 8miYCCl5XM284w2Vw0zx3UgduhJ1khoAhCKxxJMJ/mBk9jMPVYSNSxtGLNvI+E2DGjpsQ
-	 fLGYsqDgycoFsKFt2VWFDaNqKE/n/D/1wekT/vNEikdh8odP9dcHpZBJ7CWDbiq9Xt4u/
-	 rNdjjRAsFDxNNwGTcV2Hq9MBZO33AR+49tv0fp0s83txBMybDfLFtq8HGuLkyxkAGeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651718;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
-	b=2qlmlbVFExB77DCHGmO7YV++sgXmu9HJNmtRh0VUeX3KuniclZmVY/291+vNrRp46Mou
-	 0Gj+T0N8qlqSjAb0EghPrDCjgsZvpLonRPnEHKTmmT7tFqBNsMrg2FHvRnI6xSaVtvgb9
-	 gqQ/94+Syuvy8vNxn1elra0o0t9b2xcGpqYJB3GmNCPJromeWRf9Onga2A+HLbVRQZd8p
-	 VS1Ctn7aY8zvJOQyxFq+mL2oXz2864FD/Ko28w+H72yvLcLh+UrjZf70VukYfuohpl3Rw
-	 g8D6qvDOOnNHRFw4C1r0wdu9Xo5M+NsgmdCWyEIkj4PTnTIRF7S4k1qnTdF3WORLgSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796655363;
+	b=K32QR/GgZTS8+jdq/W+eDObLBPuh4dRPlZHz93zcJoKNZ4+d8SVhr0noKfY4H8LCwnaR
+	 I1MzNZewChqTHuyt20DK6BARO48aBc0UzT/6XBgVV8QGs6U/X2lS8nuI+dD6lhtjvLI/B
+	 gxP/+RsPqpLy1gH7KOFQMy6sqciiQKj8b9GmL46B79e1MsZ3IneTApsZ3oAkcBF0wzztA
+	 AUQPzlx7HepqVSUZ/CCbrhCVWexPiZwcHO6aNUM5KU0tU0rb3AS3ravdbzJisoxX1IMVZ
+	 csh/G5IF2Qe6zjTU+yq8oD+kdVZcL7gZ9KzHCQMOyYoEkxoBh3MNUNv1nUd7Bt6suIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655363;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
+	b=dGu+uJXVhzHv69oY6ze3EdlRSmb+sdiR79ScwmFQpTLpaKbjLrfmG9Y7l7x9VDvrchro
+	 VSHvLpijGi+XMp7lCivzuB5WpV2oJJiOr+O9m9hj1U/TY8kiScM8eKHY+dFHyorNbYudx
+	 9pFBU6frvZXULciurbKofxnoluqTigoT59j3toFdte40EzlxlYv7BEQq0Fe2QKwxGWbEU
+	 IRA70p6j6/mel8rLDk6IsDj16pOURVj+dY6KbVpKQN1xhiWOSRrDcGKlscqS3gyBWN85H
+	 MupcKHf5kb+evzGazUMg4SSAMIti58tVn1usvLnEroekZaV0nPv+QKcEdZzIhtS0sbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eApnrAHl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D72606A337;
-	Mon,  7 Dec 2026 13:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C276606A69A
+	for <sched-ext@lists.linux.dev>; Mon,  7 Dec 2026 14:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C276606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C931F00A07;
-	Mon,  7 Dec 2026 13:55:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651718;
-	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=CLfFacNE8yO+eMOem56MhvMlGoLtEKO1uKcwjDSKGw+930VBbE77r6tOs0kBhHEYI
-	 kigd66nB7/nGgIZaowNsIiro8PclA+5b6GVQUVj1VatIvfdXRHtak45yv2X8S3GLIj
-	 h8KmaiEfMmziF7+1O1yCsK0vAda7B6fWoD1ijjHDoLV2mcxzMSoD35uZLOaKE91Hjs
-	 FeaThni+2w5ftO24b8380a7LZ+lf7sHgSgwB6RbzqYmvswDNmorVqML/WPJYPhN1Ny
-	 SnydJYBfoAu3z4/Tt7Lkxl7XTV4yM2hNlSJYkatYV/4r3wCu/ZUFoFScmFME/LfC3/
-	 lxcZPr18u+nSw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 774F8780043;
-	Mon,  7 Dec 2026 08:55:17 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:55:17 -0500
-X-ME-Sender: <xms:xboWa2lc2GCWGfKOes_QTfTL3P98q-Hv2n7O05OQmM_FFGIV9Vo9vA>
-    <xme:xboWa4qCgLmGxpaxCYf4h8z382e5hL1tn8D17YIPtriWuHF2UtKUnZKiCzrMwlPGO
-    GR3n4N75NAfajYjevzOxOsLsZeV62kNBKR4tK_W1iv0HN1G1TIB734>
-X-ME-Proxy-Cause: dmFkZTENuoeyBEXF/SQ6CW261cBlMxU+y9T2p+HB/Di3VpdWFC4XeIc590bdIQ70CD6Dvz
-    K8Xxi1Bj8VEdHPZCxBu5KUZyzQAvDcNQcGnaAuOynXCmWYi2x4DfJG7f74gSAUlHiqm6ty
-    +CPRTPhlTSUndRWirr3fWSpII1FBj479Q1WR23IIEdEc93/P06oiR/XYNuWj2cV9Gd+t9W
-    fTP+ykhk+1bs1K0rz3mY1fs7ofvzZ7BJMVrvN81+Z2J5tTiJ/cecshdZoYKsqm236gYFKn
-    O2McfqmBbDiJyq02waRlDyapHH1OGmS/XMRFExe+PbHRTxrdyEkMFi3FKvxBuJ0i1Pg/mg
-    MhIyEB+i/B+nHREnl7a3Dw8csHpXHjc7RpEjMkLwl6N44FCtIEZ1cOVxf6L/HA1kZObzZ+
-    RlgPSWXnT+1JGlI3F6jRkWXSgz7NQ6WUMEpSuM9cCYbbypEd8+hmi5VhRqtpC+LohLArT3
-    kKluVg0Io8O4SpqMdNK645kxofQperRsEZ7JnEdRqBQ14fDD4QsCLw3zrtJk7AoidSrmPM
-    XHyOn7llfGVXZW5NDzyF36DoWYP1aOsYMAHfbQAB4j1N58uIv2TXjDewM8QvQxWvCteeJG
-    bpVzWAi65sNaraWMgk42RXYbY0q58VO72AwRkjoLgQ8WzDl1NWfst2lf89Uw
-X-ME-Proxy: <xmx:xboWa67XSOwyUI7TH-mTlGk3xBdO-wxDUkR76W1C6khWmCePVvggWw>
-    <xmx:xboWa2PNK2K8tUhorDJtgSWcVgRH4WTKxWcFlDpt86LzKx64tT3xfA>
-    <xmx:xboWa4LCRHViqaalVJv2yyfYeExdqoeDVoC1oiohGS3ifWqB2WCYQA>
-    <xmx:xboWa0GzDDrvEVJwsGWJfbGetjhYtiBcmHAweRRPtUlPCSs-zQwJFA>
-    <xmx:xboWa7zV8VtpJthbBJaQw6uLL9nF9FBI4Q5wEXoOVnmyeYOUvbdQKaEy>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 34D6BF60088; Mon,  7 Dec 2026 08:55:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eApnrAHl
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55c7445cf85so420801cf.1
+        for <sched-ext@lists.linux.dev>; Mon, 07 Dec 2026 06:56:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796655361; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JNV+6Mjtk34wWRTzjni4x77J7FCDo6YgiYMO5oyVxxEJOS+wsHwzCrnPxFmdfpqZdT
+         yq6/UJrTJqLEgbbgjKTRaTufdJI08qBQLDVCZi06/Dxk5k73qd9u/+sJCwQp+vF3fgJR
+         eeTnfpgmSQzRBC35DWT6rGPGMHsXwdJvld/oK5rlh2lgOjL6hl/csivxtZX/cFbLZULU
+         ErD5hroS6g6ecOyVA0PZey2UXp35m4vC5LW2tFZmU+bFo6KqTlp0eC7JLn/MuhZWQ/Jr
+         WqjsYUJGsisUhDI98wuS4wF0OfD8Vs/fr1IIGKOtCUk6KLYBF0yiHiNdBKu68SSb1aEu
+         tssA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
+        fh=gcQ+wRSyHzD05uVYyMyCi2ozY+z2wi4hnurdRPkp320=;
+        b=sXDRBkFADNhaY/DQPHf4Z+epp0FuJDNrUPtw6ByJ4C5gJXoPkv8oDM+av576C/llIY
+         MA/CEFE7RftrcCx59cY+wdJQ4WG+LPJYJgx+EcRg0nDYTUx8rzQB6Yw4skE1VBYeA6OP
+         LRmVZASLuFsyArY/NE9aoqQl5RJkGh2uV7UwNT2DahztZIe3Z+ZVKdKF3D6d/cEYhNge
+         +aB2RhrSBWyy+JgBtASEg0k45sOmdKe/7wUf7y6EH0n+B6VsnMcJNwMtpsIp8RB3QeHB
+         cWlQZnWgKvOYE3vHsUwF5NvZ2q8DRYwcXteiSSSKLlydiq1b2njmMqrY2nYdkStEzJ7h
+         dNCQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796655361; x=1797260161; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
+        b=eApnrAHlkpXtgSGZ4xIxYoZKEykabKFnSG0HzgJagHXbZcka2mc6jUGQJ7GvobN8x5
+         RglxHMgUXE22Hy/d4cNiS/X7I1hzg+hicrQ6XBtOPOZ3KrtxWdhr7zjtzIg/le3ka8UY
+         ESqwA+tnBO5jTBRHE/d6HfQu5c93Te+dzpdaWPKQJAokG571SrpPACSqRyXfMtLtNX/P
+         niMXSn0g9nVk2IbANsilndbpFvqQkzkv3lyKFMROYt90290hJzNydipaSavK6IQMlsFg
+         ZL2PTS6K6NF1RYMs+ih0Egg0bJoypVVbyQt6ElwUkBj2qdi1cuvPw1t+z095krKO+tdY
+         Nw5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655361; x=1797260161;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yFBjUmejLCLvLU3jJalpfO9lX0WF5KOGmCOssY6ej4k=;
+        b=24jGZB+5v5Ibcmkaxq79Hnkh2/N/1gN6gjwHc7P2sv07pvVla9VdfEltOdSko+nqfb
+         QAiP8uiOh3rxQvXgYxVfShu+0g2A0ToEuwnAr0t+Gg61LKwwTOG7IAjy2WLSMM8/BxLZ
+         zue2iR4GNAHON3xecmNAhedHocwLUb3qRuDaFt6zoaGnLxmjmvZGguxL8ljSs7iDywqR
+         /YWdkCZ2OefuOmFJxXINhoVDizAlXz71ZHWi4/xMycDDTC3QaVo19P4k9S9cmYJxHh/F
+         udiKEC4q1KHMQzx0Q9sJZbtp5kTdl4yeZ/oIXjTbZG7gsdJbFAnEzuxWH18uUduTLDLf
+         seRg==
+X-Forwarded-Encrypted: i=1; AL+hErFMvDurzKTmv06UohUaPMpA6G/3CjboYLTg2g0AOWxkbHvHctFw6kMKXVf7+7P02OCAgmvw5s3ACrY=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Vxna72nL1oeKjdf4e29JNTxnkGmINs7P0tFjbp1SbnT78A/43
+	7evjq2CL0Qve+7MZDa3u0a/qe7XcVnHqwTmWfe1G18DfhZbHdRQi8PyBw3jcY3K4aD1oaSnN3Cz
+	iDYC0EKVALz2in+duun0KhonRvNaiwfjtf5OtRVyo
+X-Gm-Gg: AZFdTZcleJ16Ui94auzMQkbRm2YCn5qERB8Ur7s2x18jMFjLq8pJwnzJa79vwQLqAZX
+	MqOaivNt6tcModk7g0mHtviSJLnaXjHzDrga/zs/4pjx1dHWscY9ZqWZHucRXwJZqG4WS84q++n
+	wuM+LwU7dTH3g6+xKDDUkwb6tmiM054FPUTzPbaYGZsBsKZfeGy7pMT7lYNW4B/f00h2hB5yni3
+	23dsE9w2dRCYeKIzndTs43jfX5tLqpyPQ4QSZ8U5rF2imt5cLL1VK+cM1jcJhp564QnALqXI/LX
+	4vwPWCRF8f6oNJluejnD5/cYO3GUR0/09ky9Wr/vE0XJysZy5xElW1HvTPlvJPQ4qFXnE0bfLj0
+	oGxK9IRGiTjgVTWF/Fg9fEgbSnvEVHoxlPr58aFxfmQQb+uc1st2qyy0IIN/T1uCGI6tv1QDk
+X-Received: by 2002:a05:622a:2512:b0:55e:36f7:edc3 with SMTP id
+ d75a77b69052e-55e4879699emr18714411cf.30.1796655360715; Mon, 07 Dec 2026
+ 06:56:00 -0800 (PST)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -77,50 +103,124 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AR6ku7CceNdF
-Date: Mon, 07 Dec 2026 08:54:57 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Oleg Nesterov" <oleg@redhat.com>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Felix Kuehling" <felix.kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Message-Id: <1796578874.1.2887.0@kernel.org>
-In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axWGOnzsTXMjcyRj@redhat.com>
-Subject: Re: [PATCH] introduce signal_struct->group_leader
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261205100518.687948-1-arighi@nvidia.com>
+In-Reply-To: <20261205100518.687948-1-arighi@nvidia.com>
+From: Vineeth Pillai <vineethrp@google.com>
+Date: Mon, 7 Dec 2026 09:55:49 -0500
+X-Gm-Features: Aa3M54p_UXV-Vaz7pJjuNAoo_c2ZOuK3gjcQ7NElnwenGr1ep5kDYPXMPDpX1d0
+Message-ID: <CA+HDTgT=oVU41n17bZtP0ksB-0e4-tJ6CPm3PqN=qTRLyym=pg@mail.gmail.com>
+Subject: Re: [PATCH v4 bpf-next 0/5] bpf: Import external pages into an arena
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Vishal Verma <vishal.l.verma@intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
+	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, Lee Trager <ltrager@nvidia.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
+	Himadri Chhaya-Shailesh <himadrics@protonmail.com>, NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, 
+	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 6, 2026, at 10:58 AM, Oleg Nesterov wrote:
-> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-> free_task() to ensure that signal->group_leader still has ->cgroups
-> even if it has alredy exited/reaped but there is another reference
-> to its sub-thread which keeps ->signal.
+Hi Andrea,
+
+Apologies for the delayed reply to your v2 response [6]. Replying here
+on v4 so we don't reopen the v2 thread, and pulling in your v2
+questions alongside feedback on v4.
+
+Thanks for adding Patch 3 (bpf_arena_map_ext_pages() /
+bpf_arena_unmap_ext_pages()).
+
+From your v2 reply [6]:
+> I'd still like to keep the device-dax import as an optional supplier,
+> since it works with existing VMMs and lets people experiment with shared
+> arenas right now. It may be deprecated in the future in favor of a
+> paravirt transport like pvsched/pvshm once that is available. Does that
+> sound reasonable?
+
+Yes, that sounds completely reasonable. Keeping bpf_arena_import_dax()
+as an optional supplier lets people use shared arenas on stock VMMs
+today while pvshm/pvsched matures.
+
+On Sat, Dec 05, 2026 at 11:03:56AM +0100, Andrea Righi wrote:
+> The third one is a kernel API, for suppliers that own the pages, such as a
+> paravirt transport:
 >
-> Is it fine? In particular in the err paths in copy_process() ?
+>   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
+>                               struct page **pages, u32 page_cnt,
+>                               void (*release)(struct page **pages,
+>                                               u32 page_cnt, void *priv),
+>                               void *priv);
+>   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv);
+>
+> The arena calls release() once it no longer maps the pages, whatever the
+> reason. bpf_arena_unmap_ext_pages() revokes them synchronously: when it
+> returns, BPF programs can no longer access the pages and release() has run.
+> release() is called under a mutex of the arena, so it must not take a lock
+> that is held across bpf_arena_unmap_ext_pages(). The only user in this series
+> is bpf_testmod: the API is meant for transports like pvsched, see the
+> discussion on v2 [4][5]. Once one is available, bpf_arena_import_dax() may be
+> deprecated in favor of it.
 
-The error paths look fine, ->exit_state is 0 there.
+To answer your v2 question: yes, this API and release() model fit our
+/dev/pvsched (and future pvshm) detach path well. We can invoke
+bpf_arena_unmap_ext_pages() from our sleepable teardown path right
+before unpinning the guest pages, without taking any transport lock
+inside release().
 
-The use-after-free that sashiko found is real.  The bots hit it in
-css_task_iter_advance() with KASAN, and it's gone if __put_task_struct() calls
-free_task() before put_signal_struct().
+Two small observations while looking at Patch 3 and Patch 5 (no API
+changes needed based on my observation below):
 
-> Is it enough?
+1. Map refcount cycle if a supplier holds bpf_map_inc(map):
+   Patch 3's kernel-doc notes "@map: the arena, which the caller holds a
+   reference to", and bpf_testmod.c takes bpf_map_inc(map) on map and
+   drops it only on explicit unmap (or module exit). For a real
+   transport, holding bpf_map_inc(map) across the lifetime of an import
+   would prevent map->refcnt from reaching 0 if the BPF scheduler exits
+   or reloads while VMs are still attached. So arena_map_destroy()
+   and release() would never run and the old arena would stay pinned
+   until every VM detaches.
 
-BPF task storage can't wait for the last thread.  If a BPF program keeps a
-thread in its leader's task storage, neither of them is freed until the map is
-gone.  It works if __put_task_struct() frees the storage, and
-bpf_task_storage_get() refuses tasks with a zero ->usage.
+   I am thinking of an option like:
+   Without changing the API, a supplier can avoid this by storing a weak
+   pointer priv->map protected by a leaf spinlock (never held across
+   unmap) plus a completion: release() (which arena_map_destroy() runs
+   before freeing the arena) clears priv->map under the spinlock and
+   signals the completion, while detach grabs rcu_read_lock() + the
+   spinlock, tries bpf_map_inc_not_zero(priv->map), drops both locks,
+   and either calls bpf_arena_unmap_ext_pages() + bpf_map_put() or waits
+   on the completion if refcnt already hit 0. If you spin a v5, it might
+   be worth clarifying this in the kernel-doc and adding an "arena
+   destroyed before unmap" case to test_kernel() in Patch 5.
 
-The bots didn't find anything else.  The ptrace, pidfd, cgroup and BPF
-selftests work as before, with KASAN and lockdep.
+2. @pages array lifetime in Patch 3 kernel-doc:
+   arena_map_ext_pages() stores the caller's struct page **pages pointer
+   directly (without copying it) and hands it back to release(), so it
+   may help to note that the pages array itself (not only the
+   underlying struct pages) must remain valid until release().
 
--chris
+>  - On x86 and arm64, a BPF program that accesses pages after their release is
+>    cancelled, as with any free page of the arena, and sched_ext disables the
+>    scheduler. Whoever releases them has to stop the programs from using them
+>    and wait for the ones that are running first, e.g. for an RCU grace period.
+
+Good catch documenting this after the bpf-next rebase (in v2 I had
+assumed zero-on-fault). This works cleanly for pvshm: on VM detach, the
+transport can stop exposing the VM's arena pointer / notify consumers
+and wait an RCU grace period (synchronize_rcu()) before calling
+bpf_arena_unmap_ext_pages(). Cancelling a consumer that ignores that
+contract and dereferences a detached slot seems like the right
+behavior.
+
+I haven't had a chance to finish the pvsched/arena PoC yet, but I plan
+to build it on top of v4's Patch 3 API and share it early next year.
+
+[6] https://lore.kernel.org/bpf/awIR5y9x9sK8j7dB@gpd4/
+
+Thanks,
+Vineeth
