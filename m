@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638684;
-	b=Yu67aT3tGGU3n3pi0rwPTYAiDaaj481kw30ivE82FKuMaq2sLENm8B0ZG+ScW7p13d7r
-	 Nxt5TBwY93PswYRy7pfnDvTZm8ukPh9JjD27qXC9FD6qncvCUmCyeLXu9YPD3XwhhLGfV
-	 5l0ekTU8xmyr4Xurla78/2u09va1TFlOn8WMApHDXnMmTbb2P1l9HPpicUfpz8r7QJ3uW
-	 RCqKuJad599tbOTrSZhiy3p+akxV21GB3lG5LY4Yh6CJV7HP6GDMYZ756hvWFDaGpSz5L
-	 ob7d5JJ2ZqOdsMOpRXL9zvBQBihKqSbGVQTCQZg1Y/zNWcLF9fvYoFnDBjBCVu1XBJQ==
+	t=1796645687;
+	b=LIeq46wIbcSwiQ0eKYCoR2A7V3lIm7/TolwmpMMCy5DbJqhEgaydjGeY5YdI2lq7A7Em
+	 5AelPtVQ9IcCSkCHAoNlRgMj6LKCuF6ONjpVWO0FdPvQwW/g8aYSSeN91C860/MW1A9fi
+	 LvQj40IpJ935272/Js0TWTfbw3nGiLBL2EFtElNECw6nWbdV34nIjbnKfCgG+2n0fX23V
+	 JjVxrSiuDqRSFiMgTY/XNXB0EytiHhb6MtpJ/Muo1LzrLlVSCB8GJLvhApPHnepSIfFSq
+	 FfNcvxEwW6JjcX3e/HIEt5d+dGCmkV9zKpjoKJMPNj/AH/wuwByV/OOqYn1RnA2Spdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638684;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kJJ/uC3Evgyq+/ZrHFtsbWCvS7aNpkLp2Yphqzm+xJc=;
-	b=UlCa0IGLuX9CW+sZpKY/pS4pgi82Utenjy9QbPoexE8JPA+k56EgNycpx67/9WlOzr39
-	 GTr4jQGbGnVBWBBY4+BX3pWSFMCnLoR8He/QUaMzOspXG1HLaQJo15o+ipPdv0M7EEJYw
-	 SSYCKp1hHMQWRDZMp2hq47hVbcbHo/mGk7UF8VYH7lifeJk5zwW4cmb5UWwkp49M2Zlmj
-	 1hQ89WPAl8AnrZUZLbTXwsNmc7CjT82aJk/4NJUn5jkJ0a1BrQf34/o/eeDoMAIyKKIZ6
-	 KXeqeWTbXd8SD1rAAhSzGiuCmUR4e6xysuxE+Qc55vVHfLN9CCbKgesEDnPkE8dbJ0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645687;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=J8Z6BtcCIvUziVZFhMk2QNa6etOuOaylkwOHLAW16bg=;
+	b=awyKl2vbHkbK1fNLfWZF0DwU7z/obxSXRo2q43/BgNMdvKKL4Tb53vcssGAcRzQIBiKA
+	 CLdwye/N43AI88pKgnyoQp3URxon3MdYVX1ApndOUlOG67wOG4LFF07f+7uozbaw1yRoW
+	 25IU8fjT5Dn03MaCK0J2qL+d2/KE4X9T4MvszDoqaKxPYn5maQWzvddwbqNSm87vH4P6w
+	 ksmhxof9OXY2jH9xWQItQsq8vKvHl5ayqqFG46NNoNqNfOe+KHwp4R2Dd6ta4ecNjnTKT
+	 nYDgx2BLqUPjiIXTgpaizqSzekB9SU4EYXwnhJTbn7qV3gtiDb4h4rVw1iuAXujU48A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzddpd2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="ej4S75g/";
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C205C606A31D;
-	Mon,  7 Dec 2026 10:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0294606A321;
+	Mon,  7 Dec 2026 12:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0294606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzddpd2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5BA1F0093B;
-	Mon,  7 Dec 2026 10:18:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638684;
-	bh=kJJ/uC3Evgyq+/ZrHFtsbWCvS7aNpkLp2Yphqzm+xJc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mzddpd2jcZYTgBJ0c+NhQScXjZcBxLqLwm3M8zRWSyeKFTCZDyS0VIY7UHroWCSh1
-	 cTh+bJF7K/1uLke6XXMkKjFCm+wfJ/w8u68fgxkI7VpjLAiE5b5AdnDstKBq28U9v+
-	 aXEtMMlu+dUdOdI46xxEuxplFFI1s2iIwl+6R4gVJSbpkYuA7IPMXr7XUgXGFQ8QtE
-	 +DGfCYjtBWV6hQnNAqUZQXoahodo6xlJhdmkYu1otj3C+45okaDuAUgQyTguioCD3a
-	 lMDlqwb1qz3CzpQqj7kSiUt896qPoNIkmh3/uMG6Un+r4IOBMhopA3wnkeFzBDEtRM
-	 WZuLd9/G7Iq0Q==
-Date: Mon, 7 Dec 2026 10:17:57 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, 
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
-	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	Thomas Gleixner <tglx@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
- under SCX
-Message-ID: <axZ75jXxF8qStvdo@gremlin>
-References: <20261204093507.424049cf@gandalf.local.home>
- <20261206072525.GA1047183@killaraus.ideasonboard.com>
- <20261206184055.541468d0@robin>
- <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ej4S75g/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=J8Z6BtcCIvUziVZFhMk2QNa6etOuOaylkwOHLAW16bg=; b=ej4S75g/GWY3wmcPVo918XdfVy
+	my0F+Y9MiLeddAw8hhyox5zPGLVhPZaPxJ+t6MPfRyQMzfSrqpN1YhhlaFJ2ueEPttOSKkdLz4Gl0
+	9nfLiXaTncZ5waAIlbLj2/2L8DAIdzhN+Qsx3DRLJ/mIwxxg7vw1q0LHb+uD0i/uWfq0ukz2LDy1x
+	bHI2Pv1pfTIn1zRJSMIkFkqWOSwTAFE0WIfHPY8O05vnUI6eDJUQ/KLfvv65eyLZc4QjaPgONcPBQ
+	LJVzyosiRX+w4xyMCU3ksEQpczCgmnKLJLavTfCkOaSuRlyjR6cSKVRMdfAj69WCdtVm47mm69Ryw
+	wLRWq+Zw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaXbv-0000000AjfL-1qC5;
+	Mon, 07 Dec 2026 12:14:29 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id D80A6300178; Mon, 07 Dec 2026 13:14:26 +0100 (CET)
+Date: Mon, 7 Dec 2026 13:14:26 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>, Tejun Heo <tj@kernel.org>,
+	Vladimir Vdovin <deliran@verdict.gg>,
+	Gregory Price <gourry@gourry.net>, David Dai <david.dai@linux.dev>,
+	Balbir Singh <balbirs@nvidia.com>, Lee Trager <ltrager@nvidia.com>,
+	linux-mm@kvack.org, sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] sched/numa: Don't act on stale NUMA placement state
+Message-ID: <20261207121426.GP2668564@noisy.programming.kicks-ass.net>
+References: <20261124070011.2498455-1-arighi@nvidia.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -67,44 +78,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
+In-Reply-To: <20261124070011.2498455-1-arighi@nvidia.com>
 
-On Sun, Dec 06, 2026 at 04:21:54PM -0800, Linus Torvalds wrote:
-> But those days are gone.  Sure, you can use weak models, and you can
-> give even good models bad input and bad prompts: garbage in, garbage
-> out.
+On Tue, Nov 24, 2026 at 07:59:06AM +0100, Andrea Righi wrote:
+> While working on NUMA balancing support for sched_ext [1][2], the review
+> pointed out that some of the NUMA balancing state a BPF scheduler would
+> read, p->numa_preferred_nid in particular, can be stale: NUMA balancing
+> stops updating it when it is disabled at runtime, but never resets it,
+> and parts of the fair class keep acting on it. The agreement was to
+> clean this up first, and then build the sched_ext support on top [3][4].
+> 
+> This series is that cleanup. It has no dependency on sched_ext and fixes
+> the fair class on its own; the sched_ext series will follow on top of
+> it.
+> 
+> NUMA balancing maintains the task placement state (the NUMA fault
+> statistics, the preferred node and what is derived from them) from the
+> hinting faults. With numa_balancing=1 and 3 (NUMA_BALANCING_NORMAL set)
+> all the scanned memory feeds it, while with numa_balancing=2 (memory
+> tiering only) top-tier memory is not scanned and only the folios
+> promoted from the slower tiers do.
+> 
+> Switching numa_balancing at runtime doesn't reset any of it, and:
+> 
+>  - with NUMA balancing disabled the state is not updated anymore, but
+>    find_idlest_group() and the fbq classification in the load balancer
+>    keep using the preferred nodes, as they don't check whether NUMA
+>    balancing is enabled;
+> 
+>  - PTEs armed for hinting faults before switching from 1 or 3 to 0 or 2
+>    can fault much later, and still update the placement state, migrate
+>    the task and migrate the folio between top-tier nodes based on that
+>    state, as if NUMA_BALANCING_NORMAL was still set.
+> 
+> Patch 1 gates find_idlest_group() and the fbq classification on the
+> sched_numa_balancing static key, like the other users of the placement
+> state, and makes task_numa_fault() drop the leftover top-tier faults
+> when NUMA_BALANCING_NORMAL is cleared, keeping the faults of the
+> promoted folios.
+> 
+> Patch 2 does the same for the memory side: should_numa_migrate_memory()
+> keeps promoting folios from the slower tiers, which only depends on the
+> memory tiering mode, but no longer migrates the other folios without
+> NUMA_BALANCING_NORMAL. It also stops a task_numa_work() queued before
+> NUMA balancing was disabled from arming new hinting faults.
+> 
+> Patch 3 fixes the choice of the swap partner when NUMA balancing
+> migrates a fair task: the task running on the destination CPU can be RT,
+> deadline or sched_ext, which fair should not move around and whose load
+> average isn't updated. Only pick a fair task as the partner. Vladimir
+> hit this with sched_ext in partial mode [5], and Peter suggested
+> checking for the fair class rather than special-casing sched_ext [6].
+> 
 
-I think that's the crux of it.
-
-For me:
-
-1. Idiot + LLM = appalling results.
-2. Expert + LLM = force multiplier. Undeniable now.
-
-I deal with 1 daily and hate it with a passion. Review bandwidth is
-finite, schloppers are not, so it's an existential risk to Linux.
-
-2 makes my life much easier on a daily basis and allows me to explore
-and deal with things I otherwise couldn't.
-
-That tension I think is exactly why people find this so difficult.
-
-> The important thing was that you reacted to the problem and asked it
-> to do so and got the result.
->
-> And yes, that's different from even just a year ago.
->
-> Welcome to reality.
-
-The world has changed, undoubtedly.
-
-However, I think people miss that you absolutely NEED expertise and a
-disagreeable willingness to push back on LLMs to be effective.
-
-So every human part of this, every bit of your skill as an engineer, is
-needed as much as ever.
-
-Let's not mourn the death of the software engineer just yet.
-
---
-Cheers, Lorenzo
+Thanks!
