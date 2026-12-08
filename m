@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718235;
-	b=THqfSo6EtixWsT0u0ysn0C3xwm19E/niA+Uq1v6EtyKR90hZi6hqICXDH0QPV1k241M7
-	 Vtx5ZrmEPL5QxY6f2AxYrOkzLxMwIi7bZiwvsJM40w9zOYlYkMqOqCipbyO2ATjyMTm+4
-	 qswRqLv7LSjjJfY8nj638U96+yrqcW+kXYZD2frk4nHqBqr7b2TFf4lLjyqjXmzoITdlO
-	 hEAbX2fJ8sgWQsflUhbfkpPLIXN4awHEwAG9S/JeaC1lvWbwTAj9w+8gwyzr7ZEGs/99P
-	 kLixmnJij780tvZ5JnuZkxbIEK9FbmasMNDLxUihlMkG1oMJcf36gof5nHPThX/uB5w==
+	t=1796720326;
+	b=Ow3wPzTD3EUS6iLRTPyaX8v/XWN12eGL9rECll+tjRNW3YCU4ShEhUhXy1Gx2e6w+6AV
+	 OMmtt6QQCsXdj1Ni9ofHLwsfu+dEPo3spUSKaHK4EuD650x+zj+puFS2bwYCs3BsGqeSj
+	 HycbwG4DXjRNXjFGqgtajrvH/mkamFQr1q/9hT7aOmPUjEZdI9hKoI4X5O/1Q6dN44swY
+	 MGE4GGan9HgH82mCIRblYTdPKBRXHaXLt5T9qxdavC2bV1TxFe6ZVqf9ihb1j6a7GFiWS
+	 B2vUMS8ikpfymIfceDDTbpnwzwAOgt+mYL7Ae2huuaxw9cm/SUt1T/YvrPvpT0k6MQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718235;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C60R7CM9aU7/Sg09uNQmu9YIbrpJsaZ+A+yrJHeeHn0=;
-	b=Zdd9VvS/dco4JNF3AmwIcbx5E4SrU8QRCxm47e9LkZPuHwMVCSmXOI/E9OVOPgdLJyna
-	 9e7i9as9r0Ddqz4R73XqEXHg0iwuKOPlDmSrgHVBtLhAstTJWV850C/Erd16qFYwybTTP
-	 KTLYjiOURVqlARehLYdSRCqWHOfZmuVOjYbAMTL0QyumbayFhpJ6kaNZ1A4eP7V2OsyDO
-	 MQDrbor7Fe3bE3d6zfODzdIG4Q8fWWXGhvhUmDt0lLu7kXo8gcW1BZBJChCXgtF3Fd3QV
-	 DJtP9FEjIM8bZurvpxzVwBd1JAcJpiEZlM5Uww+j1EqFtKTO0/WLCO4AtVuJbpMhm+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720326;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=TJuVTwgayCWmUp9MNXGsEDSrMTLtgmoK1GgzEBxKBTE=;
+	b=aoLWhZ8n7m32SEY3BAwD4Or2FePqpBfNGPvwWCIY21ioFfQW+KjVkAKXt1+4YsgvRJ4x
+	 NwPMkEzDLpppTgdARKDTquWjttkusNKLxW4s6a16+GJ/r8MAfvAVlYiWeLl5ek+bDc0Bw
+	 aMbsH/DvxkoErspBwXZK4hGyyU5R5LIWfYZLSFqMNFNPPcP1vPRfqrwGcRWuPdRQQvSTG
+	 ZUzVapzuWnRYnH0VoljyZC/ul89dzmxvox6Nnm5yXnhZpT+erkyOIoKhiV8yFEX6mW23T
+	 M9wBCMmFJK4r+tQ2jvNCRuxJjPxAuwxVDrBuQxJSp1cZ/ExfIjhPjLFpbRwfx2n3VGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teOjETDu;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D63606A32D
-	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 08:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D63606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67307606A31D;
+	Tue,  8 Dec 2026 08:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67307606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id DEDD280E23;
-	Tue, 08 Dec 2026 09:23:51 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dspKR4o4PIIT; Tue,  8 Dec 2026 09:23:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1796718231; bh=vkk5gX7OhEJiARGVYA9xScCMNc8VIAPdrBp9dRWGyGo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iZN8Q1Arulz+6be4wShuSBvS+KqB07i9UjmTi6IipGjMIZUJ2+0ub1OIB50cWMF29
-	 hNgIOgfitPVjd1zFSLrHii1MXQDQYiZXq7py+w14HyctUkCrxvt/hLyFpcuTwH3f2F
-	 2Rp8eHwlXtm4+J3wW9hdwSWJ2BkE1I8TgA2mkNqqN+ctH57fPHxhcyJL/7+0qbNhzv
-	 gKQrWYLTwlQjif4u/H+p64p2WGgvYBmCdYKG1Rp2dTNxpTIFghcskSAjblJr7mtlvC
-	 OKRD7fZ0Ds27XouAmT8ivT3Bhhrn6ItdLFjIpZhzXEvcHVav6yXr7885q8/Z0twV84
-	 ++I7iQ7d5Peug==
-Message-ID: <338ae81b-49ab-4f30-81a1-5b753c24923c@disroot.org>
-Date: Tue, 8 Dec 2026 08:23:45 +0000
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teOjETDu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=TJuVTwgayCWmUp9MNXGsEDSrMTLtgmoK1GgzEBxKBTE=; b=teOjETDumX+9Yy2AIs6Xyr0QJS
+	O4YYnUF+xF6sNw956py0FCcoW3wYB1CEx5twu1Btd7Cdhv7XVhiqJfeCYuhq7rASul96irzVxLZGJ
+	Oe2uJNZduR5JfpDlncQS5GSq3wpoweLQ06r63gdtwVlzryWogihZPCKkoWSsSIhU9StaPUAeVGlb4
+	RUy9j66EGPwxmbzNInPpjSAe+SeWCkbRPV7zK+DhPBjYLlm10uQvJNgcg+R7Cc2kSK+vYnjOWqmcN
+	QlzmiSmOqpR/FFD0GWbE4leFf1lDKXlPQfIqS2T8632mi98YV4ht4oLIXpHu61hWRD/HAvsk2iuK9
+	ptbF2AuQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xar21-00000008ZRt-13Rm;
+	Tue, 08 Dec 2026 08:58:41 +0000
+Date: Tue, 8 Dec 2026 00:58:41 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>,
+	Vineeth Pillai <vineethrp@google.com>,
+	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>,
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Himadri Chhaya-Shailesh <himadrics@protonmail.com>,
+	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org,
+	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] dax: Declare inode_dax() in linux/dax.h
+Message-ID: <axfGwRV48W3VwOer@infradead.org>
+References: <20261205100518.687948-1-arighi@nvidia.com>
+ <20261205100518.687948-2-arighi@nvidia.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -61,93 +88,18 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix watchdog not
- detecting all stalled sub-schedulers
-To: Tejun Heo <tj@kernel.org>
-Cc: sched-ext@lists.linux.dev, void@manifault.com, arighi@nvidia.com,
- changwoo@igalia.com, linux-kernel@vger.kernel.org
-References: <20261207124356.3756630-1-maghasi@disroot.org>
- <90637c4072ae2acea9574e77aaaf8256@kernel.org>
-Content-Language: en-US
-From: Masoud Aghasi <maghasi@disroot.org>
-In-Reply-To: <90637c4072ae2acea9574e77aaaf8256@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205100518.687948-2-arighi@nvidia.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On 08/12/2026 01:37, Tejun Heo wrote:
-> Hello, Masoud.
-> 
-> On Mon, Dec 07, 2026 at 12:43:55PM +0000, Masoud Aghasi wrote:
->> Continue scanning the remaining runnable tasks and online CPUs after
->> requesting a scheduler exit. This allows independent stalled
->> schedulers to be detected during the same watchdog pass.
-> 
-> I'm not sure the watchdog should trigger multiple times at once. A sched
-> that's missed in one pass gets caught by a later one, and if things get bad
-> enough in the meantime, the lockup handlers kick in anyway. We also don't
-> want to overwhelm the machine with these detections.
-> 
-> Is there a practical case where this makes an impactful difference?
-> 
-> Thanks.
-> 
-> --
-> tejun
+On Sat, Dec 05, 2026 at 11:03:57AM +0100, Andrea Righi wrote:
+> inode_dax() is exported, but it's declared only in the private header of
+> the dax drivers, so code outside of drivers/dax can't use it to find the
+> dax_device of a device-dax file.
 
-Hi Tejun,
+Yes, and that's very much intentional.  Entities other than the DAX core
+and DAX drivers have absolutely no business looking into it.
 
-Thanks for the review.
-
-I think there are a few points worth considering:
-
-- This change only affects the error path, after we've already detected
-a buggy scheduler. Also, since sub-schedulers commonly share the same
-implementation, I think there's a reasonable chance that if one stalls,
-others may stall as well. The normal path, when schedulers are working
-as expected, remains unaffected. The additional overhead is incurred
-only when we're dealing with stalled schedulers, in exchange for
-detecting and handling them sooner.
-
-- As I understand it, the sched_ext lockup handlers are primarily
-intended to recover from CPU livelocks. However, when a CPU has a
-runnable task that its child scheduler never dispatches, the CPU can
-still execute other tasks, including the idle loop, and service
-interrupts. In that case, the lockup detectors won't help; this is
-exactly the kind of stall the sched_ext runnable-task watchdog needs to
-handle.
-
-- Consider a per-CPU hierarchy with one root and 31 child schedulers on
-a 32-CPU system. With the default 30-second watchdog timeout and
-15-second watchdog interval, if all children stall around the same time
-and only one is handled per watchdog pass, the last child may remain
-undetected for roughly 8 minutes (30 seconds until the first detection,
-followed by up to 30 additional 15-second intervals). I tested this
-scenario and observed the expected delay.
-
-- I agree that triggering multiple exits can increase the overhead of
-scx_dump_state(). Perhaps there are ways to mitigate that cost without
-giving up the ability to detect multiple stalled schedulers in one
-watchdog pass:
-
-  - Skip schedulers that are already aborting, and stop scanning once
-the root scheduler is aborting. This also avoids redundant processing
-while an abort is being propagated through the hierarchy.
-
-  - Introduce a limit on the number of stalled schedulers handled in a
-single watchdog pass, if we want to bound the amount of work done in one go.
-
-  - Use dump_all_tasks=false for child-scheduler stall exits, while
-retaining the current full-system dump behavior for root errors and
-other error cases.
-
-  - This one is just an idea but maybe we can make scx_dump_state()
-CPU-aware, so that a child scheduler's dump, only collects CPU state
-from CPUs relevant to that scheduler, rather than scanning every
-possible CPU?
-
-For more common configurations, such as a root with none or only one or
-two child schedulers, skipping already-aborting schedulers and stopping
-the scan when the root aborts should also keep the additional work limited.
-
-What do you think?
+And no, ebpf maps have absolutely no business knowing about DAX
+whatsoever.
