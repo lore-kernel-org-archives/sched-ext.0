@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706293;
-	b=qV2afRQHS5SG9JMg2e3EQXLV5IgYP7qfab3k9R015oFehipnm6ezocPvrJ9kemL0/jmf
-	 RiUk3QFRorwk/MGZy3m5Zc5BAX7/b33SGqxCyw8jAqgATAuxGHg4o5DGTXz3y1zzowkE8
-	 GZons9SRqNT1eE3kfiWTVLcp5uTLguzPrhycBFJtcFQSoYc4KlK0MUB4GjvwBp1gRkevO
-	 o5Vk2gEeNalGPFkDB9hgUVKqdraruhFrYEexDhPGsSxoLaF0HYFaagiukYy8mhZR1FkR6
-	 z3tSAX0d/tk4Woa+0i1bL6kw+ESI1K4Glv3wmTxgP+m5K1uFWbpoljNU4EfbhbQPx4g==
+	t=1796718235;
+	b=THqfSo6EtixWsT0u0ysn0C3xwm19E/niA+Uq1v6EtyKR90hZi6hqICXDH0QPV1k241M7
+	 Vtx5ZrmEPL5QxY6f2AxYrOkzLxMwIi7bZiwvsJM40w9zOYlYkMqOqCipbyO2ATjyMTm+4
+	 qswRqLv7LSjjJfY8nj638U96+yrqcW+kXYZD2frk4nHqBqr7b2TFf4lLjyqjXmzoITdlO
+	 hEAbX2fJ8sgWQsflUhbfkpPLIXN4awHEwAG9S/JeaC1lvWbwTAj9w+8gwyzr7ZEGs/99P
+	 kLixmnJij780tvZ5JnuZkxbIEK9FbmasMNDLxUihlMkG1oMJcf36gof5nHPThX/uB5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=yLyqH3t2ibB5/Gqh/lR1pvd7wVwzMN+megtZOEItVqk=;
-	b=tNVjZ/zD1SAVNT0ecxnfiOa/YLfrAIuKNNCJbSpSjUPfjBvQtH1+6ijUeMhrwpod1pI4
-	 2/SK81aMUsVHxgPunDOOp5yFYSqb+JV+WK1LWZf0xWDoHW2FzE8ao/Wx9EudQJluPbSil
-	 C/lqbKyr7FMMapoaAP3BPhtBTblnYVIxq609L5nDOO2IV8wK/b56icsV7Z9IQ7GsQ7Uox
-	 hywbPAKzNvnFg4cRxbdpBBt3c315RCPuX5lBrQ+8lJ8/3H/urYu/L4swqhS5bWQMBBTyT
-	 Oj/+RqpPJqIBKUZfFhLRbGxHnEpaQ6irdNR3eOozUZdGSOcX1hPdBksI/469ijyy2Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718235;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C60R7CM9aU7/Sg09uNQmu9YIbrpJsaZ+A+yrJHeeHn0=;
+	b=Zdd9VvS/dco4JNF3AmwIcbx5E4SrU8QRCxm47e9LkZPuHwMVCSmXOI/E9OVOPgdLJyna
+	 9e7i9as9r0Ddqz4R73XqEXHg0iwuKOPlDmSrgHVBtLhAstTJWV850C/Erd16qFYwybTTP
+	 KTLYjiOURVqlARehLYdSRCqWHOfZmuVOjYbAMTL0QyumbayFhpJ6kaNZ1A4eP7V2OsyDO
+	 MQDrbor7Fe3bE3d6zfODzdIG4Q8fWWXGhvhUmDt0lLu7kXo8gcW1BZBJChCXgtF3Fd3QV
+	 DJtP9FEjIM8bZurvpxzVwBd1JAcJpiEZlM5Uww+j1EqFtKTO0/WLCO4AtVuJbpMhm+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QVf2hlg+;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11CE606A334
-	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 05:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11CE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D63606A32D
+	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 08:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D63606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QVf2hlg+
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3425098ae4bso502188eec.0
-        for <sched-ext@lists.linux.dev>; Mon, 07 Dec 2026 21:04:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796706292; x=1797311092; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yLyqH3t2ibB5/Gqh/lR1pvd7wVwzMN+megtZOEItVqk=;
-        b=QVf2hlg+wSf4wuHsVWfgoEXbhvtsiRpNqQkwyX5IlXYVHbwfqt5dzQ0eH6RL/Pfk7M
-         kMTq02xNx9G97EJ9iL1Og4KGpmmSxDsCDv4r4fQywZalEcuZToByJ3xP78JwoB69zUaL
-         yJOzHakXFbk6/9ITbZ5CIfD6UgkvciariUSAMZ1u7M/LLws8aQXjX0wAPBKuMs1+s1hc
-         lqtk7fnFRYmMtae1OEOiBB+C96NkLZSqjeZIxsDFpibiKtdRuOu36IWd1by58ljlepsn
-         hfFjXsBzkRQGztCF9stFa2toIHcciFK+GWl7JC/RZGkln3uA7MmXcg9lwUfphh5e/lvu
-         JzsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796706292; x=1797311092;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yLyqH3t2ibB5/Gqh/lR1pvd7wVwzMN+megtZOEItVqk=;
-        b=rPHqKPTKqPT+syTRaozvhU+8GWTKyUWfbOdMBUsBOxGGTwHw168olCPXCTVi0KhzaF
-         3lBvhld0Wb1GODfJuGBxA52Egg5d/Td2J26cP+OOBaBy2KVEdz5gB8gT/sDclliqZGhg
-         wVVO1bCMFMovGQ+sAg81GdPO7e1AmaxAN+CwUdAFtVeZslezbJfUKBVUVoO10cZavaLv
-         e+Ctph3pBwdDviQteaUqKESy+zbH55mOn/NuR7apszyKd0Fs7x68+ht76UUk6/lpo/DA
-         vP9Wpl6bh7zFSeTyte+jrsw1AqbJQoqNSX/Qq0HJ7WFVlWgzTC+F98ZgImXwQ+Lgn1DC
-         JlVA==
-X-Forwarded-Encrypted: i=1; AL+hErHA0zDJvefGEjAiLLNzHCj6rgc9Gbx4ZFUANduUk9uN2I8hKdrWCRRJtP4CvIMZ0Pv9XxPbZJreHOk=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+qQ9cN5IElB/AcbkCOfzxvYJ4gFq+QfcyXJshP2/NR/KTQAYu0
-	4fuOB2tkvnNXrkRMcZ4vdT2G8BBGwPluqhdss/n0/sWjR8tAeRKLFxhRL1gNr1uNdc7JObw6jqX
-	sA0qfRDiKAdl7UdmdlQ==
-X-Received: from dloo11-n1.prod.google.com ([2002:a05:7023:a4b:10b0:1b5:58b9:e078])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:b053:10b0:1b5:b09c:c575 with SMTP id a92af1059eb24-1b5f377a37cmr1617992c88.10.1796706291545;
- Mon, 07 Dec 2026 21:04:51 -0800 (PST)
-Date: Mon,  7 Dec 2026 21:04:50 -0800
-In-Reply-To: <20261202060113.1950478-1-penghuang@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=iZN8Q1Ar
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id DEDD280E23;
+	Tue, 08 Dec 2026 09:23:51 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dspKR4o4PIIT; Tue,  8 Dec 2026 09:23:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1796718231; bh=vkk5gX7OhEJiARGVYA9xScCMNc8VIAPdrBp9dRWGyGo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iZN8Q1Arulz+6be4wShuSBvS+KqB07i9UjmTi6IipGjMIZUJ2+0ub1OIB50cWMF29
+	 hNgIOgfitPVjd1zFSLrHii1MXQDQYiZXq7py+w14HyctUkCrxvt/hLyFpcuTwH3f2F
+	 2Rp8eHwlXtm4+J3wW9hdwSWJ2BkE1I8TgA2mkNqqN+ctH57fPHxhcyJL/7+0qbNhzv
+	 gKQrWYLTwlQjif4u/H+p64p2WGgvYBmCdYKG1Rp2dTNxpTIFghcskSAjblJr7mtlvC
+	 OKRD7fZ0Ds27XouAmT8ivT3Bhhrn6ItdLFjIpZhzXEvcHVav6yXr7885q8/Z0twV84
+	 ++I7iQ7d5Peug==
+Message-ID: <338ae81b-49ab-4f30-81a1-5b753c24923c@disroot.org>
+Date: Tue, 8 Dec 2026 08:23:45 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -78,31 +60,94 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202060113.1950478-1-penghuang@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208050450.121038-1-penghuang@google.com>
-Subject: Re: [PATCH v3] sched_ext, sched/fair: Drain blocked load on scx_switched_all
-From: Peng Huang <penghuang@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, 
-	Peng Huang <penghuang@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix watchdog not
+ detecting all stalled sub-schedulers
+To: Tejun Heo <tj@kernel.org>
+Cc: sched-ext@lists.linux.dev, void@manifault.com, arighi@nvidia.com,
+ changwoo@igalia.com, linux-kernel@vger.kernel.org
+References: <20261207124356.3756630-1-maghasi@disroot.org>
+ <90637c4072ae2acea9574e77aaaf8256@kernel.org>
+Content-Language: en-US
+From: Masoud Aghasi <maghasi@disroot.org>
+In-Reply-To: <90637c4072ae2acea9574e77aaaf8256@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Peter, Tejun,
+On 08/12/2026 01:37, Tejun Heo wrote:
+> Hello, Masoud.
+> 
+> On Mon, Dec 07, 2026 at 12:43:55PM +0000, Masoud Aghasi wrote:
+>> Continue scanning the remaining runnable tasks and online CPUs after
+>> requesting a scheduler exit. This allows independent stalled
+>> schedulers to be detected during the same watchdog pass.
+> 
+> I'm not sure the watchdog should trigger multiple times at once. A sched
+> that's missed in one pass gets caught by a later one, and if things get bad
+> enough in the meantime, the lockup handlers kick in anyway. We also don't
+> want to overwhelm the machine with these detections.
+> 
+> Is there a practical case where this makes an impactful difference?
+> 
+> Thanks.
+> 
+> --
+> tejun
 
-Gentle ping on this patch. It carries Vincent's Reviewed-by from v2 and
-still applies cleanly on top of sched_ext/for-7.4-fixes (c65f28c86c4b).
+Hi Tejun,
 
-Peter, could you take a look at exporting
-__sched_balance_update_blocked_averages() so Tejun can pick this up via
-sched_ext?
+Thanks for the review.
 
-Thanks,
-Peng
+I think there are a few points worth considering:
+
+- This change only affects the error path, after we've already detected
+a buggy scheduler. Also, since sub-schedulers commonly share the same
+implementation, I think there's a reasonable chance that if one stalls,
+others may stall as well. The normal path, when schedulers are working
+as expected, remains unaffected. The additional overhead is incurred
+only when we're dealing with stalled schedulers, in exchange for
+detecting and handling them sooner.
+
+- As I understand it, the sched_ext lockup handlers are primarily
+intended to recover from CPU livelocks. However, when a CPU has a
+runnable task that its child scheduler never dispatches, the CPU can
+still execute other tasks, including the idle loop, and service
+interrupts. In that case, the lockup detectors won't help; this is
+exactly the kind of stall the sched_ext runnable-task watchdog needs to
+handle.
+
+- Consider a per-CPU hierarchy with one root and 31 child schedulers on
+a 32-CPU system. With the default 30-second watchdog timeout and
+15-second watchdog interval, if all children stall around the same time
+and only one is handled per watchdog pass, the last child may remain
+undetected for roughly 8 minutes (30 seconds until the first detection,
+followed by up to 30 additional 15-second intervals). I tested this
+scenario and observed the expected delay.
+
+- I agree that triggering multiple exits can increase the overhead of
+scx_dump_state(). Perhaps there are ways to mitigate that cost without
+giving up the ability to detect multiple stalled schedulers in one
+watchdog pass:
+
+  - Skip schedulers that are already aborting, and stop scanning once
+the root scheduler is aborting. This also avoids redundant processing
+while an abort is being propagated through the hierarchy.
+
+  - Introduce a limit on the number of stalled schedulers handled in a
+single watchdog pass, if we want to bound the amount of work done in one go.
+
+  - Use dump_all_tasks=false for child-scheduler stall exits, while
+retaining the current full-system dump behavior for root errors and
+other error cases.
+
+  - This one is just an idea but maybe we can make scx_dump_state()
+CPU-aware, so that a child scheduler's dump, only collects CPU state
+from CPUs relevant to that scheduler, rather than scanning every
+possible CPU?
+
+For more common configurations, such as a root with none or only one or
+two child schedulers, skipping already-aborting schedulers and stopping
+the scan when the root aborts should also keep the additional work limited.
+
+What do you think?
