@@ -1,99 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700479;
-	b=cUD1q1Ah2CHbuYFvXJJxIMnG7vHSX5iWV/EwWZdoJb7obezXw2MmF0hMRzIZI/raFeaa
-	 0Cqi/cNyTAlihyNQNY/W/Julfy1xnNcTi93A3KFEke765aJX4BU0Sltw3Ym81LUJuE7vV
-	 Uxp9MJ2mSvPVszDgskwd2/VOGEf73g4xq+UIt8iOexK4SwCmJsKefDsC3mjJQccBydl8O
-	 sLnml7SKJufKV88iIXMweRxcZpKRDdtzlxSSQshiF7o1pXr85FPCl56TbX/1KC4viDFyC
-	 sHpt2eyBQsuRttGqqMUn91tAihj2nxRfEqmDBo6LyrM1VRWYJ/jKFzeFz6NJyULeJXQ==
+	t=1796703179;
+	b=4zdcukhux2ZpSAXHc6YuW/bgrW05rnParBk5bCk0n4c5EpeAjuO56UecU/ZCBItCLrB8
+	 f/CqBrdGe54CWrUIL8JowQnh/bsP+qEcRjnpduvqVhyaMVbYlgnPqpKK+9CNwIiBhV/XW
+	 hB9ASbw/qoYazBIVM7VJoQt9QVBNgkeI9knq4176GDSf7dotVJnG/nD0mqQI1X4GQAUxn
+	 +Loa8Eobt25mQY2mpaCLx5w9IxlgDeX94Mq47Zphazm7nafl/5V+gUD6+cGY/tKa/oMqw
+	 2z9+wDm3Y7MtwowSzYag6wFTbamLSlw9GSDiiZ/isKRRps2jUvXrwlVpRGKBsJwJ0MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700479;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=q3ZeGT58VUeuu1otV3V7i2z/US0oQmMnng2Zj9VANBw=;
-	b=n9fH1YpCJwMiC2yV5iMtCE8UISABkIgi+tm1lvgU+UXx5XprNw1VE+93aFywtiBw3ymn
-	 6OzvJd6V2fCDM40fcqn/8yC9GjpdYuF5kcQoQ83j7EaT5zv5bV2l131pbPn6T7zGImqSf
-	 cKwi4gRkZcjnEOI7gZbixgFzD+hlRaH4JVq6VD/J9p4KdheYoNeJTkoer6Or+7H/4GwBo
-	 XXwntR9XDv1k9XtxOFZf0iXNMfPdgXNfXF0IEepd6btSgp8dkRwZ1Zto+RkQryz5GYMyW
-	 p5gtZpca8MwdJDa6S8rL2PJOIqjEYAYC4fQ+Oz9qANH9M8dgcM45oJOfPR8J7DFNhCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
+	b=jbjRAmbcV3Vkiu/r6+Jaqd+jp/Nzf9rYswAmg8JOZ5YOrBuaDNDtXKqqb/BqgN1do/oe
+	 hdbVs2bLWRmgMe+rhsZLvg3JBkpgJcAdP9BS95ybLB5AdrXN+oLenT8k2a6C9tGpS4TGb
+	 su4WihEhkMBwgpxhBEnq56FUDAh7K2tNN1zRv3UNxKMAWLJN6y0FBWbdMmQ0ny0aHc6uC
+	 izsb1TVc+nyN73fn3SRRI8528bV4MrIUhM/sy8txbJ0q0tBwVLX9FSvZ+5/ZnSU2NdQYQ
+	 hBpLwW6j/7JLxOCxmMK6lFd7S7TVldu03vfv5l4FksIahTdAddfztnSVFhMTu9kUIMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=UTu9m3mo;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NjAeIUw0;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8BB606A31D;
-	Tue,  8 Dec 2026 03:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5A3606A32D
+	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 04:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D5A3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=UTu9m3mo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=q3ZeGT58VUeuu1otV3V7i2z/US0oQmMnng2Zj9VANBw=; b=UTu9m3
-	movn/avbtTWj16mB6i78L4byB2Fz220ZTu3pVOqXc2jvIciEdWQjfhUKbdmgHZq/v2awbtCJCnpTe
-	cwKWbCkagi1v+CdhZ5B9WMK57QB0RzOHu91kOmUmkFbIgHS/KbvfgNO6NeKEFn+XGf4ldCcRCv7cq
-	DR3OKjmWC9R6HwENVbJIj2d/YmnjrV2urRJliJYUvLYSOKYUe1/+8iS4o+Pnaya7oa4t1snG1v3jk
-	cdg4HKEkj+5UdQWN27pnVZ+z5hkE3hiS9GfnOgAqNENgl4nJj1KF1gG64VLHjGBGHXovDmi6H8d6d
-	0EnHpy58VwiV0nWI+GOZdUrXKI5A==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xalra-00000003FoD-40hT;
-	Tue, 08 Dec 2026 03:27:34 +0000
-Message-ID: <2b1c728205ccde84078c38a41f3421b67b103065.camel@surriel.com>
-Subject: Re: [PATCH v3 5/7] kdb: don't read the parent of a reaped task
-From: Rik van Riel <riel@surriel.com>
-To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, 
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Cc: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, 
-	akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, 	tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, 	yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, 	emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, 	danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
-	sched-ext@lists.linux.dev, linux-mm@kvack.org
-Date: Mon, 07 Dec 2026 22:27:34 -0500
-In-Reply-To: <20261207195925.14861-6-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
-	 <20261207195925.14861-6-mason@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NjAeIUw0
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so271169a12.1
+        for <sched-ext@lists.linux.dev>; Mon, 07 Dec 2026 20:12:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796703178; x=1797307978; darn=lists.linux.dev;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
+        b=NjAeIUw0GHo/oS18ZYOGIdT+QkRzuaGlLo/Q7fN3Ri21FhZcAtIAz5wHA54DEJab+b
+         NWg5B9QqX9EgE+waaofxlEU1jlWulssl25v0F4pEehR/q6K1bhIpvyP517z3sVKKgAdw
+         Hxm2bS4XXtja8pg5/YiZilOAHOyAT3Nxxrr8QUNnwc5cbGFtanVIuKb8h4uTHn3LnmyD
+         eGzYY6HkO9SjBdKWcTNzVEzGx0U1WaUuxMrLYbv5C78Q+W9oQzWLqcUANgpo4xN9NGsn
+         OqpBwZFHmvodouhK7dlnFqxI9Wv+iu4kyvfUo0dOL1idI8WsL2lgUM4UBqB7xwny1irW
+         Up6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796703178; x=1797307978;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
+        b=TfnRKiQtKdW62MOulxkGbo35L0qv62cSWGRpes3sHToMT+DD2bGIb0Mz+vu6KLTIRX
+         d6UkHK8z8PbURV/UaGaNZLi1pYfiFQ1TkXIzRUH/HEibUAAipwYL+gnIgFviuiqmih0d
+         pg7In72PT9Ykb8IdQ1fLHgxdSsV4Kw6iW1z2ZyV2UcUpy8tFrs6oh5xLqpWhi3tXBgDz
+         3jgi2xtc5JqB18nKCljJZMb07nVlJZf5gfYllkox7ij9nhbuGyPVGWLcwp9yuBA7jUg0
+         HEBSSAbh2NInYSh4I3bZr23IGIPxVy89U/C6xd+JaBXhcCPh8oRb7ruYxgvn3oIHcLc0
+         PU8g==
+X-Forwarded-Encrypted: i=1; AL+hErG9HQP3L5BWdKDaKHgfMts9/MJ45djpbUCZyOQcLWMPKrmeVf0QCF1l+/7EHvjixaLESxHBBtS/TMo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEddIcpVs2XM1ZzRhSC5shzdR2jUxe3D36yM0XSu6ovrpEm074a
+	aUkNuJSujASzr3iG42Mpde+zI+NMDZGMfOqkxGoSDTE/na3lYs6Vejjb
+X-Gm-Gg: AZFdTZfuRwflGAcRBE4nfuy8FP7SuELgc7wv/qXw04lb9e5h+Galr/O8uNalIZP95su
+	3DB16QjlIihL+D4Lp2wZ//jEPuGfmRwDKoUXKwEcsEM/dLcVp/oPXFoWbHhDQt7EGfS0+VYaHnN
+	33+NBWSCnhhRA7XHFlP9uOoHxz0cR43zsviWRagmS5FumO0aGYxsNjKg92x8GFJGM84FDYmQjzN
+	ZnVPd7awTGHzCMVzefhDrUmk3SFfpJxVTEWPoVxVQDw7utLXSD8cFXQKEzl1CkcxRdPAjPmzgGj
+	Bfy9/maFEgTfCVNgyvh5lOUY3TV88abbu1qCbe4y6JjugwiFQXyr2P3FEUJxO5lBy1/Raw+RIHA
+	V+NYlp8+UcYgTCrnN9oHvfpfTlHdrgvFaAK4biNGL782V1no4UPazR4kgwWDf9QY7l1NYFvjK27
+	ZvRz522T18JI1Ajs5eVzBMUXtTPifk0fhvA0MzOPLiMw+5lWzcOaFrfsxBI8Bg+clf2vnHlCw4v
+	yRYPDbKd60cTM1ShDNeJAP6EqVDUcBTJkYwRX1nw/xVpB7eL/WsyV9KKpvZ8xlX1hylVOiZDOqO
+	jG0r/2Q9C+gIFc65+SRYQ/MUCuVKQRtvsESkVkxkgGPRGMg+2uC/QsV720qHuY6NmWIGViUhGr5
+	vwvhHI1QK6mM4r8gujn5uCbn2kDE6B0Zl7Os=
+X-Received: by 2002:a17:90b:1cc8:b0:3b3:f97d:608c with SMTP id 98e67ed59e1d1-3b84bd6303amr987001a91.7.1796703177816;
+        Mon, 07 Dec 2026 20:12:57 -0800 (PST)
+Received: from localhost ([153.61.198.240])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8df62c4e1ddsm4970869b3a.25.2026.12.07.20.12.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 20:12:57 -0800 (PST)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -102,25 +88,112 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 04:12:56 +0000
+Message-Id: <DNF24CNPGA30.LTQN77LZBKR6@gmail.com>
+Subject: Re: [PATCH v3 6/7] bpf: don't trust a task's parent and group
+ leader
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
+ <oleg@redhat.com>, <ast@kernel.org>, <daniel@iogearbox.net>,
+ <andrii@kernel.org>, <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
+ <amd-gfx@lists.freedesktop.org>, <akpm@linux-foundation.org>,
+ <peterz@infradead.org>, <mingo@redhat.com>, <kees@kernel.org>,
+ <tj@kernel.org>, <bsingharora@gmail.com>, <eddyz87@gmail.com>,
+ <memxor@gmail.com>, <yonghong.song@linux.dev>, <martin.lau@linux.dev>,
+ <song@kernel.org>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
+ <ihor.solodrai@linux.dev>, <jason.wessel@windriver.com>,
+ <danielt@kernel.org>, <dianders@chromium.org>,
+ <kgdb-bugreport@lists.sourceforge.net>, <sched-ext@lists.linux.dev>,
+ <linux-mm@kvack.org>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261207195925.14861-1-mason@kernel.org>
+ <20261207210718.14861-7-mason@kernel.org>
+In-Reply-To: <20261207210718.14861-7-mason@kernel.org>
 
-On Mon, 2026-12-07 at 16:46 -0500, Chris Mason wrote:
-> kdb's ps and bt commands cause a use-after-free if a CPU is still
-> running a task that has been reaped.
->=20
-> A task that nobody waits for reaps itself in exit_notify(), and runs
-> on
-> for a while. If its parent exits during that time, the task doesn't
-> get
-> a new one. kdb_ps1() then reads the PID of a freed parent.
->=20
-> The fix used here is to skip the parent of a task that has been
-> reaped.
->=20
-> Fixes: 5d5314d6795f ("kdb: core for kgdb back end (1 of 2)")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+On Mon Dec 7, 2026 at 9:46 PM UTC, Chris Mason wrote:
+> +/**
+> + * bpf_task_from_pid_rcu - Find a struct task_struct from its pid by loo=
+king it
+> + * up in the root pid namespace idr. This takes no reference, so the tas=
+k is
+> + * only valid until the end of the program's RCU read-side critical sect=
+ion.
+> + * @pid: The pid of the task being looked up.
+> + *
+> + * Programs can only read through a task's real_parent, parent and group=
+_leader.
+> + * With this function, they can also pass these tasks to kfuncs and help=
+ers. For
+> + * example, this checks a task's process and all parents of it::
+> + *
+> + *	t =3D bpf_task_from_pid_rcu(task->tgid) ?: task;
+> + *	bpf_repeat(100) {
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+this such an old bpf code style :(
 
---=20
-All Rights Reversed.
+> + *		if (!t->pid)
+> + *			break;
+> + *		p =3D bpf_task_from_pid_rcu(t->tgid);
+> + *		if (p)
+> + *			check(p);
+> + *		t =3D t->real_parent;
+> + *	}
+> + */
+> +__bpf_kfunc struct task_struct *bpf_task_from_pid_rcu(s32 pid)
+> +{
+> +	/* For lockdep. The program is in an RCU section already. */
+> +	guard(rcu)();
+> +	return find_task_by_pid_ns(pid, &init_pid_ns);
+
+and with ...
+
+> -	real_parent =3D task->real_parent;
+> +	real_parent =3D bpf_task_from_pid_rcu(task->real_parent->tgid);
+
+This is not equivalent.
+This would be better:
+__bpf_kfunc struct task_struct *bpf_task_real_parent(struct task_struct *p)
+{
+        guard(rcu)();
+        return pid_alive(p) ? rcu_dereference(p->real_parent) : NULL;
+}
+
+> +/* These can point to freed tasks, so programs can only read through the=
+m. */
+> +static const char * const untrusted_task_ptrs[] =3D {
+> +	"real_parent",
+> +	"parent",
+> +	"group_leader",
+> +};
+> +
+>  static bool type_is_rcu(struct bpf_verifier_env *env,
+>  			struct bpf_reg_state *reg,
+>  			const char *field_name, u32 btf_id)
+> @@ -6665,6 +6670,17 @@ static bool type_is_trusted_or_null(struct bpf_ver=
+ifier_env *env,
+>  					  "__safe_trusted_or_null");
+>  }
+> =20
+> +static bool is_untrusted_task_ptr(const struct btf *btf, const char *tna=
+me,
+> +				  const char *field_name, u32 btf_id)
+> +{
+> +	const struct btf_type *t =3D btf_type_by_id(btf, btf_id);
+> +
+> +	/* Compare names, as a module's BTF can have its own task_struct. */
+> +	return !strcmp(tname, "task_struct") &&
+> +	       !strcmp(btf_name_by_offset(btf, t->name_off), "task_struct") &&
+> +	       match_string(untrusted_task_ptrs, ARRAY_SIZE(untrusted_task_ptrs=
+), field_name) >=3D 0;
+> +}
+
+drop this part. it's only partially correct.
+task->real_name deref will return legacy ptr_to_btf_id.
+This is known separate issue. Above hunk doesn't close it.
+There is separate effort to fix it.
+
+pw-bot: cr
