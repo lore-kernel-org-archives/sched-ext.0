@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796691423;
-	b=DgHD9QjA9eEF80sR6tKQelRHv9SJWaWIRhf3la49+F9d2xs/vwaubbmPRB8gPncW90Cl
-	 p0R1ec0K6sxxaF2cdXGP66LQkmKe0dWKZJVaAdedFRvAWmXRF+2P1yOWX2SzSAgGuSELL
-	 X+fe+rZ1BfgiBuS9ENpqt8DoxO+fcY3kO05biLRglzK6EkUmmk1+9JzNblOCYrBI0gBr2
-	 K6mrD+OsPX076E41b65WCC8TZHVZ0kRyO1EB+gd/8ro2ZP6PSalUxjY3PNiDkf8cysZkP
-	 CQZcPnyL3gUBhv3fINY/cI8mlALigTKPdgIpm+hYeN9EwOFkP8MPg1yg0F9qxD+KsqQ==
+	b=Gwc63Ut5UmUeY6u1PiqYBHn47jpk1kneKXnG3kycYVkPLgnVJROieQil/iI5lli5VSD3
+	 mxunpOPIh/5kJ9mAhqZyY2Vnih6pTu8QIx7O/a0RZlu8DdtuK660sC9uHS1TEw043s/RA
+	 78o2blhSRXmC6WHTWGY4aXfT2wFMR2A46lf7CueFBzedfS0Ezm51qkEPmjhMOPs/Z+9OX
+	 vW/Ashs3QgE27+oNzFvI+iqU5nAihOeSwVMaVavveRI5GDfD1t5OF27CPEWMiO+lvwthJ
+	 otoMrl6x8HWKvRqprqROqppoySkNvOuoWJ+G01Zp7nw3E7tsO4j7JKcxKKCqHIFbU2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796691423;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xkOje4nBMyjyhozYD4lyAnwlcoKeYnzPFR40Ju8ku/4=;
-	b=nH0PTlyrfsgfThlkDcoGxMPdUKVDXpYOKIIumf5MZE6kuCN0rV6Mv8/ca+P1LWbXeF0N
-	 mJGfkP41I2XtQpJSjxyDRWs8ufBh+TtUypS3kI5UqK1lx1YD7v1Ts1NcOJLBQgsmvW1Lf
-	 9TajblS44rPq7s4/3bP87lynHQc/bngScXKKuX0AcEkJYevkTK8zfPsrwbOkZevk1OYUH
-	 ZHEb3FFjWbDPB5WCjA4Nnxay6mAgmgiutNedfH5t4/26DQMOMpoiZJMt8mAG+VcsOkiGr
-	 2qhA1P41PT/VR3lsP34N1CI1CtY3/oYERWK1Mcvjkepab5ohsqSXtM4CTkyC0inaAxA==
+	bh=BbrURcTtAJjVpqjPbSWJJBSJzccHSGpFiqbPIwVUc3Q=;
+	b=MhHzY+AyA2A44fODUevDlfA+8GjId1O93Nc0FoCsSfS3UD4iMnb+NnoQ3O+xhe/dP4XG
+	 pg7V+Tc+Gqu7iYgWzOXuZ/imsd7nNkMqXadm3Fva48mi8zuCg7ZUPMRwAkPicEpM97puw
+	 HtyQVIRnrvjYhPhQCIcqj8I1u83v/BxvspUtt5/PByqrRkjRTTsB+RkeNuRnxm1Jp6zpT
+	 TvxKH1Ic9QKqUvciCyFijE55SA2TSHjbYZ5Dc6sDQL2odkPy3Hyw7K+VK2TXFHwxD7b+Z
+	 HbiUjSUDljo3h8yDWWPsfrbewueT9la2hzQzcjcZVBzCQMpkQkf5fKY9KY6ndp1vNCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EESqRAff;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU2K4M1I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B50606A339;
-	Tue,  8 Dec 2026 00:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA354606A33C;
+	Tue,  8 Dec 2026 00:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EESqRAff
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E331F00A04;
-	Tue,  8 Dec 2026 00:57:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU2K4M1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588281F00A07;
+	Tue,  8 Dec 2026 00:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796691422;
-	bh=xkOje4nBMyjyhozYD4lyAnwlcoKeYnzPFR40Ju8ku/4=;
+	s=k20260515; t=1796691423;
+	bh=BbrURcTtAJjVpqjPbSWJJBSJzccHSGpFiqbPIwVUc3Q=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EESqRAffJr5L0v2YB85YVqBrxwx1y0JiCbZ8emXKps/OXLNWYLb/iTzFeshZyX/nw
-	 IKaIVKtFwaqCxghTPp+x4LFbesmcpE/6wgIYWGqEOdh5L/hlz4/K2tbtv4ebHt5kSS
-	 FiB9Sa5tZeRV/st9P1NB+UR3NI1LxfowGdwAZmS/7WY0A+3GofYXCT2VOIL953QoOU
-	 DzNAHZfhubFqxJx0JtT28ru/QJCzqrXCLGKsYrDq/QR87RPsJonKQh6dk6q7oGXdtg
-	 M2GcrhNGUWbGn55HBWzCq8vJQnu1of9WzIsqxX5r8AiAFH9xbPon64xF/T+6Gaj/Gv
-	 UQaP0yfGjJy/w==
-Date: Mon, 07 Dec 2026 14:57:01 -1000
-Message-ID: <de52814856da3287b353abc48ca64358@kernel.org>
+	b=aU2K4M1ImTyTkinHOn8tTAvJ1tvs3lAe/5oZuvHdUfi/tR68Pg8GZsOiy6L6daS6Q
+	 BtJp7x8uQPAgoI+nvs5oXH3iZX81j2W4VnZ02vR89V25Agu5jKAfHqimd+jUPVkX3W
+	 R3Ld5JKPNPn15WqrPfppO4C9ZrGIoxfdYL6juEq8hfI+BNkY13HVFWR/CFJuKzEjzN
+	 g+1n0q0X6gv9s5kmIQrgGtWGRHFSJ8w6BBhicfy+zf/e/dXuH/gQHS1z4Ai7gFZRdb
+	 E8HUhKEuZbPw3PbsbISTntXegQrwC96pcFfUmnfWvgKWCYpnh00A4ICHzRkjMtjJPn
+	 CLGl84+8qAwnA==
+Date: Mon, 07 Dec 2026 14:57:02 -1000
+Message-ID: <bf90ea5e40dde3f000ac399b0959d228@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Changwoo Min <changwoo@igalia.com>
 Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/6] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-In-Reply-To: <20261206053728.2026272-4-changwoo@igalia.com>
-References: <20261206053728.2026272-1-changwoo@igalia.com> <20261206053728.2026272-4-changwoo@igalia.com>
+Subject: Re: [PATCH v3 5/6] selftests/sched_ext: Test p->scx.bpf_priv across class changes
+In-Reply-To: <20261206053728.2026272-6-changwoo@igalia.com>
+References: <20261206053728.2026272-1-changwoo@igalia.com> <20261206053728.2026272-6-changwoo@igalia.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -62,68 +62,20 @@ Content-Transfer-Encoding: 7bit
 
 Hello, Changwoo.
 
-On Sun, Dec 06, 2026 at 02:37:25PM +0900, Changwoo Min wrote:
-> +	/*
-> +	 * Not in scx_reset_task_fields(), which also runs when @p leaves the
-> +	 * ext class. The value stays until @p leaves @sch.
-> +	 */
-> +	WRITE_ONCE(p->scx.bpf_priv, 0);
+On Sun, Dec 06, 2026 at 02:37:27PM +0900, Changwoo Min wrote:
+> +/* Whether @p is the test task or its child */
+> +static bool is_target(struct task_struct *p)
+> +{
+> +	return p->tgid == target_tgid || p->real_parent->tgid == target_tgid;
+> +}
 
-ops.init_task() should be able to set the value. @p may still be on another
-scheduler when ops.init_task() runs, so the value would have to be staged
-and then installed when the ownership switches. Maybe
-scx_bpf_task_set_priv() can stage the value when called from
-ops.init_task() for @p, and scx_set_task_sched() can both clear the old
-value and install the staged one? That'd also remove the above comment,
-which is a bit confusing.
+This matches every child of the runner and ops.exit_task() runs for all
+tasks, so the test fails if the runner has another child alive:
 
-> +	/* Fast path, rechecked under @p's locks below */
-> +	if (!scx_task_on_sched(sch, p))
-> +		return false;
-
-A scheduler isn't expected to call this on tasks that it doesn't own, so
-this only speeds up a cold path. Maybe drop it?
-
-> +	locked = p == current->scx.kf_tasks[0] || p == current->scx.kf_tasks[1];
-> +	if (!locked && (scx_locked_rq() || current->scx.kf_tasks[0]))
-> +		return false;
-> +
-> +	/* If no lock is held, pin @p by taking its locks */
-> +	if (!locked)
-> +		rq = task_rq_lock(p, &rf);
-
-select_cpu_from_kfunc() has a similar test. Can the two share a helper?
-I think the rule can be:
-
-- From an op called for @p, the lock the op holds covers @p.
-
-- With no lock held, grab the lock. As only the ownership has to be
-  pinned, p->pi_lock alone should be enough here.
-
-- Anything else can trigger scx_error() instead of failing silently, as
-  the caller can always tell from the context it's in.
-
-select_cpu_from_kfunc() currently tests task_rq(p) against scx_locked_rq()
-in the locked case, but AFAICS switching it to the above should be fine.
-
-> +	/* The sched owns @p from after ops.init_task() until ops.exit_task() */
-> +	state = scx_get_task_state(p);
-> +	if (scx_task_on_sched(sch, p) &&
-> +	    (state == SCX_TASK_INIT || state == SCX_TASK_READY ||
-> +	     state == SCX_TASK_ENABLED)) {
-
-If scx_set_task_sched() always overwrites the value, I don't think the
-state test is necessary.
-
-> +		/*
-> +		 * Lockless readers may dereference @priv. Order the stores that
-> +		 * set up what @priv points to before the store that publishes it.
-> +		 */
-> +		smp_wmb();
-> +		WRITE_ONCE(p->scx.bpf_priv, priv);
-
-smp_store_release()? For 32bit, how about just making the feature depend
-on CONFIG_64BIT? That should take care of the torn value concern too.
+  $ sh -c 'sleep 30 & exec ./runner -t task_bpf_priv'
+  ERR: task_bpf_priv.c:141
+  Expected skel->bss->nr_exit == 2 (3 == 2)
+  not ok 1 task_bpf_priv #
 
 Thanks.
 
