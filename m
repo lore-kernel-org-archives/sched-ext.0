@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696117;
-	b=rWXs1ryLmfjMDqpxhnbVX5CE2JO7zYBYMnI/v2MdQ1cyS7tKdOyrNgIGGWzNukLHvtWF
-	 1hZPms+sgrtrmvPl+cvSe/5G+88dUGEVkBWP77pJ8kKcj2OWmSA5/iw6TuzDe4x66O9/t
-	 3DanlQOK7Ctq64G81CMOaHYbvsOBQD0eAqX0qo3Fr/0jUFAkVwGYStYuBtShjg14ghdhK
-	 WtZlR/c9z3ko79g4tIqnJi7MIIccFR3J4NenIqq/Q74hmW9yf5WsNcQI74S6RPEtEWLfY
-	 Cv7w01p6z7kzHpRl5YGnPa6QSSlH8G9/226bsw+noDOmOaZhEz2uZYvU7fU14Pkg6Sg==
+	t=1796700479;
+	b=cUD1q1Ah2CHbuYFvXJJxIMnG7vHSX5iWV/EwWZdoJb7obezXw2MmF0hMRzIZI/raFeaa
+	 0Cqi/cNyTAlihyNQNY/W/Julfy1xnNcTi93A3KFEke765aJX4BU0Sltw3Ym81LUJuE7vV
+	 Uxp9MJ2mSvPVszDgskwd2/VOGEf73g4xq+UIt8iOexK4SwCmJsKefDsC3mjJQccBydl8O
+	 sLnml7SKJufKV88iIXMweRxcZpKRDdtzlxSSQshiF7o1pXr85FPCl56TbX/1KC4viDFyC
+	 sHpt2eyBQsuRttGqqMUn91tAihj2nxRfEqmDBo6LyrM1VRWYJ/jKFzeFz6NJyULeJXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700479;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=;
-	b=btaJ6Cvv9YTlEv2sTsHJnGu2rhDxvShDInvSV2P3YrMqAx6M65r25we8FyZjfZBT7jVq
-	 lCcRtIdc4Tvbo592zNnWeZBHVMlMcMpJDpqqgRBUbKWembhXUjxkTZUtWa2VoCY82wtmx
-	 aEEAWv8OptbYx8WnO2xVQM/s9crEtE570w2sJcB7NpeuNPfu5aIyDIJcLqaZogXeGisb6
-	 Xao48pocjJN2CuwJxeVTAu5TCv6QNsIeXNWXOL3uF/VwBZojCnlkUhUn9xUpFeqKkdhfr
-	 rBRT9JOcP49qawGUx6zmfjJt1U65rJU+dvshiVS7RdGo365EydbYZCOdVCZ5gqwR+HQ==
+	bh=q3ZeGT58VUeuu1otV3V7i2z/US0oQmMnng2Zj9VANBw=;
+	b=n9fH1YpCJwMiC2yV5iMtCE8UISABkIgi+tm1lvgU+UXx5XprNw1VE+93aFywtiBw3ymn
+	 6OzvJd6V2fCDM40fcqn/8yC9GjpdYuF5kcQoQ83j7EaT5zv5bV2l131pbPn6T7zGImqSf
+	 cKwi4gRkZcjnEOI7gZbixgFzD+hlRaH4JVq6VD/J9p4KdheYoNeJTkoer6Or+7H/4GwBo
+	 XXwntR9XDv1k9XtxOFZf0iXNMfPdgXNfXF0IEepd6btSgp8dkRwZ1Zto+RkQryz5GYMyW
+	 p5gtZpca8MwdJDa6S8rL2PJOIqjEYAYC4fQ+Oz9qANH9M8dgcM45oJOfPR8J7DFNhCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=UTu9m3mo;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE09606A31D;
-	Tue,  8 Dec 2026 02:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE09606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8BB606A31D;
+	Tue,  8 Dec 2026 03:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8BB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jqH04QTZ
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=UTu9m3mo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=ryPLQ5jxX0RxUos93GhtPoNwsDuKTzT2/2o9tjbmQ/c=; b=jqH04Q
-	TZdlQRl4x02MO4llUfHozhoqlTr8hTmOwWEI7jag8wOdK3k9M/d3S+k2nYoeXtqx/X49ZAVMWiwsk
-	nFcCW4ohjkrMHnrJrunJaNqIfIIVX/eE52wlNfjeA/33VqU5KFB8k3/5v14aiXkVaHx0v2TX+WBfp
-	99PsgfD1P6i6kxTF4KRC7xuu3s/oKJ8Wd1U9cEZlTstbiqKlM6/1FycA5PGRsVHYgwXMYIHQ8cZBg
-	peOPYc6mGhWayDJjhBjV1OZzk1rLz+38iOQ+sC6CZnZeXUy7cW6sK3Cqi0Szi39PB0UOSzIRZhq+B
-	eNEQ84nukOki0TuksIASAwTbAewg==;
+	:Resent-Message-ID; bh=q3ZeGT58VUeuu1otV3V7i2z/US0oQmMnng2Zj9VANBw=; b=UTu9m3
+	movn/avbtTWj16mB6i78L4byB2Fz220ZTu3pVOqXc2jvIciEdWQjfhUKbdmgHZq/v2awbtCJCnpTe
+	cwKWbCkagi1v+CdhZ5B9WMK57QB0RzOHu91kOmUmkFbIgHS/KbvfgNO6NeKEFn+XGf4ldCcRCv7cq
+	DR3OKjmWC9R6HwENVbJIj2d/YmnjrV2urRJliJYUvLYSOKYUe1/+8iS4o+Pnaya7oa4t1snG1v3jk
+	cdg4HKEkj+5UdQWN27pnVZ+z5hkE3hiS9GfnOgAqNENgl4nJj1KF1gG64VLHjGBGHXovDmi6H8d6d
+	0EnHpy58VwiV0nWI+GOZdUrXKI5A==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xakj8-00000003FL2-2AHE;
-	Tue, 08 Dec 2026 02:14:46 +0000
-Message-ID: <f0cc18ff64a00c5fd305cefcde463811d9f82555.camel@surriel.com>
-Subject: Re: [PATCH v3 1/7] bpf: don't let the task iterator reach freed
- tasks
+	id 1xalra-00000003FoD-40hT;
+	Tue, 08 Dec 2026 03:27:34 +0000
+Message-ID: <2b1c728205ccde84078c38a41f3421b67b103065.camel@surriel.com>
+Subject: Re: [PATCH v3 5/7] kdb: don't read the parent of a reaped task
 From: Rik van Riel <riel@surriel.com>
 To: Chris Mason <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, 
 	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
@@ -64,10 +63,10 @@ Cc: Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, 	danielt@kernel.org,
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
 	sched-ext@lists.linux.dev, linux-mm@kvack.org
-Date: Mon, 07 Dec 2026 21:14:43 -0500
-In-Reply-To: <20261207195925.14861-2-mason@kernel.org>
+Date: Mon, 07 Dec 2026 22:27:34 -0500
+In-Reply-To: <20261207195925.14861-6-mason@kernel.org>
 References: <20261207195925.14861-1-mason@kernel.org>
-	 <20261207195925.14861-2-mason@kernel.org>
+	 <20261207195925.14861-6-mason@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -106,23 +105,19 @@ Precedence: list
 MIME-Version: 1.0
 
 On Mon, 2026-12-07 at 16:46 -0500, Chris Mason wrote:
-> BPF's open-coded task iterator causes a use-after-free if it starts
-> at a
-> task that has been reaped.
+> kdb's ps and bt commands cause a use-after-free if a CPU is still
+> running a task that has been reaped.
 >=20
-> bpf_iter_task_next() follows that task's thread_node. But nobody
-> updates
-> it once the task is off the thread list, so the next thread may have
-> been freed. The same goes for a new task that isn't on the list yet:
-> its
-> thread_node is a copy of the forking thread's.
+> A task that nobody waits for reaps itself in exit_notify(), and runs
+> on
+> for a while. If its parent exits during that time, the task doesn't
+> get
+> a new one. kdb_ps1() then reads the PID of a freed parent.
 >=20
-> The fix used here is to return only the threads that the process
-> still
-> has, or only the task itself if it is still being forked.
+> The fix used here is to skip the parent of a task that has been
+> reaped.
 >=20
-> Fixes: c68a78ffe2cb ("bpf: Introduce task open coded iterator
-> kfuncs")
+> Fixes: 5d5314d6795f ("kdb: core for kgdb back end (1 of 2)")
 > Signed-off-by: Chris Mason <mason@kernel.org>
 
 Reviewed-by: Rik van Riel <riel@surriel.com>
