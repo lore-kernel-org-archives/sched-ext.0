@@ -1,56 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683236;
-	b=cs2MEsW/NQofYbKKmgOOveXJH2k3DQyKgId8587UWnorXGq2IThtmO1ffn4InMn31tsW
-	 lpz1u1mpJuQ9JG1bqxCz1dStjq60v0+xuMKQvn3FGTsnjWmjLvFC3DCCrYz4Arw2e+R+z
-	 qivwDqGsiO1wLIxKYDbqelqucn5GfIN6VcLqxeGRekEhVCH96rcqpM7mAQ6R96EgRbXQ/
-	 tOnGGhAJp1D80GXdq3fKaUYD85/I/SrFbZtFcCaTh3eVZyHmlM50z8NWoAvKSaINdnh/l
-	 GYHgVvJBmxNSSRurF9eJdRUAvrJsTnHmQty5p4rkXOOL8+YPsJ8SV3tpQdxu3jbGDdA==
+	t=1796689671;
+	b=XdYiuO7C4gXjR7QwBdCF3LMlrAxJ7ETLa+33sBQw9TVvTcP8k77idtnDdQUkMx0vaLE4
+	 46zjJkngY27/bjal0sMyqQnga5bHVLMnpE1FIwtkUhJzc+Fp5JHtmdTAQuiz2Dfq+1ejy
+	 TwQmJOOXlwtKMHjHiSPBbkRhCpsPDUh6RTEe/nWEhQPw7NM8qmZSwuyd+MJj7Se//338F
+	 SERfvdAAuoRqgNFTqJfa71L+/CGRyxHXs3e3CcU9dicoAt1iFXp4zQ1zUv4oN2cP3guiS
+	 QjtY5Q2qzlvBStOzbSh1gtfhHIRg3RU1TMXvzW6XKqJwOAZiZ/yORnDmleChBJcx6dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683236;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+BUGyYNxGD2611x/bjdo4bK//fIWTT8tJGwaUXWbtao=;
-	b=peAS0jCrH+YNqNNpZKXbw6lDlK5aUzss890ZjvYqcP/dX/XcWBGiSEN77po5aehLnJvU
-	 m4vECdzmjZzJDRRFP9QsaFTexrRwPVWKnRFbjqZqr68o4tvQl8EzzBtWhXxtqM3WeJSJe
-	 z0VOfQ8ILoWssD3skIlSTQCPIQK17FTaz0Vf1wBTw5HBI5Lt/Q5O4HfAyZSIHD++h244j
-	 Ntv5Ys+Rh8mm3BnqxfY9C/zgHFJhdhqu++mhcdjJNNqfsw5Cf7gEQTdXlm2uBSGRUXoqL
-	 E1pDlJBZ4MHonc/1QNkw04SqZRdKplmZPZmW4FjEbtn+1c+6iUS6GC+xybmbRBoRAOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689671;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=52Pz9OCXS5Z+7F7teh26TKgNOiHgnKZQoCepH7aT3v8=;
+	b=aNx3JZwKLuMf61wjRaBcBpwSXzNN8BzZO+WGaavRhTMyzLIY8R6w3vViWqt78RWp/ReQ
+	 3uUt2xBq6GpD0/Wa+aAPQwIcKtA6YKSbKtw7kiZVNpyCn0SkDfoh+qpdBpn9y9p0E6DHf
+	 Nxuba08PfiWz7fLfEa1BZRLzb9O1JQBKmGGDj/leM79pV0QJ/yznKbDPjfMpedHaGaj9U
+	 +Ljg88GTp6uB33J+AhqyvHlVmELyoEGYKYEpNXfW8q2wNWs81wLe1D1F0AvVBnvxMWvwk
+	 taJPZC1zwv0cX3mSbZxND/2hWWM7PvHDZdE1Ch2ylvXxW4a+giLy7s0vuU1ID5h6rzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MAX5/DKs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN4q2iST;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E346606A31D;
-	Mon,  7 Dec 2026 22:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887C060A2616
+	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 00:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAX5/DKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825C41F00936;
-	Mon,  7 Dec 2026 22:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN4q2iST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81311F00AC6;
+	Tue,  8 Dec 2026 00:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683235;
-	bh=+BUGyYNxGD2611x/bjdo4bK//fIWTT8tJGwaUXWbtao=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MAX5/DKs9tgfHbkCijMGV8+0+8IITU6UxVCc/ywJ59qTuKKGUF3kp62lTfTa5IC2n
-	 r6LrGxuf4vQm1h4fxiZCgJJdqRP63LaXKmTZLqsnoM9nGg4MU9fuWLLPkRR/rAF7Jd
-	 lAGLNIHuHbJqnJqlGYBL1GBmfNpiV2FRxHxpWqxjwEobbn7y78qtXwFmGshJ52ulOn
-	 LQatVVii0KR+6HWhikw2MfmdsHSqqggzBKxqFoV0pa9t5Nqjp5EgF3d726wYp586FC
-	 kUTDTGqDU9RSNHiV+Dpf7Na0TDGwyvOEX+ZgVH5pfcq1YfZOtueGcK52pWWj8QIzNT
-	 7xOyqKi8+PdAQ==
-Message-ID: <sashiko-outbox-255319@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/7] tsacct: don't read the leader of a reaped thread
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, dianders@chromium.org, sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261207195925.14861-4-mason@kernel.org>
-References: <20261207195925.14861-1-mason@kernel.org>
- <20261207195925.14861-4-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:40:34 +0000
+	s=k20260515; t=1796689671;
+	bh=52Pz9OCXS5Z+7F7teh26TKgNOiHgnKZQoCepH7aT3v8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hN4q2iSTT1C9JX/3xbzi447lrag3hajAV440s619DJHsfcyR5wpcz0VfSKa03UqwQ
+	 zPNcUHyMQemVuGnfxM3vONghsTZtUpHm6/8oAHuffJoce2Bgz9medqXaNKbRIWIXmG
+	 FrDSEe6DzeTXwSrqwB4aibZffclwzmNYXi3s454TndQcte/56UrdD5Br6elGplngzU
+	 HePqwrvftYKOj98G1VEbQsaaOUWxROfuNbD3GlgHBQX1X59RDv/e8JJJIFe9n1Aasu
+	 /oyiw9s7a1w2drZ+B924lA1N6nFvak/8+hnwxXG4rUw4uZ8WDmiNESi92LoBluD/Aw
+	 9ZIHVGDxa0zBg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id E998C780069;
+	Mon,  7 Dec 2026 19:27:49 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 19:27:49 -0500
+X-ME-Sender: <xms:BU8Xa9bWbucQemJDlW0_pe-agAfHcyeE_57D64YJpAeXqCII5mwfsw>
+    <xme:BU8Xa_OQDJxy8fypYLOzC4Ki81CWt4dny5KRLUZIesXgE0vV8S7jqq0L5-kqlObiW
+    f6lcg2DrtcpKuXj_-SjSIq8SP2AbHGO4oqDgEIxqoEX8PwtSSP3ols>
+X-ME-Proxy-Cause: dmFkZTGLPm01HCBN0F6rdd8JvhLn4uxFbYkeoE31SnuNIEUZhhHgL3S0165a9XkWi2aMVk
+    8rZXoRi59hzDjBqAbEZtQvitdMe+jEKAwWYVeGNyF/FwDA2TQ3/OAGbbF5v4L6Ta4B/+La
+    MwCCH1+mWd2l2SLejnNzRcnuylRBJfdMeWSj8phGtbKhhZzlMDUe8xNlzQ8NB2xWHkxFVj
+    PudPZKb/4KMw2PMp4/JJKH3mnMay7LVBK0MUr8E7DuF2KOkykBNtdiTuJeb+8FjfeLyiw4
+    emhOw784hD78CngULix2GyDQbpKXpWcz0YLaBxsP4+5SkgTBCTV9vLnkNv9YN6ny/f1olQ
+    kcaPh3lAr8NznXd3U70JmauEKDFTLOd6RX550aY+y7OXqTGlr0SiQVKJclrXGRc4Idz5H1
+    8dIDhnF39qEirjULMSMY24CDiutIT79nC0XY+Y+r46BCwmWAOVqoZ9X8AOXu2b36G7KXTC
+    yJ7HlobErG/guca+DiUFHEwhUcn6CrYr6jkHtti1uO0O968qtKDcxd+9/Ja2mG2mAt5wVg
+    pFTjM9meApAD8V4Ydldry8r2vQmtbpZVCpu8CSHcI72jtBnAMRA+U4sL5SGfz9gtkkyIhj
+    9RtSbSs+gYtjh2qPGztBcbTX7RjpX0bWVg4SADCh79Z+kGbHl7tI/+SwCvQw
+X-ME-Proxy: <xmx:BU8Xa88hNBN1NoFhlKrFklVWw78RxSDZU8KFwXFQ6l1IOcDUzZ42mg>
+    <xmx:BU8Xa6CU2Xqe7LTEWnjM2KXUowBV2CnE-AoasIRCYetufiCgTCwIZw>
+    <xmx:BU8Xa-H_eerxvTWrGCkZtypGUviNthF68uA5R-TUfUko6VAExl00HQ>
+    <xmx:BU8Xa5D7zlCLHvdxDozlxJQdAno1iD9UlcosQVoGR4dzQCG5UJlKsw>
+    <xmx:BU8Xa3e9RSb4IVsEwbN7YjjTWo8uMYhhcdFSDhu3Iw78uTrdaZ3LImGo>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 94C91F6008B; Mon,  7 Dec 2026 19:27:49 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Chris Mason <mason@kernel.org>
+To: bot+bpf-ci@kernel.org
+Cc: brauner@kernel.org,
+ oleg@redhat.com,
+ ast@kernel.org,
+ daniel@iogearbox.net,
+ andrii@kernel.org,
+ bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ felix.kuehling@amd.com,
+ amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org,
+ peterz@infradead.org,
+ mingo@redhat.com,
+ kees@kernel.org,
+ tj@kernel.org,
+ bsingharora@gmail.com,
+ eddyz87@gmail.com,
+ memxor@gmail.com,
+ yonghong.song@linux.dev,
+ martin.lau@linux.dev,
+ song@kernel.org,
+ jolsa@kernel.org,
+ emil@etsalapatis.com,
+ ihor.solodrai@linux.dev,
+ jason.wessel@windriver.com,
+ danielt@kernel.org,
+ dianders@chromium.org,
+ kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev,
+ linux-mm@kvack.org,
+ martin.lau@kernel.org
+Subject: Re: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
+Date: Tue, 08 Dec 2026 00:24:50 -0000
+Message-ID: <1796689489.1.21264.0@kernel.org>
+In-Reply-To: <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
+References: <20261207195925.14861-3-mason@kernel.org>
+ <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -59,64 +114,25 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] tsacct: unmarked lockless read of group_leader in
-  bacct_add_tsk()
---
+On Mon, Dec 7, 2026, at 5:29 PM, bot+bpf-ci@kernel.org wrote:
+> b637a328bd4f only added dump_cpu_task() and rcu_dump_cpu_stacks() for RCU
+> stall reports.  It did not touch fork_idle(), idle task parentage or
+> real_parent handling.
+>
+> The problem described is that fork_idle() lets idle tasks inherit the
+> forking thread of PID 1 as real_parent, and that thread is not
+> reparented when it exits.  That predates the RCU commit, and readers such
+> as sched_show_task() or BPF programs are only the victims.
+>
+> Should the tag be dropped, or changed to the commit that made idle tasks
+> children of the forking thread?
 
-commit 9d387c69741e1586fd8f0e001932f6188961fcc7
-Author: Chris Mason <mason@kernel.org>
+The stale pointer is older than git.  It looks like b637a328bd4f is where the
+kernel started to read it: dump_cpu_task() passes idle tasks to
+sched_show_task(), and that prints the pid of their parent.
 
-tsacct: don't read the leader of a reaped thread
-
-This commit wraps the tsk->group_leader->start_time read in
-bacct_add_tsk() with rcu_read_lock() and falls back to tsk->start_time
-when pid_alive(tsk) is false.
-
-> diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-> index 48320684c7c01..d8e941674fb13 100644
-> --- a/kernel/tsacct.c
-> +++ b/kernel/tsacct.c
-> @@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
-> =20
->  	/* calculate task elapsed time in nsec */
->  	now_ns =3D ktime_get_ns();
-> -	/* store whole group time first */
-> -	delta =3D now_ns - tsk->group_leader->start_time;
-> +	/* store whole group time first, or tsk's own if it's been released */
-> +	rcu_read_lock();
-> +	delta =3D now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_ti=
-me;
-> +	rcu_read_unlock();
-
-[Severity: Medium]
-Can this lockless plain read of tsk->group_leader race with de_thread()?
-
-fill_stats_for_pid() calls bacct_add_tsk() without tasklist_lock, while
-de_thread() in fs/exec.c updates tsk->group_leader and
-leader->group_leader with plain stores while pid_alive() is still true:
-
-CPU0                              CPU1
-fill_stats_for_pid()              execve()
-  ... -> bacct_add_tsk()            de_thread()
-    rcu_read_lock()                   write_lock_irq(&tasklist_lock)
-    pid_alive(tsk)  /* true */
-    tsk->group_leader->start_time     tsk->group_leader =3D tsk
-                                        <-- data race
-                                      leader->group_leader =3D tsk
-                                      write_unlock_irq(&tasklist_lock)
-                                      release_task(leader)
-
-Without READ_ONCE()/WRITE_ONCE(), this unmarked pointer data race allows
-load/store tearing or refetching of the dereferenced task_struct pointer
-and omits address-dependency ordering on weakly ordered architectures,
-which can cause a corrupted ->start_time dereference and triggers KCSAN.
-
-Pairing READ_ONCE(tsk->group_leader) here with WRITE_ONCE() in
-de_thread() would close the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195925.1486=
-1-1-mason@kernel.org?part=3D3
+-chris
