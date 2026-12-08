@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731995;
-	b=rZunJpWZrhEfTh91zgoP99xIbd/UwRzNdhufhxrx3D8PZPRn8qHL6DY4QT+rsCVkHgft
-	 NWt94E3YACeSlW/XJEgbK5neQD5R5C94ZwI/Yhtr8wq7vcS8g9AnFaul7p3tYe3zMaWmZ
-	 O0IYwX+LIB+n2/T58jY2ATM4k33wtEbU7CooRZP/sqyoX4V4t86ycLjK/WycLXVPtejrO
-	 0iB/GyxKonwybiuiMRA0Nhg20adX7bTJrgn4OXpnu7nIHVdJFvywdo3U8wYF3FgfeMgzo
-	 EepGrzEi+ZWEsbiUD6DLs98JSf4wMy+/Q26zy8SEQVmEljdw31fO07ZLXVhSaf9qSCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731995;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796735170;
+	b=hF1NPLAxU89GXqrgk/brEkJPJYFjn/BrySrx77BTbcyQAj35R4mtId0jK6yojCb7Fk6I
+	 IjkfRPv8uay2pLmEw6wr+gkDeP+y9adT+07ZAP46HomNtNqPm4xI/wK3pU9WvFQMcjAqe
+	 lEEfFOCnnimEE8rN32YUDEYvvjJLGPXha4+D/YdVDg6t6fAsmfCbcYnz3aePiTZ2TnR9i
+	 U94LGeExfkUwYZunAgfFHXJYKhY6ceWg2d8MWvfQmTazLcrdDEpFoEojMvobo8puF9vEG
+	 dQnGDR3bYMiLuXJ3Pp1/U5J62OXDy4XYBGYlmIu53FX8Zm2KLHxqI7qOXOUyXGkI4fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=jWXNrXaVc4d/G+QisuZLvnc66uKaE9peu/JpuSycX6Y=;
-	b=qgo3NRsuFqkN9lPw4D5+Fw2WatXeOdhK+rszc6khbiLEYz9phgcjM7t3J1a/JwG0+V5O
-	 QfWgG6UtMGNaBi9he/rO/WM2pDn9wk5kcMVJbHp3pVIPGowjhsYLbTY0lvpvufPOSmJFu
-	 lw9is4r6XeJHyOJZxjYnd+p9b/vNh1jIwmOYbnbnjW0LHHSevRmCWP5GS0fFVznjATI1S
-	 g5hQ4F0Iny1zun6EIJAmwL2SGWILkcBCBRFN2XIGdcIkXMqZCoTyS26rLnIGjn1jgQiqv
-	 2kY7UfUumELnNXl0cvakrR910a7bmXlK609q5j1hmCf5H9+VVAEXSiNM6mCdZ7DbRZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g39jg7jQ;
-	arc=none smtp.remote-ip=209.85.221.71
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+	b=coAEFDy9zRvZR2oo2j+EmzBxA62afhu1nSzx98jPAxGHRHEgRQojNZVfLhONqsWeyc5F
+	 caJgTh9aL1fo7sTynDJphdWw23U7V9DUltLjaHryxjJOsy5rseyw9dGuts80NyT9ONcki
+	 LyFlA6DNZCjU8auMAUuG3DwfwH3d3LYwlmIxrt/AXXIOAxorbiQa3fhi4ML+ZpbYeMVZf
+	 RbLSDUjcRls87m1NSzbBPj5/j1Yp4/fWk4uvm0tvkToo4fwPvKa0CPsp51mjs44ZAvjHh
+	 O/tI7U6RBskNmEwuDACvUkbgOcYQo4QAkU/iLj6e1+cu7OizI4eT91/0Z0FIl5oUObg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZO0UKACL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70D1606A697
-	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 12:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E70D1606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04162606A32F
+	for <sched-ext@lists.linux.dev>; Tue,  8 Dec 2026 13:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04162606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g39jg7jQ
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4beee84c431so769204f8f.0
-        for <sched-ext@lists.linux.dev>; Tue, 08 Dec 2026 04:13:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZO0UKACL
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso1571420a12.0
+        for <sched-ext@lists.linux.dev>; Tue, 08 Dec 2026 05:06:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796735168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R8Yw1T0hwkFo/lW1X98315jAaeCFs0yys6OLyT1svQl/OJKsTQKTpLIPNn79G26A40
+         APRdt7kvMe46cpHAY8rCF+vkHfoVGuR/FCzC7Vs+IJMc5f0eqZ5eicgGzr98J6YIxsir
+         iwJwRojadFx2Vr2n6JLvgyZZLfSQ/3Qs78uyf4fLzhlCOM0DUD/lp91rVvJBtoKDx1Et
+         /+CbIsWGGBFemTeGJQxom1OUhgWNPDXCUTlmU6/GQrqgLHc8dQB+vCFSJZMe7QRVQnsC
+         /enpcTV/OnuXoCrUSwz33dXwlkOG40fMn5GV7ACX6Sdq1sfkUefiV5ti6X+RhBTfc7jp
+         PnVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        fh=LXhbF/EPMWVQAYFY167Vc9Sa1b5C3+429laKcmFasKE=;
+        b=njFf4MQ1HhHhQnqKg7CD1YGN0wEbp6no37cVZIJNUlkkAbABCC/X6sTsw8d+/H2WTn
+         E5+71Ss/T6MD0hTwjTJ7wubDBvZP/mYfS7YjCj9ssbzwu421ve+PMg5MouAAlguUdsRa
+         2n7o/n24vQS5gIMWcVq7tfNOPHLdiDP+ABC0buW/6774oX04NcpJW2D3qnwsES5u7vlY
+         4NBDb3bMnAVzRhUvPkZy7ygddOujjYLGvGQOLdRZ2xmJfVFkNYS0Uo+Xnl+fbG3AXgTa
+         1zxz4cE2GtVlchaq9NDQjz9VZ3cOILGeBdmBJFEmiYLtxZOqCG6sZT5PfMrpEmn2oVgQ
+         V6Tg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796731993; x=1797336793; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1796735168; x=1797339968; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jWXNrXaVc4d/G+QisuZLvnc66uKaE9peu/JpuSycX6Y=;
-        b=g39jg7jQ/5gU5gVWPIduB2LUj2e/H53fDjdxgmgpoeHSwy2CDETyJ/CJZhzJMPTNNj
-         358z2VIMcWyluVrFw5kQNgzG5QGbXnIsZHJ2NWEkEFFgvJYHKzj47zbd26mtRLiVKDNi
-         a1cGgjIy+UeEevCxvo2/D53m0wYTR16JtDlubVfrCXqdufb6r/BZa/FgfNEKC5ccNuTD
-         ari/ApdgZaysUVtaCkieAewL7EiQ4xdNNJCldqzlnpPGqbz6h5f3BuWjHKc5mhAgrZfq
-         dIqjUf2WtNRnljSK6PzfWV14opYRdZJvGO7N7b+93z9vPxJRIuR11J2F9l+x09arZ0dk
-         S42A==
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        b=ZO0UKACLYcDY8hHp+RelXFsIX8tgNdOA4Raax7Rdh7R21/cp+GQgxRyYZIvoc1L6mK
+         k/C2MmMgClaIomSus3+Z9DtJIfMq0OfUPRN3IhElLZ8CTXDhmRIan29uk2HSsZBKyxNb
+         gFBvPIa+PQz7Kc9E6k6JYnuJC8RzbN7nzNeAAonkv/C11PNF2YIczKMkTN/7AxaZAsnN
+         zXontJLe+K6N6iS5gA8dX8yWV4dSXDozDik0NqgUtg6dV//skBioDrIhLwX+/qi6uU0v
+         7yvBpfdL4sWyme5kCbe+ctU31eVOiGhzqGYkkFJPSjjUaGzgt8Fa7isC5Bj83eUXFzyh
+         1FSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796731993; x=1797336793;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jWXNrXaVc4d/G+QisuZLvnc66uKaE9peu/JpuSycX6Y=;
-        b=ZBApyan6vfXRDlciWa2w4iEaBqkYyDLB5olJhoyzInu4WBlkD7tYmtYS+YguraShnh
-         tIkvXUuToCbcg/GtGu25GqlWVkErQzedBEY+/NIL1q3PbzM7bz7WMB62Fx8P+NsDZ5AE
-         2EeDgaOoEcG6LqHHv1CYjrfeR8JMYHf8oTrCRsSrHF/X3LgieoQlnWpFeHp/YK+25DVT
-         3xN106oRpo4IfeQtgBsd5LpCT3G2igdIST9fZGqmjwKML2ktNxdnwB4Du+AXY4LqgeVU
-         +m/oU1UNlKEIw6OPdUthh14UfuG2W7b7UZ1SGRlRKsF6DEIg8KSlZeNtsSf/VkQtipVm
-         B99A==
-X-Forwarded-Encrypted: i=1; AL+hErFb2gp76d4t57org58/OAy2GS877cRZZGeWv4jzu2aPWsZWNPpJDG76RY0MmcXdmbeH3e2gDgnii1k=@lists.linux.dev
-X-Gm-Message-State: AB4q+uErotMExfH1K5bjAZtRvJGuZxdspShsGKKkB3wRT482EcroMHJ0
-	HNIZbRLBC2j3gnlAtS4raYt6iSe/w7imKCnDtk7XisZO0PxU+/SXBJHY9xAuHe9nkswVFL2NVhi
-	zt/1BzTFu10Q40Q==
-X-Received: from wrpg13.prod.google.com ([2002:adf:f3cd:0:b0:48f:c51a:3a5f])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4a08:b0:499:527f:ce55 with SMTP id ffacd0b85a97d-4dd83ddb9bamr5588261f8f.27.1796731993036;
- Tue, 08 Dec 2026 04:13:13 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:13:09 +0000
-In-Reply-To: <20261208120928.224840-1-jpiecuch@google.com>
+        d=1e100.net; s=20260707; t=1796735168; x=1797339968;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=A8X/WOgVQT/V5R9k+orSEndAdB5MrpZogvzxVwIbCUM=;
+        b=l7e5GQxIFrTZXD4dYbSJ7Y0GKViCtqpL7NiX3cMFNneCwuaVGCv0B0yQf+SsiA4OwK
+         IVWSaa7RErZmQO0A2rwB9NtMfA6TzOGqYGynbxtlBcNkadA7pxczAefB8DbO4JDD72Fb
+         FbX+ui31FwqS/Db+poDb3if4ptYIOh4hxP4L6aNqMLFfogmqS6ZAsOOhO5h+bv3hLDly
+         A6DGuyYfwGAm1R9FOIXVT6+SKxP5K6gqaPBwL7tzEVfROox+SRDfDHQ2VCy9k4bbwj8b
+         2rIwROjT2PPz4PzUl9qxstFj3d1bIGovDT6MrlxAHGqky6JZZuuBro9A9SwuIScs+N4T
+         2xHQ==
+X-Forwarded-Encrypted: i=1; AL+hErER+04eoORACvUnu9gfqaWqVkMeE8me6OneKvR1keBUu+f0M1X/deOmuy3GZEotJHrcB4nS7fav1bk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF6KHX3X4ea1lblwy4XtRmWhO7QHPGpYbP6gitUZq/peVwrxll3
+	qTCUfP/MlapePaKp8HGz3O8uZjf7oWSAEjqTSJPu7yFiqOqmso8Vdb1ICvt4atmpRtvHE1+k/CE
+	/8fal0jeYunoSdQk5GXZpunWvnOLCKZ/Cc0OSBxp3pw==
+X-Gm-Gg: AZFdTZeVWwHiwuB2dEPtdsg/j7CvPS/Ezmo9zKn7fDq6d5evjD4rB4/t68pR2yh1sca
+	K2x8iQ3Xpf3mVf6kV9EIH325krC154Uo2uSg+HWcUixfYSgJHqTzZWxnzc55zpZDfTUhzEodOpp
+	xvUibI8wVvdLMlRGf7oF7lLVp75/xVFFjxwQhwXamZnYFx662BlooDyFyBf/m2dpFL0Po7hr0Fg
+	SXYR5VqKaFx8zG7wQ3jhgBhnylbaHChymMlH96BEEaz0EiHKyHNM2/HtUB/XFvT10F7rHbSMKTq
+	4DkM8Wukh9XH4WT6WSnW7z324x6LmxMYdHicFN1wkekz+3GnddTlBt3pE/CZMspRVaFk1rQygCg
+	Q/R2EWMkFqlXrkWqpVve9TUXyoFoI6yXouanJXmx8FfblxAlp8+alhUJDXQg7P/cHCG9GGTufKb
+	at8vjNtP71OHRLCKg=
+X-Received: by 2002:a05:6402:2115:b0:6bb:579a:c506 with SMTP id
+ 4fb4d7f45d1cf-6bd699e1608mr1983827a12.2.1796735168126; Tue, 08 Dec 2026
+ 05:06:08 -0800 (PST)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -78,178 +103,93 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208120928.224840-1-jpiecuch@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208120928.224840-4-jpiecuch@google.com>
-Subject: [PATCH 6.18.y v2 3/3] sched_ext: Fix this_rq() assumptions in
- dispatch kfuncs
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>, Andrea Righi <arighi@nvidia.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
+MIME-Version: 1.0
+References: <20261122015729.2512645-1-penghuang@google.com>
+ <cover.1795462673.git.penghuang@google.com> <2b1ef28e12d12a1f894827b951910c1979d54d45.1795462673.git.penghuang@google.com>
+ <CAKfTPtAkNzqFbNsw2YKoNCsqzpC0wEs_LTrV0S_TU-FvDPu21g@mail.gmail.com> <20261208113623.GW2668564@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261208113623.GW2668564@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 8 Dec 2026 14:05:56 +0100
+X-Gm-Features: Aa3M54pxMqi-VatmQMXlzlcGyaamw5K2C5b-ozyYM4hylkZA37Ji3JPhO5RnSr0
+Message-ID: <CAKfTPtA2AjcrbKxesBuZaX+iM+k9JnO1efPyxd1m24Y7ACFLnw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] sched_ext, sched/fair: Drain blocked load on scx_switched_all
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Peng Huang <penghuang@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-From: Tejun Heo <tj@kernel.org>
+On Tue, 8 Dec 2026 at 12:36, Peter Zijlstra <peterz@infradead.org> wrote:
+>
+> On Tue, Nov 24, 2026 at 02:35:13PM +0100, Vincent Guittot wrote:
+> > On Mon, 23 Nov 2026 at 21:13, Peng Huang <penghuang@google.com> wrote:
+> > >
+> > > Tasks that exit or migrate while sleeping queue their PELT load and
+> > > utilization in cfs_rq->removed rather than deducting and propagating
+> > > immediately. When scx_enable() switches all fair tasks to sched_ext,
+> > > switched_from_fair() only visits cfs_rq chains that still hold live
+> > > fair tasks, leaving unvisited leaf cfs_rqs undrained in rq->cfs.avg.
+> > >
+> > > Once __scx_switched_all is enabled, scheduler_tick() skips
+> > > sched_balance_trigger() and fair_sched_class is bypassed, freezing
+> > > blocked-load updates. Stale rq->cfs.avg.util_sum can then combine with
+> > > active RT/DL util_sum in update_idle_rq_clock_pelt() to exceed divider,
+> > > inflating rq->lost_idle_time and stalling rq_clock_pelt().
+> > >
+> > > Export __sched_balance_update_blocked_averages() and call it on each
+> > > CPU in scx_enable()'s per-CPU scx_switched_all() loop so pending
+> > > cfs_rq->removed entries and task-group propagations are drained cleanly.
+> > >
+> > > Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+> > > Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Peng Huang <penghuang@google.com>
+> >
+> > Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+> >
+> > > ---
+> > >  kernel/sched/ext/ext.c | 9 ++++-----
+> > >  kernel/sched/fair.c    | 7 ++++++-
+> > >  kernel/sched/sched.h   | 1 +
+> > >  3 files changed, 11 insertions(+), 6 deletions(-)
+> > >
+> > > diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> > > index 10de6bd865e8..f7c573092e17 100644
+> > > --- a/kernel/sched/ext/ext.c
+> > > +++ b/kernel/sched/ext/ext.c
+> > > @@ -9013,11 +9013,9 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+> > >                 static_branch_enable(&__scx_switched_all);
+> > >
+> > >         /*
+> > > -        * Detach the fair_server bandwidth reservation now that the switch
+> > > -        * is fully committed. In full mode (!SCX_OPS_SWITCH_PARTIAL) no
+> > > -        * task will ever run in the fair class, so give that bandwidth
+> > > -        * back to the RT class. The matching ext_server attach already
+> > > -        * happened earlier; this only releases bandwidth and cannot fail.
+> > > +        * Detach the fair_server bandwidth reservation and drain any
+> > > +        * remaining blocked or removed fair load now that the switch is
+> > > +        * fully committed and periodic fair blocked-load updates stop.
+> > >          *
+> > >          * In partial mode keep fair_server attached.
+> > >          */
+> > > @@ -9028,6 +9026,7 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+> > >                         guard(rq_lock_irqsave)(rq);
+> > >                         update_rq_clock(rq);
+> > >                         dl_server_detach_bw(&rq->fair_server);
+> > > +                       __sched_balance_update_blocked_averages(rq);
+> > >                 }
+> > >         }
+> > >
+>
+> I am a little confused; what guarantees this is called until
+> rq->has_blocked_load == 0?
 
-[ Upstream commit 3dd52416e44a70bc993adb96d2e0d71b9ea21359 ]
-
-Under core scheduling, dispatch runs from within the core-wide pick and can
-target a sibling rq, so ops.dispatch() may execute on a CPU different from
-the dispatched rq's. Several kfunc paths assumed the two always coincide:
-
-- scx_dsq_move() decided whether an rq lock is held by testing this_rq()'s
-  rq flags and lock-danced accordingly. A dispatch for a sibling took the
-  unlocked-context branch and acquired the source rq lock on top of the
-  already held dispatched rq lock which could deadlock.
-
-- scx_bpf_sub_dispatch() dispatched this_rq() with its stashed
-  sub_dispatch_prev, which is NULL when dispatching for a sibling.
-
-- finish_dispatch(), scx_bpf_dsq_reenq() and scx_bpf_dsq_nr_queued()
-  resolved SCX_DSQ_LOCAL to this CPU's local DSQ rather than the dispatched
-  rq's. The latter two are callable from other rq-locked operations too,
-  where SCX_DSQ_LOCAL now likewise resolves to the op's rq. This changes
-  behavior also without core scheduling, e.g. for ops.enqueue() running a
-  remote wakeup on the waking CPU, and is intended: which CPU happens to
-  execute an operation is incidental, the op's rq is what it is operating
-  on, and the resolution now matches the insert side where SCX_DSQ_LOCAL
-  dispatches land on the task's rq.
-
-Use the rq tracked by scx_locked_rq(), which is set to the dispatched rq
-around ops invocations and NULL in unlocked contexts.
-
-Fixes: 4c95380701f5 ("sched/ext: Fold balance_scx() into pick_task_scx()")
-Cc: stable@vger.kernel.org # v6.19+
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ jpiecuch: The bug affects 6.18.y because balance_scx() runs
-  balance_one() for SMT sibling rqs under core scheduling since commit
-  7b0888b7cc19 ("sched_ext: Implement core-sched support"). Adapted path
-  to kernel/sched/ext.c, kept scx_breather(), and dropped the
-  scx_bpf_sub_dispatch() and scx_bpf_dsq_reenq() hunks which do not exist
-  in 6.18.y. ]
-
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
- kernel/sched/ext.c | 45 ++++++++++++++++++++++++++-------------------
- 1 file changed, 26 insertions(+), 19 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index e22b8326a966..bd1d84f8179b 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -2082,7 +2082,7 @@ static void finish_dispatch(struct scx_sched *sch, struct rq *rq,
- 
- 	BUG_ON(!(p->scx.flags & SCX_TASK_QUEUED));
- 
--	dsq = find_dsq_for_dispatch(sch, this_rq(), dsq_id, p);
-+	dsq = find_dsq_for_dispatch(sch, rq, dsq_id, p);
- 
- 	if (dsq->id == SCX_DSQ_LOCAL)
- 		dispatch_to_local_dsq(sch, rq, dsq, p, enq_flags);
-@@ -5818,9 +5818,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- {
- 	struct scx_sched *sch = scx_root;
- 	struct scx_dispatch_q *src_dsq = kit->dsq, *dst_dsq;
--	struct rq *this_rq, *src_rq, *locked_rq;
-+	struct rq *p_rq, *src_rq, *locked_rq;
- 	bool dispatched = false;
--	bool in_balance;
- 	unsigned long flags;
- 
- 	/*
-@@ -5836,19 +5835,23 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 		return false;
- 
- 	/*
--	 * Can be called from either ops.dispatch() locking this_rq() or any
--	 * context where no rq lock is held. If latter, lock @p's task_rq which
--	 * we'll likely need anyway.
-+	 * Can be called from either ops.dispatch() holding the dispatched rq's
-+	 * lock or any context where no rq lock is held. If latter, lock @p's
-+	 * task_rq which we'll likely need anyway.
- 	 */
- 	src_rq = task_rq(p);
- 
- 	local_irq_save(flags);
--	this_rq = this_rq();
--	in_balance = this_rq->scx.flags & SCX_RQ_IN_BALANCE;
- 
--	if (in_balance) {
--		if (this_rq != src_rq)
--			switch_rq_lock(this_rq, src_rq);
-+	/*
-+	 * Under core scheduling, dispatch can run for a sibling rq, so the
-+	 * locked rq is not necessarily this CPU's.
-+	 */
-+	locked_rq = scx_locked_rq();
-+
-+	if (locked_rq) {
-+		if (locked_rq != src_rq)
-+			switch_rq_lock(locked_rq, src_rq);
- 	} else {
- 		raw_spin_rq_lock(src_rq);
- 	}
-@@ -5860,7 +5863,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 	 */
- 	scx_breather(src_rq);
- 
--	locked_rq = src_rq;
-+	p_rq = src_rq;
- 	raw_spin_lock(&src_dsq->lock);
- 
- 	/*
-@@ -5876,7 +5879,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 	}
- 
- 	/* @p is still on $src_dsq and stable, determine the destination */
--	dst_dsq = find_dsq_for_dispatch(sch, this_rq, dsq_id, p);
-+	dst_dsq = find_dsq_for_dispatch(sch, locked_rq ?: this_rq(), dsq_id, p);
- 
- 	/*
- 	 * Apply vtime and slice updates before moving so that the new time is
-@@ -5889,14 +5892,14 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
- 		p->scx.slice = kit->slice;
- 
- 	/* execute move */
--	locked_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
-+	p_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
- 	dispatched = true;
- out:
--	if (in_balance) {
--		if (this_rq != locked_rq)
--			switch_rq_lock(locked_rq, this_rq);
-+	if (locked_rq) {
-+		if (locked_rq != p_rq)
-+			switch_rq_lock(p_rq, locked_rq);
- 	} else {
--		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
-+		raw_spin_rq_unlock_irqrestore(p_rq, flags);
- 	}
- 
- 	kit->cursor.flags &= ~(__SCX_DSQ_ITER_HAS_SLICE |
-@@ -6328,6 +6331,10 @@ __bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
-  *
-  * Return the number of tasks in the DSQ matching @dsq_id. If not found,
-  * -%ENOENT is returned.
-+ *
-+ * %SCX_DSQ_LOCAL resolves to the local DSQ of the rq the current scheduler
-+ * operation is locked to - e.g. the rq being dispatched for in ops.dispatch() -
-+ * or the calling CPU's when no rq is locked.
-  */
- __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
- {
-@@ -6344,7 +6351,7 @@ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
- 	}
- 
- 	if (dsq_id == SCX_DSQ_LOCAL) {
--		ret = READ_ONCE(this_rq()->scx.local_dsq.nr);
-+		ret = READ_ONCE((scx_locked_rq() ?: this_rq())->scx.local_dsq.nr);
- 		goto out;
- 	} else if ((dsq_id & SCX_DSQ_LOCAL_ON) == SCX_DSQ_LOCAL_ON) {
- 		s32 cpu = dsq_id & SCX_DSQ_LOCAL_CPU_MASK;
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Nothing but rq->has_blocked_load is not used scx_switched_all() case.
+This patch wants to make sure that the util_avg of the root cfs_rq is
+back to 0. __sched_balance_update_blocked_averages() will iterate all
+task groups up to the root and propagate the util_avg == 0
