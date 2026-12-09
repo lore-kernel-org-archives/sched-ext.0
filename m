@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835036;
-	b=ZS/lY94iWOyhWWNcTk5XziCaCbp9KNXVErwkQizXuZ4dJrqZu//8vIJjAT9SwREwmCl/
-	 QP89d2sqjOmNnI8hZTt/ocf1MYShKiZoZYGd4/xjJhRbQnjL9r9A1pTXBDLMv+m2G0wpR
-	 UDjJjSs42BFMSymgAE0Pt1co/3TSD9hbRHSSlUHiU3D6l4tYORPbuwYoiwkcvvWw6HtJ6
-	 qGtVObBHstlP3y+73H7bRZtRvMMJcWGh0rPbXij5DT4a4PxZRL3QK0vKe9nmEl73AmOWS
-	 jLyIdPvW3I2dl3UhJY1COL0KDhUr6ZNJWhka/+dzvPijhd+RTnCFdWTWKnk4Pd4bW4Q==
+	t=1796835037;
+	b=4cL7tv+r3B99aIsuFOtLjhQ6RfVVhSY3f8Tbj2pXI8gJ7BH4Ke5rkqJWNqW1MZ7T09DL
+	 QTMYEXWDK6yf4gn9+iuKSgjzt9dp9HndcHnAVQdNylY+a4v6VlLrQ14BKxQizvUCPiWUL
+	 fG8efT0lIuMXQyYMl92ooCLHVjJR+WyO+vPcltcHZd5K8HYKlhQteJ/QWnkM0PY0UpPy5
+	 vO2i4LIb0TW4dMevRagsMoGFAL8s6yUNgT4S21G972kfYuJEvjiDfPJt0MPcskhaMantg
+	 ALiCrJ7J0c/ldVcvNdlTfE2zzgfiyCPpGNOYNsG4IbzfPGJcUCs2a/m5l17JjaHUiTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835037;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=luXwAK3rKg950c+i3j7BeY7zHUxUYqWEwBAl4wJyCg0=;
-	b=vjJhKSiwQa4rU+jX3LsoZAYLe8IZKz7D57ogToZM1jh8Xqsq3lSTxh9e1lw7MrBLEdhn
-	 DkAQXmXaRn/sC4SGKS9xU0wuc0//4s9RBmJXUzEUNhMg19wR1ivhSN0XLnpS3uBzK+fFx
-	 n0DdOCuN6QLAT9hru8mrKrl/N88HzkSUU294fj2ACgpW0USw+H+0nauyF0y65/S7iGdCW
-	 IfHFV1inVAVYackaU/RZ+wqyRQ7nmzIdofmg3N6MJMJQ1Nu3Iq+Ww5dLbWoOs2zMgdHKC
-	 y8BScflfnoXGKaCYKBRBnWrpV6neHXmhWFnjCmoUZAMjU2Vnaf38z5QWNibRp95eM4w==
+	bh=NmpWMrjZPIifxK8N7DZ+iCu3hS96QVvScVEI2fC7+og=;
+	b=zYUNjxnyPyUvIPdcH+4BwlZBIiBu8p0Yh6cMwzh2SHWq7geiTw1EvjNXUeSTMtLJlojT
+	 SSEiM7Qd+m2sZ8us4D9NAlac4b2Wj/TxmcdH/WgiyvQh5WTIoSFvKzpf8cKrCh1a1YQkj
+	 g9OiHZxqA0d6uUx4Qvyy0z9VjP/zq3/GyvbW/eIaGorPkgOe9Ug1+oWSlavPaZs7aipGB
+	 /nz7A84sWYdVJgAA2C+Ja4Ab8z5qvJgrpc0a5eEqXm/1OSlMFfnYeVmF2dYuXQhFeZmmR
+	 aDSQ5E5wlHFmocvTtgJ+RyS479Rku6FAKaamm/uBg9AUv8vuMiWX3/JfBg8CjOIgNLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cS13Mttp;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ndrKorow;
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE95F606A6B1
-	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 16:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE95F606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F4E60A2608
+	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 16:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06F4E60A2608
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cS13Mttp
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4beee84c431so41697f8f.0
-        for <sched-ext@lists.linux.dev>; Wed, 09 Dec 2026 08:50:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ndrKorow
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4b9f361d9b8so819909f8f.1
+        for <sched-ext@lists.linux.dev>; Wed, 09 Dec 2026 08:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796835034; x=1797439834; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796835035; x=1797439835; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=luXwAK3rKg950c+i3j7BeY7zHUxUYqWEwBAl4wJyCg0=;
-        b=cS13MttpRM62CfMV1OplXsV5FN6lvbKwL7j4ZCUTcPDGEwaghHXCljIJ9k+wtfya19
-         nAIgQ0W4MOXJYe/jHb+bUJ6v1MK9+cJxbOFAblxrzz/yPvMjbBKfspk18Y8R+d20OThi
-         jLSWH6Pn3A5AVSPinE698aI3M9XZFXwerWuVqwtuv/pkFrUHYskk3QR7kAsmTBajFAJw
-         GC11B93Q6UwQJH5X/7X+KbsurEBCYNV/HgtHu4dSLd+9MEFrpBJcc3IE16oqMXUXc88D
-         fJoXuTxi0WwieBUL41SKzrRQPOR0Z0grEf0UpGXShqa6pA7+2270SZK41UFy0b6hj0+N
-         1Iiw==
+        bh=NmpWMrjZPIifxK8N7DZ+iCu3hS96QVvScVEI2fC7+og=;
+        b=ndrKorow28fYgN7kFtdkUfVPP66aPg8WIBXHNuZZseDYn4m8lM4yne6HjZnW3Sz5Uu
+         FHLPFa/JQFeraukCkBAyZGfsJoxl1YGfXd/z2i5cX4YvAHSVC5Ju57VVbfxKjDhBtZ4Z
+         t2+3GfKsR7w0FKH0Hn8c0A3I+CR66FgW+7WFjKjqNQ7IlbVImrwLq6RE3Sc19K2ERUwM
+         aCiESLwhYADI+Vt75C2xs3+xJqEzaAuK1gv0d20xVD6aKuEeBT+ZEK42dPhnWCSlZvQw
+         URwteLBBrBLoP+6D6nln7M2b7BcD8obXFFDbwBPPfs4GyBl2yfS67bv3fCh29GLUh4dj
+         HWww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835034; x=1797439834;
+        d=1e100.net; s=20260707; t=1796835035; x=1797439835;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=luXwAK3rKg950c+i3j7BeY7zHUxUYqWEwBAl4wJyCg0=;
-        b=NRYOnwrTyH6jnPLF846+vZiNewsjwv2/OmrIF62YN3rBkDoZqdMno8NWAOv9ojtc2n
-         QjkqMXnSMXYvJiuOdRiqX8r0OpRQnD/FETJ/5nes1UODhou7lo/sKwQryg5i/pJw1zsH
-         dVv7VeeY9hd5MmLPM3idZMpPCelUddoktM2BNn7bCdt0jPbCn/NqZ7DxFJPuRyAFdglO
-         fbV4q0UkhQeyzh3f5yIyt9XJcK2sANkeG+HQEAWqQgQVc5MOSwZF6HuWJs2SBCZtWs20
-         TdumJ4jNGFSbR54H8cHJHgMYYcRVMVci0LqC6FVRzDyNpSyR0lSceRe/FpVqigDKJ9g8
-         IxJA==
-X-Forwarded-Encrypted: i=1; AL+hErEPEDeLGmLFbo87J4I9teEDFzNfKhsCPNDLsGb2YMma/aoHCkO/4AdfPVnr81g80UEkz4Q9xErcL5s=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFyTvccWZq8eJ9P7EAkcHPte4612P3S8TuGl/LjSUAUuP0zXtlM
-	Hbb/2mEYyfFtGxhh1pa0CmaNcLZdvEKcj3mZdK2DA5Q4QX1TApC6TBXJO7Sv5m48VBdpx9RD8M6
-	E2VDl6S5rIC848w==
-X-Received: from wrbgl17-n1.prod.google.com ([2002:a05:6000:2991:10b0:49e:1f29:9f51])
+        bh=NmpWMrjZPIifxK8N7DZ+iCu3hS96QVvScVEI2fC7+og=;
+        b=ozqugQ5xGePZmAPpSuYTCDGrwfiIvk12RgDR+1YxVx59sZ+OZxNythpSu5jXTjbYpN
+         E/TgVzXf7yJj5ocoxtDQ+e3WbJ+FCPxckbEGgxo591QdAStfu7f/Qf+/gioiYIAyRP3T
+         z367FKaSO83bzYpy6HiFs6OOZfWDtDUBpudRN7AAitIDTLhDL7yRIJlPG2b53BVBrzsd
+         +7s1P77KiuxQGaVE14S6B+PzPswSKdTxewN8YLfG1pcVGvVuyvLoVREberjTmfIIcK1p
+         +c/kaa6P+JFNPQ7WFXpzp6qxn0WwCE6mPG6oPE9OUkZelm/ZBJx1AAADjG0VpYcWtZZK
+         jYmw==
+X-Forwarded-Encrypted: i=1; AL+hErGdGwXAG1/AaTRbqsL3uI12WkllEQZZOSci38xcexk6shwDMmSDnvsnFnx3uxrXmLrNw3mkdqDCnEU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH1Q68dEecHzeQLI/8JOZ6xJH5Rm4trCR1wo1r8xFtACOgrB3Hv
+	W9BsynIZHURldqpCvlIeCC9pbXjwRuwkIQzltnQ9u6qWwRhIIH5bmEhH/q90nznsBtjF49PZH7C
+	0R4JKcDg0CIreSg==
+X-Received: from wrnt11.prod.google.com ([2002:adf:eb8b:0:b0:4dd:ba26:dac9])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:2b11:b0:49b:b94c:e8e8 with SMTP id ffacd0b85a97d-4e1b930b3d2mr71509f8f.8.1796835033856;
- Wed, 09 Dec 2026 08:50:33 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:50:28 +0000
+ 2002:a05:6000:460b:b0:4a4:ee9f:a3d9 with SMTP id ffacd0b85a97d-4e04b4a36a7mr5640827f8f.16.1796835035164;
+ Wed, 09 Dec 2026 08:50:35 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:50:29 +0000
 In-Reply-To: <20261209164840.1867875-1-jpiecuch@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209164840.1867875-1-jpiecuch@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209164840.1867875-2-jpiecuch@google.com>
-Subject: [RFC PATCH v2 1/5] sched_ext: Reenqueue IMMED tasks when a higher
- class wins the pick
+Message-ID: <20261209164840.1867875-3-jpiecuch@google.com>
+Subject: [RFC PATCH v2 2/5] sched_ext: Park running proxy owners instead of
+ reenqueueing them
 From: Kuba Piecuch <jpiecuch@google.com>
 To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
 	Changwoo Min <changwoo@igalia.com>
@@ -91,183 +91,84 @@ Cc: Kuba Piecuch <jpiecuch@google.com>, Peter Zijlstra <peterz@infradead.org>, s
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-SCX_ENQ_IMMED relies on rq->next_class to tell whether a higher class task
-is about to take the CPU. rq_is_open() makes IMMED insertions reenqueue
-while next_class is above ext, and wakeup_preempt_scx() reenqueues IMMED
-tasks when a higher class task raises next_class. However, a higher class
-task can take the CPU without going through wakeup_preempt(), leaving
-IMMED tasks on the local DSQ until it gives the CPU up:
+Under proxy execution, a lock owner can execute on a CPU (rq->curr) using
+another task's scheduling context (rq->donor) while remaining queued in
+sched_ext. A same-CPU local DSQ insertion can place that running owner on
+its own CPU's local DSQ, because the existing proxy guards only run on
+cross-CPU moves. When reenq_local() drains it (for example, an
+SCX_ENQ_IMMED task with rq_is_open() false), it reenqueues a task that is
+already executing and asks the BPF scheduler to place it again. If the
+scheduler puts it back on the local DSQ with SCX_ENQ_IMMED, the reenqueue
+repeats, and reenq_cnt isn't reset because set_next_task_scx() never runs
+for the owner; the scheduler is then ejected at SCX_REENQ_MAX_REPEAT.
 
-- DL replenishment, CFS bandwidth unthrottling (in partial mode) and RT
-  group unthrottling make tasks runnable without wakeup_preempt().
+In reenq_local(), after dequeueing a candidate from the local DSQ, divert
+it to rq->scx.reject_dsq via scx_proxy_reject_task() if it is executing
+as a proxy owner (sched_proxy_exec() && task_on_cpu(rq, p) &&
+!task_current_donor(rq, p)). scx_reenq_reject() keeps it parked and
+rearms SCX_RQ_PROXY_RETRY until it leaves the CPU, then reenqueues it
+once with SCX_TASK_REENQ_PROXY (replacing the original reenqueue reason).
+Move the SCX_EV_REENQ_IMMED event increment out of
+local_task_should_reenq() so parked tasks aren't counted as IMMED
+reenqueues.
 
-- When the ext dl_server picks an SCX task, next_class becomes ext even
-  though RT tasks are queued. Once the server runs out of budget, RT takes
-  over without a wakeup.
-
-- With core scheduling, a forced idle pick resets next_class to idle while
-  tasks remain on the local DSQ. An RT task waking up on the CPU then goes
-  through wakeup_preempt_idle() instead of wakeup_preempt_scx().
-
-With proxy execution enabled, scx_proxy_reenqueue_retry() already catches
-these. __schedule() sets rq->next_class from the picked task right before
-calling it, so it reenqueues IMMED tasks whenever a higher class wins the
-pick, whether or not that task went through wakeup_preempt(). Without
-proxy execution (CONFIG_SCHED_PROXY_EXEC=n or sched_proxy_exec=0), nothing
-does.
-
-Rather than chasing every path which can make a higher class task
-runnable, check once the pick is final, whether or not proxy execution is
-enabled. Add scx_settle_pick(), called by __schedule() after proxy
-resolution, on the path which every pick reaches. If rq->next_class is
-above SCX and the local DSQ has IMMED tasks, schedule a reenqueue. It runs
-right after the context switch. rq_is_open() is false by then, so the
-IMMED tasks go back to the BPF scheduler. With proxy execution,
-rq->next_class is the class of the donor, so a higher class donor running
-an SCX lock owner counts too. A core-sched sibling for which another CPU
-picks a different task applies that pick in its own __schedule(), so it's
-covered as well.
-
-This makes the IMMED check in scx_proxy_reenqueue_retry() redundant, so
-remove it. Leave wakeup_preempt_scx() alone to keep the fix minimal.
-When no BPF scheduler is loaded, the new hook is a static branch.
-
-Fixes: 98d709cba319 ("sched_ext: Implement SCX_ENQ_IMMED")
-Cc: stable@vger.kernel.org # v7.1+
+Fixes: c6fe97c34a1a ("sched: Allow enabling proxy exec with sched_ext")
 Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
- kernel/sched/core.c    |  1 +
- kernel/sched/ext/ext.c | 49 ++++++++++++++++++++++++++++++++++--------
- kernel/sched/ext/ext.h | 13 +++++++++++
- 3 files changed, 54 insertions(+), 9 deletions(-)
+ kernel/sched/ext/ext.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 2f46922982f3..996ff48ffa36 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7308,6 +7308,7 @@ static void __sched notrace __schedule(int sched_mode)
- 	clear_tsk_need_resched(prev);
- 	clear_preempt_need_resched();
- keep_resched:
-+	scx_settle_pick(rq);
- 	rq->last_seen_need_resched_ns = 0;
- 
- 	is_switch = prev != next;
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index e3d1bb3fadd8..32729a8b6418 100644
+index 32729a8b6418..52978ff5d4c8 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -1228,14 +1228,6 @@ void scx_proxy_reenqueue_retry(struct rq *rq, struct task_struct *next)
- 		scx_proxy_update_tick(rq, next);
- #endif
- 
--	/*
--	 * A higher priority class may wake up while @rq is transiently idle
--	 * for proxy resolution. wakeup_preempt_scx() isn't invoked in that
--	 * case, so reenqueue IMMED donors parked on the local DSQ here.
--	 */
--	if (rq->scx.nr_immed && sched_class_above(rq->next_class, &ext_sched_class))
--		scx_schedule_reenq_local(rq, 0);
--
- 	if (rq->scx.flags & SCX_RQ_PROXY_RETRY) {
- 		rq->scx.flags &= ~SCX_RQ_PROXY_RETRY;
- 		schedule_deferred_locked(rq);
-@@ -2647,18 +2639,57 @@ static void wakeup_preempt_scx(struct rq *rq, struct task_struct *p, int wake_fl
- 
- 	/*
- 	 * Getting preempted by a higher-priority class. Reenqueue IMMED tasks.
--	 * This captures all preemption cases including:
-+	 * This captures the preemption cases which go through wakeup_preempt()
-+	 * including:
- 	 *
- 	 * - A SCX task is currently running.
- 	 *
- 	 * - @rq is waking from idle due to a SCX task waking to it.
- 	 *
- 	 * - A higher-priority wakes up while SCX dispatch is in progress.
-+	 *
-+	 * The rest is caught by scx_settle_pick() once the higher-priority task
-+	 * gets picked.
- 	 */
- 	if (rq->scx.nr_immed)
- 		scx_schedule_reenq_local(rq, 0);
+@@ -2885,9 +2885,9 @@ static bool task_proxy_unsafe_to_move(struct task_struct *p)
  }
  
-+/**
-+ * __scx_settle_pick - Reenqueue IMMED tasks left behind by a pick
-+ * @rq: rq of the current CPU, locked
-+ *
-+ * __schedule() calls this once the pick, including proxy resolution, is final.
-+ * If @rq->next_class is above SCX, IMMED tasks on @rq's local DSQ can't run.
-+ * With proxy execution, @rq->next_class is the donor's class. A higher class
-+ * can take the CPU without going through wakeup_preempt_scx():
-+ *
-+ * - DL replenishment and CFS or RT bandwidth unthrottling make tasks runnable
-+ *   without calling wakeup_preempt().
-+ *
-+ * - When the ext dl_server picks an SCX task, @rq->next_class becomes ext even
-+ *   if RT tasks are queued. RT takes over once the server runs out of budget.
-+ *
-+ * - Under core scheduling, a forced idle pick resets @rq->next_class to idle
-+ *   while tasks stay on the local DSQ. A later wakeup goes through
-+ *   wakeup_preempt_idle().
-+ *
-+ * - While @rq is transiently idle for proxy resolution, a higher class wakeup
-+ *   also goes through wakeup_preempt_idle().
-+ *
-+ * Schedule a deferred reenqueue to catch these cases. It runs after the pick
-+ * completes. @rq->next_class is still above SCX then, so rq_is_open() is false
-+ * and the IMMED tasks go back to the BPF scheduler.
-+ */
-+void __scx_settle_pick(struct rq *rq)
-+{
-+	lockdep_assert_rq_held(rq);
-+
-+	if (rq->scx.nr_immed &&
-+	    sched_class_above(rq->next_class, &ext_sched_class))
-+		scx_schedule_reenq_local(rq, 0);
-+}
-+
- void scx_move_local_task_to_local_dsq(struct scx_sched *sch, struct task_struct *p,
- 				      u64 enq_flags, struct rq *dst_rq)
- {
-diff --git a/kernel/sched/ext/ext.h b/kernel/sched/ext/ext.h
-index d32bc01071b0..42c874991265 100644
---- a/kernel/sched/ext/ext.h
-+++ b/kernel/sched/ext/ext.h
-@@ -26,6 +26,7 @@ void scx_proxy_donor_start(struct rq *rq);
- void scx_proxy_reenqueue_retry(struct rq *rq, struct task_struct *next);
- void init_sched_ext_class(void);
- void __scx_update_idle(struct rq *rq, bool idle, bool do_notify);
-+void __scx_settle_pick(struct rq *rq);
+ /*
+- * Park a task whose remote transfer raced with proxy execution. Reenqueueing
+- * from the source rq makes the task's owning scheduler choose its placement
+- * again and preserves sub-scheduler containment.
++ * Park a task whose placement raced with proxy execution. Reenqueueing from
++ * the source rq makes the task's owning scheduler choose its placement again
++ * and preserves sub-scheduler containment.
+  */
+ static void scx_proxy_reject_task(struct scx_sched *sch, struct rq *rq,
+ 				  struct task_struct *p, u64 enq_flags)
+@@ -5035,7 +5035,6 @@ static bool local_task_should_reenq(struct rq *rq, struct task_struct *p,
  
- static inline bool scx_allow_proxy_exec(const struct task_struct *p)
- {
-@@ -41,6 +42,17 @@ static inline void scx_update_idle(struct rq *rq, bool idle, bool do_notify)
- 		__scx_update_idle(rq, idle, do_notify);
- }
+ 	if ((p->scx.flags & SCX_TASK_IMMED) &&
+ 	    (!first || !(*reenq_flags & SCX_REENQ_TSR_RQ_OPEN))) {
+-		__scx_add_event(scx_task_sched(p), SCX_EV_REENQ_IMMED, 1);
+ 		*reason = SCX_TASK_REENQ_IMMED;
+ 		return true;
+ 	}
+@@ -5107,6 +5106,26 @@ static u32 reenq_local(struct scx_sched *sch, struct rq *rq, u64 reenq_flags)
+ 		scx_wait_dispatching(p);
+ 		scx_dispatch_dequeue(rq, p);
  
-+/*
-+ * Called by __schedule() once the pick, including proxy resolution, is final.
-+ * A pick which lands in a class above SCX can leave %SCX_ENQ_IMMED tasks behind
-+ * on the local DSQ.
-+ */
-+static inline void scx_settle_pick(struct rq *rq)
-+{
-+	if (scx_enabled())
-+		__scx_settle_pick(rq);
-+}
++		/*
++		 * A proxy owner running on another task's scheduling context
++		 * can sit on the local DSQ. Don't ask the BPF scheduler to
++		 * place a running task. Park it on the reject DSQ, which
++		 * reenqueues it once it leaves the CPU.
++		 *
++		 * The current donor is not parked. ops.cpu_release() can call
++		 * scx_bpf_reenqueue_local() from put_prev_task_scx() before
++		 * rq->donor and on_cpu update, and the outgoing donor must
++		 * still be reenqueued normally.
++		 */
++		if (unlikely(sched_proxy_exec() && task_on_cpu(rq, p) &&
++			     !task_current_donor(rq, p))) {
++			scx_proxy_reject_task(task_sch, rq, p, 0);
++			continue;
++		}
 +
- static inline u32 scx_cpuperf_target(s32 cpu)
- {
- 	if (scx_enabled())
-@@ -80,6 +92,7 @@ static inline void scx_proxy_reenqueue_retry(struct rq *rq,
- 					     struct task_struct *next) {}
- static inline void init_sched_ext_class(void) {}
- static inline void scx_update_idle(struct rq *rq, bool idle, bool do_notify) {}
-+static inline void scx_settle_pick(struct rq *rq) {}
- 
- #endif	/* CONFIG_SCHED_CLASS_EXT */
++		if (reason == SCX_TASK_REENQ_IMMED)
++			__scx_add_event(task_sch, SCX_EV_REENQ_IMMED, 1);
++
+ 		WARN_ON_ONCE(p->scx.flags & SCX_TASK_REENQ_REASON_MASK);
+ 		p->scx.flags |= reason;
  
 -- 
 2.56.1.987.g2ec0ab4260-goog
