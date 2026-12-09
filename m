@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839936;
-	b=BmggJFxsivI7oQdNtcf3eFIrt1Qy8eoS16f/4hXLIVkaU7+gEf6Z1PxqxwjLIBLaaayp
-	 Dc8MUEuDuCE87PnfG4C14PTbVRvaAQIBIsWKg0gIGnwUkTvLeKvlp66bCAg118ywJM9Nm
-	 Ar0+FtOpkMxyEk45/RRcFpNKo1sj5HfiCjUGnFHDHAoM3p7LFl2rd7EKH2whYi1swLeWL
-	 ziyeXknBThIQoBYvF5bar0asCpq49h8tJRxIPziuguaxjwe7Kw2kp2MxqP7PczD9bDNbf
-	 IHhYT/MDx7reywFxR3V2VW9mp7s1BW/wK3tHFXWMoJhWST8hvOdoZxxXNb3zQsNtFGw==
+	t=1796842120;
+	b=4v5HOVmKfXM/aA5axX+axX8X26G9dABdXhdBr9uLOpy9E+iLW9TfOY547iFmZ9TjUA7C
+	 xTafIy4G72jM7DUiWMspRAPk1yu34iYYIbntmsAKWM4LGwfhuDMQTcYQ7vlKteZU3Eegs
+	 WuKMaCxLzjDls43o6Xiq4M49L/qPzS0H+3DzFIGdd7BB2fKmsq739rVId4VL8tuo0MCuf
+	 4xc21NgKop5xW81q6nVt6HBdfwwnOkaya15kEIjaCZWK7UQ+IR1LnpnfNurjaWaUSgZ05
+	 g5OrT6s6x9bH0+euYkhNv9QtPUkCeJMl3YG+j2P8ozCE7XLLut+J+7ppunmVlaJ649Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839936;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j7SJIRAEY0+YrZcBYrVIkBnNABECLX6kBpjUGh1OG0o=;
-	b=zT3SiUHuuMf8m1v+YGCNPfauAXKDh+s2+kbJhrLqXFn8qMgZsJjhC19qVABntKBe14UC
-	 bC0GmuDAC5ywNsRFTLXXikW5gM676av68eWR5z0ixBRTq9/XtyglaU22mbHWBqpMTzA1T
-	 tuprUSVCMHYO1Jv6yMAf5S7yWgx9KnCuu6FN14izUDkmGlLW2XQ5tQS9Qb8NPT6xVKJI8
-	 bljB1AxMQ+dWPSiMErsMAKE+0DnYzcQOgPBkCGEyY5nYB58G6xtvkKhtz6/eylSZtJnDX
-	 eDmxWTfoA34l/6y4LZmykQ2RaKBDwXH6VnvnriALwYLkIk4v0mF+9jySzxTxuygSQzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
+	b=eAW4AQp1pBnyqqOyv8RcTBQDk2f7BzicXVXsS4HP9kkgbkeSF2BK9uKAZP2Drm790wEy
+	 NJkF8yFqN4hCPrKRcQUvqcXSTB4V9fvpBFrC/+Td04wEnkCapoBKGog5vYs/RvO+hoN8x
+	 CDXwPJpa8IrqkAzvNi8jfKl01gYYuDi3R3KWc8Yg2O7syOKAQiUato6XHwcAthcBMXwsM
+	 2rW3sidpBMh+6Zaq6OE6tJ/5pzuhXatPuxO8k2KVY57UGpsCfp9d7NITNwAeapkqk5EQx
+	 UMaUEX5k8PgQeJ3qlYRlOHl2+Jr2MFjvaXUwsP5RfHPIL6SSpc95u4ESqDUwu3g+9VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YhpNUkA+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SPcn27Bn;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D583F606A31A
-	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 18:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A366606A31A
+	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 18:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A366606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YhpNUkA+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612F41F0092B;
-	Wed,  9 Dec 2026 18:12:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839936;
-	bh=j7SJIRAEY0+YrZcBYrVIkBnNABECLX6kBpjUGh1OG0o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YhpNUkA+R8PZHIbfBZ4YIYavZmy1FEAIkyLiwltyLBc1pzPqXTthASC0Kd6aj1Qfv
-	 CBu02irygygnPK8kNGbMa/fMlnZv6FmFUI7Z39KdN29cgRTi9b/4rXtJSzWg9EnMr3
-	 NXuOjMnIKGi6J8bN+Gut4UC0jpABC7Jd+wJ7Snu/A3L/3jfDPFRdFT+5a7QqZFfBQo
-	 lRRzQ47MFsrsS2iy7/kXtBBlw8JOPPK12tpyhBS8rBc+Ml+jDm3taauTNZpoZojQvJ
-	 2DF2d2unxI9cweu8DEMzVnUj7V8ASTR1mK2e/t5G2SW6PlmJC8krjRq/NYedpZuFUr
-	 tdGILXDuyy6qQ==
-Message-ID: <sashiko-outbox-259334@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 5/5] selftests/sched_ext: Add immed_strand test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuba Piecuch" <jpiecuch@google.com>
-Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261209164840.1867875-6-jpiecuch@google.com>
-References: <20261209164840.1867875-1-jpiecuch@google.com>
- <20261209164840.1867875-6-jpiecuch@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SPcn27Bn
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a4654add56so7846595e9.2
+        for <sched-ext@lists.linux.dev>; Wed, 09 Dec 2026 10:48:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796842118; x=1797446918; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
+        b=SPcn27Bn+F6RMEs4mHrhi7cq/7mYiLyxVasXcoTUAOYTUZ1XijzgTwH9WeLliTrPVy
+         gmme44ny6VBK/5hBiDbfO43XBxZfuHmL3QeKb55Ovp5uELrP4osDEyzIvc8qy/EYGovY
+         WbDAPs+UXiLLn6oS/ehX4aNwSGgB3ohpps9mdtzPvUa/kY1W0yys3PWYcEVY65+/qPCq
+         FeTKcekx+WtzpvT/Abrl6Ogk3QwzUwAOLEQ5/ln/wEZZc+9TK6sVsmhFrUkpIN2vzAN8
+         mNZ32lK2Q/OXi+chPnV7oldATKqs51Ks25wDcthkxC6Bp4eDYnw2xRJWOrbT1CeDjuJ+
+         cxCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842118; x=1797446918;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
+        b=ahfXofmeoNkSDdRdnAdxrhT3wGGfZbFbTFaCx/ra7WlwFiR1+G2CqIfESLRSBfj1y7
+         HzkPa/lQgl3SEiZMnHWIMy7wu9r/v6T/k4zDj/zGRPA0XSouSF7n/OfFG01z4ysP/3aq
+         Ys00M5c+GQcoWZeZgejTXs3FutsZJpq7GFLu7aXTAAC30KIltctF0li7GLv7pi1Bwe44
+         NDMN0uhoPcmN7l75oNLxSMGEQ3E+M/XN/golcGnsR0C4oT/XizvqBliRQCRM1RlU/Bwh
+         YPW/FGOS4lH/rBdTX1gSaqk29MoSqJff0VSm9g+pE2XkJ5+R8CWBVZCzBqffFdJFrwVC
+         teAA==
+X-Forwarded-Encrypted: i=1; AL+hErE/oMaczJsddoaLS9UKsyI7M5xQHUgYzmnn8bMb1nCb+gbmE7vr76+WMwF08h+UafYiQ6SnjXU7hwU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Od51Xdbr3RQTDoPB7g726cGLaXvyMZqCk2z1nMA0wnKT7gOIy
+	AmGpdYh/8xjTQRZloWpdb22rZKNB8Oobysqv+462eB3GYFaNhsLqfuD30qztL4/xAPKoecphV6P
+	qDrFc5MBK1q2noA==
+X-Received: from wmbc19.prod.google.com ([2002:a7b:c013:0:b0:4a1:f1e1:c6d6])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:46d0:b0:4bc:8dd:dafc with SMTP id 5b1f17b1804b1-4bc0ed1fb4fmr74630835e9.25.1796842118351;
+ Wed, 09 Dec 2026 10:48:38 -0800 (PST)
+Date: Wed,  9 Dec 2026 18:48:35 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -59,64 +75,78 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:12:16 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209184735.68735-1-jpiecuch@google.com>
+Subject: [PATCH v2 0/2] sched/core: Don't count voluntary idle picks as forced idle
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>
+Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Josh Don <joshdon@google.com>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Sashiko <sashiko-bot@kernel.org>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/sched_ext: orphaned RT child retains bpf_link FD in
-  fork_task()
---
+In pick_next_task(), core scheduling increments core_forceidle_count
+whenever a sibling picks idle with rq_i->nr_running > 0. That mistakes a
+voluntary idle pick -- such as a sched_ext task parked on a non-local DSQ
+while pick_task() returns NULL -- for cookie-mismatch forced idle. When all
+siblings voluntarily pick idle, core_forceidle_count > 0 with
+core_forceidle_occupation == 0 triggers the warning in
+__sched_core_account_forceidle(); when another sibling is busy, voluntary
+idle is billed as forced idle and triggers forced-idle-only paths
+(queue_core_balance(), forced_idle_rq(), sched_core_idle_needs_pick()).
 
-commit 900425c55989011b8d5dda4466e93cadf41681b5
-Author: Kuba Piecuch <jpiecuch@google.com>
+Patch 1 moves the core_forceidle_count and core_forceidle_seq increments
+into the !cookie_equals(p, cookie) fallback when sched_core_find() returns
+NULL.
 
-selftests/sched_ext: Add immed_strand test
+Patch 2 adds a core_forceidle sched_ext selftest covering voluntary idle
+with an idle sibling, voluntary idle with an untagged busy sibling, and a
+sanity check that genuine cookie-mismatch forced idle is still counted.
+Without patch 1, the selftest triggers:
 
-This commit adds the immed_strand selftest to verify that SCX_ENQ_IMMED
-tasks are reenqueued rather than stranded on a local DSQ when a higher-class
-task takes over a forced-idle CPU under core scheduling.
+  WARNING: kernel/sched/core_sched.c:262 at __sched_core_account_forceidle+0x23e/0x260, CPU#0: swapper/0/0
 
-> diff --git a/tools/testing/selftests/sched_ext/immed_strand.c b/tools/tes=
-ting/selftests/sched_ext/immed_strand.c
-> new file mode 100644
-> index 0000000000000..ac98b58002009
-> --- /dev/null
-> +++ b/tools/testing/selftests/sched_ext/immed_strand.c
-> @@ -0,0 +1,476 @@
+and fails with:
 
-[ ... ]
+  ERR: core_forceidle.c:472
+  Phase 1: voluntary idle counted as forced idle (obs=1 fi=1 zero_occ=1)
 
-> +static pid_t fork_task(const struct task_spec *spec, int *go_fd, int *re=
-ady_fd)
-> +{
+This series is based on tip/sched/urgent (ff8007b7c4a1). Patch 2 touches
+tools/testing/selftests/sched_ext/ only; please route through whichever
+tree is more convenient (or take patch 1 via tip and patch 2 via
+sched_ext once patch 1 lands).
 
-[ ... ]
+The patches were written with the help of an AI coding assistant. I have
+reviewed the patches and verified the tests run by the tool.
 
-> +	if (!pid) {
-> +		close(fds[1]);
-> +		if (ready_fd)
-> +			close(rfds[0]);
-> +		if (read(fds[0], &c, 1) !=3D 1)
-> +			exit(EXIT_FAILURE);
+Changes in v2:
+- Patch 1: Rebased onto tip/sched/urgent (ff8007b7c4a1) and added Tejun's
+  Acked-by; no code changes.
+- Patch 2: Wake busy_st before unparking parked_st once and letting it
+  re-park on SCX_ENQ_LAST so Phase 2 enters the core-wide pick_next_task()
+  loop with need_sync set and occ == 1, and drop unused busy_running and
+  core_forceidle_stopping() (Sashiko).
 
-[Severity: Low]
-Can the forked child keep the attached bpf_link file descriptors open if the
-test runner dies before cleanup()?
+v1: https://lore.kernel.org/all/20261201120123.3678974-1-jpiecuch@google.com/
 
-In run(), both the tracepoint and struct_ops bpf_links are attached before
-fork_task() spawns the SCHED_FIFO spinner (rt_hog_spec), which loops forever
-when period_us is 0.  If the parent is killed abnormally, the orphaned child
-keeps spinning on sib_cpu while holding the inherited bpf_link references.
+Kuba Piecuch (2):
+  sched/core: Don't count voluntary idle picks as forced idle
+  selftests/sched_ext: Add core_forceidle test for voluntary idle picks
 
-Because immed_strand_ops uses SCX_OPS_SWITCH_PARTIAL, once no SCHED_EXT
-tasks remain the watchdog will not eject the scheduler, leaving it attached
-and blocking subsequent sched_ext tests until the orphan is killed manually.
+ kernel/sched/core.c                           |  15 +-
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/core_forceidle.bpf.c  | 204 +++++++
+ .../selftests/sched_ext/core_forceidle.c      | 513 ++++++++++++++++++
+ 4 files changed, 724 insertions(+), 9 deletions(-)
+ create mode 100644 tools/testing/selftests/sched_ext/core_forceidle.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/core_forceidle.c
 
-Calling prctl(PR_SET_PDEATHSIG, SIGKILL) followed by a getppid() check right
-after fork() would ensure the child exits and releases the inherited
-descriptors if the parent terminates unexpectedly.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209164840.1867=
-875-1-jpiecuch@google.com?part=3D5
+base-commit: ff8007b7c4a1c44253b9768ad665192e34254a63
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
