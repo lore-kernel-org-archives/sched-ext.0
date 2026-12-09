@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859878;
-	b=oCQg34uMJnGZcHAf++Bno8rh37MI4ureLdnK+XkVI+soQfq7rzM44KW/OFKmif1/XZef
-	 /EVj1c06PGrXVy0e4VueDDkAGMfvKTYH6S41XQ+urGK2cV80cECqUyOp0ZU0OF5ONlnX0
-	 8Z/COXhXZZ7rFm6FK+hJE51EQQWTTpLZLqu1K4Nv+BRpl+JehAYfIEPi+MB6qlfaZIg6s
-	 oSXguehzV4CaYeg+oKRgF30FI99rnhmVD5cI3C8V/8kSFWkCd96JSg61CF7+WSFU/NNOU
-	 Ezoc5pmCZe1ay6iGeNdl7MS8yDYVi+WrFHQvzPATZlNzn8Y0gK/qiMeOa2dMuGDJTRg==
+	t=1796860598;
+	b=J5CzNbVN0m0CIyrRdAuDbtWxZfb65aULam8UoAj1NmipVcU1b66oFnFsT8twiBMgSdm6
+	 oZfnThMM+FjHdFGYFIPtTOu+/21UmcxfimyetjZcJ6FnYoxBhG+7rI/SEgU3abmH0A48e
+	 LGZjAsIvckqpchlW50XoBCrTM/KRTDorgkNH9oIlkIkUx3EPJ3gjQrrDd0Mn5DJVIz5rd
+	 CP+sUNAyr9XBJOGfHaiLDERKKqYgGs6gQUhoo0oCFL9KZpKXZcqGm+XjFCylnHclXHs7J
+	 aJ0ynZ/s8NBwGoptBfBb0PeYTpABQ2XngtxgDUphr9BE5ETzWzzJE4QtNU0/CjF0tVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859878;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject;
-	bh=rsl2lDaLK+VGrXJRdTnXcQQTO+5PUwMD1416npEjXFM=;
-	b=iUr8BA+lp4e1yd98+Wzk9GZT2BwXhahZLkT4KofXLrE1RibpSHPuHCJ44n6AQ0jGWCz8
-	 +yL9G2D+pJEToUzFVNwEWCGh5cQ/tYUa9JzTb8QBYEhZ5z83lNKn1mhgPVenrWANPdXWA
-	 Um0Kn06AiVQWVolH7eRYGmplAoa7eLlZzswxhtvY/bIUDWAN6ieUKj8LJEZDUEU5W0D0f
-	 IYfGMXG34IudHDosuG0jBGR2TnZEI1lgjj3LLxqBfpwOt1n5nETC48QG02VB4VUFiK6TA
-	 e4jP/gUq0qTjjHxj0qrf8qpM3lqqIlF8OFgAYTqrOBSpD8Lczz8PXZWZFrJZqcYRhAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860598;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tmaVHfz6t8Ydl5CNkSedCHnBqExwdGVujZi2Et3GmZM=;
+	b=YPd64/f1h45GwxekdnoGQVCzAZevXmx07Yb3qVJdZ6HwT3cpc1r3PM8HnQCJoOO5BnVi
+	 KgJO2kzlYTHZLPmztNRbk/d9ZREn/qrdQbhK+rO2HGvD8zPA7D3rCc45CXu5Ah5RnCOi4
+	 bPcaf8V1pw9HuWoSD2yRPWJdkoHpdvibrAZCV3tPXcTZ+I70Cq1tWKWT0uFNASIVpxUOH
+	 fB39lXtxvxAa5izDadaBpboe2F1QOHTTbieC3n8H/3htWyNFiNrSXg/xmu0itQTT87Mnw
+	 j1WA4qh1ADIOExkZtNBzzoU95Gnm6PHrNO93/1KLjB4L049gcKhhqpy4qXvfJ9x4KXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwXfFhJK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlIiLQx2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895C7606A31A;
-	Wed,  9 Dec 2026 23:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D79606A31A;
+	Wed,  9 Dec 2026 23:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwXfFhJK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E548F1F0092B;
-	Wed,  9 Dec 2026 23:44:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlIiLQx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07A271F00A04;
+	Wed,  9 Dec 2026 23:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859878;
-	bh=rsl2lDaLK+VGrXJRdTnXcQQTO+5PUwMD1416npEjXFM=;
-	h=Date:From:To:Cc:Subject;
-	b=XwXfFhJK8LHdGdFF4z3jPrdQkRpdtMIJ4MzjlPCF53lTeeDYMXy/qdA1vsCgclBQv
-	 cZQCrMMDwmatWpxlMmoUOD2tpd9H+Iqcy/gO2W24i4+RQIXu1eviaMy80SGoMJLdzv
-	 Ocs49cPZl9YdRB/JiI5S2Y/6cNldibXSpWPNkCjQRqr/t6Vv7WlcxzkTsh7tXtNGRx
-	 R/Pk7uM/uYKgHgwl8Q5KXfyHVaAPHa4nPGZEFEMKnbca5japCYVNWOx7cxok9wpYY6
-	 EndyQk+0fpyzJ59U00gPG8URxtv40GP5Hrwr1WA/unuCMF6zCEUqLN6E8LiP0HCMj0
-	 gLPB2rWO26R1Q==
-Date: Wed, 09 Dec 2026 13:44:37 -1000
-Message-ID: <6276fb7baf7a4ab50e0e717d781fa512@kernel.org>
+	s=k20260515; t=1796860598;
+	bh=tmaVHfz6t8Ydl5CNkSedCHnBqExwdGVujZi2Et3GmZM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=HlIiLQx2P3oF8SzA8FlkfnUyzebHKmGzDkwzYeMqv66R821S38maJYbjNFRg5EeUj
+	 vtFVB9N1X9lHoNgkPGxQecfNc8EJBiNbDdX2pElWhHh4zr3HsvcZJ+yqvrMa/t52qh
+	 TpIq4kUi7+WhxOaBQ+dllc9fHAF6ZTj4TPp+IKU+Y2uKDjlykbf0iMECxxt2/l+khQ
+	 FXGsXxoHKyh7PP5HX/OL73GODsDe4ct0rIa78Z5olyiHZ7Oxq7TrH15ntLrMYm1hTk
+	 Z+wpdU2Z4qxkLnTA2MSW7ugIzwcihOiRnEzkft95UA2usOtYGr1e9TyB26M0VZ2gbG
+	 zaUI9NrzYiSvA==
+Date: Wed, 09 Dec 2026 13:56:37 -1000
+Message-ID: <4ab6be5d4416b652b8b9c78bb8af994e@kernel.org>
 From: Tejun Heo <tj@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>,
- David Dai <david.dai@linux.dev>, sched-ext@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: [GIT PULL] sched_ext: Fixes for v7.4-rc6
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Chris Mason <mason@kernel.org>, brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] introduce signal_struct->group_leader
+In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org> <axWGOnzsTXMjcyRj@redhat.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -55,36 +56,49 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hello, Oleg, Chris.
 
-The following changes since commit 82cd5232be43ff25236c47d7c9126b3f0777359d:
+On Sun, Dec 06, 2026 at 04:58:50PM +0100, Oleg Nesterov wrote:
+> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+> free_task() to ensure that signal->group_leader still has ->cgroups
+> even if it has alredy exited/reaped but there is another reference
+> to its sub-thread which keeps ->signal.
 
-  sched_ext: Reset task fields after ops.exit_task() (2026-12-04 07:00:38 -1000)
+A heads-up as it overlaps. I'm working on making signal_struct carry the
+process's cgroup membership. The leader stops being what tells which cgroup
+a process is in, because that goes wrong once the leader exits while its
+threads live on and get migrated.
 
-are available in the Git repository at:
+- signal_struct gets its own css_set pointer and is linked on the css_set.
+  It follows the leader while the leader is alive and stands on its own
+  afterwards. It's unlinked when the signal_struct is freed.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.4-rc6-fixes
+- Process walks (cgroup.procs, memcg OOM) iterate the signal_structs
+  instead of the leaders, which needs get/put for signal_struct outside
+  fork.c.
 
-for you to fetch changes up to c65f28c86c4b80643df67e5835c2f6fc3e9dbefa:
+Where it meets the above:
 
-  sched_ext: Don't enable a task twice when it migrates during fork (2026-12-04 20:58:54 -1000)
+- Whoever wants the cgroup of a process can read it from signal_struct, so
+  a dead leader doesn't have to keep ->cgroups and cgroup_task_free()
+  wouldn't have to move for that.
 
-----------------------------------------------------------------
-sched_ext: Fixes for v7.4-rc6
+- cset->dying_tasks, where the use-after-free sashiko reported is, exists
+  for process walks through leaders. I'm hoping to remove it. That depends
+  on how CSS_TASK_ITER_PROCS is kept working for BPF, which isn't sorted out
+  yet.
 
-- A task that was switched to or from sched_ext, or moved to a cgroup under
-  another scheduler, while it was still being forked could be enabled twice
-  or disabled without having been enabled.
+- Both rework put_signal_struct(). If the last put also frees the leader,
+  that's fine for the iterator as long as it can drop its reference in
+  process context.
 
-----------------------------------------------------------------
-Hang Zhengyang (2):
-      sched_ext: Don't enable or disable a task being forked on class changes
-      sched_ext: Don't enable a task twice when it migrates during fork
+I'll post the patches soon.
 
- kernel/sched/ext/ext.c | 48 +++++++++++++++++++++++++++++++++---------------
- kernel/sched/ext/sub.c | 27 ++++++++++++++++++++-------
- 2 files changed, 53 insertions(+), 22 deletions(-)
+Thanks.
 
--- 
+--
 tejun
