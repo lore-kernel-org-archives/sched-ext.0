@@ -1,53 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846526;
-	b=i66VwFDjJNRTfaPc6aQZf9Aze3YHoFCq2ggEmuW1Ycbpc8oApe9ts9Ulat+ptVodHaEM
-	 ksfgSbSsyZF7+EnS2XOzcCfPMmBTvXtkiWfM+POg4gn3FYDPgZtnG2n8tipyTkbWTB+Tf
-	 gyPAuVJa2XPSNzCo5cv1fBC93N1rjvHRI1TI8v3yjfvcwv+wqlAA9I8Ohnsqrd85AhKfN
-	 UHLCfRzj6IMV1aQV45HbEbwRz/u6cJg4M7Mg/CWVTdIE6/cJP/VWFTwfBM0z59BPVTwi0
-	 CLl+15HQoduleeF4HhErbC/rTDE1RqcYOhyEFmXGr6+d8e32djvpf4FIFk5e5hiZgAA==
+	t=1796849360;
+	b=jqcLwIt1Q1HMx9NzlPmsUXDJv48/rfQ+vyCIrLaXqCGSjqQB1uOIwa8d5AUIrgWilnub
+	 cgEeU/MHwqh4d/XQX4sLPQjz5ij+LLsXO841a+o+GvQ5lRo8qmrI5yydvzLG4slytio2s
+	 10ssdlz1gmp++GHk4+PxxY8j7nQqZnWUiD11YlRjSwRLtuGe6jLHOCyBrRT9Ffsw9djJ6
+	 OQo48zqa+RdkpeMZmJ6aS9URQN2RwJ6SNMmAKmhGiCQRqkCRMSJIFgylWU/URtaItNpHs
+	 Aw70O+J+TTaBCxKihXEQjSVdcb/oH9IFqtMvUO9UH7h3FvjBhd6WFWcEWxRmXUIlLxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846526;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W040OtWPDbEgzZCJvD1i+kfWjohGx4oBObs0/x7O8Cg=;
-	b=iHi0/YctHgFROSRl0xaWYHJ7P8sr0DvDB2H/xwvF2kR5dmn63ZWeZ+G3qSYcDH9eXD1O
-	 O8WKfqlQpnxR6du3X0aVN4IaM7+8Bjrwbb85H8FLJ8r2SoqPU7zZoeg7ZKnubW+N4XX9/
-	 3fkjISxcASTk+GQyWZJfebx03dXEWT7VH116f8N7nVwIg0XfAdHxeELJHum1MuG1cqx6v
-	 acfEdLG6j4ba8hJXu/Ye9KenfFk9NOTPIQT3IwoQtXq4dtmu6u8hSqeB92UpCbLwzFUZj
-	 FspvuTuF3toE/JGJLaurpZwNovvaICpNol5UjAV55y+Gv62eBTSm49l7Ql+j5UAdMZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849360;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=iHEP+nPF63HnULPauvbV5KVdd7FuS1yhtFuueO26xjo=;
+	b=i/I5g7w1c2/acHTUcL9EqU03xe6gkh4qRPnWK8NA/N+458EbtR/UdnLS/fEJ3emlIeM2
+	 HOJ5aDRYm4AnRSG888ogkitGZ5mSMWuPQUGuk1XAdygXz4OEwJMORcWm65PdF2DenE3VY
+	 6FE3jFpx8Kkvd4UK2oszQxXunOGkGb7aJp6Ir6p3VTom4Shb1bOEMKjlCMrr8XvRuR+Sn
+	 cX6GaUoBsK5ateCGyIxwS3hmmUFXobUaFppGY75HoEfEa+Ie/xfl0+HtFvhm2vILlGFB9
+	 Ck3EcNC0bXjVlvPeY/SAR0PU8zc6ozxqrH2Msc4eRVlbgn5qB+I9tjJ6kPL7crRrCow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTzHM6tk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GtD/ntV5";
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78B2606A31A;
-	Wed,  9 Dec 2026 20:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42C2606A31A
+	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 20:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTzHM6tk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999131F0092B;
-	Wed,  9 Dec 2026 20:02:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846525;
-	bh=W040OtWPDbEgzZCJvD1i+kfWjohGx4oBObs0/x7O8Cg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YTzHM6tkr/QQdZakH4YAgHfZlEEzfnvZx8xis+/MvL/3hZPR5AvxxZoZ7Ft/MMB6z
-	 xRVaJ0ybcHCTlzKyNEY0i3W32JTYE/i5pyY/9N1Shp0BjM3JBkA5J6oSnUobN1bdyE
-	 AM677ZlURoUpj8fp753r5tQFnd6HCyTiGUUj879TBb52n80UMA8/9ybTRUf+an2cqr
-	 lC387tiQACvsb2ABGlCLgcbSFLA/j9vYFIyMk05dSRdRIoMyiEp2j9PLqXsEMFwKjG
-	 Tuvp2fPNwTYz3Yh/JqldwXJy5iOiL5mXRvW2Z1KrsRXDs7Dgc7+53PV7m5nXeFxYtV
-	 hpWJTF4CGy77g==
-Date: Wed, 09 Dec 2026 10:02:04 -1000
-Message-ID: <5e97c1884d63d5a7336cb1c2c3ef4a46@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/7] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-In-Reply-To: <20261209154450.1281432-1-changwoo@igalia.com>
-References: <20261209154450.1281432-1-changwoo@igalia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GtD/ntV5
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f03983bc4cso417019e0c.1
+        for <sched-ext@lists.linux.dev>; Wed, 09 Dec 2026 12:49:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796849359; x=1797454159; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iHEP+nPF63HnULPauvbV5KVdd7FuS1yhtFuueO26xjo=;
+        b=GtD/ntV5DYL+4ouDCW49+/PVevdNTdPNcdTU6YBcmNDA7UulnHs/Yz2TtvakaN7GtZ
+         ogbEUV5qbkcwMxbWOoxC+W4MzRpH1+Npy9HyDJSFWFinmqjAhfYoGUR5PZUvnzFzP5LX
+         uhTgaq0qSNks1zLrFc+R8MuOcZXbBBgL9D1oYUEsFYoykrBVmxSrZ6CuckM6JMWWTaHN
+         seyxRg4XmSpi8wFtInXXKB4GvnFslpb5rN5Ox6edyuor9m9YdNQp2J+CvqdikUSwZsv2
+         A4LGrfyoarur29gYRqP87HUs2qOvsc6x4lVMz9pMvubMKqmbHTwG297vVi7trcrFZa38
+         5+XQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849359; x=1797454159;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iHEP+nPF63HnULPauvbV5KVdd7FuS1yhtFuueO26xjo=;
+        b=M02NzAYkmIeQEs2in1EbDUrVt16JL2yb53BoYxtN6ml7R1O951wmVNwcwF11qgbHzx
+         S42I6U/IUY1HDWRkZJN0XcY/cAK5sUkYQCZAavV1/VGzIxGl07lR0I+Pr7dU6+PrFIDq
+         XFHEEGtijx38/HUV0c3e5Qaq1NIdE6qDxkZvzK+N2zKRcfX5IgJ1/Jta5n8i6WyY/V7/
+         kXmjEq5sB5WCzWG84dY7evAJq74Ce4tDY8Xl8WaWSo3FgjnDA/b6hLB4dRqgcRs1L/Cy
+         2zolqN5pXSQfhEcLLvyKoifp3BxFU6wJn5G9D4fP29mCylPNwN0lgTOLSBEOt4gctV3g
+         A1bg==
+X-Forwarded-Encrypted: i=1; AL+hErHDF6cVSGh2IU+CMeBfR51q2/sZy9h2ngWEnRR6PK2T3cfO9Kz1GalVxk82V1RYxE1CcilqTdnQwzg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEZYscRvG/YgFf+WCmLceZGIZq/a1k6DnlR4cMtO9QH+aUNBrhz
+	dI/ueu6UxIf0QddB4H2nCUSW3HI7LAo5gwFEZpGfzY7J2MfKRBfambjT
+X-Gm-Gg: AZFdTZe4EzmttJ50bBPGqSDM8dfl7Swks4LWxw956Jc/CYEj54qWaDIa5fL+lPq9pLy
+	GVNTTWI7JhT0ai7xeMqxesHiuQe5YwlUNtYaCHia0KzH8Ea4WYumTFmTn+2X28BY1dW5LNJ64LR
+	Q+BjrA4Z2zBrpOr7SOCr7Hkwxvml0KwnLAwwXyx4QHDdNR1qfCLfmyEllJ22MO+8zVnyLB/H3OL
+	LaWYasWLGsP4DL+afqJmvbYdoNAxvr+SSzf1hSIp9eyWUJYfqAYPZZBvOJ7kmWdZPHdIlON+Q1I
+	Bx+wa9xx9/eFaUq9yQYJ5uSiTyKPHbb2Ukv2OIIQJfAYNMf16rAhti3LpzTRP5lKTyCmjSsvOqR
+	TNXcenAFzF2RkGqmf+NFE1OsjFcD+jvqBho5Td8AqcMxNX0BQOhW81xKq0zo94cjEl7QvukCtcX
+	UvN5vCmS477JMNvqS1Ti22GYdzELwOjqwDY5Zvnhe9vYkc5svy8l4C+R3dbMX3PU9Ll22CcbnL7
+	fOb9g4FMxd1Jz4DSYMMu1TxEJJrYPL5fw5g8ccg3rQu1NfQxmWHAxbG6fmYdANxzXyf4OlJioZm
+	o05qXEBgBFm6sc+H44oTI1utYeP72GWdtpIZcMAzNHC1yqJRh/hNxi6tKuZAryDERhWZwm2MEHb
+	nylzDHQG9Sh7a0g6QfWJ+GIAlecBNA3gLVA==
+X-Received: by 2002:a05:6122:d11:b0:5f0:4690:dcd7 with SMTP id 71dfb90a1353d-5f05315d616mr1557569e0c.3.1796849358674;
+        Wed, 09 Dec 2026 12:49:18 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05302d45bsm1219361e0c.4.2026.12.09.12.49.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:49:18 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 12:49:09 -0800
+Message-Id: <DNGHXNP2Y2HQ.26UHY4C7W53OC@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Quentin Monnet" <qmo@kernel.org>,
+ "Tejun Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Andrea
+ Righi" <arighi@nvidia.com>, "Changwoo Min" <changwoo@igalia.com>,
+ <sched-ext@lists.linux.dev>, "Jose E . Marchesi"
+ <jose.marchesi@oracle.com>, "David Faust" <david.faust@oracle.com>
+Subject: Re: [PATCH bpf-next 0/3] bpf: Use GCC's __arena keyword for the BPF
+ arena
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Vineet Gupta" <vineet.gupta@linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <20261209184915.3323180-1-vineet.gupta@linux.dev>
+References: <20261209184915.3323180-1-vineet.gupta@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -57,66 +109,69 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 
-Hello, Changwoo.
+On Wed, Dec 09, 2026 at 10:49 AM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>  23 files changed, 110 insertions(+), 45 deletions(-)
 
-The following is a Claude-generated review. It's fully AI-generated and I
-haven't vetted the points.
+Instead of touching every test, let's handle it the headers:
 
-- 4/7: The staging branch of scx_bpf_task_set_priv() tests
-  current->scx.kf_init_task == p && in_task() but not which scheduler is
-  calling. ops.init_task() can be preempted, and the ops of the scheduler
-  @p is still on then run in the same task context. With a task which
-  moves itself into a sub-scheduler's cgroup:
+diff --git a/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h b/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
+index 0eba529..67c99e1 100644
+--- a/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
++++ b/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h
+@@ -44,6 +44,11 @@
+ #define cast_user(ptr) bpf_addr_space_cast(ptr, 1, 0)
+ #endif
+ 
++/* Once __arena is defined, GCC and clang are the same to the progs. */
++#ifdef __BPF_FEATURE_ARENA
++#define __BPF_FEATURE_ADDR_SPACE_CAST 1
++#endif
++
+ void __arena* bpf_arena_alloc_pages(void *map, void __arena *addr, __u32 page_cnt,
+ 				    int node_id, __u64 flags) __ksym __weak;
+ int bpf_arena_reserve_pages(void *map, void __arena *addr, __u32 page_cnt) __ksym __weak;
+diff --git a/tools/testing/selftests/bpf/progs/bpf_misc.h b/tools/testing/selftests/bpf/progs/bpf_misc.h
+index ab9ded6..e0f7623 100644
+--- a/tools/testing/selftests/bpf/progs/bpf_misc.h
++++ b/tools/testing/selftests/bpf/progs/bpf_misc.h
+@@ -166,7 +166,7 @@
+ #define __success		__test_tag("test_expect_success")
+ #define __description(desc)	__test_tag("test_description=" desc)
+ #define __skip(reason)		__test_tag("test_skip=" reason)
+-#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
++#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) || defined(__BPF_FEATURE_ARENA)
+ #define __skip_without_arena
+ #else
+ #define __skip_without_arena	__skip("compiler does not support the arena address space")
+diff --git a/tools/testing/selftests/bpf/progs/verifier_loop_need.c b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
+index b871dc8..a9e36f8 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_loop_need.c
++++ b/tools/testing/selftests/bpf/progs/verifier_loop_need.c
+@@ -188,7 +188,6 @@ __naked void constant_argument(void)
+ 	     "if r0 == 0 goto +3; r1 = r0; r2 = 0; call %[bpf_ringbuf_discard];");
+ }
+ 
+-#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
+ /* Nothing checks where a pointer to arena points to */
+ OK("an address in arena is not followed")
+ NOT_WALKED
+@@ -198,7 +197,7 @@ __naked void arena_address(void)
+ 	"r1 = %[arena] ll;"
+ 	"r6 = 1;"
+ 	"r7 = 0;"
+-"1:	r1 = addr_space_cast(r6, 0x0, 0x1);"
++"1:	r1 = addr_space_cast(r6, 0, 1);"
+ 	"r0 = *(u64 *)(r1 + 0);"
+ 	"r6 *= 3;"
+ 	"r7 += 1;"
+@@ -207,7 +206,6 @@ __naked void arena_address(void)
+ 	"exit;"
+ 	:: __imm_addr(arena) : __clobber_all);
+ }
+-#endif
+ 
+ /*
+  *	p = NULL; for (i = 0; i < 3; i++) { if (have) n += *p; p = &val; have = 1; }
 
-  1. scx_cgroup_task_migrating() calls the sub-scheduler's
-     ops.init_task() with current == @p, which stages a value.
-  2. @p is preempted inside ops.init_task(), and the root's
-     ops.stopping() calls scx_bpf_task_set_priv() on @p.
-  3. The value goes to p->scx.bpf_priv_oob, and the kfunc returns true
-     without changing p->scx.bpf_priv.
-  4. scx_rehome_task() installs the root's value, and the
-     sub-scheduler's ops.enable() sees it instead of the one its
-     ops.init_task() staged.
-
-  This was reproduced with a root scheduler which sets the value from
-  ops.stopping(), a sub-scheduler whose ops.init_task() spins for 300ms
-  and another SCHED_EXT task on the same CPU. It stops triggering with
-  !scx_locked_rq() added to the test. Remembering which scheduler's
-  ops.init_task() is running and comparing against it could be another
-  way.
-
-  When another task does the move, the root's ops.running() for @p may
-  be able to do the same with current being the mover. This one is from
-  reading the code.
-
-- 6/7: task_bpf_priv fails if the runner itself is on SCHED_EXT, as
-  ops.enable() then replaces the staged value before step 0 reads it:
-
-    $ python3 -c 'import os; os.sched_setscheduler(0, 7, os.sched_param(0)); os.execv("./runner", ["./runner", "-t", "task_bpf_priv"])'
-    ERR: task_bpf_priv.c:49
-    Expected skel->bss->probe_priv == INIT_MAGIC (6664667330766546848 == 6664511711216474647)
-    not ok 1 task_bpf_priv #
-
-- 7/7: scx_test_wait_pid_sleeping() reads /proc/<pid>/stat with a pid of
-  the test's own namespace, so sub_handoff fails in a PID namespace
-  whose /proc is the parent's:
-
-    $ unshare -p -f sh -c 'i=0; while [ $i -lt 5000 ]; do /bin/true; i=$((i+1)); done; exec ./runner -t sub_handoff'
-    ERR: sub_handoff.c:262
-    Target didn't go to sleep
-    not ok 1 sub_handoff #
-
-- 1/7: dup_task_struct() copies the parent's p->scx.sched, and
-  p->scx.bpf_priv from 4/7 on, and the copies stay until sched_fork()
-  reaches init_scx_entity(). A tracing program which sees the child in
-  between, e.g. in copy_creds(), gets the parent's id from
-  scx_task_sched_id(). This one is from reading the code and hasn't been
-  reproduced.
-
-Thanks.
-
---
-tejun
+pw-bot: cr
