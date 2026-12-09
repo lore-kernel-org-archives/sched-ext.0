@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832114;
-	b=W+esSOU2wuIqcxFGOu7vn3xHbFa+hmvQJq6sEIss5a7/7t9tvMA9380NgXLjab94euPc
-	 jHm/+tTduqznALRGlRrbe+nM/wqVTh5oPEUJeaQodSYdCv3wCup7TSY7FXZMlB1jDw3uk
-	 I9TtwWwz8adTkp736wOGL7pSUBebElDULGW2sU+tssfQBvYZv9TysP/offoYXje86jG3V
-	 e70lfpfnJwya6FeZ5bDto8EJKsFXFMSX4g1hGSXP5fMrVcPzRqvXlBA0M03tp8/vdrW5E
-	 t+YdoIOf+7lp4Q4/pGyGIO87aCui25GCxEAcD54lyvKCu276bFjZh/njCeCTQg1MLEg==
+	t=1796832221;
+	b=fB2XGRpvsHyywKig0ZXSAj0EPa0QqZ9OYx2GuyTnkT2kXQAj+0MOzTZjq8zirO6mjMsY
+	 aNW0SeWTmmonCT/Qslzygf3aOwXr/GfaVoGylxakqvRhwFJ1azLgkdiIcWbm1ItkKqYHl
+	 J2p/etjIV6AC6CanqO7nqdaqaXGjJwWaZ4278/TzY38xtv0Y9J6WRv16TZlH36h1d5N64
+	 sAIcDjMva4iMgGI2SNeixJ+rsrEr3Elb+aHjkJlsQHZvEg0X7BXvoLjw/GYXEmO2InVOU
+	 sMsuW2kITZITxlhYoYjpeyg5baj+1xYpcY/LdpGXOaCLy1eaGTmB6QAKF7a1oP3t82w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832221;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fTJ/jnZ8gOo1UoiTywiW5JzdJSXQajzIZFS8ZriBkQ4=;
-	b=27QjwMbaOBTrVmp2vrwZX1dJ8mPa9eMi7Y9RL+8GIVdP1vwhbhQ5H+rEhg6GuCJIECxV
-	 K2V0W8nVXLxMqHQJNxK6/rV7uVTUJhJOr5PyQ9o7WlWV/tzjNJrt0rFr+n/uhhNeerlSI
-	 60M9VgXmeZzc1XuvsMrCIOqXwWEyAq0we+RM0QYSklKLe7rPKFFhSxfUiipFCDHqOln4K
-	 DPBy2lz2KuaI9mv+eZ3bfmt7y4FMGtf7QrsAfbNWuFQq5X16MCL5ZcGzOWsx0kBF8H5n9
-	 PahMjjPWPNMec/HHV8D5wh5jptIuxAmX4vOjbUCGfXaiZVrnkbTPhPsc2Q1bUcSC+Iw==
+	bh=XovHgZiiQ0HIZcG2Hms+Drh+lSoRy3Z8O2WH7HDBqz8=;
+	b=uUalbFQjjagHV4dkqqNt96IGSc3ednVOAv7UoQJUWO9C8QOkGdb481wlizQb8wkCbfZy
+	 79FIh2cDbYCCdGpqUONmaND4SKTzxqoBLrV2+weOGpOmokO01T1AXo6MOhVb2YIy9wj9B
+	 L9u0dJQhcV5SOVfSuTwYCLsTf3ZcJEgOfsYonATl0BrwsNGLvCl75j6Waf1Lj3CJJadk+
+	 ToC/LQ3MKzhDVufgMfNyIJdVzp3wSkSXEsyyZcDc4+IooefuQuls69Ce2ttnWcimbMHVM
+	 pSj4+J5oKSAJ4kLHkzFpw8yy9ggipGRJUk4DhpgL7bdV662GC54I2ML5UC7gXTdBbLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O42OgYZ8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eskq4JaP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAA5606A31D
-	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 16:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31352606A6AB
+	for <sched-ext@lists.linux.dev>; Wed,  9 Dec 2026 16:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O42OgYZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66AB41F0092B;
-	Wed,  9 Dec 2026 16:01:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eskq4JaP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD4581F0092B;
+	Wed,  9 Dec 2026 16:03:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832114;
-	bh=fTJ/jnZ8gOo1UoiTywiW5JzdJSXQajzIZFS8ZriBkQ4=;
+	s=k20260515; t=1796832220;
+	bh=XovHgZiiQ0HIZcG2Hms+Drh+lSoRy3Z8O2WH7HDBqz8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O42OgYZ8tox3pzyd765MvckwEVsnrGsxE3zwIH+YC4fNWSaSObQxHnnscONSDZfVD
-	 XMtHyqjR6hpO2xP2JirlodFUU1rA+iGWnxzWDsZfibOtE1sfGqx6Mf73MUNmixYnYT
-	 GqFvUA5CkQ1/SS+nuIQ2N6zsdyeaz/CE7muJO4YrVpL0KOiC5W1pl2sXy3lieCKrxZ
-	 M1aUv7lbQdzZXI3S7P6SxNlQuKwx9gJg33Yb9MLqfXPr+y9xZbTXilXyLoNgbe9mlI
-	 FnAM3imITjL05RLzOqYOpQtVEtV7Yz1EX1fyIQ7ksuJlQA+oYm6nTNefHuNtDpAStx
-	 /0NnebFQCuR3g==
-Message-ID: <sashiko-outbox-259123@kernel.org>
+	b=Eskq4JaPQcI3kNu+s5+sr/Ujp2npw/iMb6Z2H4gzlCFiJkzSa0U+8xOL+pAfgwdJS
+	 wEvhpYcXSDD872fxOad+cWoFyJY7wBg1q2WcH+wTx7wjtdmLo364R0CeWyLffDMDBs
+	 SI4PXdzFaiVvh0ND9YGbCJpK8u/8Xs8paFOGelRX/HtBHBuPyAqsFPgPv0qmAZ/diE
+	 CccmITRsZyf8J7Y3J0hEG9Zd0s7W84E0HVrDDNh2NtmYoH+xW+lr/+pBsbLdTea4jX
+	 sCB1lM4UJD2keF8LV4doWx1Oarhjjxl2dslm/SWWsMnPg21lw2JGdwDC55al6BawsG
+	 hQRsStswY2ZRQ==
+Message-ID: <sashiko-outbox-259127@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/7] sched_ext: Add p->scx.bpf_priv for O(1) task
- context lookup
+Subject: Re: [PATCH v4 5/7] sched_ext: scx_qmap: Cache task_ctx in
+ p->scx.bpf_priv
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Changwoo Min" <changwoo@igalia.com>
 Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261209154450.1281432-5-changwoo@igalia.com>
+In-Reply-To: <20261209154450.1281432-6-changwoo@igalia.com>
 References: <20261209154450.1281432-1-changwoo@igalia.com>
- <20261209154450.1281432-5-changwoo@igalia.com>
+ <20261209154450.1281432-6-changwoo@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sched-ext@lists.linux.dev
@@ -61,99 +61,65 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:01:54 +0000
+Date: Wed, 09 Dec 2026 16:03:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] sched_ext: scx_bpf_task_set_priv() staging check matches nested
-  ops
+- [Low] sched_ext: scx_qmap: unverified bpf_priv tag collision in
+  lookup_task_ctx()
 --
 
-commit fb3b3968f391ee02ceedb345be5623bfb5afa638
+commit 2fbcb33229f68243e51ff8dcc40fa626089c92db
 Author: Changwoo Min <changwoo@igalia.com>
 
-sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
 
-This commit adds p->scx.bpf_priv and the scx_bpf_task_set_priv() kfunc so
-BPF schedulers can store an opaque per-task value for O(1) lookup, staging
-values set during ops.init_task() in p->scx.bpf_priv_oob until
-p->scx.sched switches.  It also unifies task pinning for
-scx_bpf_task_set_priv() and select_cpu_from_kfunc() in scx_kf_pin_task().
+This commit caches each task's task_ctx arena pointer in p->scx.bpf_priv,
+tagged with scx_bpf_sched_id() in the upper 32 bits, so lookup_task_ctx()
+can avoid a task storage lookup on the fast path.
 
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index dacdbe1900c8d..718957226d66c 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
+> diff --git a/tools/sched_ext/scx_qmap.bpf.c b/tools/sched_ext/scx_qmap.bp=
+f.c
+> index 3951f1f6e3c6a..0191e8e6a77c8 100644
+> --- a/tools/sched_ext/scx_qmap.bpf.c
+> +++ b/tools/sched_ext/scx_qmap.bpf.c
 
 [ ... ]
 
-> @@ -10911,6 +10915,80 @@ __bpf_kfunc bool scx_bpf_task_set_lazy_resched(s=
-truct task_struct *p, bool lazy,
->  	return true;
->  }
+> @@ -256,12 +257,50 @@ static s32 pick_direct_dispatch_cid(struct task_str=
+uct *p, s32 prev_cid,
+
+[ ... ]
+
+>  static task_ctx_t *lookup_task_ctx(struct task_struct *p)
+>  {
+>  	struct task_ctx_stor_val *v;
+> +	u64 key =3D READ_ONCE(task_ctx_key);
+> +	u64 priv =3D scx_bpf_task_priv(p);
 > =20
-> +/* BPF schedulers and BPF arena need a 64-bit kernel */
-> +#ifdef CONFIG_64BIT
+>  	QMAP_TOUCH_ARENA();
+> =20
+> +	if (key && (u32)(priv >> 32) =3D=3D (u32)key)
+> +		return (task_ctx_t *)((key & ~0xffffffffULL) | (u32)priv);
 
-[ ... ]
+[Severity: Low]
+Can a non-qmap sub-scheduler's p->scx.bpf_priv value collide with
+task_ctx_key and make lookup_task_ctx() return a bogus arena pointer?
 
-> +__bpf_kfunc bool scx_bpf_task_set_priv(struct task_struct *p, u64 priv,
-> +				       const struct bpf_prog_aux *aux)
-> +{
-> +	struct scx_sched *sch;
-> +	unsigned long irq_flags;
-> +	bool pi_locked, ret =3D false;
-> +
-> +	guard(rcu)();
-> +	sch =3D scx_prog_sched(aux);
-> +	if (unlikely(!sch || !scx_kf_allowed_ctx(sch)))
-> +		return false;
-> +
-> +	/*
-> +	 * From @sch's ops.init_task() for @p, installed when @p switches to @s=
-ch.
-> +	 * An interrupt on this CPU sees the same current, so take only task
-> +	 * context, where nothing else can call this while the op runs.
-> +	 */
-> +	if (current->scx.kf_init_task =3D=3D p && in_task()) {
-> +		p->scx.bpf_priv_oob =3D priv;
-> +		return true;
-> +	}
+p->scx.bpf_priv is an opaque u64 with no kernel-enforced tag layout, and
+qmap_sub_attach() accepts non-qmap child sub-schedulers.  If one stores a
+value whose upper 32 bits match (1U << 31) | scx_bpf_sched_id(),
+qmap_dump_task() or qmap_core_sched_before() gets an arbitrary arena offset.
 
-[Severity: High]
-Can a nested scheduler callback running while ops.init_task() sleeps or is
-preempted clobber p->scx.bpf_priv_oob?
+Dereferencing taskc then reads unrelated arena memory (dumping bogus state
+or skewing core-sched ordering) or hits an unmapped arena page and logs an
+arena read violation.
 
-bpf_scx_check_member() allows ops.init_task() to sleep, and __scx_init_task=
-()
-leaves preemption enabled while current->scx.kf_init_task is set.  Inside
-__schedule(), in_task() remains true and current is unchanged until
-context_switch() finishes, so a nested callback on the outgoing scheduler
-hits the staging check during self-migration:
-
-scx_cgroup_task_migrating(to, p)        /* current =3D=3D p, on sch_old */
-  __scx_init_task(to, p, ...)
-    current->scx.kf_init_task =3D p
-    to->ops.init_task(p, ...)
-      <sleep or preemption>
-        __schedule()                    /* in_task() is still true */
-          sch_old->ops.stopping(p, ...)
-            scx_bpf_task_set_priv(p, old_priv)
-              p->scx.bpf_priv_oob =3D old_priv  <-- clobbers staged value
-
-Because this branch runs before scx_kf_pin_task() and without checking the
-initializing scheduler, sch_old's update to p->scx.bpf_priv is silently
-dropped while returning true, and old_priv is staged instead.  When p
-switches to the new scheduler, scx_set_task_sched() installs old_priv into
-p->scx.bpf_priv, breaking cross-scheduler isolation and letting the incoming
-scheduler dereference a foreign arena pointer.
-
-Recording the initializing scheduler alongside kf_init_task and requiring
-!scx_locked_rq() && !current->scx.kf_tasks[0] &&
-current->scx.kf_init_sched =3D=3D sch before staging into p->scx.bpf_priv_o=
-ob
-would prevent nested ops from matching this path.
+Since callbacks that see foreign tasks hold the task's rq lock, checking
+scx_task_sched_id(p) =3D=3D scx_bpf_sched_id() as documented by
+scx_bpf_task_set_priv() before trusting p->scx.bpf_priv would avoid the
+collision.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209154450.1281=
-432-1-changwoo@igalia.com?part=3D4
+432-1-changwoo@igalia.com?part=3D5
