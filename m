@@ -1,107 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871928;
-	b=F4+UUiACppL4AzVPpCHskrkGu7EWU6Esc7qycNr6a2EJYw0TaAeJkM0eJv7dtMGpo6tK
-	 jw/W4i/dZymZz10bewotdNPYB5jEjJlKdaMDybYX6hRdYhoKAYfm/2OIanePaRNF8TfJv
-	 PkLfdyRinW7zxlQ8s8BOQdZ2obrdo0nSWTSr/3MagT0EibidPNu72YrAqz5E3nTb7oPfm
-	 kzd21xnKBdLsNqD1pBcEJOeu50fiig9Uq3ly0xxWPweEWG3QMr8gLv2/QuPjEpYt1gjPi
-	 b8XqjK3zzt55chd7zQV1gRZl2n8AjhY2U/4cf7HfkcLFl/Ew/D9546X9ib9xMvGH5Iw==
+	t=1796872213;
+	b=jl9vG/uw3c0OPF5LLsb+6lQYwZUqAtnBV7ul9inBaPteEu0M41wGoApbpzBXYwmWUUO9
+	 N3vujEmPpSTtQuHKWRk7m/8cOww3egYqXZl25HZWKnag/zBdOKjpaX5otombDR2qpfCtJ
+	 weK5/66uO0AhIcq9bDiKQ8+lpQNDdJtpTL36bakjxVH7BMJeU1Xta8phPIj2lKxwnXsFP
+	 TJ07WqxUg74+2u2GC+rcj1EpbHvGZw6j8oa3j11fEsHp78XZKYhVo2IgZB1vGAP8QEDRB
+	 jEjxNi4rJK6zS9z89xeGNh13OCNdLg12bIVzfPC3+QNQnXeDdvnhnjSr4mwLq2jlXUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
-	b=3Jc+9PKVr06f/yZLgmRgTKqg2tR65PRWVV92X6QfOLsbePEDleF3l9M0tTsTY/VKfRIc
-	 PHCxRb9NIXRJiQ55gTNYJFSxV6NFCfWQRKyHTeGlDIUdBC8fLM0K88JEro4cS73Yi/ggv
-	 7NqvEYrR20sABTSEljxqj6LG6xmiMVQ+VLvpgiehK7eSz03dyEM357hA45uv77AIMeMhc
-	 95Ug2iMUcbYEnRfCpI0jup4RYSalyaR3e5VxzBUzvBkEsuJ7JrYqfG5hJqrjpcuyqUE1o
-	 aUi7cdcKhzmpqxJ5ey5DQOZ6tbG0rJw/kr/RuGURz6QtbA0e9u81xTLwXJGTsm90lfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872213;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
+	b=vTwXYl/kPrAYqT0hVSkiBtZ0o/ImTEsk3gIXHLwNzFvOjhfB11erDuEk3upULxQV6owS
+	 XptiyG7arOH4gv0S/r+4SwxQoWEeyE3D1hWw1sU7sJ9zKz1if0GD6WgSm8xrdzDIPr9K8
+	 xJZK+AW+vZm+fcTSSD1+iKWQPuXIbI1eIBDiB1UFksoR1eEq/T4AvTNT9xd7za+Gxk/P/
+	 fFdPydd8y99sLCh+tg0diEXFesdH5T77TbdQVmMPpCJSfkiuyyiBV/gfJM669Z6QYVVQx
+	 PPx6MK+tFOTs3vHld8+75gwbsMBifua9SpUoIA0zW25vAbmA7bBzjzzQ2+8n1GRM5/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0BsF0ZJ;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2XYQsKd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D465606A31A
-	for <sched-ext@lists.linux.dev>; Thu, 10 Dec 2026 03:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D465606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C40606A31A;
+	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0BsF0ZJ
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04e3bf46dso1800725ad.2
-        for <sched-ext@lists.linux.dev>; Wed, 09 Dec 2026 19:05:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796871927; x=1797476727; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
-        b=p0BsF0ZJT6R1prtENXvT3W1RUa0unnLlpQ0hjID4P31pLHSDTG6IyVOLwdJ4N4PrJU
-         RbVclHmO+TKeunktw3mxWFy4hTpJpnAN+SaqJWbPOEjgFWLBRLVTS1JZGtttdiOe6yUB
-         YZ8r1reRHABM1mAARlXWFIQ8aV+Xxm93pKF6Q81K3biIfCPkec5Mn3bAXWLlZYiq07LU
-         KlKEvk7VqPbB7o50mJJ/cfz6i3yrjSHXmacK8hTsnMAFb/mRYQgrJzhsrGMN1NdTpUIv
-         JPyBhONz1kbbQ9rDaWs1tXjrIQNO9+MXvPewRo/4Yha12D8MkDHJswDPZq/cv/DxQm4o
-         4knA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796871927; x=1797476727;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
-        b=uDDBcY8ao4zuFbOM/dfY4Scw+ps9B6AD7SuHgKetO5jea8GMcZhxYZFZotCF/4yw9j
-         PSSN6VUfCoYVNbYzzeppoAhdwWTXnqlkeE4YR1kJZSIC8QHis3CSCVlE9rAGbvbGBaif
-         OYvkcM3at9ynyQm0sOIK0S6t7QqkfSCZgDaVrfT/QXetK+dXcvYSuwVUtV/cnk0Km9lL
-         eXTxlC00iprIUMS58aU5S6FeZQdqifBJ8CV+991+FXK5BJyEvqtQdWUWFKz/NVMEmB1Y
-         J7VWEKqCDxNrAHTdCuqAST/A3YKGjKKm9Y2nPMKpEoxnUV4F3yELNIK7ZcBsfYxQxP34
-         bljA==
-X-Forwarded-Encrypted: i=1; AL+hErETXEuXBAL4xIWUH/Fg5iYAij935TDm+EEgY874agIT9BZ44c5DBa3r2GZDI1owfUhax53fxxTVDsE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG6fqlUDgF9+86bY4tb9FMA2TkuFOMJY4a4ZNvPOhjAIz67FoFi
-	7jsEt1MvdjomG5N97v+aRbzhwiMYcrSvRaHn5q6hB6Mo4dHQFKFWjuyw
-X-Gm-Gg: AZFdTZckeVdCIncBEy7nToJ0TfQC++Fz5VLqK6WG9nE/wxSEnJ8vlwuEv/fS3yloddD
-	59cZ8yeiOSUHM10FpmvQFaB1sraIXEbbGX9Uo+ghOaDZZw0ct9g4+/B8WVkh5yycc2K/PjxYigY
-	/oHbnh0gpLRc5+w3+KYe5H+M3gOK7KHQ35/PBMbOYwmqkXMl9IE81/TcERgUugL6VsiY3aYKNrc
-	XzsQl/lr7hOc62UK+DUavVwxQ/VbvapslXv//Krt7ypSx/3+7LWoIgXjhmMEwG+sbe+AeCKwrm9
-	4MMMz5OjWbel/vOAPGUwtf3/6mFaRQogeF7O5t2hTpgogGbcJOPvFYhxoBAedzgmqP3UwQJ6C5L
-	bSl4Jvfh6B0BakZ4Zclg6sxUk9osM80eTrhmUGmEx8VXiQu647ypyHTcmsnS3EXeo67/zC5/yQs
-	WWS6BI2Kdpg8+LbaJvV93RnsP/QRgHiLYvq3VEq5G/gPL3/uguMxfuuabthdDOv6yS5bV/O/pk8
-	omxvQbGeaLu4Xm0KhvMAAikqG7EEALT9tgVX99pQzvv2NhIJ+wc6mxZ0uaSgO6tDfwQ0y+5AyFv
-	JrXTxePs+3V6+3ghfuqYZlGmgp6OGU8Amf35zyh0wDjLmPtfDz79XJPDO8XDed5ulVmiyBoIKbl
-	9IMyirYYHbEHJ+HMb5XD7vKmfKKUmwB3p8w==
-X-Received: by 2002:a17:903:190d:b0:2ed:ebc:460f with SMTP id d9443c01a7336-2f42c42ad0emr54399495ad.33.1796871927337;
-        Wed, 09 Dec 2026 19:05:27 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c555bsm28371365ad.28.2026.12.09.19.05.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 19:05:26 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 03:05:26 +0000
-Message-Id: <DNGPXR3AYFTK.2L9X9P3QCSQC7@gmail.com>
-Subject: Re: [PATCH bpf-next v4 0/7] bpf, fork: fix use-after-frees on task
- pointers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
- <oleg@redhat.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, "Rik van Riel"
- <riel@surriel.com>, <amd-gfx@lists.freedesktop.org>,
- <akpm@linux-foundation.org>, <peterz@infradead.org>, <mingo@redhat.com>,
- <kees@kernel.org>, <tj@kernel.org>, <bsingharora@gmail.com>,
- <eddyz87@gmail.com>, <memxor@gmail.com>, <yonghong.song@linux.dev>,
- <martin.lau@linux.dev>, <song@kernel.org>, <jolsa@kernel.org>,
- <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
- <jason.wessel@windriver.com>, <danielt@kernel.org>,
- <dianders@chromium.org>, <kgdb-bugreport@lists.sourceforge.net>,
- <sched-ext@lists.linux.dev>, <linux-mm@kvack.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2XYQsKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34281F0092B;
+	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796872212;
+	bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=i2XYQsKdIy4y5c861YBB6ng27N3TsGklXYjW4DgiRjpmP5W8gJvTqC9v4CnR6WjHP
+	 Vt3poOVAWopKm/e9EpCt1IFg91p2NBvDp8fmPNEK+jKH018mXTtEM0MD2WTboa3xgZ
+	 o4L0YCUG4lf1jTU9i0d0owB52M1rXh/jIYPcA/nUgwZ5KT0lRxWVtAjW+D3g9r/O9D
+	 vlt7omINnt+8nbDsHc/+iTGVMV2iEdfXT+lDT2R2Y5JpxCyWUW31OExqOl1FM21MUb
+	 Z8VI7Rz/xIaz1WjIcUCchLbLvmvU4HfUCJbuawL8wFRTtKrz4YD7c5cpNcb7ugxt6T
+	 VX0l0HBdENYXA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B34380AADC;
+	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -111,14 +53,63 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v4 0/7] bpf,
+ fork: fix use-after-frees on task pointers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179687221114.2793291.6741615734093784385.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 03:10:11 +0000
+References: <20261208195337.14861-1-mason@kernel.org>
+In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Felix.Kuehling@amd.com, riel@surriel.com, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev, linux-mm@kvack.org
 
-On Tue, Dec 08, 2026 at 01:27 PM Chris Mason <mason@kernel.org> wrote:
-> - Patch 1: BPF thread walks.
-> - Patch 2: idle tasks, which never get a new parent.
-> - Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
-> - Patch 6: bpf_task_real_parent().  For idle tasks, it needs patch 2.
-> - Patch 7: a selftest for patch 6.
+Hello:
 
-Applied patches 1, 6 and 7 to bpf-next.
-No idea who can land the rest.
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
+
+On Tue, 08 Dec 2026 16:27:49 -0500 you wrote:
+> Hi everyone,
+> 
+> This is v4 of the AI generated fixes for stale pointers in task_struct.
+> 
+> Once a task has been released, its pointers to other tasks can be stale, and so
+> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
+> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
+> parent.
+> 
+> [...]
+
+Here is the summary with links:
+  - [bpf-next,v4,1/7] bpf: don't let the task iterator reach freed tasks
+    https://git.kernel.org/bpf/bpf-next/c/7a5b6f89ebd9
+  - [bpf-next,v4,2/7] fork: make init_task the parent of idle tasks
+    (no matching commit)
+  - [bpf-next,v4,3/7] tsacct: don't read the leader of a reaped thread
+    (no matching commit)
+  - [bpf-next,v4,4/7] drm/amdkfd: fix exit races in kfd_create_process()
+    (no matching commit)
+  - [bpf-next,v4,5/7] kdb: don't read the parent of a reaped task
+    (no matching commit)
+  - [bpf-next,v4,6/7] bpf: add bpf_task_real_parent()
+    https://git.kernel.org/bpf/bpf-next/c/fc489ba89a32
+  - [bpf-next,v4,7/7] selftests/bpf: test bpf_task_real_parent()
+    https://git.kernel.org/bpf/bpf-next/c/f3e0605bdef6
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
