@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875807;
-	b=aMpBmn86nK7tkA1Kx76v4scSCZL309tjyK0iEVLmGZVRiu/xvCbi5Tegh2w700VHtvmh
-	 a9paegGoz1HgcjrZjDDiqZcmd499nSA71dOH7v9XzTW3i1xXfAm/b2Now2PwFGvhYP9pJ
-	 zhR1nnmjg6FiRogwoamGw8qRf0R1uQu9MU89ygbUrT5/U78O51AI7KAqO0zuqSFUbYjVN
-	 EPJgglwwAjA7oFKR8mATyQkmuKM1zGJOS+y82ZZT9Eob+NAw74myT6GbR/2kMogGzLm0o
-	 xxVQw7rzmSkg6RVvNgNmNvPquBdsAHY/eCOP4wGdAj+OkDTneuU8s3ftli1aCwRKqAA==
+	t=1796898069;
+	b=Sfsl/jsJ9SVldUJYXV3Z0DwhMrtQ7gcG01NVCx1IxRQ9d+yHMbgbxs/c7POups4l3u3h
+	 MWK0BJTUw1Ia8Yq/TlPwtgwO1T/f1gwI1hXelYL4jb7QBMI51haNmW5AxXGARQ2Z5t1H6
+	 IMozNw6qKeQA5f3O2YIDBFMElD+m05eI0YUbB1YYZJ5WBLuGvMhlbeDrQvvWTN9hI6C4K
+	 DpXwPOPVPod5yoCGnec93W2xvYkMP3/V4b8wp1rpEdwvLt1eD5b1eu24ocuEZZKvFvlhi
+	 Lb1MNvADZi4Iu00sPe9+klVdxaZU9aer2bM0aN7yBpmBWvvPwvTN04/D/wOMW/6f1MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875807;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=BxDJ3TJdlr7Z6bT0hpl9UH5fJXsKK+k7TD2WfqFngKs=;
-	b=47TIjThqe2CJkhNQvScNc1qJrUambU4xffFOim8dkD7SxZCE/CcqY8owJXttNKpeP2yE
-	 UQ2RqzT6iu8GePGijiXVpEbohRFwaZM2PaVpQKp2qOOU9RzINp5vwVlA7lFCO+K/Me+CJ
-	 lfLnHymW0mHN9g3i3/OXKxRgguo1efQ9Ijl3msSs9cy9hCoWqouZeNHY2BoRAQ3gCTwG+
-	 6A2ae1PQ5R7kblYVlCUuPYxV4hV00mAJIZu/wD1btfvcbrxHAlwpE478DyJHzhZ9bGeMz
-	 T4/9jzVql0MDHDMqEB+VB3wKnp0/+8VNHoEKMih+BZLbD8rMeJPFY3vizr9BhyYjuqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZXsFyrRdPJPRPqXpK7sGZpdmeZwH86CpiEZOr9Qji4E=;
+	b=FzflP/5v2nOMabHHfLf6pCSqhkoFi8hvQvrrpOEyYQu+YW0Uf5cU6dOqjDJ21Q9cVzBd
+	 rAGcFvHnTjb+djimCTkdL9F/HT4UaO3KvMmEAD+0EtUrQZhuRFyMx9a4OG7Ar3uq6Ip+0
+	 5BN2SNWPQ7HosLie/q6CLuLuqBSnnVTQ8fzDaWbvhklA4SxGDg6pYMg+erEYx3AeIHnMs
+	 F2kXWHLUJ2NuOEWaJaJNuowcTiRIzcATU21674aafgv0R0mfZmqd3iV9Q0rdqlp+auYmW
+	 GNbMgP6bb9+JgehOs2mbwv7gcfTuwyGOPXs26bGf/813LB/0blj4so7ENBxGO8wFH3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrBZq19F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DhGRaEnS;
+	arc=none smtp.remote-ip=209.85.208.69
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com [209.85.208.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C25606A329;
-	Thu, 10 Dec 2026 04:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50879606A32E
+	for <sched-ext@lists.linux.dev>; Thu, 10 Dec 2026 10:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50879606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrBZq19F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03431F00936;
-	Thu, 10 Dec 2026 04:10:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796875807;
-	bh=BxDJ3TJdlr7Z6bT0hpl9UH5fJXsKK+k7TD2WfqFngKs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=FrBZq19FGyqcnjX/XA6JzxGRq05hzfVrzAL/DDjl413x0JXMaWZlfkP9jfUEIF3JQ
-	 O1yBvPrtiOkpIiMvjOdy4Ui4jhnr2s01VF2cNNxqYroM3I6Aeo9oiqnbMQj6SLiVbm
-	 Fs++RAJPp+Zsozw5wSdo8Guf/N7XirnF1rFDtaYYTHAvN4M05pU0YkfN/vSeQZ51Dy
-	 WogFiDXjJfZAY/COSpA1AMpkInXjCMhQVavqwm012WF0wwoWmBcuCUabrxnhfc/fJ9
-	 pcBv88u1kA8+H/+LhROjjevoVRDrZprXZu9/MyD9Gz4Hd6Jm6Mxik0htypX2PfJWJ2
-	 mxJP99SlOw84w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B92380AADD;
-	Thu, 10 Dec 2026 04:10:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DhGRaEnS
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6ba810fb7caso794370a12.0
+        for <sched-ext@lists.linux.dev>; Thu, 10 Dec 2026 02:21:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796898068; x=1797502868; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZXsFyrRdPJPRPqXpK7sGZpdmeZwH86CpiEZOr9Qji4E=;
+        b=DhGRaEnSLNv6Zy5hFFxAUFqqlBsBluWNlfnD9NPq9MdWCmVFo6wQFmoLrKKg703Fxx
+         RgUYIJ4e+xKYBY7mYypEzuvkMfljcK2IVD/A/n8+kAOmj1f2fOOR6G0fYLQbMlSlPvD5
+         4TTpDK1PiYZeDC3GWHGi4T2hcNw+glkmzfs0+ZBVGPHvnlLiHkT6ZKw9UKn83HdZBROH
+         XH94irzu/cRZ4vo1pO7fY5t1KEA/Q4x8O6rZTgKMBv1yoWLhss5GSYPSLVzp4mUnpLy6
+         QZLDOuZS/bzpDfMKQlKc8/dyYb/YQ46tDZV8iqfTt3lQBG8lYL7Jzp7K7CQtnptBxIYv
+         Yz4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796898068; x=1797502868;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZXsFyrRdPJPRPqXpK7sGZpdmeZwH86CpiEZOr9Qji4E=;
+        b=IyTXlnOYftqjUYCutG+BF+Efc0z+agBuP7yZ1T2q700bUa8IOd8BU/T5E3Lgim5N20
+         3QpFcrkUBP9ocjNsjfbQ9xHkkZo12vfrXogC3MXZtkBa4pE+MOzYSXkIwyk6yM1iUQGa
+         0pOTqF5dNFdfG6iX4eJWTmHYEeKq8KJXczK2j9S8jrHQDHrH36tUrfHjbpU9Z2CdVkUx
+         gBUYUJyK5Uzc/4zu9WA0DLlHuSQY1ZbjeUaO6MaVQGm4Ol8kIUYsyHkhhlsNSnyOMJNm
+         HHROxjZuCmVbnAa3lXNuik+BZyAfcHs7cAQjjWKKrTTuYkytn07qxoRK92N7A64sqYze
+         VwPA==
+X-Gm-Message-State: AB4q+uHfV1A8uYQGnkdoEso3T9PpK2vCMKf4mhwAh0ElHv0sbQfFq4D5
+	Ytk46AQtGD8mYKn/jWNULSF8UX0Ht9+Nm2bxeMS3M5TQAh8NYSJMjI/1JMmT+vmBqDs32i1/qC3
+	ttU99ez2mVU8Byg==
+X-Received: from educ21.prod.google.com ([2002:a05:6402:1015:b0:6b9:36d1:45de])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:aa7:cd89:0:b0:6a9:8863:ada4 with SMTP id 4fb4d7f45d1cf-6bfd8af3153mr973741a12.3.1796898067522;
+ Thu, 10 Dec 2026 02:21:07 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:21:05 +0000
+In-Reply-To: <sashiko-outbox-259334@kernel.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -52,51 +76,29 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v2 0/3] bpf: Use GCC's __arena keyword for the
- BPF
- arena
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179687580565.2816439.237913146885692492.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 04:10:05 +0000
-References: <20261209222629.36046-1-vineet.gupta@linux.dev>
-In-Reply-To: <20261209222629.36046-1-vineet.gupta@linux.dev>
-To: Vineet Gupta <vineet.gupta@linux.dev>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, qmo@kernel.org, tj@kernel.org, void@manifault.com,
- arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
- jose.marchesi@oracle.com, david.faust@oracle.com
+Mime-Version: 1.0
+References: <20261209164840.1867875-1-jpiecuch@google.com> <20261209164840.1867875-6-jpiecuch@google.com>
+ <sashiko-outbox-259334@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210102059.1814923-2-jpiecuch@google.com>
+Subject: Re: [RFC PATCH v2 5/5] selftests/sched_ext: Add immed_strand test
+From: Kuba Piecuch <jpiecuch@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: sched-ext@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hello:
+On Wed, 09 Dec 2026 18:12, sashiko-bot@kernel.org wrote:
+> In run(), both the tracepoint and struct_ops bpf_links are attached before
+> fork_task() spawns the SCHED_FIFO spinner (rt_hog_spec), which loops forever
+> when period_us is 0.  If the parent is killed abnormally, the orphaned child
+> keeps spinning on sib_cpu while holding the inherited bpf_link references.
+>
+> Because immed_strand_ops uses SCX_OPS_SWITCH_PARTIAL, once no SCHED_EXT
+> tasks remain the watchdog will not eject the scheduler, leaving it attached
+> and blocking subsequent sched_ext tests until the orphan is killed manually.
+>
+> Calling prctl(PR_SET_PDEATHSIG, SIGKILL) followed by a getppid() check right
+> after fork() would ensure the child exits and releases the inherited
+> descriptors if the parent terminates unexpectedly.
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
-
-On Wed,  9 Dec 2026 14:26:23 -0800 you wrote:
-> GCC as of 2026-11-30 supports BPF arena, with commit f5701b9ae408
-> ("bpf: support the arena address space [PR124974]") for GCC 17.
-> It supports this via the keyword based named address spaces vs.
-> clang's __attribute__((address_space(1))). To distinguish between
-> the two it advertises __BPF_FEATURE_ARENA vs. clang's
-> __BPF_FEATURE_ADDR_SPACE_CAST.
-> 
-> [...]
-
-Here is the summary with links:
-  - [bpf-next,v2,1/3] bpftool, selftests/bpf: Use GCC's __arena keyword for the BPF arena
-    https://git.kernel.org/bpf/bpf-next/c/6cb77df9583a
-  - [bpf-next,v2,2/3] sched_ext: Use GCC's __arena keyword for the BPF arena
-    (no matching commit)
-  - [bpf-next,v2,3/3] selftests/bpf: Run the arena tests with GCC's __arena keyword
-    https://git.kernel.org/bpf/bpf-next/c/f12ba71aa062
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Valid finding, will address this in v3.
