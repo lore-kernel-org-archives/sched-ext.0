@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934806;
-	b=Udu+K29jYcG+DvXZhAOrsSTAv0cEIrUAstGMiZ4BCWU+xUb46bF+wGmtYdV9liFBYvQ5
-	 kA7bxtxb4EgsljlQpfYI6Q1ZLKR2dSqma9OtcSdGCtzXC/EDELxiJ67fOlKOKEG6awJnU
-	 RJyCaCUZ30sA2Rs5sTWZjjn43dKMETeEayck3FHcCgxa5T+0ExCf61Cm7pR+uKnepQlNf
-	 pKLItmaYicyjKkljP/z1lMAnY5xfpU1B40d7/tJejV9l2BKTUPmimeNiKbHVDpoutideg
-	 F+ZUn+GXeRF1BD6EkdsUulDgbpOTvCS+hB3RuvtCJ/BmY97U9zQsmuJsQ96UEKBI0Dg==
+	t=1796934810;
+	b=yyQdjseY22B5Uy+PceTA0rNdxF7LnIctN44Lj+Kida4S7T3L1OaS/9fd7CWa5Ar8ZYRv
+	 t9XVQY4LSFl2DMfQgnncx+FrDNTX3F16poKtUqlFJ9fQJBtw7RLI8JtVgE5/AMfyLfYrj
+	 piWlZYjcDh/ri7baWgBBjbDn00gmwOlvCHQqaU3LP/4f+SEkpgY1R8P+L7VHudvFo/VND
+	 vSaAeH2NPi/jydLcnxhoVZoNGroleYaZ73tH2oYvuXMn9x8EPXLfkkUSMY6HsnFjBUMWH
+	 VBMO8/t5rmx7iLxZDK3uPtBFnMacLZ/LKk7RMyqs5k1tPOzOmH+FL2eqr+FY3kUfhtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934810;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bF5kPTmvMKWzWyN2yMLbo+yT60ZlSnYsDOj8GHuuojw=;
-	b=Ie6pxNws0BSllY25vHtnCtoGgcyP/E1JsfqUr08BQ8a7OPagg1a2g4V2R/htQJN32kI3
-	 lgrS7JHWciThoSapZzNzJkH4wu9CFZcu9818MFZnihWage/XRpVT9DHWLPUNcfaIvCVll
-	 03szcHNs7/5uCejmMO8NgM5b5iUl7cqdwVwGtQEtoa+ziQKoTgkkdsp7WYsgDmJVgr2HG
-	 sIo9l2W/nNx10XI4EKULCC9JHmC01ksD9KL6+IrWN12LCkXcZlmTQJjaH5LVv1l3GwW/h
-	 6vyqM6bH3Cxu9liHPQNNpEb2VmlHMfdhAYQRAe1nylPEWVJU0YTBnyFY2Rgvq1X77jA==
+	bh=omR4QvEIjBNmlI4u2tliDBk2V6zth1Qavjkg/6RFuG0=;
+	b=btfWXjaXWIIp9tEXflFGNnvFOAd+s0X1/a/5Ov54Au0dM/+hBhbzdIEr5pbS4ReX6/kN
+	 2K7J01he3Eyz/Kl0LhbVKJQfhIzYdwN6mBig83CTMRMV3gkjUPo7PhiEMj0cQcJFizDRq
+	 2WO1Mf1mjd+jCOF28d8pS/LsxcnRwIqdFM31HA2ZKZzBqEMODu4/yRon6YRADRXUSQq0l
+	 LkB1QtTlVu+P7j/pSuuixIPyfSIE1roHquHLY2sfLW6RY/03EG7uBW+pO69vsduwHvtwr
+	 jmjcJ618c1qbK/3V1i8brIbmTP7j76iFmAEXty02rDIC2R7rnG/zhHQ2kUW6cbWakLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=va0ufIe2;
-	arc=none smtp.remote-ip=95.215.58.119
-Received: from mta1.migadu.com (out-119.mta1.migadu.com [95.215.58.119])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dSMI2YdB;
+	arc=none smtp.remote-ip=95.215.58.122
+Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108D4606A339
-	for <sched-ext@lists.linux.dev>; Thu, 10 Dec 2026 20:33:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108D4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C355E606A336
+	for <sched-ext@lists.linux.dev>; Thu, 10 Dec 2026 20:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C355E606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=va0ufIe2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dSMI2YdB
 X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=ZsASJflyLX70Httn+0UkKK0LICEZZSqX0/V3Kzw8i6E=;
+DKIM-Signature: a=rsa-sha256; bh=jYofe21DAStegeuNEOOFRUObZKmcbU7qfDonIvZDaS4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796934803; v=1; x=1797539603;
- b=va0ufIe2cUKfABvr5p7kQ4ObEVVDNn5yP8SgqBeBMGkVW78uPKQAGD5JFCiKX6NUGRbLYFtF
- j6U7+1dctw8wIbKTzxbHU3i42KoSXqEPh++GbRtkGoql/pQDlkFVW42AK2Fqakidy2h9N4Q3MPb
- lQWwSHWovsMahPtVVm/7bDOM=
+ t=1796934806; v=1; x=1797539606;
+ b=dSMI2YdB5A5vUPECilaM+Gp9eo/pYcmSNnD4Be4qP/V4/q6ZpxdqzfF5Tgsf+sIcq9lEV+vi
+ 2tEB7h2tWnDkPkJytcL10HEqxYVi1WjVJk4jVkSzDP9P17SLT3bvpiOdfMmc9z8ReOK252YJMq7
+ PJWgpHmDaMraggE7FBUcY2tw=
 X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 33773fc88624b3b6;
-	Thu, 10 Dec 2026 20:33:22 +0000
-X-Mizu-Trace-ID: 33773fc88624b3b6
+Received: by smtp.migadu.com with ESMTPS id f98d339816823c08;
+	Thu, 10 Dec 2026 20:33:26 +0000
+X-Mizu-Trace-ID: f98d339816823c08
 X-Migadu-Flow: FLOW_OUT
 From: Ihor Solodrai <ihor.solodrai@linux.dev>
 To: Alexei Starovoitov <ast@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Alan Maguire <alan.maguire@oracle.com>,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	sched-ext@lists.linux.dev
-Subject: [PATCH bpf-next v4 1/6] resolve_btfids: Include libbpf_internal.h in main.c
-Date: Thu, 10 Dec 2026 13:32:52 -0700
-Message-ID: <20261210203257.11814-2-ihor.solodrai@linux.dev>
+Subject: [PATCH bpf-next v4 2/6] sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
+Date: Thu, 10 Dec 2026 13:32:53 -0700
+Message-ID: <20261210203257.11814-3-ihor.solodrai@linux.dev>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210203257.11814-1-ihor.solodrai@linux.dev>
 References: <20261210203257.11814-1-ihor.solodrai@linux.dev>
@@ -79,120 +79,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-resolve_btfids links libbpf statically and can call its internal
-functions, but main.c can't include libbpf_internal.h, because it
-poisons kernel integer typedefs such as u32. Both also define
-pr_debug() and pr_info(), and btf_colors.c wraps libbpf_sha256().
+compat.bpf.h declares scx_bpf_dsq_insert___v2___compat and similar
+names. libbpf drops the last ___ suffix of a declaration and looks up
+the rest exactly. So these names resolve the kernel's ___v2 kfuncs.
 
-A later patch calls libbpf's kfunc prototype matcher from main.c as
-well. Include libbpf_internal.h in main.c instead of adding another
-wrapper.
+The next patch makes libbpf drop the last suffix of kernel function
+names too and select a variant by prototype. Then the ___v2___compat
+names resolve nothing, and the wrappers silently fall back to the
+___v1 kfuncs. For example, scx_bpf_dsq_move_to_local() drops
+enq_flags.
 
-Skip the poison if LIBBPF_ALLOW_KERNEL_TYPEDEFS is defined and define
-it in main.c before the include.
+Try the ___v2 names first. libbpf with that patch resolves them by
+prototype. Older libbpf leaves them unresolved, because the
+unsuffixed kfunc has a different prototype. It still resolves the
+___v2___compat names that follow.
 
-No functional change.
-
-Suggested-by: Andrii Nakryiko <andrii@kernel.org>
 Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
 ---
- tools/bpf/resolve_btfids/btf_colors.c | 11 -----------
- tools/bpf/resolve_btfids/btf_colors.h |  4 ----
- tools/bpf/resolve_btfids/main.c       |  9 +++++++--
- tools/lib/bpf/libbpf_internal.h       |  2 ++
- 4 files changed, 9 insertions(+), 17 deletions(-)
+ tools/sched_ext/include/scx/compat.bpf.h | 48 +++++++++++++++++-------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
-diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
-index 5d307d70e7f2..d5c01fcdcd05 100644
---- a/tools/bpf/resolve_btfids/btf_colors.c
-+++ b/tools/bpf/resolve_btfids/btf_colors.c
-@@ -2,17 +2,6 @@
- #include <bpf/libbpf_internal.h>
- #include "btf_colors.h"
+diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
+index 254882bd8ce6..fcbf7908defd 100644
+--- a/tools/sched_ext/include/scx/compat.bpf.h
++++ b/tools/sched_ext/include/scx/compat.bpf.h
+@@ -29,8 +29,10 @@ struct cgroup *scx_bpf_task_cgroup___new(struct task_struct *p) __ksym __weak;
+  * scx_bpf_dispatch_from_dsq() and friends were added during v6.12 by
+  * 4c30f5ce4f7a ("sched_ext: Implement scx_bpf_dispatch[_vtime]_from_dsq()").
+  *
+- * v7.1: scx_bpf_dsq_move_to_local___v2() to add @enq_flags.
++ * v7.1: scx_bpf_dsq_move_to_local___v2() to add @enq_flags. Older libbpf can
++ * resolve it only through the extra ___compat suffix.
+  */
++bool scx_bpf_dsq_move_to_local___v2(u64 dsq_id, u64 enq_flags) __ksym __weak;
+ bool scx_bpf_dsq_move_to_local___v2___compat(u64 dsq_id, u64 enq_flags) __ksym __weak;
+ bool scx_bpf_dsq_move_to_local___v1(u64 dsq_id) __ksym __weak;
+ void scx_bpf_dsq_move_set_slice___new(struct bpf_iter_scx_dsq *it__iter, u64 slice) __ksym __weak;
+@@ -45,11 +47,13 @@ bool scx_bpf_dispatch_from_dsq___old(struct bpf_iter_scx_dsq *it__iter, struct t
+ bool scx_bpf_dispatch_vtime_from_dsq___old(struct bpf_iter_scx_dsq *it__iter, struct task_struct *p, u64 dsq_id, u64 enq_flags) __ksym __weak;
  
--/*
-- * Functions in this file mainly exist to refer to functions from libbpf_internal.h,
-- * which can't be included in main.c because of the u32 poison and pr_warn macro conflicts.
-- */
--
--void btf_sha256(const void *data, size_t len,
--		__u8 out[BTF_SHA256_DIGEST_LENGTH])
--{
--	libbpf_sha256(data, len, out);
--}
--
+ #define scx_bpf_dsq_move_to_local(dsq_id, enq_flags)				\
+-	(bpf_ksym_exists(scx_bpf_dsq_move_to_local___v2___compat) ?		\
+-	 scx_bpf_dsq_move_to_local___v2___compat((dsq_id), (enq_flags)) :	\
+-	 (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v1) ?			\
+-	  scx_bpf_dsq_move_to_local___v1((dsq_id)) :				\
+-	  scx_bpf_consume___old((dsq_id))))
++	(bpf_ksym_exists(scx_bpf_dsq_move_to_local___v2) ?			\
++	 scx_bpf_dsq_move_to_local___v2((dsq_id), (enq_flags)) :		\
++	 (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v2___compat) ?		\
++	  scx_bpf_dsq_move_to_local___v2___compat((dsq_id), (enq_flags)) :	\
++	  (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v1) ?			\
++	   scx_bpf_dsq_move_to_local___v1((dsq_id)) :				\
++	   scx_bpf_consume___old((dsq_id)))))
+ 
+ #define scx_bpf_dsq_move_set_slice(it__iter, slice)				\
+ 	(bpf_ksym_exists(scx_bpf_dsq_move_set_slice___new) ?			\
+@@ -430,12 +434,13 @@ scx_bpf_dsq_insert_vtime(struct task_struct *p, u64 dsq_id, u64 slice, u64 vtime
  /*
-  * Marks `root_id` and local types reachable from it with `color`.
-  * `colors` is indexed by source ID; worklist has room for every local type.
-diff --git a/tools/bpf/resolve_btfids/btf_colors.h b/tools/bpf/resolve_btfids/btf_colors.h
-index 56a85a242d6b..9cea757cb356 100644
---- a/tools/bpf/resolve_btfids/btf_colors.h
-+++ b/tools/bpf/resolve_btfids/btf_colors.h
-@@ -11,10 +11,6 @@ enum btf_color {
- 	BTF_COLOR_SHARED = BTF_COLOR_MAIN | BTF_COLOR_LOC,
- };
+  * v6.19: scx_bpf_dsq_insert() now returns bool instead of void. Move
+  * scx_bpf_dsq_insert() decl to common.bpf.h and drop compat helper after v6.22.
+- * The extra ___compat suffix is to work around libbpf not ignoring __SUFFIX on
+- * kernel side. The entire suffix can be dropped later.
++ * Older libbpf can resolve scx_bpf_dsq_insert___v2() only through the extra
++ * ___compat suffix.
+  *
+  * v6.13: scx_bpf_dsq_insert() renaming is also handled here. See the block on
+  * dispatch renaming above for more details.
+  */
++bool scx_bpf_dsq_insert___v2(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq_flags) __ksym __weak;
+ bool scx_bpf_dsq_insert___v2___compat(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq_flags) __ksym __weak;
+ void scx_bpf_dsq_insert___v1(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq_flags) __ksym __weak;
+ void scx_bpf_dispatch___compat(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq_flags) __ksym __weak;
+@@ -443,7 +448,9 @@ void scx_bpf_dispatch___compat(struct task_struct *p, u64 dsq_id, u64 slice, u64
+ static inline bool
+ scx_bpf_dsq_insert(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq_flags)
+ {
+-	if (bpf_ksym_exists(scx_bpf_dsq_insert___v2___compat)) {
++	if (bpf_ksym_exists(scx_bpf_dsq_insert___v2)) {
++		return scx_bpf_dsq_insert___v2(p, dsq_id, slice, enq_flags);
++	} else if (bpf_ksym_exists(scx_bpf_dsq_insert___v2___compat)) {
+ 		return scx_bpf_dsq_insert___v2___compat(p, dsq_id, slice, enq_flags);
+ 	} else if (bpf_ksym_exists(scx_bpf_dsq_insert___v1)) {
+ 		scx_bpf_dsq_insert___v1(p, dsq_id, slice, enq_flags);
+@@ -506,23 +513,32 @@ static inline bool __COMPAT_has_dsq_reenq_task(void)
  
--#define BTF_SHA256_DIGEST_LENGTH	32
--
--void btf_sha256(const void *data, size_t len,
--		__u8 out[BTF_SHA256_DIGEST_LENGTH]);
- void btf_mark_reachable(struct btf *btf, __u32 root, enum btf_color color,
- 			__u8 *colors, __u32 *worklist);
+ /*
+  * v6.19: The new void variant can be called from anywhere while the older v1
+- * variant can only be called from ops.cpu_release(). The double ___ prefixes on
+- * the v2 variant need to be removed once libbpf is updated to ignore ___ prefix
+- * on kernel side. Drop the wrapper and move the decl to common.bpf.h after
+- * v6.22.
++ * variant can only be called from ops.cpu_release(). Older libbpf can resolve
++ * the v2 variant only through the extra ___compat suffix. Drop the wrapper and
++ * move the decl to common.bpf.h after v6.22.
+  */
+ u32 scx_bpf_reenqueue_local___v1(void) __ksym __weak;
++void scx_bpf_reenqueue_local___v2(void) __ksym __weak;
+ void scx_bpf_reenqueue_local___v2___compat(void) __ksym __weak;
  
-diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
-index 919b301e88f3..bd65fb4cf51d 100644
---- a/tools/bpf/resolve_btfids/main.c
-+++ b/tools/bpf/resolve_btfids/main.c
-@@ -93,12 +93,15 @@
- #include <linux/limits.h>
- #include <bpf/btf.h>
- #include <bpf/libbpf.h>
-+#define LIBBPF_ALLOW_KERNEL_TYPEDEFS
-+#include <bpf/libbpf_internal.h>
- #include "btf_colors.h"
- #include "fmodret.h"
- #include <subcmd/parse-options.h>
+ static inline bool __COMPAT_scx_bpf_reenqueue_local_from_anywhere(void)
+ {
+-	return bpf_ksym_exists(scx_bpf_reenqueue_local___v2___compat);
++	bool v2 = bpf_ksym_exists(scx_bpf_reenqueue_local___v2);
++
++	/*
++	 * Without the barrier, clang folds || into a bitwise OR of the two ksym
++	 * addresses, which the verifier rejects.
++	 */
++	barrier_var(v2);
++	return v2 || bpf_ksym_exists(scx_bpf_reenqueue_local___v2___compat);
+ }
  
- #define BTF_IDS_SECTION	".BTF_ids"
- #define BTF_LINK_MODULE_NAME_MAX	64
-+#define BTF_SHA256_DIGEST_LENGTH	SHA256_DIGEST_LENGTH
- #define BTF_ID_PREFIX	"__BTF_ID__"
- 
- #define BTF_STRUCT	"struct"
-@@ -248,6 +251,9 @@ static int eprintf(int level, int var, const char *fmt, ...)
- #define pr_fmt(fmt) fmt
- #endif
- 
-+/* replace libbpf_internal.h's */
-+#undef pr_debug
-+#undef pr_info
- #define pr_debug(fmt, ...) \
- 	eprintf(1, verbose, pr_fmt(fmt), ##__VA_ARGS__)
- #define pr_debugN(n, fmt, ...) \
-@@ -1205,8 +1211,7 @@ static int patch_btf_link(struct object *obj, const struct btf_link *link)
+ static inline void scx_bpf_reenqueue_local(void)
+ {
+ 	if (__COMPAT_has_generic_reenq())
+ 		scx_bpf_dsq_reenq___compat(SCX_DSQ_LOCAL, 0);
++	else if (bpf_ksym_exists(scx_bpf_reenqueue_local___v2))
++		scx_bpf_reenqueue_local___v2();
+ 	else if (__COMPAT_scx_bpf_reenqueue_local_from_anywhere())
+ 		scx_bpf_reenqueue_local___v2___compat();
+ 	else
+@@ -541,6 +557,10 @@ static inline int scx_bpf_reenqueue_local_from_anywhere(void)
+ 		scx_bpf_dsq_reenq___compat(SCX_DSQ_LOCAL, 0);
+ 		return 0;
  	}
- 	memset(data->d_buf, 0, data->d_size);
- 	memcpy(data->d_buf, link->module, strlen(link->module) + 1);
--	btf_sha256(raw_btf_data, raw_btf_size,
--		   (u8 *)data->d_buf + module_name_len);
-+	libbpf_sha256(raw_btf_data, raw_btf_size, (u8 *)data->d_buf + module_name_len);
- 	size = (u8 *)data->d_buf + module_name_len + BTF_SHA256_DIGEST_LENGTH;
- 	if (obj->efile.encoding == ELFDATA2LSB) {
- 		size[0] = raw_btf_size;
-diff --git a/tools/lib/bpf/libbpf_internal.h b/tools/lib/bpf/libbpf_internal.h
-index e90b5336bac0..bb18508cce88 100644
---- a/tools/lib/bpf/libbpf_internal.h
-+++ b/tools/lib/bpf/libbpf_internal.h
-@@ -35,7 +35,9 @@
- #endif
- 
- /* make sure libbpf doesn't use kernel-only integer typedefs */
-+#ifndef LIBBPF_ALLOW_KERNEL_TYPEDEFS
- #pragma GCC poison u8 u16 u32 u64 s8 s16 s32 s64
-+#endif
- 
- /* prevent accidental re-addition of reallocarray() */
- #pragma GCC poison reallocarray
++	if (bpf_ksym_exists(scx_bpf_reenqueue_local___v2)) {
++		scx_bpf_reenqueue_local___v2();
++		return 0;
++	}
+ 	if (__COMPAT_scx_bpf_reenqueue_local_from_anywhere()) {
+ 		scx_bpf_reenqueue_local___v2___compat();
+ 		return 0;
 -- 
 2.56.0
 
