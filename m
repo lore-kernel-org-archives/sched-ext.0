@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872213;
-	b=jl9vG/uw3c0OPF5LLsb+6lQYwZUqAtnBV7ul9inBaPteEu0M41wGoApbpzBXYwmWUUO9
-	 N3vujEmPpSTtQuHKWRk7m/8cOww3egYqXZl25HZWKnag/zBdOKjpaX5otombDR2qpfCtJ
-	 weK5/66uO0AhIcq9bDiKQ8+lpQNDdJtpTL36bakjxVH7BMJeU1Xta8phPIj2lKxwnXsFP
-	 TJ07WqxUg74+2u2GC+rcj1EpbHvGZw6j8oa3j11fEsHp78XZKYhVo2IgZB1vGAP8QEDRB
-	 jEjxNi4rJK6zS9z89xeGNh13OCNdLg12bIVzfPC3+QNQnXeDdvnhnjSr4mwLq2jlXUA==
+	t=1796873881;
+	b=1c9R3SLG0HDRisvVslD8J1dcRbLgiLQY62E/qSSCY/EmUQUrLFrN7owsr9Hn5g43UCXp
+	 pdLHZn/GJpj3rGrWp4dfA6gY5VZ8I3FtVtZE1bwH62lZCavNNEQRaS1He9NueDZcsNVBY
+	 dbbdi8pHZJVL3KrpZA7UWE+wSFRKdXYBgMUy3sbI+SQOj+FV1sruh4/aTSD8RFjyYQ23Z
+	 MsQcii6KcXETmuL02fEABZXjLklGk1Yc0fbp78yL5oDihkqIKkEf3GXbpdnTNu9QPMucG
+	 X8n2fPltvnJLElFdIC+5DK1quM6W64GHjP1lEyWuYF7QPQJV97sr4BO5mw1e+og7p8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872213;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
-	b=vTwXYl/kPrAYqT0hVSkiBtZ0o/ImTEsk3gIXHLwNzFvOjhfB11erDuEk3upULxQV6owS
-	 XptiyG7arOH4gv0S/r+4SwxQoWEeyE3D1hWw1sU7sJ9zKz1if0GD6WgSm8xrdzDIPr9K8
-	 xJZK+AW+vZm+fcTSSD1+iKWQPuXIbI1eIBDiB1UFksoR1eEq/T4AvTNT9xd7za+Gxk/P/
-	 fFdPydd8y99sLCh+tg0diEXFesdH5T77TbdQVmMPpCJSfkiuyyiBV/gfJM669Z6QYVVQx
-	 PPx6MK+tFOTs3vHld8+75gwbsMBifua9SpUoIA0zW25vAbmA7bBzjzzQ2+8n1GRM5/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873881;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/ysAt+XAr3uu/vSKEzioDD7uCzVtwfuZzTsWuoQ34Gs=;
+	b=RFmK7A+42zFl0xpo9DRpYIDxJFOSS7e6i2xyF83iM3WSadRf408J2VGtSGABqTNNtZfX
+	 SeR7oD/Os/OnWU7Ym89mFQndEjPiXL0bo/ykfzNId6lvMVZ8DD4F6X/EsrFRwA/e5P5Fu
+	 oIAjml4QWHNePriUwUZQwr1hemGuMiBT70bdKc+PanKWhZ8rxHvGBt67TzsrsWccVus5A
+	 DBUgfV7XLqMxH6enh3Cf0PeKxSSWVoJo12J1abQRHRXmb/NT6mvA1vh3fkxVlewWdPEs9
+	 Kqa3oe9+TUWPgOsJFS6sKb2DUg/tZTDCyqZfvfRZpxGNqXD8ArKYBml/mVdhJDUH6yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2XYQsKd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=syGlEqDB;
+	arc=none smtp.remote-ip=91.218.175.1
+Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C40606A31A;
-	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF4B606A31D
+	for <sched-ext@lists.linux.dev>; Thu, 10 Dec 2026 03:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2XYQsKd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34281F0092B;
-	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872212;
-	bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=i2XYQsKdIy4y5c861YBB6ng27N3TsGklXYjW4DgiRjpmP5W8gJvTqC9v4CnR6WjHP
-	 Vt3poOVAWopKm/e9EpCt1IFg91p2NBvDp8fmPNEK+jKH018mXTtEM0MD2WTboa3xgZ
-	 o4L0YCUG4lf1jTU9i0d0owB52M1rXh/jIYPcA/nUgwZ5KT0lRxWVtAjW+D3g9r/O9D
-	 vlt7omINnt+8nbDsHc/+iTGVMV2iEdfXT+lDT2R2Y5JpxCyWUW31OExqOl1FM21MUb
-	 Z8VI7Rz/xIaz1WjIcUCchLbLvmvU4HfUCJbuawL8wFRTtKrz4YD7c5cpNcb7ugxt6T
-	 VX0l0HBdENYXA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B34380AADC;
-	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=syGlEqDB
+X-Envelope-To: sched-ext@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Y2sL09v669PidI1uxgoWinHl7AZcB8uvDzC/+RGx4lo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796873878; v=1; x=1797478678;
+ b=syGlEqDBdM7j6sKw/48gL1Vt4VwLP89CW9zNGYOpiFFMLjoGxQAAX4za2pbodr5wu/1bTjrP
+ 6+nT2VehYsLVXjrQRAUTwk03k2dcx8BePMtoihA4eng4W6fWimyVRQKRTV5z8KzyHwIqBVbJZec
+ UiCH8gtuB9LtuuBGkmC40r74=
+X-Envelope-To: sched-ext@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id d7afabcae18f6bce;
+	Thu, 10 Dec 2026 03:37:57 +0000
+X-Mizu-Trace-ID: d7afabcae18f6bce
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5380d2d3-c428-44b7-be70-520b72199553@linux.dev>
+Date: Wed, 9 Dec 2026 19:37:52 -0800
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -53,63 +58,51 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v4 0/7] bpf,
- fork: fix use-after-frees on task pointers
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179687221114.2793291.6741615734093784385.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 03:10:11 +0000
-References: <20261208195337.14861-1-mason@kernel.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- Felix.Kuehling@amd.com, riel@surriel.com, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 2/3] sched_ext: Use GCC's __arena keyword for
+ the BPF arena
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Quentin Monnet <qmo@kernel.org>,
+ Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+ Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>,
+ sched-ext@lists.linux.dev, "Jose E . Marchesi" <jose.marchesi@oracle.com>,
+ David Faust <david.faust@oracle.com>
+References: <20261209222629.36046-1-vineet.gupta@linux.dev>
+ <20261209222629.36046-3-vineet.gupta@linux.dev>
+ <DNGPIED00U1D.RS3R2EGEE4H5@gmail.com>
+From: Vineet Gupta <vineet.gupta@linux.dev>
+Content-Language: en-US
+In-Reply-To: <DNGPIED00U1D.RS3R2EGEE4H5@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On 12/9/26 6:45 PM, Alexei Starovoitov wrote:
+> On Wed, Dec 09, 2026 at 02:26 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>> -#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && !defined(BPF_ARENA_FORCE_ASM)
+>> +#if defined(__BPF_FEATURE_ARENA) && !defined(BPF_ARENA_FORCE_ASM)
+> This will conflict with sched_ext/for-7.5.
+> Tejun changed the same line in commit 0a5e9cf2525f
+> ("sched_ext: Sync common and compat headers from the scx repo").
+>
+> Can gcc compile sched-ext?
+> Is it a prep patch?
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+This series is not fixing sched-ext : that is its own set of GCC and 
+verifier changes including the same header which exists there too.
+So I guess we can drop sched-ext change here and it will be synced back 
+up when GCC chnages start landing the sched-ext repo?
 
-On Tue, 08 Dec 2026 16:27:49 -0500 you wrote:
-> Hi everyone,
-> 
-> This is v4 of the AI generated fixes for stale pointers in task_struct.
-> 
-> Once a task has been released, its pointers to other tasks can be stale, and so
-> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
-> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
-> parent.
-> 
-> [...]
+Making sched-ext work is a whole different set of can of worms: several 
+GCC generic passes hit. I have it mostly working and loading but needs 
+to be productized obviously - the main prereq arena stuff is still 
+trickling in as you might have seen.
 
-Here is the summary with links:
-  - [bpf-next,v4,1/7] bpf: don't let the task iterator reach freed tasks
-    https://git.kernel.org/bpf/bpf-next/c/7a5b6f89ebd9
-  - [bpf-next,v4,2/7] fork: make init_task the parent of idle tasks
-    (no matching commit)
-  - [bpf-next,v4,3/7] tsacct: don't read the leader of a reaped thread
-    (no matching commit)
-  - [bpf-next,v4,4/7] drm/amdkfd: fix exit races in kfd_create_process()
-    (no matching commit)
-  - [bpf-next,v4,5/7] kdb: don't read the parent of a reaped task
-    (no matching commit)
-  - [bpf-next,v4,6/7] bpf: add bpf_task_real_parent()
-    https://git.kernel.org/bpf/bpf-next/c/fc489ba89a32
-  - [bpf-next,v4,7/7] selftests/bpf: test bpf_task_real_parent()
-    https://git.kernel.org/bpf/bpf-next/c/f3e0605bdef6
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Thx,
+-Vineet
 
 
