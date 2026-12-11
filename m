@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998290;
-	b=B8+z80/MQcO92Ta6K4e6r92JV9MP4GwYS1TCeZ8Nh6NzBNnQJcbS1tg9oaEZNmSuX1fD
-	 rrBjGmefJPTBrC2mAQl5gjUq0K/yaTOZLxR4jEzJBjw63lYsRe6DU5VPUGcsVtlG2svVf
-	 nyDFnveV3m3idlBXMCl/1YZC8ghZeRRVbZiUz6SWFlhR5mV3CkKIT0BGuJZ2tS9OPAmnC
-	 ssmhRJpPbFEg+SxZBVQUO1W+XTflQNMmfyiodyL+VZHrdUbJ2no/XkV7PBstbj3FIMjQe
-	 5k9cPvK2xLO2jWADi1VTtwLeE38ANdHlvkaOzPNiOgHhaD4NVaCU7imLTXVfbavNYnw==
+	t=1796998291;
+	b=Lnpa/6Zv+bxE07urbYe10FIwBM2gvtJrNDKUm8KAM2Pni6AuyBBOapfVuD8SIaJqV3Up
+	 aJTAvDQBpOliMs38CrazwA5R+xc8BdmB+oQ2j5L3Jnm1ibNFHZg2OzZWJGnXat19mkXH1
+	 kXBm/b1X3SXWsdzT1mXgKGcatTIBipc2+MsUWHchy0tbGAd3vaui7JSAwc/1kN8p10bgF
+	 nrvIdhgrPTKqLZXHHJ3l8FXJouDWXmoUv/JHX645RN8avJhV0sduLgcOJ+7QF1uTSzD3g
+	 uOsng9azf3cOpPShOnl0kRWVAuHnhOvaJ8jsoZeUB+7cP5eYuGqRQL+pE1bUqJm1reA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EJ3T7zwG6Hmi8jbjauCkQPWB2ES8CAvyt+4FqEg6FOY=;
-	b=fTF8bHIRC4LngUGEQbtBO26+vX5nLsHo67hvrOvFYwqjb6yBba8Kcp7qE2HnhOaZwhdw
-	 5F1wzQ/HwGvD6H0nsfOKDWt2GJvViTujfZtmES6oH+yjQ77guPbaOKp6Bv83N/IGOrLBJ
-	 CJoO4CWIpP/mcUAvvRPSlhdlLW+rh3WKno0Ww8Dxf8vIkMg1Enxny/dTMiGcwk7ngxNwE
-	 3w3PCFUFZyyBxeXJWMPt9sVTgZoyjLV5zAejq5LtNKYyyHrtRPJDuXWNfxrcX2gakylSl
-	 l1G9D0kOAyWh4hK2zu77lrpgH363+MG8EekK2q4vXMptEIJ9co61K1/REZj48Kz/OjQ==
+	bh=UzfTB6b6HTtpEFDnraFkGc6/vWDttXOOY33gXnk8ab8=;
+	b=Szi5jBys4cq+/TeJRMS9aKDvLPc9AI9pCXdPeQVwf+3AMl0aK38dyyeAaAz/llZCExsr
+	 p2hln5yUSjVlvY1Q270rlPman0DOr8vi+WFTil5ZE1s/wB27BJ4qSZbOj8W8LzLs5jw97
+	 LV2dkqISncRTfSL4rqOIJfOp/c44cZLiKgmE9Dd+RSjKOApY5sWjjhMI3ydzUpebwSKGE
+	 9xMp+5ozqEZxBmNPLRDH3nGZgk5zfdXYYIZaIZ1Mf9IcUJ+hlwvb3dz/vRgtCIkAEIYbz
+	 W+fdfT5XISBi4Ef/4GeWJjaL5HgTgEsscSa5R4lx5sBFQSVB7prcsLfEYnmIdYqjoow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IzPmUlNq;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zKPIXFNI;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFFA606A32D
-	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 14:11:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADFFA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEFE606A685
+	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 14:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEFE606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IzPmUlNq
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso306223f8f.2
-        for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 06:11:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zKPIXFNI
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so8353045e9.2
+        for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 06:11:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796998288; x=1797603088; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1796998289; x=1797603089; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EJ3T7zwG6Hmi8jbjauCkQPWB2ES8CAvyt+4FqEg6FOY=;
-        b=IzPmUlNqYwLEbNgSYLxq1Z2NLey7jy3B3wLGj5LcGJYm03IXDXVpW8bzcQptRf7HIH
-         SR9c++U2R2Q/ufmRC/W4BXJl3pBCtzC6pmUPc1W+UxVttHBCrb/60zWs1VqOGuSc5tMO
-         oHX3aKKe8XeayOhc6ZUKEyITGQTbsb7+ckb66X2JS59WxHaWK3C1ZvyOVIPzt7oJ6zju
-         JGUSYK8cQtggYWVU7MKy9trTq5r6+V1wNVcQMgG+b2xoCgtcth8YWOtSqR31gu3gmJzS
-         N7AtusOTTyzQKj1U6jvm+sJRqs9EDRzVmwQ/4vyfhIZGy3bxZJTG9vWOd9D9yjQsgqS3
-         82kQ==
+        bh=UzfTB6b6HTtpEFDnraFkGc6/vWDttXOOY33gXnk8ab8=;
+        b=zKPIXFNIApYDU8tWUbHtJU3Osby0hBXlM1dOVE/ZGHDGpARCrEIPTtr3OFrKKF09ht
+         xlKEUpXRBMYqAPW3Oqq16XFxeSELESmTHheeFRRGGUWD5tHe5j5j4BlQ2Lfl51QI12oZ
+         8ZztNObp/6dOq7nawn4hFZzMhka8OeVX2uYv/pCLM5YwwBg6ZlBshx3VChbJXIupUEuH
+         BXZkqOXDDi99HNpW77bred1sIxM1n0VPkaFkrajE5tyr37BSAWwQPAGFQ47gmU94Yjfr
+         sWFzPJgPLbEdPY6qsEeWx0HJ8Fwu0IRhu6DJ9hOmpQ2l1abBFLV60LHsemjmy9pRXBFi
+         UUfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998288; x=1797603088;
+        d=1e100.net; s=20260707; t=1796998289; x=1797603089;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EJ3T7zwG6Hmi8jbjauCkQPWB2ES8CAvyt+4FqEg6FOY=;
-        b=UN8D1P2N3qvOtK5QjePFOT6YW8hw0skpmdMubq/iiHnSNj+m2LDANxIqf8iPKqGVxH
-         78LVYU2s+/304Zs6wykj0xG7U6DkUB7ItZQkxTVo+KbwboVCzkHYU7RjUR1/3MCDiU3H
-         IHjmxrVJ46Ax7S3XAbAmIUzroGxBlG0JhQ/uQLdVWmzf32R9LA+mjiYAdEW/iX7nDX7S
-         JLETCpNqLbBJuAmpo99gCC2QCTSglbq+Mts/1L+zeY7S1i1sa8d682wc572ojbCyv5Hp
-         prjlKY3+M3HrsMpT4gmUem05T6TKPX4pdH4EZPUqb+P+kzGe0Ww8edlFdRxjOK3OTN57
-         lO9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGcs6AB6iuAJKkd/+2iyQRwtC1X29OSvlItj+2PEn1sXtXUVCG+PHwZr4l6jhbCvHhpXpZauj1axtI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFef5jRIjHAIzrfFVJoQvfRvLul2DIk0G3GFmbyC9bbWU9oH7Bi
-	MluQujZLERlgVsK8Scxt1nHm8UgtNQQNs0Ef1+yCuxo6cgf5rF6fQH+Plmj6GYaskBc=
-X-Gm-Gg: AZFdTZcWNzVkdzRi0QaCZxB5H1aR4t7Qpssh+aKAGIF+dCX9074UpnG9NNADzK9C7N1
-	gp0NccfrVoWloeLpD1KL7+34oMXgtcRKwEJ+ThIXq8Uiojr8QMs2yUsYuY2JRLFszMMeRJZOAZ8
-	WgAEmREQwK0AtdFr9JcpLfGQpVjnzXiGlNQNEJFIGTH+uUBH7ghmBOAps7uobWKxiX4utcjdRbV
-	P/5WNzIohe3QQQeXsGCJL3rgPiBXJf+VLCv3UBoor8tkJj6MUCbluO+fhDWpD3eyRFbrcPDFpCd
-	cQsPNM8zbcsUkCDIEHF/JXrSy1y6XtuZ2vM5s65NwjlvNwbglNQtjyYvmCcb1D/fK5HTLUBNrES
-	48pafyXd0xcC9+XIYshv/mxObh8fDRjV/aX/FmP//+PkDpOxywBImlRKgX5ljrVo2PsdZ1OCI7g
-	buLequaAzfTxeltTPb793YeSqc1vL2L1eEpAGbterjsB+YD97B9Q1/qU2tQrDb4gtk8cRoCjFy2
-	9eEbWpU+Df7Ms0fbaBNM8SwDoxlhB9GdyjwUGmp3jJWMhUzR/F+jUtXd+QfALc0QbYJJiniqGls
-	r1JeAI5zFhHCFjKpFbfrOm+49buZrn1kCniX4bJVlq/KzcI=
-X-Received: by 2002:a05:6000:2b89:b0:492:ea10:b073 with SMTP id ffacd0b85a97d-4e33c9af3fdmr2950015f8f.18.1796998287823;
-        Fri, 11 Dec 2026 06:11:27 -0800 (PST)
+        bh=UzfTB6b6HTtpEFDnraFkGc6/vWDttXOOY33gXnk8ab8=;
+        b=YOBcuHAmaYRj53A40oqd/DuHioA96GCr75zOHEWcMnwbX3gB7QnytV3BtqowSaMiRh
+         awms4uqFAfP2R35xqcXZ4hlBD/UIMRZPFvWGAE08ZuITuCSLS4VHZGeuWL5loZGy9tg1
+         BgelygTUgKvHxZNLjDvND2/6+8a3tAJ72+OuMSaGP1Jrhf9rZUg1eBH8MbGDDoRS/gIb
+         zctVYyXNUZL5vuuy6qvWa+66boldWN3LBkqSTv6imiP5Wl9avJsf6J6MQbj+gDjRlL66
+         G/xqBT0kcY7VAgAAkCS72fOxkjBy2tfD2ZGICVcA757fh4QKm+uLGf3GZ3RDvpopeIxK
+         bCBw==
+X-Forwarded-Encrypted: i=1; AL+hErH/Pe/UWgfq/23JGjTH4Vb3xiwb7MgA0wHwZttdcfQkChL81UTCOLpQhL/uvqVqLqfghnhdFF1WHVU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/cvIR/973MlhXTkGiyn7CctTlekDONNqNwIv/bQU0HlQa5S7n2
+	mn3+fGX1XFqvp1OIHgzMe+JafdQBwcfwcF2TC+zHl6WYdwf8OdlmA+6G0Euvgyk0GOY=
+X-Gm-Gg: AZFdTZcza7ZOg3idZHATyN3XD2ruLznFU4hFrlTGb3Xb8wSVnAZQn3e8+fwAlMTHjFD
+	hLDghMARAC7/Z+WHOimnAzE9ki9e9BVHgHWXFKd9XNr6eFzPMGmb9NIkq6mophgo9niRZ9gR+J7
+	WUc3I4UgydK9bTaBgJnx8EnWnujleW8xr5ieFwx1sBVA/StqSd21JlCsb7Hp94TX/UyC0IbPjvL
+	Z4h/ubqPWj6rr1JlSCtKD2tVql7K3+Oq66Fa8vkCfeT6nmnj0PDd+MkWTyUs9I/ho03GfLdRhAo
+	qyCElTWkA1eBgmakxFJCDgY9peVj5ADzKpfwve9nH+CRePRQzZA5DMef3D99nxs54Rq4/7GTJpw
+	Q80EXbWSPech/vsnFg5wqjGHMydXyiflM7V7CBxgV/pxKnoG8ehCgJjj0tW9go6WXbwuHywbmda
+	AN8NjRCe/2/wL037nLumhYkY6dZeSr/gQRdn5LDLSDQ4xNSl6ZBtXti0O2NE7eJeHfl+e+GxihO
+	hYRhBa11RuxBUtsBGkYs3gbT07KFURSjKkLTJykt5gbwz9jIvwsL+Kgd5c1pLW9Ugw7o0m5mW4t
+	QcWGie9zCDM9dmBgoSAagFLuzdGQFypKEabIsmY32X9Rkg==
+X-Received: by 2002:a05:600c:19ce:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bc27a1191bmr53898775e9.18.1796998289211;
+        Fri, 11 Dec 2026 06:11:29 -0800 (PST)
 Received: from vingu-cube.home ([2a01:e0a:11f4:3020:cfab:4b3d:a47c:18de])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:11:26 -0800 (PST)
+        Fri, 11 Dec 2026 06:11:28 -0800 (PST)
 From: Vincent Guittot <vincent.guittot@linaro.org>
 To: mingo@redhat.com,
 	peterz@infradead.org,
@@ -106,9 +106,9 @@ Cc: qyousef@layalina.io,
 	elif.topuz@arm.com,
 	qiliang.yuan@linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: [PATCH 02/20 v4] sched/fair: Cleanup task accounting
-Date: Fri, 11 Dec 2026 15:11:00 +0100
-Message-ID: <20261211141119.1442608-3-vincent.guittot@linaro.org>
+Subject: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+Date: Fri, 11 Dec 2026 15:11:01 +0100
+Message-ID: <20261211141119.1442608-4-vincent.guittot@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
@@ -123,109 +123,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Split account_entity_en/dequeue and move the task accounting part in
-en/dequeue_task_fair instead of the en/dequeue_hierarchy
+When prev CPU entered idle while a task was sleeping, we assume that the
+latter received enough running time and the lag can be cleared similarly to
+what happens for a negative lag.
+Track CPU's idle phase and save it when a task goes to sleep. Then check if
+the local CPU entered idle while the task was sleeping when enqueuing the
+waking task.
+This only applies if the task didn't migrate at wakeup.
 
+Suggested-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
 ---
- kernel/sched/fair.c | 42 +++++++++++++++++-------------------------
- 1 file changed, 17 insertions(+), 25 deletions(-)
+ include/linux/sched.h |  1 +
+ kernel/sched/fair.c   | 34 +++++++++++++++++++++++++++++++---
+ kernel/sched/sched.h  |  1 +
+ 3 files changed, 33 insertions(+), 3 deletions(-)
 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 4b592b2ad58e..db6ba89e4de8 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -593,6 +593,7 @@ struct sched_entity {
+ 	u64				vruntime;
+ 	/* Approximated virtual lag: */
+ 	s64				vlag;
++	u32				vlag_seq;
+ 	/* 'Protected' deadline, to give out minimum quantums: */
+ 	u64				vprot;
+ 	u64				slice;
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index f36aa3f31ddf..77f0e1ba141b 100644
+index 77f0e1ba141b..6a7c7f1ce772 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -1929,7 +1929,7 @@ void account_mm_sched(struct rq *rq, struct task_struct *p, s64 delta_exec)
+@@ -909,10 +909,32 @@ bool update_entity_lag(struct cfs_rq *cfs_rq, struct sched_entity *se)
+ 			vlag = min(vlag, 0);
+ 	}
+ 	se->vlag = vlag;
++	se->vlag_seq = cfs_rq->idle_seq;
  
- 	mm_sched_llc = get_pref_llc(p, grp);
- 
--	/* task not on rq accounted later in account_entity_enqueue() */
-+	/* task not on rq accounted later in account_task_enqueue() */
- 	if (task_running_on_cpu(rq->cpu, p) &&
- 	    READ_ONCE(p->preferred_llc) != mm_sched_llc) {
- 		account_llc_dequeue(rq, p);
-@@ -4702,35 +4702,23 @@ static inline void update_scan_period(struct task_struct *p, int new_cpu)
- #endif /* !CONFIG_NUMA_BALANCING */
- 
- static void
--account_entity_enqueue(struct cfs_rq *cfs_rq, struct sched_entity *se)
-+account_task_enqueue(struct rq *rq, struct task_struct *p)
- {
--	WARN_ON_ONCE(cfs_rq != cfs_rq_of(se));
--	update_load_add(&cfs_rq->load, se->load.weight);
--	if (entity_is_task(se)) {
--		struct task_struct *p = task_of(se);
--		struct rq *rq = rq_of(cfs_rq);
-+	struct sched_entity *se = &p->se;
- 
--		account_numa_enqueue(rq, p);
--		account_llc_enqueue(rq, p);
--		list_add(&se->group_node, &rq->cfs_tasks);
--	}
--	cfs_rq->nr_queued++;
-+	account_numa_enqueue(rq, p);
-+	account_llc_enqueue(rq, p);
-+	list_add(&se->group_node, &rq->cfs_tasks);
+ 	return avruntime - vlag != se->vruntime;
  }
  
- static void
--account_entity_dequeue(struct cfs_rq *cfs_rq, struct sched_entity *se)
-+account_task_dequeue(struct rq *rq, struct task_struct *p)
- {
--	WARN_ON_ONCE(cfs_rq != cfs_rq_of(se));
--	update_load_sub(&cfs_rq->load, se->load.weight);
--	if (entity_is_task(se)) {
--		struct task_struct *p = task_of(se);
--		struct rq *rq = rq_of(cfs_rq);
++static __always_inline
++void clear_entity_local_lag(struct cfs_rq *cfs_rq, struct task_struct *p, int flags)
++{
 +	struct sched_entity *se = &p->se;
- 
--		account_numa_dequeue(rq, p);
--		account_llc_dequeue(rq, p);
--		list_del_init(&se->group_node);
--	}
--	cfs_rq->nr_queued--;
-+	account_numa_dequeue(rq, p);
-+	account_llc_dequeue(rq, p);
-+	list_del_init(&se->group_node);
- }
- 
++
++	WARN_ON_ONCE(se->on_rq);
++
++	if (unlikely(se->vlag == 0))
++		return;
++
++	/* Lag of migrating task is handled during migration */
++	if (flags & ENQUEUE_MIGRATED)
++		return;
++
++	/* CPU has been idle in between so the lag has been removed */
++	if (se->vlag_seq != cfs_rq->idle_seq) {
++		se->vlag = 0;
++		return;
++	}
++}
++
  /*
-@@ -6587,7 +6575,8 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
- 	 */
- 	update_cfs_group(se);
- 
--	account_entity_enqueue(cfs_rq, se);
-+	update_load_add(&cfs_rq->load, se->load.weight);
-+	cfs_rq->nr_queued++;
- 
- 	check_schedstat_required();
- 	update_stats_enqueue_fair(cfs_rq, se, flags);
-@@ -6696,7 +6685,8 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
- 	update_stats_dequeue_fair(cfs_rq, se, flags);
- 
- 	se->on_rq = 0;
--	account_entity_dequeue(cfs_rq, se);
-+	update_load_sub(&cfs_rq->load, se->load.weight);
-+	cfs_rq->nr_queued--;
- 
- 	/* return excess runtime on last dequeue */
- 	return_cfs_rq_runtime(cfs_rq);
-@@ -8288,6 +8278,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
- 		place_entity(cfs_rq, se, flags);
- 
- 	weight = enqueue_hierarchy(p, flags);
-+	account_task_enqueue(rq, p);
- 
- 	if (!curr) {
- 		reweight_eevdf(cfs_rq, se, weight, false);
-@@ -8410,6 +8401,7 @@ static bool __dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+  * Entity is eligible once it received less service than it ought to have,
+  * eg. lag >= 0.
+@@ -8228,7 +8250,7 @@ static void
+ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ {
+ 	int rq_h_nr_queued = rq->cfs.h_nr_queued;
+-	int task_new = !(flags & ENQUEUE_WAKEUP);
++	int task_wake = flags & ENQUEUE_WAKEUP;
+ 	struct sched_entity *se = &p->se;
+ 	struct cfs_rq *cfs_rq = &rq->cfs;
+ 	unsigned long weight;
+@@ -8258,7 +8280,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	}
  
- 	dequeue_hierarchy(p, flags);
-+	account_task_dequeue(rq, p);
+ 	/* Wakeup of delayed tasks must be handled above. */
+-	WARN_ON_ONCE(!task_new && se->sched_delayed);
++	WARN_ON_ONCE(task_wake && se->sched_delayed);
  
- 	if (sched_feat(PLACE_REL_DEADLINE) && !task_sleep) {
- 		se->deadline -= se->vruntime;
+ 	/*
+ 	 * If in_iowait is set, the code below may not trigger any cpufreq
+@@ -8268,6 +8290,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ 	if (p->in_iowait)
+ 		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
+ 
++	if (task_wake)
++		clear_entity_local_lag(cfs_rq, p, flags);
++
+ 	curr = (cfs_rq->curr == se);
+ 	/*
+ 	 * This can actually happen with CFS_BANDWIDTH, a task can be throttled
+@@ -8306,7 +8331,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ 	 * into account, but that is not straightforward to implement,
+ 	 * and the following generally works well enough in practice.
+ 	 */
+-	if (!task_new)
++	if (task_wake)
+ 		check_update_overutilized_status(rq);
+ 
+ 	assert_list_leaf_cfs_rq(rq);
+@@ -8412,6 +8437,9 @@ static bool __dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+ 
+ 	sub_nr_running(rq, 1);
+ 
++	if (!rq->nr_running)
++		WRITE_ONCE(cfs_rq->idle_seq, cfs_rq->idle_seq + 1);
++
+ 	/* balance early to pull high priority tasks */
+ 	if (unlikely(!was_sched_idle && sched_idle_rq(rq)))
+ 		rq->next_balance = jiffies;
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index c6337416d03d..7a44f208be4d 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -696,6 +696,7 @@ struct cfs_rq {
+ 	u64			sum_weight;
+ 	u64			zero_vruntime;
+ 	unsigned int		sum_shift;
++	u32			idle_seq;
+ 
+ #ifdef CONFIG_SCHED_CORE
+ 	unsigned int		forceidle_seq;
 -- 
 2.53.0
 
