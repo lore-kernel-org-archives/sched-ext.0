@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797029190;
-	b=KmAQixUXaADDCBBgiJxF1xYWeBFeCKUnktrnoGAG/M7TKeTQqz+QjfyiyUzL7KEVtpwl
-	 s574z6i1zFM2Y5DMAALtKdp4a9hmmWL37WDILrjN+sNeqA0RCzzFygO9dS1D1/3P2iyOo
-	 +c9O1kWg5Uwy6MQEgCV8+PB25Ch1Y1v85PSwp0TiSMd1XVH36cO74vRe3F5ptdevhVAln
-	 i8YFERXsU5POuN6PRfBCsRWrHl1EkFJrA8Q7dZmYugaKpvm7I8LR1ENOYGKqR+L/7cGzU
-	 QL8otEfaLydHKnoEmew+9jlEKXAOy35e3Gu9rtXFHAB3d75XSjF98qOuWrbFAAnv9lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xsryf8tfZvbhxSoKdku1iGu7yyXRy6/+x7n6+ryEwJY=;
-	b=LKJ8Pzb57lSPpVusTm71GrcwbmFca/bfXeI79iCzv3qrXL3Unt3Xi//3+x0cP3KAOYFj
-	 y+o5gSZfIhL1IWVS0SwasxQgFiwG+avXzSUph3/u3wq9aqtCbv8qL2wf+MM286abfqPqE
-	 hYwm5JHavjCd7YG3ZC/EnkSFILHL695OsmjYtPegj3BGQwY0SktweB4hFgOqqtJclXQ61
-	 55x//mIlG0lOR/TZpJPB/CUJRWtGAF7MYvdkZJoy7/hWZ2Ef4RNCHGfHThdt/eei0OJCk
-	 /ruYpO33Gv9TX5Vct55VTNzmcQKbrlXJ9nHLKqTu6XplXq8wWZWW1FXH+PKYACYLA7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I1CQD6wT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797029659;
+	b=pGWPEUY18ZXbCpyGHyZuZz8wX+z0Lg4uNKvx/mS03spoWjmtDZfTvYXAl14jA24yQ7zB
+	 z33UpGK1R/RQsGUJTcDBp6rGSfveQsyUL3jJD20HfmIkpxjBY91m5icxt9SBKBa/L5AHH
+	 P7NUb+PUkuRiLNyOVCTyBAONmI+D28uiB4zXVtwiovvFOPqKeC1JHYy4GWkzzg9Nn1il0
+	 FcvF2kdlAb35P1JWrGZgiGy22V0EdPPKbmkk04rgUoGnOxbZ5SYit6wgp/DUhc4JrCckI
+	 22GuSwM3CGi8v8RLfZGnZZicvc/MRpnhEbCGUglOad7YnNCdYcXDOCQsDGV1MZk8cPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029659;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=uiA4+yeH5ClRgZTylgaM7kpLH1Ya1o5wA5TEqzgwxHw=;
+	b=BPuPYUlOMtn/42zNiVHngd3OQZjH3zVjzPec4H1A9hVbYZu9RNG9xC8Unwj1+WCxmtYb
+	 ZNn/pL6d9wxi7gRPM9+18MYm5kFsd1+C49zQnYFoH0uiVHqDsYo2xq9dtv+zO7QwJ8sEJ
+	 xb+t0ueXQW9gNti9UDQgT4fKupO2NKqxhSmxl0TZ/1YU4MmXBzDA0sOA/Y5PCk1gcHhSJ
+	 su6qXrarucdkgwxlIf279nK/dwZPYP+MU+M2/hPHUJHa5MvKgD3BP3w439nRDHIznXdF2
+	 A5agMkBwA+rKsOgvUA36hRHGEotERHxzlqPGQAdY7gsrbZTedcmmuWpVnUppjnVq+NQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn3kxEMB;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B941B606A31D
-	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 22:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B941B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A347606A31A;
+	Fri, 11 Dec 2026 22:54:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A347606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I1CQD6wT
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so944093f8f.3
-        for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 14:46:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797029188; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rEdWAwvTLmCwkufJ3DLHqCbGU3Qhp+gcGQHEFODYtXXEgtEV8CsUU418sC/vBPXIRh
-         I0vPx+V1+D1JcZ3jGzIhee3gR9fCoE0Wsy6an/UEF33Wpkdyeeb8ANY60dwMTZvTUQXq
-         roaBeZ6k0VwMcXqcBtXt6Ys+Vo2McJa5to8b5ZBPxXl4dvFjh93Mqx2KBGKhgtBEYyEx
-         eXqq5jMU9ME4NDFWBEIBWEy1JtbvIcM03iCQ+MkQ5VJnvRAM8FDAj2XMGqCyJPx9MHnD
-         KxocDS0VOPbuV6eQOZHRZGd0wAv8ZPCX1rdVtwHcRUUGmlajt7JaZGQtVvipqt5c6D7S
-         WA1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xsryf8tfZvbhxSoKdku1iGu7yyXRy6/+x7n6+ryEwJY=;
-        fh=Ti9wvFJfYEq2gNxDki/n8mdGV3O74Y9wsX1VCPb6agg=;
-        b=Gbsrzt1CdLcwVJJzpx/1zHEmmKamM/LFsTU7UmCCv3Ii1H0jP47wM8ezr7XMM8GzCo
-         Ksilpv8jXHvNDIBQDjbY3PHvfGhYXR2bvyXTAQ2AwLkbjKF0XMgOjKF8vOUNKnjG0Q/Q
-         Lr9Bj+0pdLr7y7wAC6etFWclZvex+XpeqGEP9WhoMkCPXRGyMd89r1gFmyPstms8P8vo
-         7XL3NZU5yC9T5k15s8gw9P+b1IHAjXAj9+CnsuHsDVqy7WLwnz0fb4l+uqRn4OU2F2lF
-         /AkVd9m3MaJtiqxHtz/j3vuxOA03+ihx0BTr9Uk+7vHqlc2niurd5/5QIf2R6J3IzvBx
-         QshA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn3kxEMB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797029188; x=1797633988; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xsryf8tfZvbhxSoKdku1iGu7yyXRy6/+x7n6+ryEwJY=;
-        b=I1CQD6wTpHqwKBtmSOlRwIL5i2ZPmb1CCVqHelR5VAiwvO4lT/Q4cCio9rIfobFCMk
-         Yw8DYh9vZiho/xIP8ccRSh7c3cOYSBXO5Dg/K5mWhNHXje17AYKFHQCDh/jSpk4LjB/0
-         ocsQ/IipsxBoNHT2kwXMTFwbnLtAeLv7jpRKu9p0t+pQRyVjchOpoEVop/YfgsrN/idc
-         pq59PGCyh9ZpQfgxpptnEDfA8rtFSDF74SsbHYPYFGiXJQreUOB4oi0Z7ahAEdcvopDt
-         OnRod+rpYn/13OGw80Czb1aNO38XdKk5yqdyDe0GBXVUxSQJacB8yE+OV0d55Fy77vFx
-         h6nQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797029188; x=1797633988;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xsryf8tfZvbhxSoKdku1iGu7yyXRy6/+x7n6+ryEwJY=;
-        b=Cw5IorFenrctCPYKPB+uMcH+LjVgqZzO6k30FrCwdYWRUHoCiEWk9hdXo7eENmArNK
-         3Ubf+l8qm/idyTm+SNwvR/mhhz+a/aU7HVoUmxU6DiLoAbWE2S3m5wuDJ7Z26idyGHke
-         niXb9iI/LGChRrN7G7Hjsq4L5BSwC63I30AZ6YdreI0+WTweewsp/5lbT2EdWemd+NF5
-         7kbOSkLjs3RHLi9L962S9aRpM4jxRKiYXdOl+X2iy+cqGqDBWoGJrYG5fobDF95I75Or
-         CF5CXvUugWVhhHrq4fgUsqYAAYjJ1DxQb8gQNDbzJcsgK9zIXOl/AcyS8rdJOoFsqgQ+
-         3OBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFja6ri3Vv4R715r+Z/upmcqLZixdZAVUCpLW/Fne/Mz/TbsMK9ArdusVl1rLwXUSgEt+4/4deF/00=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9BGEAi0I+DoLzOL3I/z+yKltPqO4+w0vpQ+P+ym4Frlnvn+fTV
-	+j3JOSNVxTeXdu2FIb50Ai/awOdu84MD2qMuJJBIAIOoY52GcS1VjR+lrO22E1nqvQzztczSQkP
-	J8N2453XMhwiPh6td7eqkuQ83boNj178=
-X-Gm-Gg: AZFdTZe739Egg4xLEwBkd6qVg6lgPPPZJ4CVIrTznWoIVSUE3qL/4q8PHQqo+7EGVCi
-	qjrYKcQyuyTnkeqWUcJse4fnmE3+yO3HHbq3Mw0hPKjGENE1WEUfpVqS039PnDwLMz4ZaDlY0tO
-	BoltePQRDcLG3NcioCIH2HO5F/I+AKrMZTkU36e89CMylTxwiVO6xB1wR8QY/JyqsQdnFazQHK7
-	TWRWrR94loyHEc9BBH0p/LFkmMybF2zTN6tROePHk/osWS/EqfQBNC+yH0ycjlVfJSqx9Jv2m7G
-	15cEtEKWoMSMRcgXjAQV0c4iWbTY4OGjVfiDf8MuRXDNwsKtkqoqtRRokcH6xzMa22esP7ocLYg
-	srj2hQfrVFbgvGxMmTlJu2KcPYk9ijytKQsDZAb0ahYtYX3lh/bZlbgub0CSrzYhpa3THpKcQbo
-	VUqQ81V7wDxr4aDZlfUjMsYb1pzOzahXrPkQF+hC0=
-X-Received: by 2002:a05:600c:310d:b0:4a1:cfa7:e968 with SMTP id
- 5b1f17b1804b1-4bc27a2f2dfmr88383315e9.21.1797029187916; Fri, 11 Dec 2026
- 14:46:27 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797029658; x=1828565658;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uiA4+yeH5ClRgZTylgaM7kpLH1Ya1o5wA5TEqzgwxHw=;
+  b=Kn3kxEMBDZkfozdKcgy2GzZDX28mYd0w9L9Tyam1emJ/6KNHzQ3U8BDo
+   BODYFn/Q/T8EhqqYt67RJxkndz9u4gDEO/FlKa31+TaqNqYtN5xfp4plo
+   /DeLsh/HC68WnfvC7Tl59URoc/7aiFi/xSTA9k/gQA2ef7jA4n/crbJhg
+   ffuVeJacaO85dt04unP8BHYvoYdNKKJ2dCQdMBAx7NZVpz8d3oH0W419s
+   teBacCp9i8ST71QyR2ve/XXRaiJY7vwCLeJiINFGpu1VIkN+xB6JV9rxA
+   /2EdymVTLRsDyffU/wRL9oTpB+Le5UFD3IXDsOkWw5r1ugB8EQPvu10x+
+   g==;
+X-CSE-ConnectionGUID: fGrUfryGTk61fazMycy7NQ==
+X-CSE-MsgGUID: 3NjRaFj6TwmmWnT1Qg4pQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6065283"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6065283"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:54:18 -0800
+X-CSE-ConnectionGUID: sXvXZvn0RR60Qb1HGLIPuA==
+X-CSE-MsgGUID: awkax7xERdKI64GmwfFgsA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16182345"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 14:54:11 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xc9VA-00000000BNP-0tNH;
+	Fri, 11 Dec 2026 22:54:08 +0000
+Date: Sat, 12 Dec 2026 06:53:31 +0800
+From: kernel test robot <lkp@intel.com>
+To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
+	peterz@infradead.org, juri.lelli@redhat.com,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+	sched-ext@lists.linux.dev
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	qyousef@layalina.io, christian.loehle@arm.com,
+	pierre.gondois@arm.com, sshegde@linux.ibm.com,
+	kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+	elif.topuz@arm.com, qiliang.yuan@linux.dev,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+Message-ID: <20261212064727.32WYNaOO-lkp@intel.com>
+References: <20261211141119.1442608-12-vincent.guittot@linaro.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -105,205 +93,90 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210203257.11814-1-ihor.solodrai@linux.dev> <20261210203257.11814-3-ihor.solodrai@linux.dev>
-In-Reply-To: <20261210203257.11814-3-ihor.solodrai@linux.dev>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Fri, 11 Dec 2026 14:46:16 -0800
-X-Gm-Features: Aa3M54oxQzGv_JX-B7hKg25AjtlQI2g-9Q9fFAcw0-ennU-IiOA75z8eRANmXCY
-Message-ID: <CAEf4Bzbe=y4Xow6z7ZwA5FOiBr2Le1q8fYgQCuD+wfbiOkUUUA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 2/6] sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
-To: Ihor Solodrai <ihor.solodrai@linux.dev>, Tejun Heo <tj@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Alan Maguire <alan.maguire@oracle.com>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	sched-ext@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
 
-On Thu, Dec 10, 2026 at 12:33=E2=80=AFPM Ihor Solodrai <ihor.solodrai@linux=
-.dev> wrote:
->
-> compat.bpf.h declares scx_bpf_dsq_insert___v2___compat and similar
-> names. libbpf drops the last ___ suffix of a declaration and looks up
-> the rest exactly. So these names resolve the kernel's ___v2 kfuncs.
->
-> The next patch makes libbpf drop the last suffix of kernel function
-> names too and select a variant by prototype. Then the ___v2___compat
-> names resolve nothing, and the wrappers silently fall back to the
-> ___v1 kfuncs. For example, scx_bpf_dsq_move_to_local() drops
-> enq_flags.
->
-> Try the ___v2 names first. libbpf with that patch resolves them by
-> prototype. Older libbpf leaves them unresolved, because the
-> unsuffixed kfunc has a different prototype. It still resolves the
-> ___v2___compat names that follow.
->
-> Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
-> ---
->  tools/sched_ext/include/scx/compat.bpf.h | 48 +++++++++++++++++-------
->  1 file changed, 34 insertions(+), 14 deletions(-)
->
-> diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/i=
-nclude/scx/compat.bpf.h
-> index 254882bd8ce6..fcbf7908defd 100644
-> --- a/tools/sched_ext/include/scx/compat.bpf.h
-> +++ b/tools/sched_ext/include/scx/compat.bpf.h
-> @@ -29,8 +29,10 @@ struct cgroup *scx_bpf_task_cgroup___new(struct task_s=
-truct *p) __ksym __weak;
->   * scx_bpf_dispatch_from_dsq() and friends were added during v6.12 by
->   * 4c30f5ce4f7a ("sched_ext: Implement scx_bpf_dispatch[_vtime]_from_dsq=
-()").
->   *
-> - * v7.1: scx_bpf_dsq_move_to_local___v2() to add @enq_flags.
-> + * v7.1: scx_bpf_dsq_move_to_local___v2() to add @enq_flags. Older libbp=
-f can
-> + * resolve it only through the extra ___compat suffix.
->   */
-> +bool scx_bpf_dsq_move_to_local___v2(u64 dsq_id, u64 enq_flags) __ksym __=
-weak;
->  bool scx_bpf_dsq_move_to_local___v2___compat(u64 dsq_id, u64 enq_flags) =
-__ksym __weak;
->  bool scx_bpf_dsq_move_to_local___v1(u64 dsq_id) __ksym __weak;
->  void scx_bpf_dsq_move_set_slice___new(struct bpf_iter_scx_dsq *it__iter,=
- u64 slice) __ksym __weak;
-> @@ -45,11 +47,13 @@ bool scx_bpf_dispatch_from_dsq___old(struct bpf_iter_=
-scx_dsq *it__iter, struct t
->  bool scx_bpf_dispatch_vtime_from_dsq___old(struct bpf_iter_scx_dsq *it__=
-iter, struct task_struct *p, u64 dsq_id, u64 enq_flags) __ksym __weak;
->
->  #define scx_bpf_dsq_move_to_local(dsq_id, enq_flags)                    =
-       \
-> -       (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v2___compat) ?      =
-       \
-> -        scx_bpf_dsq_move_to_local___v2___compat((dsq_id), (enq_flags)) :=
-       \
-> -        (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v1) ?              =
-       \
-> -         scx_bpf_dsq_move_to_local___v1((dsq_id)) :                     =
-       \
-> -         scx_bpf_consume___old((dsq_id))))
-> +       (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v2) ?               =
-       \
-> +        scx_bpf_dsq_move_to_local___v2((dsq_id), (enq_flags)) :         =
-       \
-> +        (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v2___compat) ?     =
-       \
-> +         scx_bpf_dsq_move_to_local___v2___compat((dsq_id), (enq_flags)) =
-:      \
-> +         (bpf_ksym_exists(scx_bpf_dsq_move_to_local___v1) ?             =
-       \
-> +          scx_bpf_dsq_move_to_local___v1((dsq_id)) :                    =
-       \
-> +          scx_bpf_consume___old((dsq_id)))))
->
->  #define scx_bpf_dsq_move_set_slice(it__iter, slice)                     =
-       \
->         (bpf_ksym_exists(scx_bpf_dsq_move_set_slice___new) ?             =
-       \
-> @@ -430,12 +434,13 @@ scx_bpf_dsq_insert_vtime(struct task_struct *p, u64=
- dsq_id, u64 slice, u64 vtime
->  /*
->   * v6.19: scx_bpf_dsq_insert() now returns bool instead of void. Move
->   * scx_bpf_dsq_insert() decl to common.bpf.h and drop compat helper afte=
-r v6.22.
-> - * The extra ___compat suffix is to work around libbpf not ignoring __SU=
-FFIX on
-> - * kernel side. The entire suffix can be dropped later.
-> + * Older libbpf can resolve scx_bpf_dsq_insert___v2() only through the e=
-xtra
-> + * ___compat suffix.
->   *
->   * v6.13: scx_bpf_dsq_insert() renaming is also handled here. See the bl=
-ock on
->   * dispatch renaming above for more details.
->   */
-> +bool scx_bpf_dsq_insert___v2(struct task_struct *p, u64 dsq_id, u64 slic=
-e, u64 enq_flags) __ksym __weak;
->  bool scx_bpf_dsq_insert___v2___compat(struct task_struct *p, u64 dsq_id,=
- u64 slice, u64 enq_flags) __ksym __weak;
->  void scx_bpf_dsq_insert___v1(struct task_struct *p, u64 dsq_id, u64 slic=
-e, u64 enq_flags) __ksym __weak;
->  void scx_bpf_dispatch___compat(struct task_struct *p, u64 dsq_id, u64 sl=
-ice, u64 enq_flags) __ksym __weak;
-> @@ -443,7 +448,9 @@ void scx_bpf_dispatch___compat(struct task_struct *p,=
- u64 dsq_id, u64 slice, u64
->  static inline bool
->  scx_bpf_dsq_insert(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq=
-_flags)
->  {
-> -       if (bpf_ksym_exists(scx_bpf_dsq_insert___v2___compat)) {
-> +       if (bpf_ksym_exists(scx_bpf_dsq_insert___v2)) {
-> +               return scx_bpf_dsq_insert___v2(p, dsq_id, slice, enq_flag=
-s);
-> +       } else if (bpf_ksym_exists(scx_bpf_dsq_insert___v2___compat)) {
->                 return scx_bpf_dsq_insert___v2___compat(p, dsq_id, slice,=
- enq_flags);
->         } else if (bpf_ksym_exists(scx_bpf_dsq_insert___v1)) {
->                 scx_bpf_dsq_insert___v1(p, dsq_id, slice, enq_flags);
-> @@ -506,23 +513,32 @@ static inline bool __COMPAT_has_dsq_reenq_task(void=
-)
->
->  /*
->   * v6.19: The new void variant can be called from anywhere while the old=
-er v1
-> - * variant can only be called from ops.cpu_release(). The double ___ pre=
-fixes on
-> - * the v2 variant need to be removed once libbpf is updated to ignore __=
-_ prefix
-> - * on kernel side. Drop the wrapper and move the decl to common.bpf.h af=
-ter
-> - * v6.22.
-> + * variant can only be called from ops.cpu_release(). Older libbpf can r=
-esolve
-> + * the v2 variant only through the extra ___compat suffix. Drop the wrap=
-per and
-> + * move the decl to common.bpf.h after v6.22.
->   */
->  u32 scx_bpf_reenqueue_local___v1(void) __ksym __weak;
-> +void scx_bpf_reenqueue_local___v2(void) __ksym __weak;
->  void scx_bpf_reenqueue_local___v2___compat(void) __ksym __weak;
->
->  static inline bool __COMPAT_scx_bpf_reenqueue_local_from_anywhere(void)
->  {
-> -       return bpf_ksym_exists(scx_bpf_reenqueue_local___v2___compat);
-> +       bool v2 =3D bpf_ksym_exists(scx_bpf_reenqueue_local___v2);
-> +
-> +       /*
-> +        * Without the barrier, clang folds || into a bitwise OR of the t=
-wo ksym
-> +        * addresses, which the verifier rejects.
-> +        */
-> +       barrier_var(v2);
-> +       return v2 || bpf_ksym_exists(scx_bpf_reenqueue_local___v2___compa=
-t);
->  }
->
->  static inline void scx_bpf_reenqueue_local(void)
->  {
->         if (__COMPAT_has_generic_reenq())
->                 scx_bpf_dsq_reenq___compat(SCX_DSQ_LOCAL, 0);
-> +       else if (bpf_ksym_exists(scx_bpf_reenqueue_local___v2))
-> +               scx_bpf_reenqueue_local___v2();
->         else if (__COMPAT_scx_bpf_reenqueue_local_from_anywhere())
->                 scx_bpf_reenqueue_local___v2___compat();
->         else
-> @@ -541,6 +557,10 @@ static inline int scx_bpf_reenqueue_local_from_anywh=
-ere(void)
->                 scx_bpf_dsq_reenq___compat(SCX_DSQ_LOCAL, 0);
->                 return 0;
->         }
-> +       if (bpf_ksym_exists(scx_bpf_reenqueue_local___v2)) {
-> +               scx_bpf_reenqueue_local___v2();
-> +               return 0;
-> +       }
->         if (__COMPAT_scx_bpf_reenqueue_local_from_anywhere()) {
->                 scx_bpf_reenqueue_local___v2___compat();
->                 return 0;
-> --
-> 2.56.0
->
+Hi Vincent,
 
-Tejun, are you ok with these changes (and them going through bpf-next)? ack=
-?
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on tip/sched/core]
+[also build test WARNING on peterz-queue/sched/core next-20261211]
+[cannot apply to amd-pstate/linux-next amd-pstate/bleeding-edge linus/master v7.4-rc6]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Vincent-Guittot/sched-fair-Always-clear-se-exec_start-when-migrated/20261211-151059
+base:   tip/sched/core
+patch link:    https://lore.kernel.org/r/20261211141119.1442608-12-vincent.guittot%40linaro.org
+patch subject: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261212/20261212064727.32WYNaOO-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212064727.32WYNaOO-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212064727.32WYNaOO-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   kernel/sched/fair.c:10219:2: warning: releasing raw_spinlock 'rq_lockp(cur_rq)' that was not held [-Wthread-safety-analysis]
+    10219 |         task_rq_unlock(cur_rq, next_task, &rf);
+          |         ^
+   kernel/sched/fair.c:10224:1: warning: raw_spinlock 'rq_lockp(_task_rq_lock(next_task, rf))' is still held at the end of function [-Wthread-safety-analysis]
+    10224 | }
+          | ^
+   kernel/sched/fair.c:10203:11: note: raw_spinlock acquired here
+    10203 |         cur_rq = task_rq_lock(next_task, &rf);
+          |                  ^
+   kernel/sched/sched.h:2044:27: note: expanded from macro 'task_rq_lock'
+    2044 | #define task_rq_lock(...) __acquire_ret(_task_rq_lock(__VA_ARGS__), __rq_lockp(__ret))
+         |                           ^
+   include/linux/compiler-context-analysis.h:451:3: note: expanded from macro '__acquire_ret'
+     451 |                 __acquire(ret_expr);            \
+         |                 ^
+   include/linux/compiler-context-analysis.h:375:23: note: expanded from macro '__acquire'
+     375 | #define __acquire(x)            __acquire_ctx_lock(x)
+         |                                 ^
+>> kernel/sched/fair.c:10250:3: warning: calling function 'fair_push_task' requires holding raw_spinlock 'rq_lockp(rq)' exclusively [-Wthread-safety-analysis]
+    10250 |                 fair_push_task(rq, p);
+          |                 ^
+   3 warnings generated.
+
+
+vim +10250 kernel/sched/fair.c
+
+ 10227	
+ 10228	static void fair_push_tasks(struct rq *rq)
+ 10229	{
+ 10230		struct list_head *tasks = &rq->cfs_tasks;
+ 10231		struct sched_entity *se;
+ 10232		struct task_struct *p;
+ 10233		int max_loop = min_t(unsigned int, rq->cfs.h_nr_queued, SCHED_NR_PUSH_BREAK);
+ 10234	
+ 10235		while (!list_empty(tasks)) {
+ 10236			if (--max_loop <= 0)
+ 10237				return;
+ 10238	
+ 10239			p = list_first_entry(tasks, struct task_struct, se.group_node);
+ 10240	
+ 10241			se = &p->se;
+ 10242			list_move_tail(&se->group_node, tasks);
+ 10243	
+ 10244			if (!__check_pushable_fair_task(rq, p))
+ 10245				continue;
+ 10246	
+ 10247			if (!fair_check_pushable_task(rq, p))
+ 10248				continue;
+ 10249	
+ 10250			fair_push_task(rq, p);
+ 10251		}
+ 10252	}
+ 10253	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
