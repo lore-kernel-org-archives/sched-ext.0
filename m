@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998296;
-	b=XqHAkMgOYrIeRrBObGJQ16KFPHsXVOpNEMg46A+FvKUCoJcmShfPb260/+tdowqcqy54
-	 RqJVdh1nnIq7oq7AKbWgKe04soyuZ+3/tvstox16WUPRg9yXiUC3cGAtdpile/GfbrBxh
-	 oM7NCavVdUJkNykNn1pQ2iurks6VV+yKJ5T0UlZ/DQ5svWc8uv6P3vaL0aj60UVnELBVh
-	 xUvgT+AYeSXTnY4v5m0C+sZOpH6q/RWnMKFcxTsJm9lNuRcnX1Q85weEzBtpXYj5kWHoT
-	 yyvWwZYVlM4v4V0AMHl3RQSllst0JnOTi7SPgUKLftuPXbBdeTQfPzcp2oRB4Eq21jQ==
+	t=1796998298;
+	b=lxftd3L2TXIDMSowNc+CsqY3f9lBKO091ie+eYLUu7tbreh6Sz4p9/wNu45nggz34S8c
+	 4hiVGM0Lku8b+EYa008idysORfvaFx87rrU9deQzIVkeBV/sdT5jE+7Ka2KgbsmDXGGcE
+	 cC6JhYqc6ZB6xtihcwf6ybAPoXw8XWQPsxhiVrILwwa8C6jeNfDvD+HXUOAwH4AY/l+1h
+	 dwyeNrz5MRF1dN3Qh9PfmzXPAJ8q6YVwHJIwgB+JX0C+GItdvtUdtMDkJE9z873IApPoW
+	 JpsCEL/I3B7J1FkWE4/fSmTDy6FXid7w9WbTMSLmdeNfyCHIhe6a163Q73JWd47iSqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nDqfdbXBpZLNpUZoeUtkQvwwYqCrjsm6bPUDsxtmMF8=;
-	b=A4qroulCFkM4EEd5zp9LkOkeM++Gu2SJUcCtGpnzvAaTO88nw3F6KC/ZVrSDhkXqWklK
-	 cG2KwTAy9aOXxckEwsbWahqAiXK3rJifWztB7/IK0AJ0aNNKmG0IjrpXQs/XlT8mHej1I
-	 pRS0yp2FopMVY1TPcZa1cPC43cJVfWVNf1a4L9MD+tnNI0rnlCSCoehdJ3e7fqbCtqsof
-	 ML7JDsrAvbeASGkUvxEElZ82YuCA8McFXXTMZCgVrOd4m3v+TAfvPBkGoIpIUp6VG7LmN
-	 jC8wQTVt2VxrYsK8j3QQ5K77uRDN/9K1IfHXfsFfV+IYLOHF8NPWm5BnoDR+UiygOng==
+	bh=lVpX7txGL7j/vz9WaZzhiUzkZXBp1eQcfNhte5kDo6o=;
+	b=g1BR3Vvb0MfKtVE9bulrh3x6o8kuoKh8jmHMwBDcVEkzdsfgO2ImnoSZaAeIdrQXrt6j
+	 PG7Ah4LyybaurGBlVoMSn5b/qrxYhteImPDget1UDY6jVhEkAByhhoQIOFSssvuSlCQQT
+	 dqMbmkRXBSwmcDDMmb7p5NZmqMHUBqhvk7dV0xdqcJgWeXDLxi1fCo7hTk9bqcz5JUx+c
+	 n7dN0oK9h1bK2I9PNxrY/JJcZC+iZPashc8e0jKYjj1/aMzezH4EGa+yhW+VGEoX7fV86
+	 36QZPggPLHV1K5rnHcmBmaGouke5G+/5DPXbH+MQp/DMfyg6dy7KYy1JHKRZlGammdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wcngNo2f;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KvHxBqOR;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772DD60A2622
-	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 14:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772DD60A2622
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B93606A6A3
+	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 14:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B93606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wcngNo2f
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a358881793so585452f8f.0
-        for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 06:11:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KvHxBqOR
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491846221ffso560548f8f.3
+        for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 06:11:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796998295; x=1797603095; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1796998296; x=1797603096; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nDqfdbXBpZLNpUZoeUtkQvwwYqCrjsm6bPUDsxtmMF8=;
-        b=wcngNo2fzHJNEXeik6KN/u/eSaztdv8ecQvsjf65Am7hp6/MJAGkK+M2H0KjkWMtxz
-         Qg/yzEVbwsneQF8Lm7hOL5T3FICFz3Ut9aQcET8J1ekrkMGbamqeQq/fRX8tIquIjXNu
-         9jeLyMQiKnNEk0fZ1QecaV4SucDs/AXISgAh2UG6ty85Jf39kcjhn/fdoYS+XnJ5ANvI
-         lTM7Zibouj9tSM5pLmZY+HOXRgFah73XpANEeTeGlIzBMIEEX48D1fQNqIgSX3+53f84
-         AEB8N5yL0+6DPsdLK/zS2mZRjobYJzSsuuXlk7goiSIM4Zo2FogcnexlfsDTn+1Iw3Eh
-         LNcA==
+        bh=lVpX7txGL7j/vz9WaZzhiUzkZXBp1eQcfNhte5kDo6o=;
+        b=KvHxBqOR8H6hNuJs+La9fIj0zDvjMVsWwh7rqESNxPWy9GVVydHGR4iugvjo+qTdqU
+         k+Vl3y7tRRvTJqsRLC7EWnCwxAZq3WI3+0TvXAsMuAH17+DFp1qTASDeZqkmqLBzdZHY
+         VkhjDFvh0n1qfb5/xAQaoiz4kod8Z/RDhoPv/iWXHhYZKgl00//z7svzhBFAoDQ7HIqH
+         P+KZdDcHAWibgIRILCDQueY5pJXnSuqa4qO8DmPHsUphuu9eqwLcH4xkamyICRFGSssO
+         HH82c4cClVNiz2h2cuA+IULhvSnEUwc77OKaph2k/VtP/XrLaZEoj0hnc4s86Etel1LB
+         dn3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998295; x=1797603095;
+        d=1e100.net; s=20260707; t=1796998296; x=1797603096;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nDqfdbXBpZLNpUZoeUtkQvwwYqCrjsm6bPUDsxtmMF8=;
-        b=TZLPh2Sqg8JHEbYJEVpMEEz3jmRqiUrRAgj9Z3/VvCUUSCFfSKOWlcaTe/rGRlRCMK
-         oZFIYebS1iz4Bt+K4BVEIGUaMyOqY4c0yaPS+7RK9dxJpDPV4IyqPT8FHMuOzCmAF7De
-         0VbBINCFbCVygBo3/NH2APN9uaTzjBZLxIxA4UNqQ9dRPfO86FthsFY+iGAQTz+x0BIW
-         yPf+46tC2Apvt6ZBePwOT6xi1pElmPbdQ+Sevi9pAN+dObJguQwtsRscg78+1CTdN2c3
-         CtqFsbWBTi6jFBvjsLeZdPnF5uJwqflvdMvjhxrootoYp0bYRD+mBI/5jUtQx2dTWXDN
-         49Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFOcuy9e++L3HIEQSR3EwuS6gXbjjawUcGSqvPxK59eOtEwifutZ/BxweFMcP0SWGTN8NCZhwAHcpQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHaREgaVvggLTC2wGba7+x3jEQ8QJLQGgQL74IcCsLfrQTdexfV
-	lLZveOl2DxkSmHoBCBZxc/qk7wSB623c9WtpkgET0hMylNvGAsCCYwvXI4QpmTM3pag=
-X-Gm-Gg: AZFdTZe4rtZI0GStyF16bo8SoBcH8mwg/UE/A/E2Ni4buWmFXAAl/CVqYyh+xo1zq9Q
-	Ht3rrY34WeZfKchM0U0JyBBQjeVpQAJoCjqNUjPFbpyVyyXcN/2f7ZhCbd9BLqHs1vAfYUjsvJm
-	UJcj6Hm5qrmWVBlZpt5xnliQuwIaKFTKWPgZjUzBQWWpYvaB/KvM/DjsyLkBH5PPhqXcff4PGtp
-	jkk1sNSyMs0m0A4rMhjSB5B0xj/ELcdepkzt+uKUkjZT/kok9bhllbNTJAY1DH5KuO7KqHHIebO
-	denX7H+NlFYVkjSivuriaXqXhzC3JZBi5BYn1XZSqOTTwNqMxOjyIb1TmT44vH/UlJYM5nA31MS
-	H6+W/jC0WyiWpbMsJDhHI7JRw7S6z3f3yVuZai0sMInL/2dbC4sViNWwUYs070uJr4cvogLJRME
-	lpKkDRuxJYz5jk6tyamlrSjihIn59dfO0blJDsP0gDw1lPW6m7e1Y16IZlrmQmkkxVEzbIqbnwg
-	bDpnhHtt5GiSVcpSG8ozE0zjan14BciZZwtT0qvjlXoSbRx4zZwOMZpGVjh9ai3ZtfKoVQSb/ZE
-	Zgd+N4j9sLkLtV+JQSLd/yoqUpnx7nngD/gBPiLDeo0M9w==
-X-Received: by 2002:a05:6000:2512:b0:4a7:a7d2:eb45 with SMTP id ffacd0b85a97d-4e33ff9c812mr5011644f8f.44.1796998294682;
-        Fri, 11 Dec 2026 06:11:34 -0800 (PST)
+        bh=lVpX7txGL7j/vz9WaZzhiUzkZXBp1eQcfNhte5kDo6o=;
+        b=ZUygLNTg0lyIK0w9Ft1plmpF5lHcN2RALSPZOQht7SN2EQPlD2NC4sm3OYd0Z1YbSU
+         o73oLrHGc27VE0Yl0nUhJu2pZQxpSxrYv/Oa0p67hn2dgp5x74x9mXDY1fppILV7khkL
+         1+ESlfmm2r/kQWNUahi7PFW1pvqJwAcj3CmrZhU+qNkAst+hTqoG+6QIz3oQdPwMB53n
+         Jtvs8Aji0dLAyypj+HRverySihdgadpngVXoL/X5gjIubL0nInjtLLTTxq0TwqdQg57x
+         OfaAux7abrChxleVOY5lNPDniYQ+Nvf35H+yW/QyYv31KP/H5MYzQ2/fbVYCUuVOhhr/
+         FJIw==
+X-Forwarded-Encrypted: i=1; AL+hErFMcwlxQC6Vq5UWAuTsP39pCMyZM0YgoX77BHJlQk1rwhuBk2GrUOzjCn2BmgWsoZYqjFrLKC6BggI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFG+J1swbccsFtf9hECFw6ajm8Vxk6DJB36F3QC/E6ogT+JCKgz
+	gC55d0VggnbbgsVCO3qGK+FwvRM0IkEsKTui4A5Ig+g0tg2BWFtsNCVVCmg9dSaRCQs=
+X-Gm-Gg: AZFdTZdnMvYeU6BrPzHjlP4Moy3tzfMtyXigrmkYyYB+y2ZSSvfbczXuwSjJPiXaBIg
+	0d9qB+AQ33QRap7+o8cphUNDYr/4+bBTapv4sXVlDVJhAETiYqHFDVC4RQrM2GZ0g7w8dH7m+yD
+	sDeSKeHF4JzQeoSD3gotAhoORCAHOmu/fIxWTDx6JhH6lxmHT7cKxR0ceWJjov/fRqRWxUdirfR
+	CCrdvjZLudSi2/9BP8zOM3/HhUpnG6GDPxhElNGuOyyeSuQOTdJNKZugWmoGk+CttwljXAqC6vv
+	SVYFlciUd3lVmDsswtoQi8wbfUQ5Z5EPWQQG58P3xSGYe01O2p4A0f43I7NfNTKyuqolJClBD++
+	786Vndzs+dY0lTC3OAGbkOOO6mT8XA0kT0NnwM7XZoBurrIEm4NrbglDCsBsvMFMkrJKey0Pkj+
+	BiXiDlI60hKjuRAM2vmC5Sgy7FkWQNGqmXd/1Hwet+u5/unWd48+q05glQWpVNiC59FIsg4B24w
+	DlgE41fhCV02GI6CQ2VtC4nejOYZpwcWht1tNpFA6dOShiPmpRBXJZ4B6UuLQvu1TRNotNLW/w6
+	vJPmr9EqTMWpyncTl8WvZ97K021I48XFuLy71NwyGUYTgjVM/nUZXcouiKxMJp8QMrU=
+X-Received: by 2002:a5d:5f50:0:b0:4e4:3cc1:d565 with SMTP id ffacd0b85a97d-4e43cc1d5f9mr1263708f8f.15.1796998295933;
+        Fri, 11 Dec 2026 06:11:35 -0800 (PST)
 Received: from vingu-cube.home ([2a01:e0a:11f4:3020:cfab:4b3d:a47c:18de])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:11:34 -0800 (PST)
+        Fri, 11 Dec 2026 06:11:35 -0800 (PST)
 From: Vincent Guittot <vincent.guittot@linaro.org>
 To: mingo@redhat.com,
 	peterz@infradead.org,
@@ -106,9 +106,9 @@ Cc: qyousef@layalina.io,
 	elif.topuz@arm.com,
 	qiliang.yuan@linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting CPU
-Date: Fri, 11 Dec 2026 15:11:05 +0100
-Message-ID: <20261211141119.1442608-8-vincent.guittot@linaro.org>
+Subject: [PATCH 08/20 v4] sched/fair: Prepare select_task_rq_fair() to be called for new cases
+Date: Fri, 11 Dec 2026 15:11:06 +0100
+Message-ID: <20261211141119.1442608-9-vincent.guittot@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
@@ -123,332 +123,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a new level for selecting CPU when select_task_rq_fair() fails to find
-an idle CPU. This last level compares the min slice to select a CPU where
-the task could run 1st.
-This helps a waking task to select a CPU where a longer slice runs
-instead of one where a task with the same or shorter slice already runs.
+Update select_task_rq_fair() to be called outside of the 3 current cases:
+- wake up
+- exec
+- fork
+
+We want to select a rq in some new cases like pushing a runnable task on a
+better CPU than the local one. In such case, it's not a wakeup , nor an
+exec nor a fork. We ensure to not disturb these cases but still go through
+EAS and fast-path.
 
 Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
 ---
- kernel/sched/fair.c | 160 ++++++++++++++++++++++++++++----------------
- 1 file changed, 101 insertions(+), 59 deletions(-)
+ kernel/sched/fair.c | 75 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 48 insertions(+), 27 deletions(-)
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 37c7e3492263..4021ff44a1be 100644
+index 4021ff44a1be..3d34a708a22c 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -8894,11 +8894,25 @@ static inline int sched_balance_find_dst_cpu(struct sched_domain *sd, struct tas
- 	return new_cpu;
+@@ -6212,6 +6212,18 @@ static void sync_entity_load_avg(struct sched_entity *se)
+ 	__update_load_avg_blocked_se(last_update_time, se);
  }
  
--static inline int __select_idle_cpu(int cpu, struct task_struct *p)
-+static inline bool choose_sched_slice_rq(struct rq *rq, struct task_struct *p)
- {
--	if (choose_idle_cpu(cpu, p) && sched_cpu_cookie_match(cpu_rq(cpu), p))
-+	if (p->se.slice < get_rq_min_slice(rq))
-+		return true;
++/*
++ * Synchronize task load avg of dequeued entity without locking
++ * the previous rq.
++ */
++static void sync_task_load_avg(struct task_struct *p)
++{
++	if (task_on_rq_queued(p))
++		return;
 +
-+	return false;
++	sync_entity_load_avg(&p->se);
 +}
 +
-+static inline int __select_idle_cpu(int cpu, struct task_struct *p, int *slice_cpu)
-+{
-+	if (!sched_cpu_cookie_match(cpu_rq(cpu), p))
-+		return -1;
-+
-+	if (choose_idle_cpu(cpu, p))
- 		return cpu;
+ /*
+  * Task first catches up with cfs_rq, and then subtract
+  * itself from the cfs_rq (task must be off the queue now).
+@@ -8854,7 +8866,7 @@ static inline int sched_balance_find_dst_cpu(struct sched_domain *sd, struct tas
+ 	 * prev_cpu's last_update_time.
+ 	 */
+ 	if (!(sd_flag & SD_BALANCE_FORK))
+-		sync_entity_load_avg(&p->se);
++		sync_task_load_avg(p);
  
-+	if (*slice_cpu == -1 && choose_sched_slice_rq(cpu_rq(cpu), p))
-+		*slice_cpu = cpu;
-+
- 	return -1;
+ 	while (sd) {
+ 		struct sched_group *group;
+@@ -9367,7 +9379,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
+ 	 * that the task fits with CPU's capacity.
+ 	 */
+ 	if (sched_asym_cpucap_active()) {
+-		sync_entity_load_avg(&p->se);
++		sync_task_load_avg(p);
+ 		task_util = task_util_est(p);
+ 		util_min = uclamp_eff_value(p, UCLAMP_MIN);
+ 		util_max = uclamp_eff_value(p, UCLAMP_MAX);
+@@ -9961,7 +9973,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 
+ 	target = prev_cpu;
+ 
+-	sync_entity_load_avg(&p->se);
++	sync_task_load_avg(p);
+ 	if (!task_util_est(p) && p_util_min == 0)
+ 		return target;
+ 
+@@ -10109,46 +10121,55 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  }
- 
-@@ -8989,7 +9003,8 @@ void __update_idle_core(struct rq *rq)
-  * sd_balance_shared->has_idle_cores and enabled through update_idle_core()
-  * above.
-  */
--static int select_idle_core(struct task_struct *p, int core, struct cpumask *cpus, int *idle_cpu)
-+static int select_idle_core(struct task_struct *p, int core, struct cpumask *cpus,
-+			    int *idle_cpu, int *slice_cpu)
- {
- 	bool idle = true;
- 	int cpu;
-@@ -8998,11 +9013,18 @@ static int select_idle_core(struct task_struct *p, int core, struct cpumask *cpu
- 		if (!available_idle_cpu(cpu)) {
- 			idle = false;
- 			if (*idle_cpu == -1) {
--				if (choose_sched_idle_rq(cpu_rq(cpu), p) &&
--				    cpumask_test_cpu(cpu, cpus)) {
-+				if (!cpumask_test_cpu(cpu, cpus))
-+					continue;
-+
-+				if (choose_sched_idle_rq(cpu_rq(cpu), p)) {
- 					*idle_cpu = cpu;
- 					break;
- 				}
-+
-+				if (*slice_cpu == -1 &&
-+				    choose_sched_slice_rq(cpu_rq(cpu), p))
-+					*slice_cpu = cpu;
-+
- 				continue;
- 			}
- 			break;
-@@ -9046,10 +9068,11 @@ static int select_idle_smt(struct task_struct *p, struct sched_domain *sd, int t
-  * comparing the average scan cost (tracked in sd->avg_scan_cost) against the
-  * average idle time for this rq (as found in rq->avg_idle).
-  */
--static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool has_idle_core, int target)
-+static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd,
-+			   bool has_idle_core, int *best)
- {
- 	struct cpumask *cpus = this_cpu_cpumask_var_ptr(select_rq_mask);
--	int i, cpu, idle_cpu = -1, nr = INT_MAX;
-+	int i, cpu, idle_cpu = -1, slice_cpu = -1, target = *best, nr = INT_MAX;
- 
- 	if (sched_feat(SIS_UTIL) && sd->shared) {
- 		/*
-@@ -9079,13 +9102,13 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
- 					continue;
- 
- 				if (has_idle_core) {
--					i = select_idle_core(p, cpu, cpus, &idle_cpu);
-+					i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
- 					if ((unsigned int)i < nr_cpumask_bits)
- 						return i;
- 				} else {
- 					if (--nr <= 0)
--						return -1;
--					idle_cpu = __select_idle_cpu(cpu, p);
-+						goto abort_idle_cpu;
-+					idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
- 					if ((unsigned int)idle_cpu < nr_cpumask_bits)
- 						return idle_cpu;
- 				}
-@@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
- 
- 	for_each_cpu_wrap(cpu, cpus, target + 1) {
- 		if (has_idle_core) {
--			i = select_idle_core(p, cpu, cpus, &idle_cpu);
-+			i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
- 			if ((unsigned int)i < nr_cpumask_bits)
- 				return i;
- 
- 		} else {
- 			if (--nr <= 0)
--				return -1;
--			idle_cpu = __select_idle_cpu(cpu, p);
-+				goto abort_idle_cpu;
-+			idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
- 			if ((unsigned int)idle_cpu < nr_cpumask_bits)
- 				break;
- 		}
-@@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
- 	if (has_idle_core)
- 		set_idle_cores(target, false);
- 
-+abort_idle_cpu:
-+	if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
-+		*best = slice_cpu;
-+
- 	return idle_cpu;
- }
- 
-@@ -9126,16 +9153,21 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
-  *
-  *   Rank                            Val  Tier    Meaning
-  *   ------------------------------  ---  ------  ---------------------------
-- *   ASYM_IDLE_UCLAMP_MISFIT         -4   core    Idle core; capacity fits
-+ *   ASYM_BUSY_FITS                  -6   core    Busy core but capacity fits
-+ *						  and task can preempt current.
-+ *   ASYM_IDLE_UCLAMP_MISFIT         -5   core    Idle core; capacity fits
-  *                                                util but uclamp_min misses.
-- *   ASYM_IDLE_COMPLETE_MISFIT       -3   core    Idle core; capacity does
-+ *   ASYM_IDLE_COMPLETE_MISFIT       -4   core    Idle core; capacity does
-  *                                                not fit. Still beats every
-  *                                                thread-tier rank: a busy
-  *                                                sibling cuts effective
-  *                                                capacity more than a
-  *                                                misfit hurts a quiet core.
-- *   ASYM_IDLE_THREAD_FITS           -2   thread  Busy SMT sibling; capacity
-+ *   ASYM_IDLE_THREAD_FITS           -3   thread  Busy SMT sibling; capacity
-  *                                                fits util + uclamp.
-+ *   ASYM_BUSY_THREAD_FITS           -2   thread  Busy CPU and SMT sibling but
-+ *						  capacity fits and task can
-+ *						  preempt current.
-  *   ASYM_IDLE_THREAD_UCLAMP_MISFIT  -1   thread  Busy SMT sibling; capacity
-  *                                                fits but uclamp_min misses
-  *                                                (native util_fits_cpu()
-@@ -9143,24 +9175,26 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
-  *   ASYM_IDLE_THREAD_MISFIT          0   thread  Busy SMT sibling; capacity
-  *                                                does not fit.
-  *
-- * ASYM_IDLE_CORE_BIAS (-3) is an offset, not a state. On an idle core,
-+ * ASYM_IDLE_CORE_BIAS (-4) is an offset, not a state. On an idle core,
-  * fits += ASYM_IDLE_CORE_BIAS rebases thread-tier ranks into the core tier:
-  *
-- *   ASYM_IDLE_THREAD_UCLAMP_MISFIT (-1) + BIAS -> ASYM_IDLE_UCLAMP_MISFIT   (-4)
-- *   ASYM_IDLE_THREAD_MISFIT         (0) + BIAS -> ASYM_IDLE_COMPLETE_MISFIT (-3)
-+ *   ASYM_IDLE_THREAD_UCLAMP_MISFIT (-1) + BIAS -> ASYM_IDLE_UCLAMP_MISFIT   (-5)
-+ *   ASYM_IDLE_THREAD_MISFIT         (0) + BIAS -> ASYM_IDLE_COMPLETE_MISFIT (-4)
-  *
-- * ASYM_IDLE_THREAD_FITS (-2) is never rebased because a fully-fitting idle-core
-+ * ASYM_IDLE_THREAD_FITS (-3) is never rebased because a fully-fitting idle-core
-  * candidate early-returns from select_idle_capacity().
-  */
- enum asym_fits_state {
--	ASYM_IDLE_UCLAMP_MISFIT = -4,
-+	ASYM_BUSY_FITS = -6,
-+	ASYM_IDLE_UCLAMP_MISFIT,
- 	ASYM_IDLE_COMPLETE_MISFIT,
- 	ASYM_IDLE_THREAD_FITS,
-+	ASYM_BUSY_THREAD_FITS,
- 	ASYM_IDLE_THREAD_UCLAMP_MISFIT,
- 	ASYM_IDLE_THREAD_MISFIT,
- 
- 	/* util_fits_cpu() bias for idle core */
--	ASYM_IDLE_CORE_BIAS = -3,
-+	ASYM_IDLE_CORE_BIAS = -4,
- };
  
  /*
-@@ -9179,6 +9213,8 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
- 	bool has_idle_core = sched_smt_active() && test_idle_cores(target);
- 	unsigned long task_util, util_min, util_max, best_cap = 0;
- 	int fits, best_fits = ASYM_IDLE_THREAD_MISFIT;
-+	bool found_idle_core = false;
-+	unsigned long task_slice;
- 	int cpu, best_cpu = -1;
- 	struct cpumask *cpus;
- 	int nr = INT_MAX;
-@@ -9189,6 +9225,7 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
- 	task_util = task_util_est(p);
- 	util_min = uclamp_eff_value(p, UCLAMP_MIN);
- 	util_max = uclamp_eff_value(p, UCLAMP_MAX);
-+	task_slice = p->se.slice;
- 
- 	if (sched_feat(SIS_UTIL) && sd->shared) {
- 		/*
-@@ -9212,42 +9249,48 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
- 		if (!has_idle_core && --nr <= 0)
- 			return best_cpu;
- 
--		if (!choose_idle_cpu(cpu, p))
--			continue;
--
- 		fits = util_fits_cpu(task_util, util_min, util_max, cpu);
- 
--		/*
--		 * Perfect fit: capacity satisfies util + uclamp and the CPU
--		 * sits on a fully-idle SMT core, this is a !SMT system, or
--		 * there is no idle core to find.
--		 * Short-circuit the rank-based selection and return
--		 * immediately.
--		 */
--		if (fits > 0 && preferred_core)
--			return cpu;
--		/*
--		 * Only the min performance hint (i.e. uclamp_min) doesn't fit.
--		 * Look for the CPU with best capacity.
--		 */
--		else if (fits < 0)
--			cpu_cap = get_actual_cpu_capacity(cpu);
--		/*
--		 * fits > 0 implies we are not on a preferred core, but the util
--		 * fits CPU capacity. Set fits to ASYM_IDLE_THREAD_FITS
--		 * so the effective range becomes
--		 * [ASYM_IDLE_THREAD_FITS, ASYM_IDLE_THREAD_MISFIT], where:
--		 *    ASYM_IDLE_THREAD_MISFIT - does not fit
--		 *    ASYM_IDLE_THREAD_UCLAMP_MISFIT - fits with the exception of UCLAMP_MIN
--		 *    ASYM_IDLE_THREAD_FITS - fits with the exception of preferred_core
--		 */
--		else if (fits > 0)
--			fits = ASYM_IDLE_THREAD_FITS;
-+		if (choose_idle_cpu(cpu, p)) {
-+			/*
-+			 * Perfect fit: capacity satisfies util + uclamp and the CPU
-+			 * sits on a fully-idle SMT core, this is a !SMT system, or
-+			 * there is no idle core to find.
-+			 * Short-circuit the rank-based selection and return
-+			 * immediately.
-+			 */
-+			if (fits > 0 && preferred_core)
-+				return cpu;
-+			/*
-+			 * Only the min performance hint (i.e. uclamp_min) doesn't fit.
-+			 * Look for the CPU with best capacity.
-+			 */
-+			else if (fits < 0)
-+				cpu_cap = get_actual_cpu_capacity(cpu);
-+			/*
-+			 * fits > 0 implies we are not on a preferred core, but the util
-+			 * fits CPU capacity. Set fits to ASYM_IDLE_THREAD_FITS
-+			 * so the effective range becomes
-+			 * [ASYM_IDLE_THREAD_FITS, ASYM_IDLE_THREAD_MISFIT], where:
-+			 *    ASYM_IDLE_THREAD_MISFIT - does not fit
-+			 *    ASYM_IDLE_THREAD_UCLAMP_MISFIT - fits with the exception of UCLAMP_MIN
-+			 *    ASYM_BUSY_THREAD_FITS - fits with the exception of idleness
-+			 *			      but can preempt current
-+			 *    ASYM_IDLE_THREAD_FITS - fits with the exception of preferred_core
-+			 */
-+			else if (fits > 0)
-+				fits = ASYM_IDLE_THREAD_FITS;
-+
-+		} else if (fits > 0 && task_slice < get_rq_min_slice(cpu_rq(cpu))) {
-+			fits = ASYM_BUSY_THREAD_FITS;
-+		} else {
-+			continue;
-+		}
- 
- 		/*
- 		 * If we are on a preferred core, translate the range of fits
--		 * of [ASYM_IDLE_THREAD_UCLAMP_MISFIT, ASYM_IDLE_THREAD_MISFIT] to
--		 * [ASYM_IDLE_UCLAMP_MISFIT, ASYM_IDLE_COMPLETE_MISFIT].
-+		 * of [ASYM_BUSY_THREAD_FITS, ASYM_IDLE_THREAD_MISFIT] to
-+		 * [ASYM_BUSY_FITS, ASYM_IDLE_COMPLETE_MISFIT].
- 		 * This ensures that an idle core is always given priority over
- 		 * (partially) busy core.
- 		 *
-@@ -9257,6 +9300,9 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
- 		if (preferred_core)
- 			fits += ASYM_IDLE_CORE_BIAS;
- 
-+		if (fits == ASYM_IDLE_UCLAMP_MISFIT || fits == ASYM_IDLE_COMPLETE_MISFIT)
-+			found_idle_core = true;
-+
- 		/*
- 		 * First, select CPU which fits better (lower is more preferred).
- 		 * Then, select the one with best capacity at same level.
-@@ -9270,16 +9316,12 @@ select_idle_capacity(struct task_struct *p, struct sched_domain *sd, int target)
- 	}
+- * select_task_rq_fair: Select target runqueue for the waking task in domains
+- * that have the relevant SD flag set. In practice, this is SD_BALANCE_WAKE,
+- * SD_BALANCE_FORK, or SD_BALANCE_EXEC.
++ * select_task_rq_fair: Select a target runqueue for the task.
++ * There are 2 ways to select the target runqueue:
++ * - The fast path which only looks for an idle CPU in the LLC or the smallest
++ *   asymmetric domain (i.e. the lowest domain with all compute capacities).
++ * - The slow path which looks for the idlest CPU in the highest domain with
++ *   the relevant SD flag set.
+  *
+- * Balances load by selecting the idlest CPU in the idlest group, or under
+- * certain conditions an idle sibling CPU if the domain has SD_WAKE_AFFINE set.
++ * In practice, WF_EXEC and WF_FORK uses the slow path whereas WF_TTWU and no
++ * flag (Push) uses the fast path.
+  *
+- * Returns the target CPU number.
+  */
+ static int
+-select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
++select_task_rq_fair(struct task_struct *p, int prev_cpu, int select_flags)
+ {
+-	int sync = (wake_flags & WF_SYNC) && !(current->flags & PF_EXITING);
++	int sync = (select_flags & WF_SYNC) && !(current->flags & PF_EXITING);
++	int want_sibling = !(select_flags & (WF_EXEC | WF_FORK));
++	int new_cpu, cpu = smp_processor_id();
+ 	struct sched_domain *tmp, *sd = NULL;
+-	int cpu = smp_processor_id();
+-	int new_cpu = prev_cpu;
+-	int want_affine = 0;
+ 	/* SD_flags and WF_flags share the first nibble */
+-	int sd_flag = wake_flags & 0xF;
++	int sd_flag = select_flags & 0xF;
++	int want_affine = 0;
  
  	/*
--	 * A value in the [ASYM_IDLE_UCLAMP_MISFIT, ASYM_IDLE_COMPLETE_MISFIT]
--	 * range means the chosen CPU is in a fully idle SMT core. Values above
--	 * ASYM_IDLE_COMPLETE_MISFIT mean we never ranked such a CPU best.
--	 *
- 	 * The asym-capacity wakeup path returns from select_idle_sibling()
- 	 * after this function and never runs select_idle_cpu(), so the usual
- 	 * select_idle_cpu() tail that clears idle cores must live here when the
- 	 * idle-core preference did not win.
+-	 * required for stable ->cpus_allowed
++	 * Required for stable ->cpus_allowed
  	 */
--	if (has_idle_core && best_fits > ASYM_IDLE_COMPLETE_MISFIT)
-+	if (has_idle_core && !found_idle_core)
- 		set_idle_cores(target, false);
+ 	lockdep_assert_held(&p->pi_lock);
+-	if (wake_flags & WF_TTWU) {
++
++	if (select_flags & WF_TTWU) {
+ 		record_wakee(p);
  
- 	return best_cpu;
-@@ -9433,7 +9475,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
- 		}
+-		if ((wake_flags & WF_CURRENT_CPU) &&
++		if ((select_flags & WF_CURRENT_CPU) &&
+ 		    cpumask_test_cpu(cpu, p->cpus_ptr))
+ 			return cpu;
++	}
+ 
+-		if (!is_rd_overutilized(rcu_dereference_root_domain(this_rq()->rd))) {
+-			new_cpu = find_energy_efficient_cpu(p, prev_cpu);
+-			if (new_cpu >= 0)
+-				return new_cpu;
+-			new_cpu = prev_cpu;
+-		}
++	/*
++	 * We don't want EAS to be called for exec or fork but it should be
++	 * called for any other case such as wake up or push callback.
++	 */
++	if (!is_rd_overutilized(rcu_dereference_root_domain(this_rq()->rd)) && want_sibling) {
++		new_cpu = find_energy_efficient_cpu(p, prev_cpu);
++		if (new_cpu >= 0)
++			return new_cpu;
++	}
+ 
++	if (select_flags & WF_TTWU)
+ 		want_affine = !wake_wide(p) && cpumask_test_cpu(cpu, p->cpus_ptr);
+-	}
++
++	new_cpu = prev_cpu;
+ 
+ 	for_each_domain(cpu, tmp) {
+ 		/*
+@@ -10182,8 +10203,8 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
  	}
  
--	i = select_idle_cpu(p, sd, has_idle_core, target);
-+	i = select_idle_cpu(p, sd, has_idle_core, &target);
- 	if ((unsigned int)i < nr_cpumask_bits) {
- 		target = i;
- 		goto select_smt_priority;
+ 	/* Fast path */
+-	if (wake_flags & WF_TTWU)
+-		return select_idle_sibling(p, prev_cpu, new_cpu);
++	if (want_sibling)
++		new_cpu = select_idle_sibling(p, prev_cpu, new_cpu);
+ 
+ 	return new_cpu;
+ }
 -- 
 2.53.0
 
