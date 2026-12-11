@@ -1,57 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935862;
-	b=SNlWgEIoXuvI7av2aV8yUo5JCmU740CuNsX+NdA8ALQdIfpNmrU/ajNsk/4o9OyekLz2
-	 8293DO1RKkywA8BQNTc0OIAwDzzrhxWvikG5eb8VuIatwoa3i2lQ0vr/UbaJVDWEjJAPu
-	 y3j5ryODYk5fQo+ruZNA9XPyOB3BdTdSkZJpVsbi0PmZLR41vnogXr24FVkmRkscHTJhw
-	 HHyd21BeadZhVaSvHspLI+SU93fi+tv/xTs40b1EXbN6pLOso78lUMIelIG/ZbVNe6eSK
-	 ltFH2IwxAhsDOZgMo22j0cTQ26oL57YTJXBfynfgLarhmWRlyNl65lVMlDXmn5D+6gQ==
+	t=1796984765;
+	b=CM4hUm4B5L9vGV4hHSFXzJ2busXlktSfp7b+gKIvOVhERWyKo8IN84476sF3fTu8poLe
+	 rmPFoD4Witte1K9+5Hg+EPpHs0iQ3cx/flEWf72oWzBOy4dSSqNQweYwxqTpfPiGsjqmK
+	 4CkttWyO8fxLEmJnHLn6FPRjDSoWGviw8euaZkvejHJstrdi/gBlr9QwflNUrlDHFGbSk
+	 OCEjgAK1SetEA1wV1a3grs0QVoAIF0baAll2F7KbST9o5EpIFtYeDw8pJVmAwI/NLtyRX
+	 8AQ8ZbltjIn/oyF7PNQLnSWk4R4lUD999g0LuxvNnhtxd0eXaoXe7ZCWF/CFBcb2dtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935862;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sHtI/4oaq1y4VfUWmkNmZYwrax10w6aBKUU2jVt+uBw=;
-	b=EEz1bl7k1es/qGvQw8bzrlxmV0A/IpIMTIz8Ocbetd+vlVwG/nTohrXUVXhRCx9QUW2m
-	 71W/1+3IJUAafTLqys9U2zfrJuvjFvuRiW134rclBh7LFnjF2vhGQYw49VdHfA4DZ1EAH
-	 qCYi6LGYIlpaZR+Dkh/lI3CRFPadGYhqH8cA5VBIKCoP8MeG18UyswS+qSx4XbuVsLDKe
-	 NtIM7TxnBINjAiCyfUnjrzpwZzokgcGbRlbpfx7sFBGdqUBg5Cjn7pU0+QmezZxr2KVkc
-	 DF/q242juEynF6vOSCHJ4+m2lp1lAE4nA7N0foJ+ZUH+0HyuBiWa7aneWcNhCJEL9Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984765;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:Cc:From:Mime-Version:
+	 References:In-Reply-To:Content-Transfer-Encoding:Date:To:Subject:
+	 X-Lms-Return-Path:Content-Type;
+	bh=ivcFtPdtzpwkmrcDRPY/TX/YB9Ewm2uLiWC6UEEvqgQ=;
+	b=s5Kntojg/cSthkcNTSM1C99Mtl0cR4cggD9TcrLoZn5mDTBAYJ9iHohYbATIz/c9Qtpw
+	 MqNBZxov9ufW1SQ8Qq7Fyu/uvsVwgrDIrAXHyxBtQI2gp0LruIFzOaYyG70LRYa17W7NG
+	 4+8/y1ygSONPHQ8++PDeQRHuX+Cx3WbM8Qo8rtHpH6qYwDLWq0weC+XLwpeJGnqSOJuTD
+	 TtDf8G4pjzkC7RZGKq0bZTn+WeFSnftT52Y19GHlZDmX3QyUACi9gtvaIK6mOVVK7OYTc
+	 10B3DBC/AP9KY6c7HsqLopOJfQf4AeZvKfUxMAWj/BNnWXsNdOCq5fvQvOZyq9f9W8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mib8eXmT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V2pnNQyb;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06961606A31A;
-	Thu, 10 Dec 2026 20:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486C1606A31A
+	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 10:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mib8eXmT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742521F0092B;
-	Thu, 10 Dec 2026 20:51:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935861;
-	bh=sHtI/4oaq1y4VfUWmkNmZYwrax10w6aBKUU2jVt+uBw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mib8eXmThZdcfKdQE/rOCoRp0jDpQL71njUoOMHS2af8k9l5cNfbnpdOqTYNI5x7Z
-	 qPz8a8UyXOiykSgd1FL56mpEfuSj73G7IicbQSuzsA6X8+96/E1cu0OKpgoqdEZXYF
-	 vNFAKKCc6ArnQl0i86txQ+ojjPijPIfF6XUtVJ4VxJwYQSy1pJWU6NAuKbyGx9PwxL
-	 whnjdpIrC37qiKeK2vtgGKDdgbgDbT4X3CoR38o//tH7Lac+X6woJF63J6D6WUzMSh
-	 PoDNMMkIiWAwT1/uo0Yr3GDVg8QuDPXx9uTjkFdNV/OpcXHnoJI0g6SDPiSkx9x6Ko
-	 1o9PVFjyCSDqA==
-Message-ID: <sashiko-outbox-262057@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 3/6] libbpf: Resolve kfunc variants by
- prototype
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ihor Solodrai" <ihor.solodrai@linux.dev>
-Cc: bpf@vger.kernel.org, sched-ext@lists.linux.dev
-In-Reply-To: <20261210203257.11814-4-ihor.solodrai@linux.dev>
-References: <20261210203257.11814-1-ihor.solodrai@linux.dev>
- <20261210203257.11814-4-ihor.solodrai@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V2pnNQyb
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796984758; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ivcFtPdtzpwkmrcDRPY/TX/YB9Ewm2uLiWC6UEEvqgQ=;
+ b=V2pnNQybPey1qytMuhL6mqhuk2JXaIRjhTY2MTDabM/GrH8AO6ksJFdbLIx9bprV12MvrT
+ sCSwNp8Z454Prt19AGMeRGg42TRJwqi/6ZI91OX4Sk1jT31++Tr9P1XPGWP9wsrVASQzL/
+ AF/hrKTL6nFSNgp4MgL40MXy1LdAhhVLCzHmI4P8dZncmfOyv4D8LcnpR2ueSeBiS8qyrO
+ glgM+V4O99d4pL5NzZ4rzfSsY3JZ4x0BJ33vqVsJYxtWA3mrPv9WSSvKY4RoAGSw3nx7QE
+ OGFu4LQtoWxMbbepr9X7i1Gc1XzawnCCUztfmm+MicV9GuZmQEGho5HH5GDhSg==
+Message-Id: <8d8f9a8b39ed27a67a8467c38a871adcce9b2873.f0f4af04.3f27.4f09.ad6e.02ff635cdfab@bytedance.com>
+Cc: <sched-ext@lists.linux.dev>, <stable@vger.kernel.org>, 
+	"Tejun Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, 
+	"Changwoo Min" <changwoo@igalia.com>
+From: =?utf-8?q?=E5=86=AF=E5=BF=97=E6=95=8F?= <fengzhimin@bytedance.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,75 +56,85 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 20:51:01 +0000
+Mime-Version: 1.0
+References: <20261210125529.3102359-1-fengzhimin@bytedance.com>
+	<axq8iCmAGcx8wKDc@gpd4>
+In-Reply-To: <axq8iCmAGcx8wKDc@gpd4>
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 18:25:55 +0800
+To: "Andrea Righi" <arighi@nvidia.com>
+Subject: Re: [PATCH] sched_ext: Don't kill scheduler on cpuset/affinity race
+X-Lms-Return-Path: <lba+16b1bcfb4+2ba1e1+lists.linux.dev+fengzhimin@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] libbpf: btf_is_kfunc_candidate() rejects stacked-suffix kfunc
-  declarations
---
 
-commit 25ebb17832590e77d848f4091d9853d4b7c08bc1
-Author: Ihor Solodrai <ihor.solodrai@linux.dev>
+> From: "Andrea Righi"<arighi@nvidia.com>
+> Date:=C2=A0 Thu, Dec 10, 2026, 22:52
+> Subject:=C2=A0 Re: [PATCH] sched_ext: Don't kill scheduler on cpuset/affi=
+nity race
+> To: "Feng Zhimin"<fengzhimin@bytedance.com>
+> Cc: <sched-ext@lists.linux.dev>, <stable@vger.kernel.org>, "Tejun Heo"<tj=
+@kernel.org>, "David Vernet"<void@manifault.com>, "Changwoo Min"<changwoo@i=
+galia.com>
+> On Thu, Dec 10, 2026 at 08:55:29PM +0800, Feng Zhimin wrote:
+> > BPF schedulers pick a target CPU for SCX_DSQ_LOCAL[_ON] in ops.enqueue(=
+)
+> > while holding p->pi_lock, so no cpuset or affinity change can interpose=
+ at
+> > that point. =C2=A0When the chosen CPU lives on a remote rq, however,
+> > direct_dispatch() defers the enqueue via ddsp_deferred_locals and relea=
+ses
+> > both src_rq lock and p->pi_lock before schedule_deferred_locked().
+> >=C2=A0
+> > deferred_irq_workfn later dispatches the task through
+> > dispatch_to_local_dsq(), which calls release_dispatching_and_lock_task_=
+rq().
+> > Between that helper clearing DISPATCHING and switching src_rq lock,
+> > __set_cpus_allowed_ptr() can race in, update p->cpus_ptr, and remove th=
+e
+> > CPU that the BPF scheduler committed to earlier.
+> >=C2=A0
+> > task_can_run_on_remote_rq() then consults the fresh p->cpus_ptr and, wh=
+en
+> > enforce is true, calls scx_error() and kills the scheduler with
+> > exit_kind=3D1024. =C2=A0This is overly aggressive: the callers (dispatc=
+h_to_
+> > local_dsq() and move_task_between_dsqs()) already carry
+> > SCX_ENQ_GDSQ_FALLBACK paths for exactly this class of races, and the sa=
+me
+> > helper already degrades to a plain false return for the offline-rq bran=
+ch
+> > and the migration-disabled race branch (see f3f08c3acfb8). =C2=A0Treat =
+the
+> > cpuset/affinity change race the same way - let the caller fall back to =
+the
+> > global DSQ instead of aborting.
+>=C2=A0
+> Do you actually have a reproducer for this? As also reported by Sashiko,
+> the deferred dispatch holds the source rq lock through the affinity
+> check. If the affinity change gets there first, dequeue_task_scx()
+> cancels the pending dispatch before the mask changes.
+>=C2=A0
+> So, I don't see how the race described here can happen. If you're seeing
+> this error, could you share the reproducer or a trace showing which path
+> hits it?
+>=C2=A0
+> Thanks,
+> -Andrea
+>=C2=A0
 
-libbpf: Resolve kfunc variants by prototype
+Thanks, Andrea and Sashiko =E2=80=94 you're right.
 
-This commit changes libbpf kfunc resolution to collect kernel functions
-matching a declaration's essential name and select the unique candidate
-with a compatible prototype.
+The `scx_error` I saw came from a downstream 6.6.151 backport that's missin=
+g clear_direct_dispatch(). Its `dequeue_task_scx()` only cancels the deferr=
+ed-local list entry but leaves `ddsp_dsq_id` set, so after an affinity shri=
+nk the re-enqueue re-dispatches to the stale CPU and trips `task_can_run_on=
+_remote_rq()`. Mainline already fixes this via `clear_direct_dispatch()` af=
+ter `scx_dispatch_dequeue()`, so the race can't happen upstream.
 
-> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> index 11768129e5dbf..91e964776ee4e 100644
-> --- a/tools/lib/bpf/libbpf.c
-> +++ b/tools/lib/bpf/libbpf.c
+Removing the `scx_error` was the wrong fix =E2=80=94 the check is doing its=
+ job. The proper fix is to port `clear_direct_dispatch()` into that backpor=
+t instead. Sorry for the noise.
 
-[ ... ]
-
-> @@ -9903,41 +9893,100 @@ static int bpf_object__resolve_ksym_var_btf_id(s=
-truct bpf_object *obj,
->  	return 0;
->  }
-> =20
-> +/* t is a FUNC whose essential name is the first name_len bytes of name =
-*/
-> +static bool btf_is_kfunc_candidate(const struct btf *btf, const struct b=
-tf_type *t,
-> +				   const char *name, size_t name_len)
-> +{
-> +	const char *tname;
-> +
-> +	if (!btf_is_func(t))
-> +		return false;
-> +	tname =3D btf__name_by_offset(btf, t->name_off);
-> +	if (strncmp(tname, name, name_len) !=3D 0)
-> +		return false;
-> +	return bpf_core_essential_name_len(tname) =3D=3D name_len;
-> +}
-
-[Severity: Medium]
-As reported by Alexei Starovoitov on v3 [1], does this break pre-existing
-compiled BPF binaries that use stacked-suffix kfunc declarations such as
-scx_bpf_dsq_move_to_local___v2___compat?
-
-find_kfunc_btf_id() strips only the last ___ suffix, leaving name_len for
-scx_bpf_dsq_move_to_local___v2, while btf_is_kfunc_candidate() strips ___v2
-from the kernel BTF entry tname and rejects the exact match with -ESRCH.
-
-Updating the header in commit "sched_ext: Prefer ___v2 kfunc names in
-compat.bpf.h" only helps newly rebuilt programs.  Existing sched-ext binari=
-es
-using libbpf.so.1 will silently fail to resolve weak ___v2___compat kfuncs
-and fall back to ___v1 (dropping enq_flags in scx_bpf_dsq_move_to_local()).
-
-Allowing exact matches against the stripped name (tname[name_len] =3D=3D '\=
-0' ||
-bpf_core_essential_name_len(tname) =3D=3D name_len) would keep existing bin=
-aries
-working while still enforcing btf_kfunc_proto_match().
-
-[1] https://lore.kernel.org/r/DNCISMX8XG7N.2D5929H777Y2E@gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210203257.1181=
-4-1-ihor.solodrai@linux.dev?part=3D3
+Thanks,
+Zhimin
