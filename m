@@ -1,53 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984765;
-	b=CM4hUm4B5L9vGV4hHSFXzJ2busXlktSfp7b+gKIvOVhERWyKo8IN84476sF3fTu8poLe
-	 rmPFoD4Witte1K9+5Hg+EPpHs0iQ3cx/flEWf72oWzBOy4dSSqNQweYwxqTpfPiGsjqmK
-	 4CkttWyO8fxLEmJnHLn6FPRjDSoWGviw8euaZkvejHJstrdi/gBlr9QwflNUrlDHFGbSk
-	 OCEjgAK1SetEA1wV1a3grs0QVoAIF0baAll2F7KbST9o5EpIFtYeDw8pJVmAwI/NLtyRX
-	 8AQ8ZbltjIn/oyF7PNQLnSWk4R4lUD999g0LuxvNnhtxd0eXaoXe7ZCWF/CFBcb2dtA==
+	t=1796989671;
+	b=q/o0mUtRCFuC9fYAag5PPNeVBvRNxCD0RC1AZ6OCHExj5hT/n3HTOWcPe/bEl2b2cjYn
+	 LOTYPLrdo35X7tjRfyIwc28sfVuOsChPn0HnnTpwchTiwh5wFTUcV79nVFVJPFUcoQP4n
+	 uGqHpT4a5SzBbkvNNwgTQlrRFTCwNmjbcU+JA5aTHFJHzUzk241d8oIq/GbfRE/U1z9bX
+	 w9r0o3vX3g7b7CLr/m+8kFjmEPWN+VvrREQf//sJLwG97Yy/BtjQ+v4nQQW7aqppAPaKR
+	 nAgCZjojQ2FtY8Bp94HwtJXaPoSi54BPk1H4+EZdtTxfGB6WqoRaT8pzMES2EvrddYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984765;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:Cc:From:Mime-Version:
-	 References:In-Reply-To:Content-Transfer-Encoding:Date:To:Subject:
-	 X-Lms-Return-Path:Content-Type;
-	bh=ivcFtPdtzpwkmrcDRPY/TX/YB9Ewm2uLiWC6UEEvqgQ=;
-	b=s5Kntojg/cSthkcNTSM1C99Mtl0cR4cggD9TcrLoZn5mDTBAYJ9iHohYbATIz/c9Qtpw
-	 MqNBZxov9ufW1SQ8Qq7Fyu/uvsVwgrDIrAXHyxBtQI2gp0LruIFzOaYyG70LRYa17W7NG
-	 4+8/y1ygSONPHQ8++PDeQRHuX+Cx3WbM8Qo8rtHpH6qYwDLWq0weC+XLwpeJGnqSOJuTD
-	 TtDf8G4pjzkC7RZGKq0bZTn+WeFSnftT52Y19GHlZDmX3QyUACi9gtvaIK6mOVVK7OYTc
-	 10B3DBC/AP9KY6c7HsqLopOJfQf4AeZvKfUxMAWj/BNnWXsNdOCq5fvQvOZyq9f9W8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989671;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=s4TFH11knC9hwEyz9oycyRsDMBodxkzAz+ovSMHh/Qg=;
+	b=YCgZkFnxeejmC2BgtAQnCdZdZu75sYvGNSo+9gcFJqCM2zMiBPoTU+guxt6Ex3sH89wI
+	 /Mpu9PX6vZnL+w7y9b/fhxiDk033VlhcCZLHjHTaC+cNP6mk9kgHNvhrncC5lN6j2Zw6O
+	 hOTsp6/803JHLDt57LMGhMRIherWWJhU5YR9d6qoKNW6GZM03diELSl3kmOIWY8UCuuy1
+	 +PFq6oFaPe7OzkGcFqSxFuWFmDtpxeCMSAngQGeHgvjVppKyBQpWwn8T2Gx4DM/FHYd8a
+	 ajlCQE2QdKHT7UpRH+abod6/NoN5olyG+/8XiwUtL6H+l+VGTMMq6MK/Oj/iC43r+WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V2pnNQyb;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQLEwAOB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486C1606A31A
-	for <sched-ext@lists.linux.dev>; Fri, 11 Dec 2026 10:26:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486C1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9B5606A31A;
+	Fri, 11 Dec 2026 11:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V2pnNQyb
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796984758; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=ivcFtPdtzpwkmrcDRPY/TX/YB9Ewm2uLiWC6UEEvqgQ=;
- b=V2pnNQybPey1qytMuhL6mqhuk2JXaIRjhTY2MTDabM/GrH8AO6ksJFdbLIx9bprV12MvrT
- sCSwNp8Z454Prt19AGMeRGg42TRJwqi/6ZI91OX4Sk1jT31++Tr9P1XPGWP9wsrVASQzL/
- AF/hrKTL6nFSNgp4MgL40MXy1LdAhhVLCzHmI4P8dZncmfOyv4D8LcnpR2ueSeBiS8qyrO
- glgM+V4O99d4pL5NzZ4rzfSsY3JZ4x0BJ33vqVsJYxtWA3mrPv9WSSvKY4RoAGSw3nx7QE
- OGFu4LQtoWxMbbepr9X7i1Gc1XzawnCCUztfmm+MicV9GuZmQEGho5HH5GDhSg==
-Message-Id: <8d8f9a8b39ed27a67a8467c38a871adcce9b2873.f0f4af04.3f27.4f09.ad6e.02ff635cdfab@bytedance.com>
-Cc: <sched-ext@lists.linux.dev>, <stable@vger.kernel.org>, 
-	"Tejun Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, 
-	"Changwoo Min" <changwoo@igalia.com>
-From: =?utf-8?q?=E5=86=AF=E5=BF=97=E6=95=8F?= <fengzhimin@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQLEwAOB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C8D1F0092B;
+	Fri, 11 Dec 2026 11:47:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989670;
+	bh=s4TFH11knC9hwEyz9oycyRsDMBodxkzAz+ovSMHh/Qg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=mQLEwAOBDkS9GdEbl0HBHGigmJtQLvTnTYj0QQoWeaktMspwjiNvGqG1UZCvtCA8v
+	 WLTtidYrudtKOwdEJHiFSn+hniTEnHF4+JXGSd7n+qKjGaitXX9YokcP3G+NJnV8eL
+	 wQr2fGo4z4BfVOIGH7U7Eq5VbyZOAW2RWeoXHJ+0Upa+Y2Y/3QwL+22nkxcOkIfVyw
+	 vJ+PwczAIT6YFHIRy27Hhvm6mOgw9K7qu8SZEtoQxfus4PjClGXUIDDwVAs2S0BEoO
+	 AsITpYIRoGXzaS5wd+0t2CWqENWcsr4QscJWie4oXnoLie2fqlgr+sdYJrke6xF8fa
+	 zVbWZ6ev/8DgQ==
+From: Christian Brauner <brauner@kernel.org>
+To: oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+Cc: Felix Kuehling <Felix.Kuehling@amd.com>, 
+ Rik van Riel <riel@surriel.com>, amd-gfx@lists.freedesktop.org, 
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, 
+ kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com, 
+ memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, 
+ song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, 
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, 
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
+ sched-ext@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
+References: <20261208195337.14861-1-mason@kernel.org>
+Subject: Re: (subset) [PATCH bpf-next v4 0/7] bpf, fork: fix
+ use-after-frees on task pointers
+Message-Id: <20261211-umkleiden-datei-unbrauchbar-254586f81788@brauner>
+Date: Fri, 11 Dec 2026 12:47:42 +0100
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -56,85 +67,36 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210125529.3102359-1-fengzhimin@bytedance.com>
-	<axq8iCmAGcx8wKDc@gpd4>
-In-Reply-To: <axq8iCmAGcx8wKDc@gpd4>
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 18:25:55 +0800
-To: "Andrea Righi" <arighi@nvidia.com>
-Subject: Re: [PATCH] sched_ext: Don't kill scheduler on cpuset/affinity race
-X-Lms-Return-Path: <lba+16b1bcfb4+2ba1e1+lists.linux.dev+fengzhimin@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
+On Tue, 08 Dec 2026 16:27:49 -0500, Chris Mason wrote:
+> This is v4 of the AI generated fixes for stale pointers in task_struct.
+> 
+> Once a task has been released, its pointers to other tasks can be stale, and so
+> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
+> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
+> parent.
+> 
+> [...]
 
-> From: "Andrea Righi"<arighi@nvidia.com>
-> Date:=C2=A0 Thu, Dec 10, 2026, 22:52
-> Subject:=C2=A0 Re: [PATCH] sched_ext: Don't kill scheduler on cpuset/affi=
-nity race
-> To: "Feng Zhimin"<fengzhimin@bytedance.com>
-> Cc: <sched-ext@lists.linux.dev>, <stable@vger.kernel.org>, "Tejun Heo"<tj=
-@kernel.org>, "David Vernet"<void@manifault.com>, "Changwoo Min"<changwoo@i=
-galia.com>
-> On Thu, Dec 10, 2026 at 08:55:29PM +0800, Feng Zhimin wrote:
-> > BPF schedulers pick a target CPU for SCX_DSQ_LOCAL[_ON] in ops.enqueue(=
-)
-> > while holding p->pi_lock, so no cpuset or affinity change can interpose=
- at
-> > that point. =C2=A0When the chosen CPU lives on a remote rq, however,
-> > direct_dispatch() defers the enqueue via ddsp_deferred_locals and relea=
-ses
-> > both src_rq lock and p->pi_lock before schedule_deferred_locked().
-> >=C2=A0
-> > deferred_irq_workfn later dispatches the task through
-> > dispatch_to_local_dsq(), which calls release_dispatching_and_lock_task_=
-rq().
-> > Between that helper clearing DISPATCHING and switching src_rq lock,
-> > __set_cpus_allowed_ptr() can race in, update p->cpus_ptr, and remove th=
-e
-> > CPU that the BPF scheduler committed to earlier.
-> >=C2=A0
-> > task_can_run_on_remote_rq() then consults the fresh p->cpus_ptr and, wh=
-en
-> > enforce is true, calls scx_error() and kills the scheduler with
-> > exit_kind=3D1024. =C2=A0This is overly aggressive: the callers (dispatc=
-h_to_
-> > local_dsq() and move_task_between_dsqs()) already carry
-> > SCX_ENQ_GDSQ_FALLBACK paths for exactly this class of races, and the sa=
-me
-> > helper already degrades to a plain false return for the offline-rq bran=
-ch
-> > and the migration-disabled race branch (see f3f08c3acfb8). =C2=A0Treat =
-the
-> > cpuset/affinity change race the same way - let the caller fall back to =
-the
-> > global DSQ instead of aborting.
->=C2=A0
-> Do you actually have a reproducer for this? As also reported by Sashiko,
-> the deferred dispatch holds the source rq lock through the affinity
-> check. If the affinity change gets there first, dequeue_task_scx()
-> cancels the pending dispatch before the mask changes.
->=C2=A0
-> So, I don't see how the race described here can happen. If you're seeing
-> this error, could you share the reproducer or a trace showing which path
-> hits it?
->=C2=A0
-> Thanks,
-> -Andrea
->=C2=A0
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-Thanks, Andrea and Sashiko =E2=80=94 you're right.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-The `scx_error` I saw came from a downstream 6.6.151 backport that's missin=
-g clear_direct_dispatch(). Its `dequeue_task_scx()` only cancels the deferr=
-ed-local list entry but leaves `ddsp_dsq_id` set, so after an affinity shri=
-nk the re-enqueue re-dispatches to the stale CPU and trips `task_can_run_on=
-_remote_rq()`. Mainline already fixes this via `clear_direct_dispatch()` af=
-ter `scx_dispatch_dequeue()`, so the race can't happen upstream.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Removing the `scx_error` was the wrong fix =E2=80=94 the check is doing its=
- job. The proper fix is to port `clear_direct_dispatch()` into that backpor=
-t instead. Sorry for the noise.
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-Thanks,
-Zhimin
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
+
+[3/7] tsacct: don't read the leader of a reaped thread
+      https://git.kernel.org/vfs/vfs/c/d11eae30ac55
+
