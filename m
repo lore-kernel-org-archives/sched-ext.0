@@ -1,90 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041493;
-	b=NF7QGqHk7XeOQNBIxafdDi1WD4WanVDsUlsoGs29/Mkh9jkBFAqGzDG4mS9DmuO2u+Nl
-	 brXxuNs6RbrEZhXBqzJu2H9zYjlsGQfWPfyEwYQptgjQ8MmWhZ9y6UB6eSizN1RVMZNrQ
-	 F2PuX8Vd5KPvTr9thLqR4iyOiWhMhanS5vk6242rGf+w/uxD2ONllf/wHg6tbPWp915bp
-	 wf2hmuzz8/Z9tfRi+RtYsHv0sYSvss+wLkXojD7V1hmnM8i6iQj/DunZ1NJjn2MCPRZOC
-	 LDNQxlr3ICvLYtVcRR822A2CDGOVMUBi8zlxdJCmmDikNN07OJ2zYCVflqNTHHngsOg==
+	t=1797069872;
+	b=tKpXUfFYs9B12WX07PkpkYS3+vhUSZaOQG5ut/auiTxCTjbv/FHJnCeWPwDJcYNkAinN
+	 FLveR59qubvvNmg90oC21ybrhfThVE4iCCfAY4GIOhGKY41ckxhh3cMQQq/954B7HHyYG
+	 QDax794A3V7eBHPTY2ZfDmLW0sVG1GjZcMGBJbAJozCSnk2eZ3NaCePYedCOk0t4SI94c
+	 ezCdROW03YgYc+o3FvnIV72P9g4t+KxfvzFoiynXTnvPwz1SLmm2tlznkBZDmbYWc7B9e
+	 Ahk7GKbMIo80B4mC1bDK3I4Rin1mjLRB7k263cVx2hZgD/lbd8VAaAZm5B+uLFZfC6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041493;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HXMIhVkNcvd9oson15XdcXL8xb6y3UeKl2rXrppLXGk=;
-	b=5oZLyzzly1C1FEipPH3uFHWvtnXSF/OK0qqgVx1vnZVwk3h1lmS7aDJ5sy8+O2ywMvys
-	 JF7LPPHeCgC0CsX6HpE84hERyjbW0eaVwFX6UvtN0LHkaSFevz4uG470O6Fu2oGf3c6zQ
-	 LY+4hEOUWdizMyDGoeuhOn5XJxRIZGe0Yeo373iUpHkxE1nUNLW9V938bl+vRGFtnNfKv
-	 DM73RVWq0u7bxxoJBl+KTCweewoqlaOgNnF7542rQD+6IpjgwUzEeSpaVhyWbcCz6ZSwr
-	 VwVFPQYi8pXFRIAS1rBxC/3gDOYv5E7Hd2yeWAlL6u8hDgC5dC0DxuWdh4+JwQ1ZLpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:From:To:Cc:
+	 Subject:Date:Message-Id:In-Reply-To:References;
+	bh=FvBWc7FmaEgXRFU1uOPzwOE0eM1vJmTDl12BRuTFg2c=;
+	b=Y7EfqBcPosGkoj1Ku6Kw2hsoDcPrG0zpYdsaLoTsTHS/WINZ0ro/1eo37ASSlanjLfKS
+	 SKn++GgOUh28p6HCm1rOw83J8m4euDiJnaYnBwaapSsz/f0kKVsCKlbnERPGcmkyWwJil
+	 SvyeAJ8GJXgeYsISQ8q0mpuKDPtvusialA8TnCMXICIk/Ab7JdzjXzdDrjlUh7e6S2Do6
+	 3agdNrQvGkfpUFI3J6XUQyhH+76/u7RCKxmXNYnuHWlMm5wH7YBDW0CIc6+MJfNE2e0Tk
+	 QnfFCBmsoAPKBRk0OElDqM0EyiZTDAzHQMMXwupWz947XmZPsrNarwQIMrJgtioCBtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmzRAK2G;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRbK+8Mf;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E4A606A329;
-	Sat, 12 Dec 2026 02:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E4A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C4606A32F
+	for <sched-ext@lists.linux.dev>; Sat, 12 Dec 2026 10:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9C4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmzRAK2G
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRbK+8Mf
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f07a960666so16546055ad.1
+        for <sched-ext@lists.linux.dev>; Sat, 12 Dec 2026 02:04:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797041492; x=1828577492;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HXMIhVkNcvd9oson15XdcXL8xb6y3UeKl2rXrppLXGk=;
-  b=XmzRAK2GvWjuvtWv6ujh4ThHT6NJSEkCxpQMvuFROGN8ekoIEcTtOron
-   4RpKylH4jY5JKYCr4kxEVv0R9zkaIl4+zBGUh5Gsy7WRO1Ci3/zsxFUPc
-   IU5YWyCBlzR9x6qhEU6CXfWBtglJh5gXFpF89z8YfWBNJpm4QiHhM6k1A
-   zxu454ghiFx49CaquSf9uBmmMdGhItSu4bqKDPBEG6DpQ5OjhOi8ykba7
-   LK+Z3bjLA7y1KawK0egdLG7JAa0kcOdGw9m1MrhO4IIado6KXvYhc5jSx
-   F6yzyn7kBAtvFI2pTidQoi9v7AHw48xgRr205uQXAwGNCylWtiLFoeZVE
-   Q==;
-X-CSE-ConnectionGUID: fC/g/4DuQ+OYVuPNs9PZmg==
-X-CSE-MsgGUID: rowkU+6NQvSsooQJdwLl2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5987441"
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="5987441"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 18:11:31 -0800
-X-CSE-ConnectionGUID: lVEienZ6RsahCEB3OKFLag==
-X-CSE-MsgGUID: t5swMWIWQe2W8DyZ0Anuhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="17732314"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 11 Dec 2026 18:11:26 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcCa2-00000000Bfz-1D95;
-	Sat, 12 Dec 2026 02:11:22 +0000
-Date: Sat, 12 Dec 2026 10:10:09 +0800
-From: kernel test robot <lkp@intel.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
-	peterz@infradead.org, juri.lelli@redhat.com,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
-	sched-ext@lists.linux.dev
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	qyousef@layalina.io, christian.loehle@arm.com,
-	pierre.gondois@arm.com, sshegde@linux.ibm.com,
-	kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
-	elif.topuz@arm.com, qiliang.yuan@linux.dev,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for
- fair
-Message-ID: <20261212095506.AgbhNDEB-lkp@intel.com>
-References: <20261211141119.1442608-16-vincent.guittot@linaro.org>
+        d=gmail.com; s=20260707; t=1797069871; x=1797674671; darn=lists.linux.dev;
+        h=references:in-reply-to:message-id:date:subject:cc:to:from
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FvBWc7FmaEgXRFU1uOPzwOE0eM1vJmTDl12BRuTFg2c=;
+        b=DRbK+8MfDwf9qE6cO3ExiVCKhLzTconFJK3jiQIzIwZGR+3AtPvLlecr23C7Vr27/o
+         MqTQhKOauO4u2h3OvVprT+a2THlLFLJchRDkiPQVjM2HDsQwMT/tdSCsdPMqNshq7gHr
+         bU8U8aq3CgmEcWzAgo8jHUrhUdZpsFDLi2GnLz4uW6ilTsk8yBMNTbtnmstQUQVjkTLE
+         Z2QucEkuwGWOur3ptFgzsT9eJgq1nThJJYTpwF99NoQpriypK0BeQpSJNBnhANScOKiD
+         Px/me6b6ccvVaPO3WvccWhIgz5WzFxobhDVMT58rTbzMnIjH75JN9MreJktGtthGg5F6
+         8gig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797069871; x=1797674671;
+        h=references:in-reply-to:message-id:date:subject:cc:to:from
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FvBWc7FmaEgXRFU1uOPzwOE0eM1vJmTDl12BRuTFg2c=;
+        b=ZkftE3oZrvIS0A91JvM7ZcdUhKXHsvE3sx/40nxzWP6paY5AIuJ7mYBKgBxrXS7j1s
+         oz16Z8qKWjy28Vu492N8hwJw3+Td7QrCV1u1f/gNgjjU5MxYbmdgA/+r4vajjLZJBHuO
+         0JRkudpPTQ2Vt0NzHRIUIlkx6AgTPwglGGNoxOG5FLlawkVYjk+6RIwIOvYmOJwAVTd+
+         Rxyz2AI5KirqfaoTEJPlYfc798TNmArryThVP8NWra4glMowl/8EvSANYGxeIVtSvmIM
+         4ybXNZfQRn+OE7LFCkUmCAz1xeodT7XJAtNZJob1bLM6eF1bMihCpL4szHqC9kfYOBxO
+         8ftw==
+X-Forwarded-Encrypted: i=1; AL+hErEXBtJzNAsO51E98h08PQux+eyrfmvITvo6tOG8x3qcppibD9/fUxUQaMhS3DnK+ZJpYA/PXs4gxAc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH8CgLcpCqQLXdRaetj02MHfuvncXnCpdUdph5HDHo1KLCjk7Kg
+	LBwyjxNJvC4ZiJLjjvCNwqO+CRu9fnC2kE9fMmX07bujN0suRiENnjKN
+X-Gm-Gg: AZFdTZeyJDCMJINklBN3+IqmRJ/r/eh0zuHUVrMQnMGC7lOkXqh8KcqJFDghSpTLbPi
+	DfQgoHOoZYx2iGVThne99U50IeKMapS4T0kmNi3t9YaLJWP3/o+CO5GWwD9Q53LwE/va1jWsdNE
+	Og/YH5GaUT3Kh+v1R7wFOJwaOq2Hv/QvVT8Vdne46MAsLr+WG0aaOwMVrTWvxHN2iLC/Gxfwzw2
+	oz+u6cz1H+yz8t4c2MyQH1cwBPbI8S0cswFIYX3zvm9QKcWQDVGFd3eNbd1XMnTkiaF0sJWrBKm
+	QLGNhs3GMfd8QDi9hkxUgUCMB2AypXCPc8ztUP6/J0dZF4SEU2w/4hN1JhK0tN1VUuiejXEkaDG
+	sAOdjF8kpm4OX3mEufAiJoSYXRPCpJ47IV/34KPA4kSny43GmCEeALNJeQXNCP9GgGp46oww8NF
+	nA90QBVr7ROMSliPb4qW1AEPPE6AOf7J0bzTPNjgZIH+6eps/vBzOrPkTXj0gRgp6DMPNONypBp
+	rRcblOivhjtzIpbNCccQXHfmpSs6wqoCkQzuxoKYYHY0MP5ismZJUG0DuqzW5vsFnxd1DDPG5Gn
+	yubYQ4mf2vSMZFDVMiKfVQQZeBDFeYrafp6BUBgugmFxzxu5CrNE
+X-Received: by 2002:a17:902:ec84:b0:2ef:f46a:e223 with SMTP id d9443c01a7336-2f4a92b6301mr4148055ad.34.1797069871084;
+        Sat, 12 Dec 2026 02:04:31 -0800 (PST)
+Received: from [127.0.1.1] ([43.224.245.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d61598sm117185ad.6.2026.12.12.02.04.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:04:30 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -94,97 +89,33 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-16-vincent.guittot@linaro.org>
+Content-Transfer-Encoding: base64
+From: zhidao su (Xiaomi) <soolaugust@gmail.com>
+To: vincent.guittot@linaro.org
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+Subject: Re: [PATCH 12/20 v4] sched/fair: Optimize push task mechanism for fair
+Date: Sat, 12 Dec 2026 18:04:21 +0800
+Message-Id: <179706986197.2893341.108827878066098104@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
+In-Reply-To: <20261211141119.1442608-13-vincent.guittot@linaro.org>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-13-vincent.guittot@linaro.org>
 
-Hi Vincent,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on tip/sched/core]
-[also build test WARNING on peterz-queue/sched/core next-20261211]
-[cannot apply to amd-pstate/linux-next amd-pstate/bleeding-edge linus/master v7.4-rc6]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vincent-Guittot/sched-fair-Always-clear-se-exec_start-when-migrated/20261211-151059
-base:   tip/sched/core
-patch link:    https://lore.kernel.org/r/20261211141119.1442608-16-vincent.guittot%40linaro.org
-patch subject: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for fair
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261212/20261212095506.AgbhNDEB-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212095506.AgbhNDEB-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261212095506.AgbhNDEB-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   kernel/sched/fair.c:10273:3: warning: calling function 'fair_push_task' requires holding raw_spinlock 'rq_lockp(rq)' exclusively [-Wthread-safety-analysis]
-    10273 |                 fair_push_task(rq, p);
-          |                 ^
->> kernel/sched/fair.c:15838:7: warning: calling function 'tick_push_task' requires holding raw_spinlock 'rq_lockp(rq)' exclusively [-Wthread-safety-analysis]
-    15838 |         if (!tick_push_task(curr, rq, rf)) {
-          |              ^
-   2 warnings generated.
-
-
-vim +15838 kernel/sched/fair.c
-
- 15795	
- 15796	/*
- 15797	 * scheduler tick hitting a task of our scheduling class.
- 15798	 *
- 15799	 * NOTE: This function can be called remotely by the tick offload that
- 15800	 * goes along full dynticks. Therefore no local assumption can be made
- 15801	 * and everything must be accessed through the @rq and @curr passed in
- 15802	 * parameters.
- 15803	 */
- 15804	static void task_tick_fair(struct rq *rq, struct task_struct *curr, struct rq_flags *rf, int hrtick)
- 15805	{
- 15806		struct sched_entity *se = &curr->se;
- 15807	
- 15808		if (se->on_rq) {
- 15809			unsigned long weight = NICE_0_LOAD;
- 15810			struct cfs_rq *cfs_rq;
- 15811	
- 15812			for_each_sched_entity(se, cfs_rq) {
- 15813				entity_tick(cfs_rq, se, hrtick);
- 15814				weight = __calc_prop_weight(cfs_rq, se, weight);
- 15815			}
- 15816	
- 15817			se = &curr->se;
- 15818			reweight_eevdf(cfs_rq, se, weight, se->on_rq);
- 15819	
- 15820			if (!hrtick) {
- 15821				for_each_sched_entity_bl(se, cfs_rq)
- 15822					update_cfs_rq_h_load(group_cfs_rq(se), se, cfs_rq);
- 15823			}
- 15824		}
- 15825	
- 15826		if (hrtick)
- 15827			return;
- 15828	
- 15829		task_tick_core(rq, curr);
- 15830	
- 15831		 /* If there is no SD; there is no balancing, and none of this matters */
- 15832		if (!rcu_dereference_sched_domain(rq->sd))
- 15833			return;
- 15834	
- 15835		task_tick_numa(rq, curr);
- 15836		task_tick_cache(rq, curr);
- 15837	
- 15838		if (!tick_push_task(curr, rq, rf)) {
- 15839			update_misfit_status(curr, rq);
- 15840			check_update_overutilized_status(task_rq(curr));
- 15841		}
- 15842	}
- 15843	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+PiAgCW5ld19jcHUgPSBzZWxlY3RfdGFza19ycV9mYWlyKG5leHRfdGFzaywgcHJldl9jcHUsIDAp
+Owo+Cj4gIAkvKiBUYXNrIGRvZXNuJ3QgbmVlZCB0byBtaWdyYXRlICovCj4gIAlpZiAobmV3X2Nw
+dSA9PSBwcmV2X2NwdSkKPiAgCQlnb3RvIG5vX3B1c2g7Cj4KPiAgCW5ld19ycSA9IGNwdV9ycShu
+ZXdfY3B1KTsKPgo+ICAJZGVhY3RpdmF0ZV90YXNrKHJxLCBuZXh0X3Rhc2ssIDApOwo+ICAJc2V0
+X3Rhc2tfY3B1KG5leHRfdGFzaywgbmV3X2NwdSk7Cj4gIAlyYXdfc3Bpbl9ycV91bmxvY2socnEp
+Owo+IC4uLgo+ICAJcnFfbG9jayhuZXdfcnEsICZyZik7Cj4gIAlXQVJOX09OX09OQ0UodGFza19j
+cHUobmV4dF90YXNrKSAhPSBuZXdfY3B1KTsKCnAtPnBpX2xvY2sga2VlcHMgdGhlIGFmZmluaXR5
+IG1hc2sgc3RhYmxlIGFjcm9zcyB0aGlzIHdpbmRvdywgYnV0IGl0CmRvZXMgbm90IGNvdmVyIGNw
+dV9hY3RpdmUuIEhvdHBsdWcgY2FuIGNsZWFyIGNwdV9hY3RpdmUgYWZ0ZXIKc2VsZWN0X3Rhc2tf
+cnFfZmFpcigpIHBpY2tlZCB0aGUgQ1BVLCBhbmQgc2V0X3Rhc2tfY3B1KCkgb25seSB3YXJucyBv
+bgohY3B1X29ubGluZSwgc28gX19zZXRfdGFza19jcHUoKSBjb21taXRzIGl0IGFuZCB0aGUgdGFz
+ayBpcyBhY3RpdmF0ZWQKb24gYW4gcnEgdGhhdCBzY2hlZF9jcHVfZGVhY3RpdmF0ZSgpIGhhcyBh
+bHJlYWR5IGRyYWluZWQgYW5kCmJhbGFuY2VfcHVzaCdlZC4KCkNoZWNrIGNwdV9hY3RpdmUgYmVm
+b3JlIGNvbW1pdHRpbmc6CgoJaWYgKHVubGlrZWx5KCFjcHVfYWN0aXZlKG5ld19jcHUpKSkKCQln
+b3RvIG5vX3B1c2g7Cgppc19jcHVfYWxsb3dlZCgpIHdvdWxkIGFsc28gZG8sIGJ1dCBpdCBpcyBh
+IHN0YXRpYyBpbmxpbmUgaW4gY29yZS5jOwplaXRoZXIgbW92ZSBpdCB0byBzY2hlZC5oIG9yIHVz
+ZSB0aGUgY2hlY2sgYWJvdmUuCgpUaGUgY2hlY2sgYWJvdmUgYnVpbGRzIG9uIHRpcC9tYXN0ZXIg
+d2l0aCB0aGUgc2VyaWVzIGFwcGxpZWQsIDAKd2FybmluZ3MuIDEwMCBob3RwbHVnIHJvdW5kcyB3
+aXRoIDEwMHVzIHNsaWNlcyBvbiA0IHZDUFVzIGRpZCByZWFjaApmYWlyX3B1c2hfdGFzaygpOyBu
+byB3YXJuaW5nIHdhcyBoaXQuIENvZGUgYXJndW1lbnQsIG5vdCBhIGNyYXNoCnJlcG9ydC4=
