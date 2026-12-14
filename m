@@ -1,102 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177943;
-	b=BPzIBAtW9R6DQMSAmiJ8FCJhHyStvAwWN3e5l3eUfZ/BeNeQ1yhLA7fWWENXcLr0Y+D3
-	 OX6TliFDImQRgNT77uF8D7OAQ9wPZcEZ75bdhqcVyvCSkBziOcTNrBJJtL8Ucf+g1dbej
-	 a+O8HGguTk4rdyrlDyaHRo1PVU7o3z7OyETBphpJEp3W2x9i/PvzLzxnoT+7tnHnn4kur
-	 zRaTF8hsps36SJkeh96eQvhmKCtrznwaTawCHE5ffOnxntKgfXV2sqPPnfG5TxmbhVjtO
-	 NLOpfTUbcNVdYyjkVxthVAt8EATQaOCPpuXqiLe3ETtZOLKqH+7vMSzpBtVP7lZMWoQ==
+	t=1797231209;
+	b=OaC9oKnvXa7b9VBdzJWT7FmN4kUomEhgOiZcFX1NToUb6WazyWH+xMDGRPvUqYExyFhx
+	 X+oaUzTctEKtmIdKUO5KRJB6MtXyQFsxek62uYs9wVuWgQFkJnuj0nPa/BMbmOZYmB6h5
+	 ZJDV9kDHaW0jq+g86eGNLOoySXM3/fk2BXx5JmrynhilKcy1FxKMICSM/n7/u5QTBPp28
+	 uhU6RiHAPBTC5PPxEo1JOHWv0/PxtTLz102USA/lC8RYiszS43WpJEOCIzHW2xtAVI6Nl
+	 4bk/1lcoanXwsOThGQeKyBAIa2mEwYxc5xI3m7kMlRyRtV/x2f7HoOng+5vhFDda/mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231209;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YYwXqmpj84/B8IkFyVLTVe14s4gvg90Ivmuzuu/M40Y=;
-	b=eSzpnKznPO7lJTINfwIJJ0VXqwwBpBd+TEwA1EISud2n+X95gaekoJOtha4O/pNOe9bl
-	 1fRpHaA0mBTj7AOYDZZgmE2BQRDXr2MXplSb+GWlYpwqTyz90wukTjWRjlCSfyDBk35KU
-	 YWCMsUqCZd5jCzD5nhTbDA1Q7ed288XPuSaTBPOFMdmU4B4wgM9keUO2hkco0nPVeNxhP
-	 n0vrawM0Y193zzAcKoF6km6ih++OOrdF3f/ea/1ztDa8JWkmqc9IwqT9nf4x9kVKXubu4
-	 T1M/bPG+fS1V2iOGijPTV+kcCeavcVFx8Skra+iY8gJ7S5bCpuQsYcdhNt5qkUcSxnA==
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:From:To:Cc:
+	 Subject:Date:Message-Id:In-Reply-To:References;
+	bh=Q8M3eOTfIdW4NgIhNoIh7SVqLt7CR2XXqc8u8q55WAY=;
+	b=3aiVv55gbfGKaeuRiTeqQbS+AFOOSMKxIHWFN8mmaiRBdi3l+ZX5kp5SXN1yAJ0rvMcL
+	 a8t6kfaVYS+yP1vYo/j5JhWaHXq1B5MghVSbcbtCNxObZJKNtjrMskCiyajC59jj5dmy4
+	 2a0umq6EIRQsiSwbUiyua0S4ShgGsOGpv/6T9avUoC+GhClXUrFvy+fgtiv1vKGJ4J1Mh
+	 2duuI4W5qvU7k36xngxxli5j22CLCtmQXOj7/792GhCyTiliSKeecmBTGJJ+J3h/tKMfz
+	 M17eLHvZkOb8y3RtowOu14eR1ZEwv9EwB764dUeAb8s3OTJCXrDKsA6vBWPt4zX7RtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgWLHgqE;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtubEhzZ;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A50606A327
-	for <sched-ext@lists.linux.dev>; Sun, 13 Dec 2026 16:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A50606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDCB606A327
+	for <sched-ext@lists.linux.dev>; Mon, 14 Dec 2026 06:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDCB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgWLHgqE
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso333189f8f.3
-        for <sched-ext@lists.linux.dev>; Sun, 13 Dec 2026 08:05:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtubEhzZ
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0414c1062so16883845ad.2
+        for <sched-ext@lists.linux.dev>; Sun, 13 Dec 2026 22:53:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797177942; x=1797782742; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YYwXqmpj84/B8IkFyVLTVe14s4gvg90Ivmuzuu/M40Y=;
-        b=LgWLHgqEBVAMY6tK+iDl6ymcVzIY2FECq93LDQKcJjDLkRneLhRqzSHLcXzj1KmshE
-         X9m9M5+xJ27oRhayHCHnFxvLo+AeKEh85maEku/ULn78mfm/GH/GAio1FMTn6N2XfNu8
-         j3damcaynGnxMueNthLTsPztvIJa759WNTOTh8527idiMybD8eihav1U9fLtlJBP2oB2
-         EP9Ul91f5bN+ESRCr3N6Tu50uGkFAvAhLDihgSFyz1Gz3TwRiMpArG9bzZaQzZ38H8FE
-         vFxoScP7z+cUOQgbU2Hygik1Hsp+cRh3sEuR6kuqESK1SDtmWIb2YNEvx1JLl83gs/Jc
-         qW3w==
+        d=gmail.com; s=20260707; t=1797231208; x=1797836008; darn=lists.linux.dev;
+        h=references:in-reply-to:message-id:date:subject:cc:to:from
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Q8M3eOTfIdW4NgIhNoIh7SVqLt7CR2XXqc8u8q55WAY=;
+        b=WtubEhzZrXepHDU+apXUjkIHKM8tfd2/6v5S8RuNv0XNVziSvGU6tpE/IzbycC2s8X
+         oWrjkyG7ijzzOS+9DbnMhBN7uuZ8T795oqQiKinSyPxv94eTQUui0CpF44soyEJAD5h0
+         qf7kRZAg+BXVnKHM/g9a0pB8pLXlceg0QA47+q8K1LDD4bRjxQDmRf3unxGSfUHsoVC4
+         dGkX2vbD4rIt2UvWgiKnGBQo9bbkdYFKbAd9M+uUOd34/4j7unXGkv57fuDJARohfgNR
+         CuYqw+IuCrAEgsX+dNhL+B9qceenPeo6FgxY0BvHLiY9IFcrMtrX1TuiMWqp0DUHvjk8
+         RG9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797177942; x=1797782742;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797231208; x=1797836008;
+        h=references:in-reply-to:message-id:date:subject:cc:to:from
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YYwXqmpj84/B8IkFyVLTVe14s4gvg90Ivmuzuu/M40Y=;
-        b=SKOHixE7cqbYraEgC0rHp6H8F3XCD4ZXyHH1V1d71m2G/XWp3JPgCHSJHw8zrTWzIH
-         3Rqo9uRpU0YASccky30LXNk47KxiaDOk1KhjqoZk8PY8QOI3GWv5MAMyUmqJFksxYiG0
-         ofsPN4UBOY1bRhUZvzhIjIojGBAg3vogwYL6SECOIbx35SsyFgqkRmETyGOuLAwH9l++
-         uyBHBwW6rGmjZOIbJjRnq1uF3cN2T78J1swkseGF2twhgaZb2SpAYZI7JGWP+PtSeGDE
-         E/CrFMuq6IpmrlMbxvveA8C9ssA7wgW4SAnK9u+/h5kBPLM4ca6CDWMXMS2lM75IL5wx
-         lCrA==
-X-Forwarded-Encrypted: i=1; AL+hErFD9kyqucd3NZNAe8Dqd849CfnKMsSdxHoL9pYgHEZT+yxxQgLfA1p3kLTOfGWSay2wFy2ffi1i2fQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGqK+wh0/q7EcaRh+Hr5lVFHEqIchpbi8e9Ude9wdTeg9TbjA09
-	/V3hcw67nGR2OlXCO2boIHsXQ1zB5Cvoh9+2MNAkOQ3k0fU3a43B9RCY
-X-Gm-Gg: AZFdTZfIc1K1ZhhNPtwbk6I8hYs2Viay0JpG4/+KQWUk5Vm4bHu+CzU/6GVOo8ZCPeR
-	3TzYHMjUtz+JXC+ZfIRiM/2L/EOy+H2IpRrKdYocUZpLFEML27UwFjMgennQep6nvuZaXeqxLEa
-	ZtHS5wxcDNrw7l5gjtPRs7enGIqfXGHMaysZqtAjxlyAQpfmNlrQ1WqusPNyUmSv+6MAGoojBaO
-	3rlpvYvIOZTeTS6jDaeks/knVz0l/AqYOWkTBLCmYNoc77vhPjBcWKB6v8WAOzO8DD+KlurdZPL
-	9m1zjcU8xetzbWuQAyHxlJX6JHNmHwNbKRQi3iAErVnxNWAIK70VrUQkulBUOQnfXQEfnEpqhKV
-	pqW4HzakuLeNPL4wahhyJDjbih+50DHetKlp3lAbGFeaKx6l7U5eKSnyecLRXKakZQ8VEq/uSqm
-	oV+10Mu0TjX5Hlxq6SIRvCS3PeOfOc5CG6hOkAIWqhS+THh+Qre/xRDngvHMFnJfOji4JO85lRX
-	K+dugk2ROPbdEFXl3Wmw7mwq9BjPuDwm8+yCj3E6lheUEoxKi4Cvp6m1qQe0fGTVGMOXwpJCJjY
-	Nded2v8QdpaZr7ibA8SfHNyY1ssOKtd8Y1o6M3ob4cctfL/b8wBYR73XcV+PuN783P2TULyJcbE
-	Ijg==
-X-Received: by 2002:a05:6000:24c8:b0:4e0:37ef:334a with SMTP id ffacd0b85a97d-4e3e30bff91mr14871947f8f.3.1797177941492;
-        Sun, 13 Dec 2026 08:05:41 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d64600dsm5119678f8f.56.2026.12.13.08.05.38
+        bh=Q8M3eOTfIdW4NgIhNoIh7SVqLt7CR2XXqc8u8q55WAY=;
+        b=2QgltiA1fCyueRdzFQZJlyw8npXC5hN1ewSUQNxat1uq2fp1Hy+fDIR4HtbBLMoyvx
+         Uw4VYa1xVGBA+itRNothcOofxASq6jfWn2gO9tgvx8w8kKRLeUYttNqhK5p5aGhhlzYs
+         jpHiazjt9Hq1wqZCugUbeS0bltHh6vEqhwRB6Eu+jN86ss1gxDkVHVHLJJ/Jini2MtI8
+         TYlOyzz/WGW9MbNdYpMDAVncNs9tBy8D3Url0C3mgCKJcRJY5qR84gHp12R/FKvIMWOz
+         iHL8W/tQ4ibpr40FUqB3lKm42p4EQEXVzggg6VLKHF+G6Pu+ZH/LsWUhPWxact+YjvUh
+         AtOA==
+X-Forwarded-Encrypted: i=1; AL+hErFvoMG8wfRVF9uxw1VXejpPfdxRCugZHO6EupTSVwZwiO2FGuoNMJGXOAqMvFwdpygMY/jeF6AsTz8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHBpgKrfLBXzvkukWoPmFWbXKnVHjc5KNNBoJmUh1GHAu6f8VqM
+	O0NjecSJG402ZMrclMtW9d04WzHlH4HN3sHWWuPd/qWKP71PW9Mt8z1T
+X-Gm-Gg: AZFdTZdVQGvUfH3FcHwIfpmhgHy8MB86bQ65IeMAPFxW+B4mQmYdgDa9K4G07Wj+YSJ
+	aAraVqiC98gQFIRNND2dupt6xkO7tqrjsNfmcnkoXVbUf//5zsnEUuukniRvlsljj7dLMVTdp2D
+	LG5/4DADEF6p9NOdJmJlKcaBEhQr18PQ+p8iHhY6hKA8iTksS5Giq+/12QT2b9rz3xMdFKlhcqD
+	K5MJFR7q4mVcgWPEZDj3mT5QKdB09VlDn9MkurTR4vtgfMmJLTtzkH9Y4cFe6jXJAZI/bm3L0Z7
+	6GCbU4dTiBJGFsku0Dr5Sr0yDLz+45Jokq0XCH1ug+8C2MQsRR50iWZ9q6RTATneU9GtZZyLR48
+	rPMtnxp+wtSbAp+/mB+CkB4WcMm//85iIO0GelcF5ZBlvW90oujTtbATCd3Azgx7NHzK1pfStzg
+	vF/Uj3zbMcq39k2N+j5RdK1wj0SulRuQY+kUA6vuYfFZmNjqdFgXFIm3/XQHwXxMSgazNX9+6pc
+	3ru8bIDpgeB31Bb9McX0idMSt88gRkD3lGkzeQcH277vlTfuozUmDH838QD7NzmVjL9iupBYSvS
+	dAd467oI668N3IkPAw3qeXrqD3Wbbv/875qL7S8kjCrSl9KZjAef
+X-Received: by 2002:a17:902:f606:b0:2f1:8fcd:80eb with SMTP id d9443c01a7336-2f49f3890afmr44645015ad.8.1797231208268;
+        Sun, 13 Dec 2026 22:53:28 -0800 (PST)
+Received: from [127.0.1.1] ([43.224.245.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b65fsm33462475ad.20.2026.12.13.22.53.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 08:05:41 -0800 (PST)
-Date: Sun, 13 Dec 2026 19:05:36 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, 
-	lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 01/20 v4] sched/fair: Always clear se->exec_start when
- migrated
-Message-ID: <ax66W5CFWDkNcVSA@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-2-vincent.guittot@linaro.org>
- <ax1iOMho4R5xnBeW@scheduler.schedules>
+        Sun, 13 Dec 2026 22:53:27 -0800 (PST)
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -106,106 +89,34 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ax1iOMho4R5xnBeW@scheduler.schedules>
+Content-Transfer-Encoding: 7bit
+From: zhidao su (Xiaomi) <soolaugust@gmail.com>
+To: jpiecuch@google.com
+Cc: tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/4] sched_ext: Don't lose kicks arriving during dispatch_one()
+Date: Mon, 14 Dec 2026 14:53:24 +0800
+Message-Id: <179723120443.522020.10915761772873148377@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
+In-Reply-To: <20261211190756.2674089-4-jpiecuch@google.com>
+References: <20261211190756.2674089-1-jpiecuch@google.com> <20261211190756.2674089-4-jpiecuch@google.com>
 
-On Sat, Dec 12, 2026 at 06:22:22PM +0300, Kayra Cizmeci wrote:
-> Hi Vincent,
-> 
-> On Fri, Dec 11, 2026 at 03:10:59PM +0100, Vincent Guittot wrote:
-> > Make sure that se->exec_start is always cleared when task migrates even
-> > when migrating on a throttled cfs.
-> > 
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> 
-> 
-> Well this needs a Fixes tag, no?
-> 
-> I already told this at the old version, here:
-> https://lore.kernel.org/all/awAajVOu5t80Z0QM@scheduler.schedules/
-> 
-> 
-> > ---
-> >  kernel/sched/fair.c | 8 ++++----
-> >  1 file changed, 4 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index ea90e0c3d0ce..f36aa3f31ddf 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -6589,10 +6589,6 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
-> >  
-> >  	account_entity_enqueue(cfs_rq, se);
-> >  
-> > -	/* Entity has migrated, no longer consider this task hot */
-> > -	if (flags & ENQUEUE_MIGRATED)
-> > -		se->exec_start = 0;
-> > -
-> >  	check_schedstat_required();
-> >  	update_stats_enqueue_fair(cfs_rq, se, flags);
-> >  	se->on_rq = 1;
-> > @@ -8248,6 +8244,10 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
-> >  	unsigned long weight;
-> >  	bool curr;
-> >  
-> > +	/* Always clear exec_start when task migrated even for throttled one */
-> > +	if (flags & ENQUEUE_MIGRATED)
-> > +		se->exec_start = 0;
-> > +
-> >  	if (task_is_throttled(p) && enqueue_throttled_task(p))
-> >  		return;
-> >  
-> > -- 
-> > 2.53.0
-> > 
-> 
-> Yeah. Well something like this happens:
-> 
-> We have TA on CPU0 that is restricted to only CPU0 and CPU1. And we have
-> TB in CPU1. They are in the same cgroup.
-> 
-> Both TA and TB get throttled and then we pin TA to CPU1. So now TA is
-> throtteld, and it's going to CPU1 which is again, throttled for it's
-> cgroup.
-> 
-> So we enter the fast path in enqueue_task_fair() and leave without
-> resetting exec_start.
-> 
-> So later when TA gets unthrottled and unpinned we have a window. From
-> the point that it got unthrottled to the point that it gets picked again
-> and works.
-> 
-> And if in that window, we try to migrate TA task_hot() could read the
-> old and wrong exec_start for TA, resulting in bad 'n wrong results for
-> it.
-> 
-> I was normally going to test this, but I have a fever. So, I'll just
-> trust my reading skills. And test later if I can...
-> 
-> Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-> 
-> 
+> +	if (unlikely(rq->scx.flags & SCX_RQ_DISPATCH_KICKED))
+> +		return SCX_DSP_RETRY;
 
+and:
 
-Yeah well, my fever finally went down today. So
-I ran the tests for the above scenario. To make it happen more often,
-I changed TB's class to RT after TA moves to its CPU.
-So that TA doesn't work. And exec_start stays untouched 
-*most* of the time.
+> +	if (verdict != SCX_DSP_LOCAL && verdict != SCX_DSP_RETRY &&
+> +	    unlikely(rq->scx.flags & SCX_RQ_DISPATCH_KICKED)) {
+> +		if (verdict == SCX_DSP_PREV &&
+> +		    (rq->scx.flags & SCX_RQ_DISPATCH_PREEMPTED) &&
+> +		    prev->scx.slice)
+> +			scx_set_task_slice(prev, 0);
+> +		verdict = SCX_DSP_RETRY;
+> +	}
 
-I added 2 traces. One of them to the end of task_hot() and the other
-one in the early return at enqueue_task_fair().
+What bounds this? RETRY_TASK restarts __pick_next_task() with IRQs disabled.
+SCX_DSP_MAX_LOOPS is reset on every call and only covers the dispatch loop;
+its break is what lets the cycle end.
 
-So. In my base TA's exec_start never got reset or overwritten. To the point
-from enqueue_task_fair() to task_hot()'s end. In any of my runs.
-
-While with the patch, well. It got reset.
-
-
-Tested-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-
-
-Thanks,
-
-Kayra
+prev_stale retries on a lock drop too, so maybe this is fine by construction.
+What I'm unsure about is a remote kick re-arming it each time. What am I
+missing?
