@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797240866;
-	b=5NyOC3VB1JhRuMNVGTwpiIv2x2J3cF50KVg4sGRg57rzIWryPw3xdWQR/Uh5JsUqolaw
-	 CqkrTcEvjjYlp4BP+tI1f8v0GsFgWPTlzvLT5MMIHyBeg/BTcXPo88aA9ApYSjflcts1g
-	 1s8QTULqQQScoIsa/1RgAUFz0Q5S4InPPtdLWKXLbJ/6ok2UtPBbvo0RB/+CGhiqTvYti
-	 bmVYKs81pJySKEIUfFbhj/JTHTz+K2uQ6VE2EpGMSX4VHS8SpURZB4qx/sxw2BepW/BNC
-	 Ek9gPKDMwNKT45DroTJ70nrDAHUJ4C9s1WmuN12pxlbPR0XfqfGxxhQpL33+j0hjBNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240866;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MWyA/QGSusU12X0AwlULNrH1NFVF2aubituUDeektTA=;
-	b=Ce7yqD360fDvT6xdmaR3CDPG8loAeMZQKX2Tp/vG/xTRB32ro1l8XXVF37a9m4RHz26r
-	 4IQpCmahWIlGMpcQJLNWSoPW8t2Kin3WnfFEON7+IBj68HNf2XEub9IR5K7KPMLeEwlB0
-	 YvOz14IJ/hyX3LSLAvhJf8GXLmBKal/XgFRmJi8cit2wog1XH//d24QnuA71nFcn7QOAT
-	 ln+eqpdfM8I1k6PYdn5Np0P0X30mipAOljQq4eugjTVPQH82v4hRoxIdLvmmNWbp9zWMo
-	 +fhe5oo71yb3JDsgQhPyHGxq7F44qqXdFMB/X3gPsrBHZ0dTzqJ7aZlIcj8y//EzgMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=s7+oJFX3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.69
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011069.outbound.protection.outlook.com [52.101.57.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC0E606A327
-	for <sched-ext@lists.linux.dev>; Mon, 14 Dec 2026 09:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC0E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797252533;
+	b=zpn4sN9tf7y+Ha5lAbppuHobc4QWYukK1odAmqza/wpFnnm+Q0FnfwBuqrfwCM3qXV5x
+	 3x6r+2OSchCDEDQVTBABvyTuOtIyGTzrVO/i/kUy2/0e4O/9MH8r6iSsznguhhQC0QhDN
+	 m2OXCkHCoe+0h/d1KMMw3QDIdRWVBRBddVmeJ+KTF8H1xULi/jSy4z5g0YeUqiffTz251
+	 iAxvLzXEOgeo8Q9cOgS5lUfA6KroBcIIis9Vqv8bvwl/9tWECa6oLHe16yjSUPVhuuhhG
+	 0juIcvtwFqA1RHiEVlW4WiJmEuYn8AAhVCgi0jxxfDu7nbCkmVVH9Tl5zDFrM2Js7Lg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252533;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KUuLx6e3rzGEJZG68c2IJC7be8VQSZ2GlP9z2ThR8GI=;
+	b=3xZ4Muf131pgtpPqWJJghtLK5K5TaSeHFPxm5lliQ6gBCb+V208E99Hlh8Fc36vRIt1v
+	 amJbBM5897EQozXSaz8Qd/IcZ8AmxBnGt+6ZiksqLEOF396nPB3ppC049+tJfb+uyTIM8
+	 sx0+PlbqusOhzEmvRqL5rXsksBgE9/YKNVjYQGNplfEwDft/enVfjYePlM4eIQAnReVFd
+	 ZttFmPnOBpnmwiPpYGAc/Qh6qGwpmLuWmFK6oU4vZsutOJ5F84GHv/IveNTRZwJe5QpN3
+	 BWkysQPFDFSIrS1OZ8ztRq1mNSKPD59YJI0jiZcUlhKZ5RJtBGdEIoueJtxnFSqG/WA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgwZ0RQV;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 584D8606A327
+	for <sched-ext@lists.linux.dev>; Mon, 14 Dec 2026 12:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584D8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=s7+oJFX3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f6LQQ4U7gjI0zsJ97AXHeIaOhnEt+oJwxGFOPexVDetwozmFpu7Z01AbVJdW3MOetuKxhv/eeLRJEqQKkyWMkw9zBbD43Fpl7w2QhCtLmvZHaq7epXxp142+eAzVqfgyUxWnUe5N+u4kSZ/aD0aPmmH7Q7HVIdJgZ+yh2R8loZpcn69vEQtLGFNe5EEIjRs3JCI+bjctpKCL39eM/qPLmbr8jOpaNamsAMz5gcVL9yj9ZFI2H76NKm2Eo3q+9YkaojloCrGS4akwy+pIyCf7jkNwtRmKYuAatpJLYjDUerJU+KJ00ZCF1eje3AImYo5DAvoGrCOA2IBJIhYOslg+pg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MWyA/QGSusU12X0AwlULNrH1NFVF2aubituUDeektTA=;
- b=YMeeC8EF6BQxyfKZMcGRcm6zL7DSQ16lb8BWVWFGFdZ9gbV+qtLUGPqX6EELvjm9lm6alGl2e5lNmOBI11kZKnjb1ax3qy2sAj7bDQdXNeffZXnK1cYdZgwZN2XRDyaUAencRVUBJLEoWsozFkgusboPo8GxRfnL7dkLlbJ14w6wx+nUSM0niD6kgV8+mRI59W91oAMIaPU7v9ATDabGhcDfeVp1HMElUSMIvPj9glV5cqZO0eJFCTUO2q3l9OALK7XHRERUEZkyaKP4brYLXXV5AgMN3uBk29gsL0VBJDNFd048I/rgCIsyfuQHhabF0QhMKOEtxs+hJJBjUP/y9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linaro.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MWyA/QGSusU12X0AwlULNrH1NFVF2aubituUDeektTA=;
- b=s7+oJFX3Z6C55NQs8W3A878uS+OOM3EPMthWupm9P/M9J9BKHEKAr+do0bnc/kbtFILzn8Mhh11iGvC7RzlvdtiP+yDX9k4ziPYqAta8ESHnzsmgIiG8vawJj1EufNhJerGPFrdv9ujbicElWMCawOvh5EZps7h003St+IA9EZ0=
-Received: from BN1PR12CA0026.namprd12.prod.outlook.com (2603:10b6:408:e1::31)
- by IA1PR12MB6305.namprd12.prod.outlook.com (2603:10b6:208:3e7::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Mon, 14 Dec
- 2026 09:34:17 +0000
-Received: from BN3PEPF00022BBE.namprd04.prod.outlook.com
- (2603:10b6:408:e1:cafe::4b) by BN1PR12CA0026.outlook.office365.com
- (2603:10b6:408:e1::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 09:34:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN3PEPF00022BBE.mail.protection.outlook.com (10.167.248.119) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:34:17 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 03:34:17 -0600
-Received: from [10.85.42.255] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 03:34:11 -0600
-Message-ID: <77d48803-c571-40b9-a3b1-b6ba89356400@amd.com>
-Date: Mon, 14 Dec 2026 15:04:04 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgwZ0RQV
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0347E143D;
+	Mon, 14 Dec 2026 04:48:49 -0800 (PST)
+Received: from [10.57.20.196] (unknown [10.57.20.196])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0DE033F628;
+	Mon, 14 Dec 2026 04:48:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797252531; bh=kzrZW60kqeOXCA08WU0Y9nK3/DFRXWocAnnQkFXn490=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=kgwZ0RQVwpDqUY7AgREv5GgwVMxuB0qRuHDL7PwWW7ApPke7cn/H1HFGiw3P+9oBx
+	 WX08Ox9uJJBQXqheWnbuMJIKpSgL/lliMpB3UtBuffDkvsGb+Xmc6mTtE1Ci8QrxVo
+	 tDyScmHwFTfq8kMnjtGTH24HMd8DrVdbQ1zS4cNU=
+Message-ID: <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
+Date: Mon, 14 Dec 2026 12:48:44 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -102,87 +54,111 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-To: Vincent Guittot <vincent.guittot@linaro.org>, <mingo@redhat.com>,
-	<peterz@infradead.org>, <juri.lelli@redhat.com>, <dietmar.eggemann@arm.com>,
-	<rostedt@goodmis.org>, <bsegall@google.com>, <mgorman@suse.de>,
-	<vschneid@redhat.com>, <linux-kernel@vger.kernel.org>, <lukasz.luba@arm.com>,
-	<rafael@kernel.org>, <linux-pm@vger.kernel.org>, <tj@kernel.org>,
-	<void@manifault.com>, <arighi@nvidia.com>, <changwoo@igalia.com>,
-	<sched-ext@lists.linux.dev>
-CC: <qyousef@layalina.io>, <christian.loehle@arm.com>,
-	<pierre.gondois@arm.com>, <sshegde@linux.ibm.com>, <kayracizmeci@gmail.com>,
-	<tim.c.chen@linux.intel.com>, <elif.topuz@arm.com>, <qiliang.yuan@linux.dev>
+Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org,
+ kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org,
+ vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com,
+ pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+ tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev,
+ tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org,
+ juri.lelli@redhat.com
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-4-vincent.guittot@linaro.org>
+ <20261211141119.1442608-18-vincent.guittot@linaro.org>
 Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <20261211141119.1442608-4-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <20261211141119.1442608-18-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBE:EE_|IA1PR12MB6305:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9cb29fb8-2931-4457-a4c6-08df59c56cc8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|7416014|4143699003|11063799006|261022105027099003|261022075727099003|261026140227099003|921020|18002099003|22082099003|56012099006|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Mkp1AcbM6ZqrU1i7dhDOuwbQZ5u8ujdqdhmOQlBqTtKdamNGoGusMira8NLbR5AiyAl4+b0GfNuexvGSJKUgV5E9ebON+j5ktdeFiAtOZeuUXpywkmf4HoOVYcgbwxDRJ0tpjZou0c0C1n2+fIXmkcEkJWePMujUmy7h9uhDs60BDaR/c6b1DNjQBaHCMjfall4VJ2LIlmhMYeXAeN8/FsK0ADUOi75QTn61m4Z+pk83++C9rubiiWy6vmKXnfAlmsUTQqxxykQC8wthvwrupnb7pK9i6xmSR9ZangZkfl6qPiBWH1Py5GT81XOGHPTeGCWZpPZ7WGjoY4N5203Wa1/l8Mz2TfGFTfXyjebCZ6iiMjh3LABBTSQmypzEuTmSbGoEEEGmTWBd4cYga+ynZEi7RJn+lkMvBDxsmXNzafSVmzyJWiCEK/6KWWlxRdkdfjLpEPabR5KwKXLFXtxrowTGmi4OOjs3m1qPVWuRSIV+Rcvyt2QRwFIL/piL63AykQg5hWxj/UQnzjSb8OiFeSwT/TDfeXbk1LNf/1T2CSmr+r8L51RjmFMwOFE/Gj6wd8f5y1T8Ya3UOFHJaDteowtNbYBkDMubiZ6hBanwPb5ayqy5H86A06cjPZSzff1yVsh3jSOvvXOY/vFSfQQRZGeOthr/4j3Jtm8hfbL6tnqEWR7WeNgqi3ZRMG9KZbwuutoFs0wUBPu25UAq2Zm5BLTY0FtqI2fX62Ux0cAYuBXMQYpnP2sqXmjmEko+KOfM
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(7416014)(4143699003)(11063799006)(261022105027099003)(261022075727099003)(261026140227099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	PVL26HnMCHNJHVqcVN0Uo70I1+d+dQjG6tAYfiYVQpHL0THVoDGmxSN3+3TpnI38BTxXSTEaEUcJBP+HnqtkDEcw/ZRDkXo5DSo2juolIm6uJD/h/NUCPkM8yQx5TIq4JdsEeeMscxBjscjdHhrHJXOKJmeG1CkwBJjxA+oVG4HTbdIxZB5QxEdpxna19OtWRIKQRAI8vynivE4vXQJak6iMWjbvvoRClTVYODyovYrwmDxOoa35kpI0h+qSb4Dv+9Vx5HOCVrF81gZ1czZr9/x1lr0OaoyYKW9bpywz8cr9d0IxrflQbFkuZzaxR8hcq3BSAAKP0mcEd7reN0RvdNJOvvlYKFEp8YPOT5UREtdkZLJDyCmo7sqTa/X+nafB9ZMXXs0O5doc0GhwNLh3DpGCz5QJnYaouZCuJIZQcxOwoKgrmY2cALyS58KM14ii
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:34:17.8122
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9cb29fb8-2931-4457-a4c6-08df59c56cc8
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BBE.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6305
 
-Hello Vincent,
+Hi Vincent,
 
-On 12/11/2026 7:41 PM, Vincent Guittot wrote:
-> +static __always_inline
-> +void clear_entity_local_lag(struct cfs_rq *cfs_rq, struct task_struct *p, int flags)
+On 12/11/26 14:11, Vincent Guittot wrote:
+> Instead of parsing the entire EM table everytime, add a function to get the
+> previous state.
+> 
+> Will be used in the scheduler feec() function.
+> 
+> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+> ---
+>   include/linux/energy_model.h | 32 ++++++++++++++++++++++++++++++++
+>   1 file changed, 32 insertions(+)
+> 
+> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
+> index c909a8ba22e8..89cf109cbca6 100644
+> --- a/include/linux/energy_model.h
+> +++ b/include/linux/energy_model.h
+> @@ -224,6 +224,26 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+>   	return max_ps;
+>   }
+>   
+> +static inline int
+> +em_pd_get_previous_state(struct em_perf_state *table,
+> +			 struct em_perf_domain *pd, int idx)
+
+Please generate the comment with description of these fields.
+We have that style for our API in the header.
+
 > +{
-> +	struct sched_entity *se = &p->se;
+> +	unsigned long pd_flags = pd->flags;
+> +	int min_ps = pd->min_perf_state;
+> +	struct em_perf_state *ps;
+> +	int i;
 > +
-> +	WARN_ON_ONCE(se->on_rq);
-> +
-> +	if (unlikely(se->vlag == 0))
-> +		return;
-> +
-> +	/* Lag of migrating task is handled during migration */
-> +	if (flags & ENQUEUE_MIGRATED)
-> +		return;
+> +	for (i = idx - 1; i >= min_ps; i--) {
+> +		ps = &table[i];
 
-I'm wondering if we should preserve lag for enqueue from
-tg_unthrottle_up() too since otherwise, a throttle event that leaves
-cfs_rq idle will always favor the same set of tasks - the ones with
-shorter deadline - after wakeup if we reset the lag everytime.
+This one is a bit dangerous, since we always use our
+internal stuff to avoid some mistakes in API.
 
-This can lead to tasks with longer deadline never running since the
-cfs_rq is throttled before it can run, and on returning, the ones
-with shorter deadlines will be preferred again unless I'm missing
-something.
+I would recommend to compare 'idx' with the 'pd->max_perf_state'
+before the loop, just to make sure...
 
-> +	/* CPU has been idle in between so the lag has been removed */
-> +	if (se->vlag_seq != cfs_rq->idle_seq) {
-> +		se->vlag = 0;
-> +		return;
+> +		if (pd_flags & EM_PERF_DOMAIN_SKIP_INEFFICIENCIES &&
+> +		    ps->flags & EM_PERF_STATE_INEFFICIENT)
+> +			continue;
+> +		return i;
 > +	}
+> +
+> +	return -1;
+
+Hmm in the scheduler code we would check against 'i<0'
+error, so I would suggest to keep the style for this header
+and 'return -EINVAL;'
+
+> +}
+> +
+>   /**
+>    * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
+>    *		performance domain
+> @@ -375,6 +395,18 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
+>   {
+>   	return NULL;
+>   }
+> +static inline int
+> +em_pd_get_efficient_state(struct em_perf_state *table,
+> +			  struct em_perf_domain *pd, unsigned long max_util)
+> +{
+> +	return 0;
 > +}
 
--- 
-Thanks and Regards,
-Prateek
+That is odd, since 0 would the valid state for existing EM.
+Why we cannot return the -EINVAL ?
+Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
 
+> +static inline int
+> +em_pd_get_previous_state(struct em_perf_state *table,
+> +			 struct em_perf_domain *pd, int idx)
+> +{
+> +	return -1;
+
+I would prefer to align with other functions there, so:
+return -EINVAL
+I can see you check 'if (i < 0)' so should be OK with this
+error code.
+
+Regards,
+Lukasz
