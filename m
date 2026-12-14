@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258490;
-	b=5SrJmbA9Ky3ZCBMsgsbaMgwLIjXQeNbOvY7eHjxxR3te1CFd8AjgFLSV/iudrY7o22y7
-	 WIv/Nx9Z1NZ4ooJbCUYP06RyjJAnWqfXwsvUDgMdTmZQo2kdScGFvRyDSxDLPmy6dWfq/
-	 EQjEMA/V0A6vsiT5HW0VLHDXmSwoL92RylNCzOEkQSAfLU2hafYgft5j3/cUwMqvxK1vB
-	 OePRbxsZWOWqXPSbZUWKN21TyjZhNbK3vNrq+OHinOPN7553jHlYvloE/0RvEsZbz57bB
-	 dTb30bahFXdOxwM+2RjaHf1iAXb9ykMcPBo4E3f2oWHH2skf5NnOB1F5wgyxjKPv0Tg==
+	t=1797258640;
+	b=XESBRktWJ6knl/tPyMgZ+CIw4IkyUcK8iy4w4SsDDsGSxJoccRdqjKlmMm7XlSqw5kjd
+	 AlAOpOhlaxHFCU2WjJsj6/dgBX/G3qyRBEmtczvB0/+cemPCf5hA8J78BVzLWtHnD93XG
+	 AsoUddMPseQZ6QE+vipufgDvt+LBCFhWokl1KG4F98tNnVA2RkTxazTqgsXP5wbfS5JmN
+	 N9ZuKshiDMxADBY6XNCEo2N70m2oNzxf7+PVGQX3IFaziCv04shy5eX6PapDFnFeGu89g
+	 K3KX94kjX53gKJQvgKOLyJMzoNT4l0zdO7nZ8yk3B2YM0zNgOIGrDWVIbCT/ZTG3Igw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=g11oaW+S+z80pGUpKTT1xfvmT8HI4a8+S7a6e9/By20=;
-	b=UdwI1PT8Ho5C9ZC8xahz2+KWA/nqv+ZH77myJ1lf7w+LJ4pviYw5s8HChVmBSvmlVd9a
-	 ZNbkjcNC5K6s2OyOLCLyBwzQeZqnndatJnYcIBZYYS7ousp+Zz1ZpYdwMzDkahs6omASy
-	 wOlj0Fg25m+VrgsFPwX+yaB6Gw72WHlBapWI6ihNKA5hUwnZASBxDcVWzBBHdEnDoGXlt
-	 c4NtkzdXRXVsiDcOG5xL/jnJtkF9BKibf7rkGKXgmlc1PvphVVc0Z1lYwsPV4YpYLfzis
-	 NKS4zt4OMRGDCMElBwrXXbm7rPfbpTCOW4BCgJq2HZgIb7BlQ9Z2XQ0iKVbr0Z1M1HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258640;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=XB31uBBc3c4v/NajtgiyCpVa2fHzJEEr56/TZGCj58U=;
+	b=LzYsV7EvhftkpAHBEonBDeugUntLiMruFEuz83IBGaWCcEeSPiexH+ssKrKFZmsfObuV
+	 3E1+k3l93/WpKFqxPPXf3HBmA9qI049F7s/0553GasUoYZiJK5xxYH3ErLGjU6sYh7OKJ
+	 7KJGJwJXbWvvhBSWroJRq9ITY+fAWw3jyldAE37uYDatoGG9mnTib/xiSI0D3B+2fwCn4
+	 bk1M60Ls5WTd8upsgQ0+froWIPVZLvTnLt3e9u366HyMwX0MpH5u6qSGKwi4x4wwRPs9q
+	 HvIQ07IGeQ84zwTo+/3yurO4PyG1bE9SJSb9toYXndvuXEFYhSYM3QbqKzG7TnrbPMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lm9Mzes1;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CBF606A31D
-	for <sched-ext@lists.linux.dev>; Mon, 14 Dec 2026 14:28:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6CBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=URQFK9Bo;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 682F9606A327
+	for <sched-ext@lists.linux.dev>; Mon, 14 Dec 2026 14:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682F9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lm9Mzes1
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbe929886dso27308335e9.2
-        for <sched-ext@lists.linux.dev>; Mon, 14 Dec 2026 06:28:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797258488; x=1797863288; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g11oaW+S+z80pGUpKTT1xfvmT8HI4a8+S7a6e9/By20=;
-        b=lm9Mzes1pnfhdx3/uOYT7vty6gHXAxagMKuXh7E01xHasbd5VnlVMjozS/WZ2fiZqS
-         5m3LVCw3Gq620w2pik/e+vRAO/WJZsfm26tmd1/Gn6Tdk8eC5tDyor7BgC2dYNRvJ+i8
-         VZsZBDav65fG8D2mCX2On8Hshpjr4dDdotbq+JtRg1FpsVUDVS6bQhFQ2SQOqh2Trrfl
-         x9li83YQuZXcrhokGDUG6fsvkfOXMqZQU2nMYrCDF8viQrFKNX1fsxf7J+mkIljYf+sL
-         DbJDgsBuKMBRiZxv9ZRVImDEiWC1XvuAGS/oeP0e1vqGJljbDuERloIDYL/7Qd+cEDF5
-         7YLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258488; x=1797863288;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g11oaW+S+z80pGUpKTT1xfvmT8HI4a8+S7a6e9/By20=;
-        b=PmrhGNCDqjUQyh6jY9v516rTdU1eP7f4fih/euGWNiZTbLxQ7YpQGWQ3HQD4Q26VDJ
-         k/nOnzuGU8hGENna1CPMV4bEA7ybkv2TIJQylI08Wc0E0ysSbApQpg/miYYCiQklW1Yp
-         FHoZ+Ts7WQJ5ha60eRrMIVTA9P4ETi1Xnd2TxasrqPwk0UTn4hgxZw1v88cIZQ8CUjOu
-         9cIsl3JHmqT5gPwnXmWAoBJAn3aJXLUsreMahtaPXyByFu4fQOuWMuaXkN2HwZd3QwSe
-         A9yTEvNT/1Qt3Q6uz/1qWE/v5ImhIlFEWZZtYGbxX/cuA9yAZXm543NuneghJze/MTvc
-         P5sQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdXlEjYj9OraxFjqW4u9Ex4vYUNbq0uDThdM5pKmb1DULbwHLb3/uAIBNfdZvGgQA/FVNSx0Yp/XI=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+Ew9vDYFu4GhXxnwfo2pX3UKw/qq3ZvPHdoVTBvspdlGe5p0ov
-	56TtFd0kuxe97PCBZgGNW1wRyEbmKkfv5DeoS8f41FtsNwCtxcS8nt5sY/Z/A7ehLlY/PDkUVU1
-	5iElsC/cmVHfZWA==
-X-Received: from wmqt13.prod.google.com ([2002:a05:600c:198d:b0:4bd:8131:2517])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3e0e:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bc34d3da67mr125879335e9.7.1797258486678;
- Mon, 14 Dec 2026 06:28:06 -0800 (PST)
-Date: Mon, 14 Dec 2026 14:28:05 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=URQFK9Bo
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 632C1143D;
+	Mon, 14 Dec 2026 06:30:36 -0800 (PST)
+Received: from [10.57.20.196] (unknown [10.57.20.196])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2A4BD3F628;
+	Mon, 14 Dec 2026 06:30:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797258639; bh=aX58nyW/bBhbbdu1JKVeTmd+8lcchl9hblLDeOE4UN4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=URQFK9Bo+JR9lNTEvh20vOMBIANVTx3SrQ+CQ7lYIN+PP+xPhO85Z6GzUPuqmfpG9
+	 cenv9WFWcu2smhACpB+d8UeiUYM7jA2e9CMeIFJr4TBJSTWZW2qjmTvbpcoQsAXVSH
+	 1H/Lxma5kRumLELX8tn62DyrBHFPxs1ulSibgkxs=
+Message-ID: <7d23f67b-603c-408d-a987-68b66daa4139@arm.com>
+Date: Mon, 14 Dec 2026 14:30:30 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -75,84 +52,73 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214142726.3217537-1-jpiecuch@google.com>
-Subject: [PATCH 6.18.y] sched_ext: Drop unlocked scx_rq_clock_invalidate()
- from scx_root_disable()
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org,
+ kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org,
+ vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com,
+ pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+ tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev,
+ tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org,
+ juri.lelli@redhat.com
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-18-vincent.guittot@linaro.org>
+ <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
+ <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Tejun Heo <tj@kernel.org>
 
-[ Upstream commit d44093323131a42a85184315bb9b6da4813cc39b ]
 
-scx_root_disable() invalidates each rq's clock before taking the rq lock.
-scx_rq_clock_invalidate() is a plain read-modify-write of rq->scx.flags and
-every other writer of the word runs under the rq lock, so the unlocked
-update can race a concurrent flags update and lose one side's bits.
+On 12/14/26 14:11, Vincent Guittot wrote:
+> On Mon, 14 Dec 2026 at 13:48, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>>
+>> Hi Vincent,
+>>
+>> On 12/11/26 14:11, Vincent Guittot wrote:
+>>> Instead of parsing the entire EM table everytime, add a function to get the
+>>> previous state.
+>>>
+>>> Will be used in the scheduler feec() function.
+>>>
+>>> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+>>> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
 
-The invalidation doesn't matter in the first place. The cached clock is read
-only by scx_bpf_now() from a loaded scheduler's BPF programs, nothing can
-re-validate the clock while sched_ext is disabled as scx_rq_clock_update()
-is gated on scx_enabled() too, and the usual rq lock cycles under the next
-scheduler refresh or invalidate it before it's practically observable. Drop
-the invalidation instead of fixing the locking.
+[snip]
 
-v2: Description and comment updated - the invalidation is unnecessary rather
-    than subsumed by the rq lock cycle below.
+>>> +static inline int
+>>> +em_pd_get_efficient_state(struct em_perf_state *table,
+>>> +                       struct em_perf_domain *pd, unsigned long max_util)
+>>> +{
+>>> +     return 0;
+>>> +}
+>>
+>> That is odd, since 0 would the valid state for existing EM.
+>> Why we cannot return the -EINVAL ?
+> 
+> Yes probably
+> 
+>> Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
+> 
+> find_energy_efficient_cpu() ->
+> find_pd_cost()->em_pd_get_efficient_state();
+> em_pd_get_previous_state()
+> and find_energy_efficient_cpu() -> find_pd_cost() are always compiled
+> but behind the static key sched_energy_present
+> 
 
-Fixes: 3a9910b5904d ("sched_ext: Implement scx_bpf_now()")
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Cc: Changwoo Min <changwoo@igalia.com>
-[ jpiecuch: Adapted path from kernel/sched/ext/ext.c to kernel/sched/ext.c.
-  On 6.18.y the for_each_possible_cpu() loop in scx_root_disable() has no
-  dl_server_swap_bw() work and does nothing else, so drop the entire loop
-  and the now-unused local cpu variable. ]
+Thanks for the confirmation.
+Yes, I have seen that code, but wasn't sure if that would
+be always compiled. Let me review that code.
 
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-This patch was written with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
-
- kernel/sched/ext.c | 10 ----------
- 1 file changed, 10 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 793a4e0e509a..ed1a4465b32f 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -4094,7 +4094,6 @@ static void scx_root_disable(struct scx_sched *sch)
- 	struct scx_exit_info *ei = sch->exit_info;
- 	struct scx_task_iter sti;
- 	struct task_struct *p;
--	int cpu;
- 
- 	/* guarantee forward progress by bypassing scx_ops */
- 	scx_bypass(true);
-@@ -4165,15 +4164,6 @@ static void scx_root_disable(struct scx_sched *sch)
- 	scx_task_iter_stop(&sti);
- 	percpu_up_write(&scx_fork_rwsem);
- 
--	/*
--	 * Invalidate all the rq clocks to prevent getting outdated
--	 * rq clocks from a previous scx scheduler.
--	 */
--	for_each_possible_cpu(cpu) {
--		struct rq *rq = cpu_rq(cpu);
--		scx_rq_clock_invalidate(rq);
--	}
--
- 	/* no task is on scx, turn off all the switches and flush in-progress calls */
- 	static_branch_disable(&__scx_enabled);
- 	bitmap_zero(sch->has_op, SCX_OPI_END);
-
-base-commit: a3c82e3f4eda6662daba4bc5b67b4078cc76aa60
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+BTW, in general I'm supporting your idea from the patch set,
+to look a bit more deeply for a better CPU candidate in EAS,
+not only the one with highest spare capacity in the PD.
+I will try to do experiments with the power meters.
