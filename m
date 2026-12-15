@@ -1,75 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343029;
-	b=3t70IcsEy8yn5QJBlOtboYx+Qr0wCFm1Mlq84rgd0ck4081axKVDA7+4namXNb1if+Zh
-	 0izBKFYYbg+c6x1prY19d+Nx157HlH6c9uOg8+vV03O9KHtSicopax8H3JEiTjOz44LHl
-	 OdaRosKvmqhVHRWq3NNsR82YbCVGRbit3O/MpVL8npEdm6/XcMhUdRRaE0t24kZ1eh0YK
-	 PMXoQDnMbITIAZrO2jkvUzrrhsUiJMvfrj07d6lJqcxNBkT1AKYqDMSn1DzP4fTFdxwMz
-	 Re/PqLg1xp41WK7p3ghwRKRvM4E9QF/Xpu7IlHVkYsxBvz4mh7BuKObOCLFk5IUmQlw==
+	t=1797343263;
+	b=D3cMkY5VHT6Oo+1OqpNOPStSnOjd5dSh1qF/V1q+QN3aKlQQfBc2hxmgbGKE6bFO4+A5
+	 XuIG1cU2rCd6vkPOD288eRr19es1K3fDXnEj+bI5GJbBCKdPYk9qQkQrD5ikeF05UQ9Gn
+	 NnKGWKvCOfl4uPJbf8JPEblU7t3PXdFmIshdVyIz+Fa5Ex6Kl09jn5zMi2bfPL2Mq6YvX
+	 SLkCnm6IkFlH8ovtxt95mxCDZEz/Lacmi+Nh7ChCafgB1B8KgopasgV7jp+/UEKbHXti+
+	 4t083+PqhpIdjpcLJNlgWvfEP5A7gbiebCOqypxc+2jRfzQ36kg8jDhSus+ovvvoJ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343029;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8DI0vXC9Jge76Ze/GwySIUA3YjGa99N3sZcfy0VsmZg=;
-	b=BQ/DoNdPVT0Z1YBMEM3SEfDjnkuajoANpHlElM+G5XjSVCTvYtE0eYrdiGxl3CmxLkSj
-	 G6uIrb5NAFyf7uLRyiuJv14txPUydlSQUTZl0wRONhmJPEq0OEvHYV3OIVraMr4Pg42zv
-	 W27zgubputQb+CEUI/9Lewe9QqKYfpNUHeyUUrl/wN3g+k/vi9f3lvoxBvJdmDdvtIwEl
-	 Kl7LnWc16Zo8NcMapqoGdzfBBFZ9XgtJS9ZnD96YDOnf+Jv1SiEyvJw+71yz4mZbq19wG
-	 acM7Zta1QZUivfl4p7ee5c6XZCHpOX985mbLB69vTsWYUDqLHTVap5QL0vZCiFZogKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343263;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
+	b=o9b47bMLnL1l512drIJpEuWt2zJHmWu9msDty7v35mJeZt48ntZu/8jQvqTFrRQpdltN
+	 6BQx3sexudBBntDcelB9eEmLnlImQluh4v/xlnB8+eDxlPhCEEQBdLHXpWjhaTXhzt3rO
+	 SRziJ6e9m8dhVG4eN0fH1Tzc5X4YAJ5SAgRHp6TDDvsxuUrm1cph8dsqCzkuuULOCSNkb
+	 WAhxzM/+DV/UoNO1rfsF7/vMFKaYB/rfG+nwqqojnaUlcqHxsGNHHOlGJPehXY06JcnT2
+	 j8tdq8Ot0qsMOZrALuwBpoTtOQO2JK30PD1Hg+PVHuEM4Ejw9jtzogE9uuAgJZIeKaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=d5q79ddS;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wzGaDFpr;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E6D606A33F;
-	Tue, 15 Dec 2026 13:57:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E6D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B52E606A321
+	for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 14:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B52E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=d5q79ddS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=8DI0vXC9Jge76Ze/GwySIUA3YjGa99N3sZcfy0VsmZg=; b=d5q79ddS91R7yhhn3A6dinz+jy
-	8odri2YR69j5Suz4Ur4XxDak0VJ2eiqj0QtGgCOnO1YXtQWST4HSKe+KVkTFg8LXjTMUTbwXo+8wk
-	b19AFcQwTBH/CmG384oc5uByiL8kJc91qtKZNR+KlddmugBTXF7grqkf6NDkzs4kt/7rSkET4NyQ1
-	vVdU7cRaXdcdT3k7FjLBCwDEfF0jyXrVnCHE5JoCthrkBKRFFNV36Ib4yF5f8PdgMbBuBXyLZo8Vc
-	Do6cV4oQ9x4sq1Xk9FCqIhVHbejzwXl82jiaGkYVp9LdcTivwPk6rohS0pntcJRN6jipmugVQ/6uI
-	hmW28EFg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdT1X-00000005f4k-1VJ4;
-	Tue, 15 Dec 2026 13:56:59 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id E9FF930043C; Tue, 15 Dec 2026 14:56:57 +0100 (CET)
-Date: Tue, 15 Dec 2026 14:56:57 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
-	sched-ext@lists.linux.dev, qyousef@layalina.io,
-	christian.loehle@arm.com, pierre.gondois@arm.com,
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wzGaDFpr
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd87fca09dso967785e9.0
+        for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 06:01:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797343262; x=1797948062; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
+        b=wzGaDFprrzL9g90kBw71BWSopcUtJh9fpjI2mm6VZYUE5YC+Kuh0LG6OV6iTa53vFn
+         TcYUCqBrmqf2S+rePAHEZigl23DCv5xKT58NSqd539h5BstTMRGvZzrqG2jdS6EEah2V
+         Fq59m52FYoEVcYkYJPq2WNTJpfCIUqdm4G84yYQH8b4GiDTHkTFlxXE/IlpSWrCa8Upm
+         s5sP37jfpbT50WM7nWW8fZOD6U2cHfYpk71M3m9CoeBEnIVDfRSbZ//XTGMzAQ9/Ukvo
+         Y9jfFBSc0WrNNci9BNlxp3BTwSLfM8fmlSJ0hupXQivOj/l05VU0wAO/mEKOpPjStRcm
+         8Lew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797343262; x=1797948062;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
+        b=I06YO0jMNwD+4CmZ4mupdVe2W2GtdWUS9BHUhKCzsFj17CBllwehY7Um8efFiky4BL
+         1wo5alQSHgLvEjAOsIC5Wk6wxvV0JqbE2m1s++ycM3ynJJIK898QzukD9jmL4HwbTEJq
+         qKL4nbEk7yPdn6/fdNgjdV2UU9pe3ivisAdkzd2LRqoS2D7oA2nA28w9absMHYMcpnC+
+         P4K8oCVzNbg9+w/4akU713H1ymzokfnrzgsrQnRQwBrAOvfGgu12MeeMrs1B7QK0oadf
+         o0wjFcCEjq3YmVUe08z2drDOAQitX/TlGek3GmwcCjCPrJsWrQdOCLsSwb23oBz/upnY
+         7Hmg==
+X-Forwarded-Encrypted: i=1; AL+hErHszTVrAtfXyuzHllC+dKK0bWPkVt2CMymSDZ8tgWDMseF5c4ih+HB6uW7ZMP91K2vYMtPXFhHsKNo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE5qb+gyJdFxUrESyEJW6FqINQaTYtPHbWiM3NSodu6En5H56bv
+	FiGebGOWRiRxlzq1clA9QaL3SZB8gCeJXog9egBAk2vrkjH2UPc7XsyO
+X-Gm-Gg: AZFdTZcwbysvlNZOLqeQonAkoECc+ePpC5OD+KTTRRp25QPW+xlMaESX8S3MgOvIFEJ
+	AIPFh9gUmi41MmW9drv2IpLyTL5QTFFPGPY3O12eIrsXWFBn2bDPAvBzyVNcpSDDhl8lVXVSQYf
+	xcmb+bqZARKeuoy4VFufDlp4drU+OsDt3YJGgIM4WFKypqtSu5zQSwQinoCCsIdLQ/yFIABvPIt
+	bmDvXP4l9GkAvXo/ol14xMTssG6a9pG4oYpeI/oaDksJ1Dkah7Q8yG/LCFukbS3yhXWNUC81vrh
+	V7I7nC7vLctq8uXLeVosX3/PvyQmSOrMRiBWJ8635bZr6//N53vZNLcnbeqG5xZW0PAWNh8JJ9M
+	2bw9m9CoN7iYuFwCjPEES+pd4DQp9VawiWL+iMiO1U9AasFaWToZZ3IfR9xm23fyRbV8HbEeaFy
+	3w3L9BjbIGdCsIMK5jHekQmnczHAmdW1WrY9HJ085LXp/1XpUalrYx8B89/OcfM36M+1YdR5Bxg
+	w2NzjWA5N13T/yEvWnJDUcbiprH7gWwkRY58N+p6a/Zf8wUnHh7vzmbRWJaXBPva1LiDT/J+4NJ
+	tlDgqXL9x+pVe5Fxhhz3Wy/KvlzuP+VTN1GmRQ5zX6dK/dJzNQ139nZZ51GooMQ=
+X-Received: by 2002:a05:600d:e:b0:4bc:3a46:f6fc with SMTP id 5b1f17b1804b1-4bd8c17e646mr32473255e9.1.1797343261695;
+        Tue, 15 Dec 2026 06:01:01 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm77041325e9.3.2026.12.15.06.00.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:01:01 -0800 (PST)
+Date: Tue, 15 Dec 2026 17:00:57 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: zhidao su <soolaugust@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, 
+	Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
+	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, 
+	tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, 
 	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a
- better CPU
-Message-ID: <20261215135657.GC2160990@noisy.programming.kicks-ass.net>
+Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
+ has been idle
+Message-ID: <ayFGYs8LuRNTorAg@scheduler.schedules>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-17-vincent.guittot@linaro.org>
- <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
- <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com>
+ <20261211141119.1442608-4-vincent.guittot@linaro.org>
+ <d576a9e3f2885540895860b644f88e9272921e3b.camel@linux.intel.com>
+ <20261215103723.GA1925483@noisy.programming.kicks-ass.net>
+ <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -79,56 +108,46 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com>
+In-Reply-To: <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
 
-On Tue, Dec 15, 2026 at 02:30:49PM +0100, Vincent Guittot wrote:
-> On Tue, 15 Dec 2026 at 13:44, Peter Zijlstra <peterz@infradead.org> wrote:
-> >
-> > On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
-> > > When a task is put back in the runnable list, we check if we should try to
-> > > push it on a better CPU, i.e. when fair is preempted by a higher class or
-> > > the task is preempted by another fair task.
-> > >
-> > > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> > > ---
-> > >  kernel/sched/fair.c | 17 +++++++++++++++++
-> > >  1 file changed, 17 insertions(+)
-> > >
-> > > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > > index 9599645b8cb5..1272226c7c3e 100644
-> > > --- a/kernel/sched/fair.c
-> > > +++ b/kernel/sched/fair.c
-> > > @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
-> > >       return false;
-> > >  }
-> > >
-> > > +static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
-> > > +{
-> > > +     int cpu = cpu_of(rq);
-> > > +
-> > > +     if (!sched_asym_cpucap_active())
-> > > +             return false;
-> > > +
-> > > +     if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
-> > > +         !task_fits_cpu(p, cpu))
-> > > +             return true;
-> > > +
-> > > +     return false;
-> > > +}
-> >
-> > Ah, this is misfit stuff. But doesn't this wholly duplicate the the
-> > existing misfit thing?
+On Tue, Dec 15, 2026 at 08:51:21PM +0800, zhidao su wrote:
+> > Strictly speaking, a single fair task will, per definition, not have
+> > lag. So resetting lag on a change to the only remaining task is no-op.
 > 
-> It's faster than the current misfit because it doesn't need to wait
-> for a periodic load balance and it prevents cpu from being set to
-> overutilized. We might even consider that the one in periodic load
-> balance would be not needed anymore but we are not yet there
+> True for the task being re-niced, but what about other tasks sleeping on
+> the same CPU? They hold the previous idle_seq in vlag_seq:
+> 
+>   - the only runnable fair task calls setpriority() (DEQUEUE_SAVE)
+>   - __dequeue_task() sees rq->nr_running == 0 and bumps idle_seq
+>   - a task that slept before that wakes with vlag_seq != idle_seq and
+>     clear_entity_local_lag() clears its positive lag
+> 
+> I reproduced this on the v4 series in a 1-vCPU QEMU guest. Three
+> setpriority() calls by the only runnable task bumped idle_seq each time,
+> and the sleeping pr/ttyS0 task lost its lag:
+> 
+>   DBG idle_seq_bump cpu=0 pid=67 comm=test seq=0 flags=a
+>   DBG clear_local pid=28 comm=pr/ttyS0 reason=seq vlag=19612 seq=0 idle_seq=1 flags=9
+> 
+> I also ran the control with the idle_seq increment skipped for
+> DEQUEUE_SAVE; the same guest run kept the sleeping task's lag across
+> its wakeups:
+> 
+>   DBG keep_local pid=28 comm=pr/ttyS0 vlag=19612 seq=0 idle_seq=0 flags=9
+> 
+> This transient dequeue doesn't look like the CPU going idle that patch 3
+> describes, and v3 explicitly skipped DEQUEUE_SAVE here. Shouldn't
+> __dequeue_task() skip the idle_seq increment for DEQUEUE_SAVE, or is
+> dropping sleeping tasks' lag intended? I might be missing a reason this
+> transient empty rq should count as idle.
 
-The only 'problem' is that we're building a new CONFIG_HZ dependency
-again. Because now people who run HZ=1000 will get more frequent
-balancing over those that run HZ=100 and we're back at that game.
+FWIW, looking at DEQUEUE_SAVE alone is not enough as Prateek said
+earlier in one of the versions. Class changes use it too. And in that
+case we need to really increase it.
 
-That is, I thought we wanted to remove things from the tick. We spoke
-about moving load-balance softirq trigger into a (hr)timer as well.
+
+Thanks!
+
+Kayra
