@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355203;
-	b=SN5nqQMkHf+b/9/RZpp0aXpatfRAjLvcOTZcy4EiVU1uS+kPv4DGud1RRqRK55AbT9Ia
-	 qohoBTgo65Sqg0b0wa7Df/wE641shmDihLTmiarjK+VO/TgtVQjmuAYb7GbOHpMPyfv+S
-	 ODI+sSf8ljSfgPpGdbk91NQHais9KburVA1VlEXylsQszswOKl14f4de4DawaoGgOZRAA
-	 iUXnXZYTMOt0arPORKLceA/wYQNcY7t7mfgZ2D4ggYu2TXc1kSRGw6n0U7cOAbYDhuvxG
-	 0/muFoRHf53IY+wrI1cb1engo8NMfovUOwup5gptIIvO2+vcrTX04PLLRGdSwzA9Y6A==
+	t=1797355204;
+	b=F/MFXBF6gQWFGuL5rNLSYf+ZJUR4IcWFC1CuJj8VFExzQ+/JDyDC+K8Jf7EaiHRSSla8
+	 rq9PZp9ACBzdIVC68TIEzc6c50soCW3NwtH2EuEW3xyz31lPi13t5rmRNfFGEDAXhnM68
+	 qgBbiOvUCIsbRWPKNV9YFZFWXutehlBYTjWKZS6qZFTmBLrpeixTgGdCyphxhayDWjZc1
+	 OI9kzCDPKQQoyoVUEGq1NJtHgERsdkoUJTnjGhKsvEu6DujhL1uJeiSpGngwzGhUSfyGY
+	 HGleHZdEw16V700LISZF92LIL7wWPJRVmMF0brRxw/WnckDnrp4kJGARw1t17R6yBow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355204;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=982aNpYc0t4pEwI/la4uKQPjlrY38PXWXhMcmqcr1KY=;
-	b=IccQDgXHu/6c1ETGIPjFevx2RFG5Bi+vzXNxiAgoIjNzXL2qWmhrkqa832DC2mkjLNk4
-	 +I4KbeZa1SmKVnR9XBfFF91T2+kz67yL6pMKvSW7daJ5FJ+MKMETJTSiRV55pTnlfMa51
-	 cYYqXSIf/yDW2MNMOaO4kbw321Wd8hTtgmBNWfxacCbUEp9/5ywRkJ2Ln6kx2VdNCqV+I
-	 FEL8GwTAjuas5VOr0gP+OnS+S8Db4n2aaOZnONxL1CHyTqa9NJTEXAhdwf5IffAIiFMD1
-	 5VYDeHb3Zm/IELaDQyoJ/tQ5pNurnijB2ds+43cSxlvGK12Eq7HxDKVz+7BK6sl0X1Q==
+	b=kz5OPSua5/jccq+dc95jrK+F0C4Q51x7GLE2SV74/MKp5T6N/kqPha4j5KkwZuPP6GPy
+	 cfkJZZQ0Vzy2HE32wkjkj1Hw7eCDtbL197eOuEqwSSDyKrHMh+6LdJ7ers1Vc8BUlaKSX
+	 UdKyJMa70M+R8HhRcwkmK+WPH1/SXH93Uq7zfDJFXufcxZE4Pb51Ls/UKbsCJiFpCGEs2
+	 UgwPNAAs9YI2QmeHC4G9otq++bb7n0yQrD/O3TFrbHS+XPQ5gqnzMH6ZJ6A1OiGOUC3wM
+	 CT+pYaM2lVLznFVivD+uestBknKp7RTV9/AmG+CZ7ycJJKvnkmdZiytc/xrRbBkPEzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyIojmGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTxiXDzS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C4A606A332;
-	Tue, 15 Dec 2026 17:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50950606A324;
+	Tue, 15 Dec 2026 17:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyIojmGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2701F01567;
-	Tue, 15 Dec 2026 17:20:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTxiXDzS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F084C1F0156A;
+	Tue, 15 Dec 2026 17:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355203;
+	s=k20260515; t=1797355204;
 	bh=982aNpYc0t4pEwI/la4uKQPjlrY38PXWXhMcmqcr1KY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IyIojmGEH36eIxVc2+hbr+/OMrls2cXm/XXh8vHDGPN4q2yExVhdy3ytDsikY5L9n
-	 j0EzuP4zN8HHYApdn0iLQ91WKgGe8cE1dao091qmU2vvd33GxtThyaL7SFaWWkXl8F
-	 KMb+3+jB5LP55sjaRstXGQjWzTcUgDDc080LA1w17LGCOpSTcsB1ws9IvAAVSTWyBe
-	 0zr4BRDtuKe1mRQvCYI5zICcCqVe16BMPimPptfX4S6qRvlz8ecqzsSS8XTWZqT/MP
-	 X0I0RfD1tmpsjb/adBdLmcp9mzFUSvxXsqKJN3b6j0Xt7r23PD4uviH+bPnRPFTELm
-	 g0pZqAPf9YqAg==
-Date: Tue, 15 Dec 2026 07:20:02 -1000
-Message-ID: <057f2ae8a186bfff7848ea8e673c3f1f@kernel.org>
+	b=RTxiXDzSrKnMyGK3U+UGXcLCveqp6VrLRglVgnv/KQ/kCQboP2F1GaKjNyN79rcGi
+	 ME0wIWMhCFJMfq3M0JHVtyh+Hvs1EmCqDqfehmnLXM8RlM0nh/JRst3VvyXuCEpbN4
+	 DIuSBN6Rp2bS8UrzR7K1Tg33iN2VK7xLZzjkiUuMM/o/lS1NQXVK5haetE04ui9yTO
+	 elY5VONcu+BPlu/qoszy3wMVGQO1Q60zZbkqI6AtR8rUtYd7yQ894KeSVFySGMQ2OB
+	 ilgMQ7HRnEzL+8/lMksQcjAVXWfVLa7VAEahT823rQsARIlX7LAja+Pt/ncPCPddqH
+	 sOnNFUZc/aSqw==
+Date: Tue, 15 Dec 2026 07:20:03 -1000
+Message-ID: <25da7c8961e590390bb91bbb05bbfd15@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>
-Cc: Kuba Piecuch <jpiecuch@google.com>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
-In-Reply-To: <aw2qhkq7hgv6fsP6@slm.duckdns.org>
-References: <20261130130447.2225810-1-jpiecuch@google.com> <20261130130447.2225810-2-jpiecuch@google.com> <aw2qhkq7hgv6fsP6@slm.duckdns.org>
+Cc: Peng Huang <penghuang@google.com>, Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v4] sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+In-Reply-To: <20261209033523.680024-1-penghuang@google.com>
+References: <20261209033523.680024-1-penghuang@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
