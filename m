@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372579;
-	b=N/WLYFEdNg7wHW8jD6XJOutJ4wYFjxDmud9v8hw4ari+5DFWrL2BfnzCKoBBZFoBVa8G
-	 52KQ8PQoOJ4gwX31OE2/1PZzNv0/HhaDJUYEzlOX1+KYq9B/tYssvTA/xwepjtUnIqqn+
-	 Th6EaMfTTpmtNEoz/Gd33FEqMSE2TxRxiVYh1WcnNtkcv93lGrnJWQSUtC19wxq/GTUGt
-	 Ypq96CVQhQgym/b5vbVIeVWPzd5X9XwB88rptlozuA/ZpgoQYOUfkYPJykVlo4YgVmVQt
-	 +yI3CnYmrthoniGQq65LhQFYhKumek8BmMPd2fGBoMbdvfm5ehNoospl975hSZzlvGQ==
+	t=1797372580;
+	b=aTS7LB7sVTc+eG6/kVrpYetsnS/PZyZ5t8IeFZAJYLgR+x6xLpV9wlZkCzhgrfvxoiRg
+	 Jpd9Z/uBpyVr99U83UFMH2eaZ217y4GBGp471HcEbukDFJ2U1iuV6axAQ5aYeFNPG9q46
+	 rr0+9E2sN+ngTzUpR7pvaXvBKAHBNzqE9pDN4HTlNmotSS4QDRMEL9cY4Laoma412MG5u
+	 9XGpVWfbxdLb6r8vd8xlP3DI4ZBHxVdHUb+uzRAklBsWLzadK7LoKZaIKpnuQcTDnPOMB
+	 feVx9Jp7gZEGbK8OmU6z3cezLAZzqmawpau/to8T7Z5P0Zh7i/1rf+mwAwhEEye4bmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372580;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HT9eNEr7uzlEIBoa8RIFAxrZtq3167jYeRPhMzcV5xI=;
-	b=SXI6rV9vy44GJqSUloF0fjfWbpzUwh7s8dBg8bfPLhUKY7GDR7HeL3PkGnB1esV60HW6
-	 We5skooZyi8D+P95TYh9zdIb2xfiWoec77eiRpEvXK3qBgo7RYU00h0ZCfkwpNQ6Zw4tF
-	 0oec/F44ku5XrrGNJM3JHOz0jT8LVMtN9BodbO2SAmAKhnavXiPyWeKmfFgHKQSVHd9ub
-	 cSruJ4PlPqCrEDystVs6Fuh7tZAOUBBJ21+cVt2tsgsxvQain3o+7IffsyMRFd/uHlY84
-	 yD0/C3jNJZy3B2HVVZzOnE9yISLHBIYlwPZrefwfTc6QB4GBPox49qhFlOAde9tTkxA==
+	bh=Ecw4Oz4XbLxAkLO1If3qNnIIfMSSOcsrUKTtZ3EqFLY=;
+	b=XMnNFX7nqCoUZPsmSHUoUiBfF4PO8Z9oRe0rxPTZUBEySGvpBvRzPUIIRQbyybTUeBqc
+	 hzyIhadhcjWbUJaw2VYrt1+IXdstp8+xReWUrOyGnue80dO6kSovKUS890ZlFYb/Flbbt
+	 ELCeYLiQz6pQ053dkUrlpvrJPKCPKyQ/pwWtqCqn9N4mPJj18nNA0tlfB4UyVGvhtvWQL
+	 zlMOCcY0YmyIu4yerEANSQ6obiQung42tE7o6IFt9CGYRBkfGXdQRTBGZ0HxkQb/P333o
+	 uLiU6oX5UlvzqkVQtRP0YyYrEQJq6EIYTFgri5sm1aOKanqxD6HnjA8wwMx9Bza72hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDAmbnql;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="maBrm/+m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8F4606A31D;
-	Tue, 15 Dec 2026 22:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D4C606A338;
+	Tue, 15 Dec 2026 22:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDAmbnql
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086D81F00936;
-	Tue, 15 Dec 2026 22:09:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maBrm/+m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18FF61F01564;
+	Tue, 15 Dec 2026 22:09:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372579;
-	bh=HT9eNEr7uzlEIBoa8RIFAxrZtq3167jYeRPhMzcV5xI=;
+	s=k20260515; t=1797372580;
+	bh=Ecw4Oz4XbLxAkLO1If3qNnIIfMSSOcsrUKTtZ3EqFLY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JDAmbnqlnRDLS7uudidJstanscHqror1nM8l6Pmyn+RIbrmnTo65FSJqHkTt6B+7r
-	 1iFQtBypJ4mTC36bil+YCPT3TML74owxJyfRyc75gfyshitz8E9rxTgrEjF3rV6VH4
-	 OiR3c/d7PzBpXL4vX0SPxNIuNJrMKz1J7QuydcbUWPXEejaFT5TgK/JRz6+8WnVH22
-	 Lhr+E3Vz8Y9FUfq9knERBi0L7qln3oqKchG0qascZ9VqfoZ05u2fqvaRETgli/v02t
-	 xivJr995sXxLM3jwWeEwgA5mMa4AQG6pNa3MUXLr01xcgpVXuRrp4Ahlz6WD6kTfgH
-	 L1n+YPudRDsrQ==
-Date: Tue, 15 Dec 2026 12:09:38 -1000
-Message-ID: <9eeaf4acce23248536eb04a0b7e33001@kernel.org>
+	b=maBrm/+muzwnP/KYeCjP+QU3j6+Gf3B+S1DAsBSai5nStPPDK4HZEQErY2ApHuFLS
+	 ffnc/rNSfov4OHQN89iit3TffGnac7jqqqiMo/NA1hV08mWE1i6uBiIkEO6sVff9sO
+	 0yKI38x66HvDg1kyV8MiHhqOzQBPpNT4M4pUc/D/m05xUKYZZhkr9S42gGeeQDdWmZ
+	 XB18XZ0gs5m6GMDo4EcKbhE1KITWqLOSEiIlyOQpXeAvvLdF2BIfPn7QDORO3WXKGC
+	 sXngU6WnmUwc0FVD7/zlTN8k93dEJNVr1KnCHl/LZYDRWzBJWdJ5gtQdJTUHnaydmN
+	 C3q4R8YULn+RA==
+Date: Tue, 15 Dec 2026 12:09:39 -1000
+Message-ID: <39f65a26c76aa62f9d63d0b65ecc34f1@kernel.org>
 From: Tejun Heo <tj@kernel.org>
-To: Kuba Piecuch <jpiecuch@google.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCHSET v3 sched_ext/for-7.4-fixes] sched: Fix SCX_ENQ_CPU_SELECTED for queued wakeups
-In-Reply-To: <20261130130447.2225810-1-jpiecuch@google.com>
-References: <20261130130447.2225810-1-jpiecuch@google.com>
+To: Peng Huang <penghuang@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, stable@vger.kernel.org, sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v4] sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+In-Reply-To: <20261209033523.680024-1-penghuang@google.com>
+References: <20261209033523.680024-1-penghuang@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,11 +60,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-> Kuba Piecuch (2):
->   sched/core: Preserve WF_RQ_SELECTED across queued wakeups
->   selftests/sched_ext: Test SCX_ENQ_CPU_SELECTED with queued wakeups
-
-Applied 1-2 to sched_ext/for-7.5 with the following tag added to patch 1:
+Applied to sched_ext/for-7.5 with the following tag added:
 
   Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 
