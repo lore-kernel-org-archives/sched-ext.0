@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355202;
-	b=mYFv7o6U/BMbdWaS/TOpzMQCCGa06sSEz7zml3O6nwwBAJ5QMaCke55AS1Dfc0NOl/1v
-	 3bwKix/F/E8F6Yka5AbiQIlL5UOMM+uYTxQzn0DNGxm7fHDj76MhP9EX1VqwPubQnpa92
-	 JhAI7H71HK2P74UfUSFRrk86EgHH8T508t47XJcxdGDaCSmpC0QuA5jv28qfhRLt8juMs
-	 Pi5o9HOhBeiQ5fieWC8eAU2upOORabjy7aOupBLcyHfuArgLyq1t7JCCRfscSWN4iJnGJ
-	 r79Hbdl+gSD7G2XIwLH/WO1wILenJAeuR9qR756u/imiWwdij87Ic82qIErtK1kWhog==
+	t=1797355203;
+	b=SN5nqQMkHf+b/9/RZpp0aXpatfRAjLvcOTZcy4EiVU1uS+kPv4DGud1RRqRK55AbT9Ia
+	 qohoBTgo65Sqg0b0wa7Df/wE641shmDihLTmiarjK+VO/TgtVQjmuAYb7GbOHpMPyfv+S
+	 ODI+sSf8ljSfgPpGdbk91NQHais9KburVA1VlEXylsQszswOKl14f4de4DawaoGgOZRAA
+	 iUXnXZYTMOt0arPORKLceA/wYQNcY7t7mfgZ2D4ggYu2TXc1kSRGw6n0U7cOAbYDhuvxG
+	 0/muFoRHf53IY+wrI1cb1engo8NMfovUOwup5gptIIvO2+vcrTX04PLLRGdSwzA9Y6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355203;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=982aNpYc0t4pEwI/la4uKQPjlrY38PXWXhMcmqcr1KY=;
-	b=35M0Z6XPb5axs+mKGRhSqZQeOn8I8a8qc+j7CCUk5e9Ba1FzRkRmxo2imQPkjAu8vP4U
-	 Rk3REFv0mN1Y3sISO5f/xAxDVv9WB9wxVNoQPD35G0sKQFkMg5h6H9l11yrOwDbmJ2YxL
-	 JqP04ZGysyBeWbTt2fzV1aW0wEhtWHhgZiVSEnEL2+N0yA9c54fbiEolipSMKMlU3t2Eo
-	 bWef1yWrPTssD7la2IcbUyUZIVD1JLbnflKpkt/HjiPgFnmsH+lUqkhNU0CzpBpxcf+cs
-	 UoC2aB5nArYHoxwZ+AO1csO0iMkiuwCqfKWWgr6Ec2tIgfursq4ujqFhp0xmi/bAZ/Q==
+	b=IccQDgXHu/6c1ETGIPjFevx2RFG5Bi+vzXNxiAgoIjNzXL2qWmhrkqa832DC2mkjLNk4
+	 +I4KbeZa1SmKVnR9XBfFF91T2+kz67yL6pMKvSW7daJ5FJ+MKMETJTSiRV55pTnlfMa51
+	 cYYqXSIf/yDW2MNMOaO4kbw321Wd8hTtgmBNWfxacCbUEp9/5ywRkJ2Ln6kx2VdNCqV+I
+	 FEL8GwTAjuas5VOr0gP+OnS+S8Db4n2aaOZnONxL1CHyTqa9NJTEXAhdwf5IffAIiFMD1
+	 5VYDeHb3Zm/IELaDQyoJ/tQ5pNurnijB2ds+43cSxlvGK12Eq7HxDKVz+7BK6sl0X1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpggOYDQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyIojmGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6AB606A32E;
-	Tue, 15 Dec 2026 17:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C4A606A332;
+	Tue, 15 Dec 2026 17:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpggOYDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CACD01F01565;
-	Tue, 15 Dec 2026 17:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyIojmGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2701F01567;
+	Tue, 15 Dec 2026 17:20:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355202;
+	s=k20260515; t=1797355203;
 	bh=982aNpYc0t4pEwI/la4uKQPjlrY38PXWXhMcmqcr1KY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UpggOYDQTNmt1xr2YEUZuYH7YT1XV/5biSSrGgDvZCJEkgqc6H6sHkC0orBIu1Has
-	 CMgGvBCGv3aUKNfSjiv6Cnh6TPkwAk7bX2ariBziGEQyTM17K6aC5uFJrivaYrVfhF
-	 betN/KQkDzTEBi3VVmBmA3lC3R6riBDuHYLxRHln/vvLLHz7o5FbHw7oyq1D3cGJlA
-	 Bf2FJkJEPSuJRYzymVK4HFaoLmxQ9GVagKBEeOjcEUYHeTZ7aB2ucjoUY1CvrCibCP
-	 dNZQjN5OygPfqd1MwtCUbSA/Oi4RqQMsqLw5RJZuZK5RxP38Ar9Scgb3aC+bey9peG
-	 an8BfU3Zi3fYQ==
-Date: Tue, 15 Dec 2026 07:20:01 -1000
-Message-ID: <2994b4b3c3e5aa6b1a78f4fc240fb3b0@kernel.org>
+	b=IyIojmGEH36eIxVc2+hbr+/OMrls2cXm/XXh8vHDGPN4q2yExVhdy3ytDsikY5L9n
+	 j0EzuP4zN8HHYApdn0iLQ91WKgGe8cE1dao091qmU2vvd33GxtThyaL7SFaWWkXl8F
+	 KMb+3+jB5LP55sjaRstXGQjWzTcUgDDc080LA1w17LGCOpSTcsB1ws9IvAAVSTWyBe
+	 0zr4BRDtuKe1mRQvCYI5zICcCqVe16BMPimPptfX4S6qRvlz8ecqzsSS8XTWZqT/MP
+	 X0I0RfD1tmpsjb/adBdLmcp9mzFUSvxXsqKJN3b6j0Xt7r23PD4uviH+bPnRPFTELm
+	 g0pZqAPf9YqAg==
+Date: Tue, 15 Dec 2026 07:20:02 -1000
+Message-ID: <057f2ae8a186bfff7848ea8e673c3f1f@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>
-Cc: sched-ext@lists.linux.dev, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, David Dai <david.dai@linux.dev>, Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Joel Fernandes <joelagnelf@nvidia.com>, Hang Zhengyang <hang.zhengyang1010@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCHSET sched_ext/for-7.5] sched_ext: Start ext_server from the tick
-In-Reply-To: <awmlUc3KmK8uSQoz@slm.duckdns.org>
-References: <20261125103420.2785659-1-tj@kernel.org> <20261125135723.GD2668804@noisy.programming.kicks-ass.net> <c3516afe34fa11bb42976188b7546233@kernel.org> <awmlUc3KmK8uSQoz@slm.duckdns.org>
+Cc: Kuba Piecuch <jpiecuch@google.com>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+In-Reply-To: <aw2qhkq7hgv6fsP6@slm.duckdns.org>
+References: <20261130130447.2225810-1-jpiecuch@google.com> <20261130130447.2225810-2-jpiecuch@google.com> <aw2qhkq7hgv6fsP6@slm.duckdns.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
