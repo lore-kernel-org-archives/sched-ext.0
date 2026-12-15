@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797341269;
-	b=xZ4Vv+SCljErgCropW6EVvbFH9PfZ9SktTZI7bjVwiPd8pcVRXl3fQSKJ/DEPFBDROM6
-	 rzyMiR3Wzyjl9xd/ks8nFLEGbJo9PVNkMj7/JILwpMBPNASUkDcprS8kIZRuwPdwUukt1
-	 SKGE08ubKiqyG83o9l4turGO0lc/w/53oycCABebzqYDk0PIm5OOhLb05DWCEonKOEzuW
-	 ubYo4QpIoZ5A49Dhb3wEsv9bLtoUskWU4CkV/nMMzTLP1zRYobBLzEMyAUKct8p4vn631
-	 UxUFDiGZLpZ8kkR4yvaVNOITmesJT8LVuug6I5qfavCDwQ5Cej4nAuQBMMqyqeyAh2g==
+	t=1797341314;
+	b=Ev0CYRN1PKCGrh/Yyc2ZXicVirkrpgEDPc81nI1EcS2JBD9s97jmkujIybNSgIZoERiN
+	 Mz56TrpTovufQ2ZOe6JFsU9jawFuRXxNiLLfhSaKHAlD/GfB8RC6vH4eY2l47Do8CvUCG
+	 dKmgG3QTuhbil4/kC9va1tLXWRVvTgY11F11/hEQPbujBDSrvjuZaZ7Mb4Ju19Hq2s2sT
+	 rOGUsvYvMuzd7xKzSD0J+vOkZdguzq6NQnw4T3iC6wvzN7JlzeHOy2XhGQZzOyZRrVaQF
+	 g4zb3O74EyceawqyeJhyuvKyFaiXjPlG8vAp/hn0nB1bFIi/ObHYIUWtBNKNUU6uMjA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JEy77K9udKbqH7f3RmDD7X7vFOH5xuUgT98f+ISZCHM=;
-	b=3/qlKS8BcRS1lXwTBuRAITqEr3pZ9FeY1clOHBMlQEtHVH9iKgfjKbLYZaY8mbeiSD/J
-	 s9TQ8t6+LYYwu5jfwQ1xpOlLnEACwKrPSZh2JIUHFiN4z0fxYAjMzLOMz1qZuNL6OsG5f
-	 fqA3FfPD54XK9nsB9IpJ7fipkZBEenJGe7yvbEin0PxygEh/8lWLqaPg/FCP6mOvAJMVD
-	 h8lW+w+bkZlQ2in4GPcchFYP6YZKxfqvyrqZEWWZGdti1MR20C1w27XZUadDVHJcTksKT
-	 IVMrAfiPl8bDIjHF7i2ohixyY56QDnJS07FIa3AXH/5AimMfq5iTcEDq6ycAlqlqkeg==
+	bh=ZcF+Tsk4ch+OViUwhKRwGjufyzn34/O6QD13SgDKFHc=;
+	b=Dfs2hDpvZmMaryrF8c7k6ft5zyHkjZISVxzeNcpP9bMR6qxS3gYd7HHlWfbP84L3gE+k
+	 JBbsGWf9Go594i5/d7NA5IqMaKZECTxGxu+s06c6v+35UMtKMCPfP1Z8rSl0sC0WVgRvJ
+	 bqbS/C8G4BHtrq3Bgb3+E7v0rl1Yr/EmCnCDWbetWU6olp3Jn557ta7HmAyiPyHdH5RTb
+	 h5Flzy9OaU4RQbK5o94cmU7YZOsVRGo1oEWoG5GD03wYDVk9Rgu4VvYMKqqEb/8lYo6c7
+	 T7UowFGkGslI6s42+TPRXtFv5WaiCSK9wRrm+NPKJPGWeGIbaYaw0c3tMWF/9AHujMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JW0zpjoo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HbpHKSWc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEEF606A6A9
-	for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 13:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEEF606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFAD60A2606
+	for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 13:28:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BFAD60A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JW0zpjoo
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso779552a12.3
-        for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 05:27:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797341267; cv=none;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HbpHKSWc
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso944503a12.3
+        for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 05:28:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797341311; cv=none;
         d=google.com; s=arc-20260327;
-        b=OlvIz7qVHof7zQtCszR96X5xlg2jMtWgzo9OKD4D6SZv+xJcR+zzj7WWu5BuUpUkOH
-         vWAsYpRmtVo11FRQJ/IJODFw3f3P5UuDybGsswkdRQZar70MGw14CHvj8bg4oUeFt46j
-         NzSrf9zsqBHDezOTiVQHaaMEKw/axHS6nO0yf1f9K6KrrS3JO+NmHJ3tP7RXly9RNaip
-         1yfaGGh+CRIdYEInOYj9u5QIvRkI+WcXXbK92i08WlH11JTY+0LVop+WNIDG0TclxmaV
-         QM0zXNA+AfEYEudAk1NMekC4f5idBHlqSVksvrm3wn+YYGwzDIJ2yHotEuzT5ZoWWTGJ
-         ZBEQ==
+        b=D4pfhC2Kdz3G3zzBqCgKLwO1r6Pil73lT4C/BYTqs5Jfjo0biNOUb0y8juuVtCYoeL
+         hH7ichQe2U2wCbn2Io5NiDbQTyQG7mpHOXFI2jA+Zi2G6L1OZohctKkMoSK00R2OKtG+
+         y9l6OqETDvycsoJEHHvzbvAusxYpJhxAvYTVHT6w394F35fdBpI91/V3XzhM08ktM2Db
+         JzZgy+zA4Vfvi8KluCJ//sDAotvn7ev3r7pBo9WpdVF+2mjU1tizWmAN8dByUVtDdH+b
+         zHFW4MdP5GOp5WRXhjYiAK6gl9rLkTOu85L8PqZJnoQoCA6aJCYPqDMKaklCWxWN+6qN
+         MK0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=JEy77K9udKbqH7f3RmDD7X7vFOH5xuUgT98f+ISZCHM=;
-        fh=sgXpFkIxX51EEidz78p/bFMzBxm+aADt5OSy/tqR/qc=;
-        b=VC6cMqjCekJf7LFNm9XdkXbt0WGZ/pm0QjTuyO+aiTikVWHnVGwwPP0axb1o9NON0u
-         THMBIuT5i3+Lh1sam5E+5qkzemUMzP3L3x/h/lN+BD5qkBXh4gN8grtyHGlELrMIIM+s
-         33th4PlMaDqWLy98cYaM/ymo8RIaxraAErYssBVjZbs+e6O9piM0GJIkknrZZpaQfXok
-         4+ESJL7cdDHfueArY14fUImaeTfZOvhzG0D9c/tw5ZqJP53V1x8IVeWEl36HtLBd3Rc/
-         L1yGqX7Tms0vaQEQX+eK2dxw1XMsLjEVzdY3O2biHJYRr7X1XC2c/PigxDBPPUFdbSKk
-         EgcA==;
+        bh=ZcF+Tsk4ch+OViUwhKRwGjufyzn34/O6QD13SgDKFHc=;
+        fh=7Q2L38fM7Ks0pa0ol8w1TkCuZh0x8QW7Kfn8K8RrdgU=;
+        b=ZF4hy7yi++EbA2WeCYEKGH1Yq2H1V+mb2Fyl8+Ye+EwJQeQF7hlYaN32GWCr0pk2B9
+         BPYyW85ypVQqWVYNmmPmfNHDYcsDBD0eSBxF8CxMO9wzcgnr8Wo13nRBUxxzTAhz+z0m
+         Ddd9ivDz7bnTHAARZIhPzofy01EUu+iMccRgaNJLrgIw1jjxA1SoqZhrIY0pi3N1eR6o
+         CAOGUxPNa1OZcmJ6gwGvr8+ABc7hn+RojphY5wAijUKXEoVeuIBkpKc5eHo7aHIwQSgW
+         I1zbZHZy4KGT8CnnHr31Q548F1arpyxFI4ImV2ieOB43qD8HF1N4gpmB+gTPpmQT+fX6
+         wEvQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797341267; x=1797946067; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1797341311; x=1797946111; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JEy77K9udKbqH7f3RmDD7X7vFOH5xuUgT98f+ISZCHM=;
-        b=JW0zpjooeEo1qFenwj+o3fjXxDBb+oPL/bILwAOWq8jzbTBrLzvfKWJJWgOx0SPR9K
-         +8zZzx/Wk5XnDT0fh/yduXiSz6GXTSFhyKkizN3tOlwpJ+TD8xBesZqHoDdZr8ZQyneV
-         PAIPk8oS8aZi++jsgRenSZvxQngI6y7bdXWgEYHfY+n45hEKDK3OevHtQA9WYeIvZ6vB
-         pidsnNEmcWUnVdPTCCz6P6mR0BgoMAs2DPRBWBdL5cb5PytKrrVVT+UGLPvd4/nVbVxu
-         chbtpRUGzGrthH3EaPTkdnwR8mHnjConP7cpno3fTd0N5ZRdxL09YYXfS3jJv41LaWIv
-         BR5A==
+        bh=ZcF+Tsk4ch+OViUwhKRwGjufyzn34/O6QD13SgDKFHc=;
+        b=HbpHKSWch++i/HDatgDmMGTeUYTEy6c7i+VOT1fvf3hFvSGwP+hdx7zM4Ce3emmV6P
+         V69Ajs7eu/1wEUCYfLPjZ4fwQMfEbD1YUBbf31lAcv5cCdDMpR07FV/PG/fzkNxQflK0
+         HAHEycyACyWg9IHoO4JPt83UWv4MvM0Ybu7Vwj6+l0M+dSEWKglD/0dJGjeLTBwrg8/v
+         Tcf7E0DYCA4kGeft25NMKy3sDB4B33ZvwjyqsB2GtQhJC5pX99kwrIuRflmJK8SN/mZ4
+         J6guxhyThWXTKz4CF6/E/RVVrP4vBkRrXNBTjBZVDrF0O8RQt9PAKydyGx26kMbXkW3z
+         pZKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341267; x=1797946067;
+        d=1e100.net; s=20260707; t=1797341311; x=1797946111;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=JEy77K9udKbqH7f3RmDD7X7vFOH5xuUgT98f+ISZCHM=;
-        b=skmVXvdd7UJ8ZPZxEdyU0aFnCKW3tqt6gg8mfalH6PV3QWz0zO2FyPG93aReQI7XCG
-         lZokdGXnn+o1Aj2Mu+mFL0ckJbtmkXfG1/i1YxAUgHR4Z2rn6oDsElvtONDvfERF92VU
-         BPEUoPtMylbqtIVC/4bY+iVne9saas0C+ndEWbmz0tYmp2Jli4frH31C91qhlNsQec5n
-         gJQl1+vXGso4jKkT/7M/0U1PsF9Mmb4nUAMKu80Z920NS9iukvCFGeEdm/OrI+o36cjN
-         cI6ua4w01Vt0zSlb9V7blqD9ulMMx5QpirxhnBXQWkgZqTIn1jCwpzQeJajCHsLOhfGH
-         5ZNQ==
-X-Forwarded-Encrypted: i=1; AL+hErESqM4XAGz41fFyooudHMHVNAozSJ2VlWzHDU1eG71Wn3eLRhPnBdMLJOiUQ3jxYkV+Gv4e45oCwys=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFcH+o9H1xxnFLvrkPf5QEUXBERrWtG7ErUbrQOA8A3ZAqctlan
-	8to7qpDh1E/1XoQTUo1fE9jquFjtiXux8J2vqri89IHJcWKA2BshOUmNuU4/TlxBJFvmUldf7oF
-	KE0wxZnFpDbSys9Pr9BSbkz658LCYVyBq7GXSsEsnFg==
-X-Gm-Gg: AZFdTZdUqwNJumNRwmYnJJPabjvpwMjT5r1pZd9OG97dOoJQZjxjh+TBUzpkVTYqo0P
-	dy4QnIyg/40/6a2/lDKveAW7/QdsUK3SGj3B2Ku+n2pfc1lsbr6/w8s3cJn/NpHyu6SwFkdmAju
-	P7ApttdSLq2dmN8CJt3X8r3AHrNNIXfmus7qX+BcLF5f9PNLL8UI1Qw5/lccOOZSJHJk0c/I+E6
-	KRfoU09PC9kelLOHaRcN8sBTxse+ierNrlH+oQlttjUp/Oz0JQubk7dk2j8XtRHsdJEMupHUKh5
-	j4xmIr/hUIPh80fX+LOHKhsJbUGDMK6FTzGTReAffGpBN0C4NiEBv3L5HWnTMyboL196v8m8at7
-	QWFSIfU/wdNX8WzsMzGcF6K96GgzLCZ6o46ogxB8s0NxC/rZz7TNHsYiCGRbaYXinhPKWscIGmi
-	xh1IqTrsJZQCkKiw==
-X-Received: by 2002:a05:6402:cd83:10b0:6bc:df72:a4c3 with SMTP id
- 4fb4d7f45d1cf-6c7fb25ec9amr1108986a12.43.1797341267112; Tue, 15 Dec 2026
- 05:27:47 -0800 (PST)
+        bh=ZcF+Tsk4ch+OViUwhKRwGjufyzn34/O6QD13SgDKFHc=;
+        b=dhXQeOEuHRt/JanrneVWjQtCDlhgfWBKreigoar+LJo9crAtf45YoyRXeKzm9DrYmq
+         RGa7R8q1ZuTu3YENiD8WIfYrwYnzQ4dBEZvlVG37jRuXBjMt3HhwjTiTRxv/gF56e6z7
+         /c0O3I5Uyf3X2wWidXcgcwagQPeiKsr0Gb1pxR17M+mWScTwipCvlkx3dCIQ0+tXe+v9
+         c/veVltRQZgSZcadZ3cAJxvHQiTllf9Lo+pGB5jsx7jTOl8M+uZwomd1o3Ti4M4xWd1e
+         cnXl/VDM1Xg8i8Hnb0tijY0O5kQ7I9+vr9Q0vPee3GZFICLuDWeIhXmoMrUeNPFDNSB7
+         5cng==
+X-Forwarded-Encrypted: i=1; AL+hErFwSWQ8jvNHgIhb86PO8RluJJkRxNZtF7NWC4X0tIUUduIX5k1+VUPE8YcVD3YovvBL6x7atfQ6QQ8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH4JV5cVvptDRAq4diq1RYVlaXSTuJM70zTty8NXCm5y4c96f23
+	/NdZJ2mykfNLggc9K/ePJWiQQtTG9BcyT5bZl3aYrgXRK8A9YjRECV4dJiY1SurBOhiy2aCBr2D
+	wlCjREQiVMXQuPhL6i/j5AwnHug563LOuLyMfDPNC3Q==
+X-Gm-Gg: AZFdTZeZLDfvvgoTgwK/69nkJ7fvcsFbPq0uzHCEa0CieVo5FjZaRquu3JLSESbrhjO
+	aKKqjpT+PGLIYv55hPan6wl8a9PJK0g3YbxgVNJgczdAvN0Hltx2wX4TzoMJmsBPgEFH7SCHz1O
+	nF4UWQu2S0xwqwqLV07hiOEZUOnHQokG9MVe6xYgMK9AUfzZTjF2OYZW9Nc8/tXPZQ9418IE+fC
+	FYPVskrZ+X8qsxR/gp5lzIMdP2ohA8uoRfsalnFNlyHZQIIzkzP/bHkdvF4IsimO+O0knbcsxQr
+	3I31zMOlnX9GHn8C6908VweIIj7CIbxhOGUQVE9jO0KN/OOzvCjPe3blUq9FptmymXZ3YPqt+MH
+	Lt2pBza2fl79xg7+/K/IO4UxkTzqwJFHwn1bkGgtzoXkyqXr/MzUOEw0MW0/Y+VDKEWWZ/A44/x
+	UDAVejfNj2d/xSaw==
+X-Received: by 2002:a05:6402:460f:20b0:6ba:b1fd:6e6e with SMTP id
+ 4fb4d7f45d1cf-6c7fa5c3843mr1289415a12.31.1797341311277; Tue, 15 Dec 2026
+ 05:28:31 -0800 (PST)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -105,12 +105,12 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-16-vincent.guittot@linaro.org> <20261215113049.GJ1925483@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215113049.GJ1925483@noisy.programming.kicks-ass.net>
+ <20261211141119.1442608-16-vincent.guittot@linaro.org> <20261215113227.GK1925483@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261215113227.GK1925483@noisy.programming.kicks-ass.net>
 From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:27:35 +0100
-X-Gm-Features: Aa3M54ppKppf8gg4sAw70It5yREzT3MwO6TUyLKMdjr2eLsObzhfbSU9g7sKSos
-Message-ID: <CAKfTPtAPbwNTaj-=LDq5Z2ALuFVNN+jkoDOwj+zUe4evcVqDDQ@mail.gmail.com>
+Date: Tue, 15 Dec 2026 14:28:18 +0100
+X-Gm-Features: Aa3M54oVt9fUSOtg3e7hb8QLMzeiVvkikqMslRxYTicz4WfOIlUWsp0WU0_rer4
+Message-ID: <CAKfTPtAA=uYfHDGc9PUNWUZ_wVoFA+t56vFG-esdn90EiNOO9Q@mail.gmail.com>
 Subject: Re: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for fair
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
@@ -123,7 +123,7 @@ Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
 	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 15 Dec 2026 at 12:30, Peter Zijlstra <peterz@infradead.org> wrote:
+On Tue, 15 Dec 2026 at 12:32, Peter Zijlstra <peterz@infradead.org> wrote:
 >
 > On Fri, Dec 11, 2026 at 03:11:13PM +0100, Vincent Guittot wrote:
 > > When a task is alone on the CPU, it stays on CPU and can't be pushed to
@@ -149,47 +149,33 @@ On Tue, 15 Dec 2026 at 12:30, Peter Zijlstra <peterz@infradead.org> wrote:
 > > + * See if the alone task running on the CPU should migrate on a better than
 > > + * the local one.
 > > + */
-> > +static inline bool tick_push_task(struct task_struct *p, struct rq *rq, struct rq_flags *rf)
-> > +     __must_hold(__rq_lockp(rq))
-> > +{
-> > +     int new_cpu, cpu = cpu_of(rq);
-> > +
-> > +     if (!sched_feat(PUSH_FAIR))
-> > +             return false;
-> > +
-> > +     if (!rf)
-> > +             return false;
-> > +
-> > +     if (WARN_ON(!p))
-> > +             return false;
-> > +
-> > +     if (WARN_ON(!task_current_donor(rq, p)))
-> > +             return false;
-> > +
-> > +     if (p->nr_cpus_allowed <= 1)
-> > +             return false;
-> > +
-> > +     if (is_migration_disabled(p))
-> > +             return false;
-> > +
-> > +     /* If there are several tasks, wait for being put back */
-> > +     if ((rq->nr_running - cfs_h_nr_delayed(rq)) != 1)
-> > +             return false;
-> > +
-> > +     if (!fair_check_pushable_task(rq, p))
-> > +             return false;
 >
-> I are confused; __fair_check_pushable_task() way early in the series
-> seems to already check most of what you checked above, no?
-
-__fair_check_pushable_task() check the basic condition that prevent
-from baing pushed during balance callback like being current, donor or
-throttled. In the case of push during tick, the condition are not
-exactly the same.
-
-Then fair_check_pushable_task() check if it's worth trying to slect a
-new cpu like beign a short eligible task or being a misfit task for
-now
-
+> > +     /*
+> > +      * ->active_balance synchronizes accesses to
+> > +      * ->active_balance_work.  Once set, it's cleared
+> > +      * only after active load balance is finished.
+> > +      */
+> > +     if (!rq->active_balance) {
+> > +             rq->active_balance = 1;
+> > +             rq->push_cpu = new_cpu;
+> > +     } else {
+> > +             return false;
+> > +     }
+> > +
+> > +     preempt_disable();
+> > +     rq_unpin_lock(rq, rf);
+> > +     raw_spin_rq_unlock(rq);
+> > +     stop_one_cpu_nowait(cpu,
+> > +                         active_load_balance_cpu_stop, rq,
+> > +                         &rq->active_balance_work);
+> > +     preempt_enable();
+> > +     raw_spin_rq_lock(rq);
+> > +     rq_repin_lock(rq, rf);
+> > +
+> > +     return true;
+> > +}
 >
-> In general; repeating this list of conditions seems like a bad thing.
+> This; you're doing active balance. But we already have active balance.
+> Why do it again?
+
+We don't wan to wait for periodic load balance
