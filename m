@@ -1,53 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365834;
-	b=AK4ajQhN9dRZu1maazPRqwsQo7i4TDR6cQD8hCQWCWo0r5iDG6A1JymWgiIWeYq7+NAN
-	 idfj8mavMKnD957sX9GNgFrkRkmlDbfPoIItkXXdMLW/9SmKCENcFNpbZwdsgFfL0+vA6
-	 b53zD8Sw2aPiYnm6KpprPXrMe54lMWFaBZaRWCyoPW/9T6wneDWFByLv9O3TYxy+d2n7w
-	 9giXAsReNJk/MYCe5N1Mstk+BJlGK3dIgji2O+oye7fkpRh8FaDlDQXEjwVqcjEg69PvV
-	 zQMBCvMS8L6mWZH/+/DBMy0K0Fr0q62NOEypbqeov2i4Rj3AL/Ijgw86E1OTKF4cTCw==
+	t=1797368347;
+	b=J6v5j8cbxn2MOjSfZcSSGbr6NDQ228wPrGiM1meIL1JXZQufIsUsAcekj57MX6PZXgJE
+	 6cjw6fD3WZyHFwrCHZ4iaNikSgjCiJvgli1r1O0G+MC0pKO7oLIeaYwxwnjucgvwAqba6
+	 GregICW2byK3JecuDLpBp1QuzOkAyb8SaVfP8PIMbS6KniH65Iy3+AmQgvfv+Sr+4kYJv
+	 m4uqorlQZFD2b2a6qWyXgqpBgbIkW6kXwx/eraMvJ5CwCz+iYIDUBjSzqGBYv0vErdR8I
+	 0PpYo4wIXBeVgfc1/XFl5QxQg7+WD71EshiJByF2uC2iSt35tErPeT/2xt3TVkfesPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365834;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dVpRdUWETO9xO/MKXKvRtuGd3uRy5ENN68ttCEcdmtA=;
-	b=t2eQXf6/+Yh6P2E1gPx53vScyAd+Euf0x4r1TC3uCqc51FTIv3Gtxq7Nsp+UmfDnRcFu
-	 ziWXUFovuVFvuNhKM7N+5GNF+A/QI/nGlUg0Ps4uBWgzHZjIuUmofcEkUbWy0z2KhKc1r
-	 Q1f6qp8NPTPi4tCyZblf3mt7Gb/EEy9Eomf9aYgpOEsjpHDoMiXx5EdAgEYZdTtxJGZTg
-	 q5rpHyf8TdVYGV7JgaAhU8jUBlnMmyZozA/YN+sViGctE1s9o6KyaR672kB8uv1u/QhIK
-	 NIDdOi2Ch6hXJC2PofpQtk6/8/aGJME0YtiDasjhUGpMKxiNHwp254U2QwZYFaNdCZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368347;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7xg67vx6lQdL/c0IQn+1b47zy6zjW5lHsOpbO18EQ1s=;
+	b=ei3T19F7Jh6spdoKBi5VZtWnkEiTjxCh7G4GXKWyvdeOpI9rg97DoXBblk2dvH1KCa5C
+	 wfiLAcJv4r1AgXaJO+D1KNp+b3ERZdQ9k73p82NFdXjQCbFqdABEFRNEUqmA3iQG3ocer
+	 5Jk3oPzz5iZjHeeg/3borQElf6EnQsnwSC3qAV9Joo/gTXMs8R4IWb7sL84cBL0WikZCi
+	 QEAMMBZD1OEbxz+SdhXe5pCi8hUlZRaNzh+PtaZ1JDZ6wIYFg7vyW/mSkoeODFF+9Ql9v
+	 tQdhH7Q8JYNuOmGOPFeo06KaGCDKpCRYJSKDZcuI9q2w/jK133MFvaDIjtYjPE90q5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GTS/99/C";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ijvQYTyH;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A33606A31D;
-	Tue, 15 Dec 2026 20:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B049C606A33D;
+	Tue, 15 Dec 2026 20:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B049C606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTS/99/C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4938F1F00936;
-	Tue, 15 Dec 2026 20:17:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365834;
-	bh=dVpRdUWETO9xO/MKXKvRtuGd3uRy5ENN68ttCEcdmtA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GTS/99/CJ+xTAu17JQuw3/GSiRseJ6ibZbpqYJ+1ALLJ99sdPOCQvL4S4AHwqnX1r
-	 ymWGfWmT6nXJnbr+Y4d4fr8pDsZklM2Vm4x77WgZgw0DRbwLEOQ50GnAnTTcAxdmwi
-	 yb6Q1JEBukk69+SIAAHySkCm/kEk9w8W3pXJZj/C897q++5anNiDKKj1VSSBJnuRhg
-	 utvFU1K8029Fzf2xdJTCNFwBR3I5r3nQOw4naRqC6KAksaKrugejk3SfjeJWX9s4dS
-	 OWqez7vhpNL1HPDvEopW69Igr9XLuPizqcHqomO8sGsk281QQ+cAnUEA2JWZhnE82l
-	 CiRkwXjkzDrRQ==
-Date: Tue, 15 Dec 2026 10:17:13 -1000
-Message-ID: <6d941456a1c8938d5cf88b5ed51f0944@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Kuba Piecuch <jpiecuch@google.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/4] sched_ext: Don't lose kicks arriving during dispatch_one()
-In-Reply-To: <20261211190756.2674089-4-jpiecuch@google.com>
-References: <20261211190756.2674089-1-jpiecuch@google.com> <20261211190756.2674089-4-jpiecuch@google.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ijvQYTyH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=7xg67vx6lQdL/c0IQn+1b47zy6zjW5lHsOpbO18EQ1s=; b=ijvQYTyHrt8qT5UJjHQjeki9uh
+	6Q3xJVJ54GN04SsDHOhOot++deYRy774g9X+io+9wr4vUbdLJgsTPzVtEc4H546Lxcu5/4s3MsgMC
+	AtcLja5CzyJvTc9MIIcHHEYgsSK8qgyO0PW9j35wXUnS87YgQWOrbEcuv799w7msAUDpc14BnrLDJ
+	IZ/QGl4KOO4MF0Qdwp70f74A3jccEiVtHimaJEnN0HsrGxGK6FZsvGjlYRjek8bKJCNIDNg5GAzqI
+	vOPOfMs+awtreX2lYB9wmdopEQv1nRrqlkPzJtc0Gg+bkw1XEgb2R2QfkweOs9MmZHJYuFTnXiTgw
+	IhjpTH5w==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdZbr-0000000EZEx-0FN5;
+	Tue, 15 Dec 2026 20:58:55 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 16EB5300324; Tue, 15 Dec 2026 21:58:54 +0100 (CET)
+Date: Tue, 15 Dec 2026 21:58:53 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Tejun Heo <tj@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	John Stultz <jstultz@google.com>, Andrea Righi <arighi@nvidia.com>,
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH sched/urgent] sched/core: Don't lower rq->next_class in
+ proxy_reset_donor()
+Message-ID: <20261215205853.GA2982931@noisy.programming.kicks-ass.net>
+References: <20261102192907.2177529-1-tj@kernel.org>
+ <aa0f9d9e832efce97acaebc4656e8dfb@kernel.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -58,34 +76,12 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <aa0f9d9e832efce97acaebc4656e8dfb@kernel.org>
 
-Hello, Kuba.
+On Tue, Dec 15, 2026 at 07:19:59AM -1000, Tejun Heo wrote:
+> Ping.
+> 
+> Thanks.
 
-On Fri, Dec 11, 2026 at 07:09:26PM +0000, Kuba Piecuch wrote:
-> - If scx_dispatch_sched() returns SCX_DSP_NONE with
->   SCX_RQ_DISPATCH_KICKED set, return SCX_DSP_RETRY from __dispatch_one()
->   before keep-last or scx_rescue_keep() runs.
-> - If __dispatch_one() returns neither SCX_DSP_LOCAL nor SCX_DSP_RETRY
->   with SCX_RQ_DISPATCH_KICKED set, override the verdict to SCX_DSP_RETRY
->   in dispatch_one().
-
-Wouldn't it be simpler to fix this at the kick instead of restarting the
-pick? The kick code assumes that a full scheduling cycle follows a kick,
-but resched_curr() doesn't guarantee that when the target is in the middle
-of a pick which has released the rq lock. kick_one_cpu() and
-kick_one_cpu_if_idle() already hold the target's rq lock and can tell
-whether it's in dispatch. Maybe they can use scx_resched_curr_deferred()
-instead of resched_curr() when SCX_RQ_IN_DISPATCH is set? The irq_work
-runs after the pick in progress is done, so the resched it triggers starts
-a new cycle.
-
-For SCX_KICK_PREEMPT[_LAZY], the kicker has already zeroed the slice, so
-AFAICS the only thing left is the pick in progress refilling it. One way
-could be skipping the refill in do_pick_task_scx() while the deferred
-resched is pending, as the CPU is going to schedule again right away.
-
-Thanks.
-
---
-tejun
+Sorry, drowned in the noise, have it now. Will queue.
