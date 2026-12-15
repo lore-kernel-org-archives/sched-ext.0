@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334010;
-	b=cfMEi988OTRTML1HsU+cDBGbWQp5vV5EZvabPKvorStjI4ptPlbgI5lnXWk4Ev9QtDXI
-	 VbPSm9WGuVRvjGLLOw4CofaIhb1Qtwyc8ehGtNwYiNN8uJJLKG1UrXwsQBduuevpvNx3C
-	 Gkt9WfRXu7Oc4gOwhaboZBaK9VDI3BPwOh3bfgkvxv92wa6/lIavap2xe4oTs7Bd7bMFU
-	 H6BigfGL1XKyLedHBE399mbWUrXYq+guurcGeGaF4VWxld3HGcUlkAprzamxshOYdFSm5
-	 QRyluqzbVsfSezSgIVGU1jRlg9JEc0OM8oW4CnylCXmu0+WL3nA+71zVtM1vgDfqreA==
+	t=1797334088;
+	b=SNFu8H9qYj12PKAJ1NjF2y+m0hYoSPKTPCT/U2iR0FeUdK6yKZNyV4UOJ1CZunlPUKUN
+	 LpwdEBhmZwFz2aJn+0QBNwsxVH0eH5Xp++8FdxK5hIX7fBQBy/JeJT1Mmp2Crexe66OFk
+	 kC+QVQFbUNvTKfKcewvn4TbjzhsNrs9BHS/EReeVjwmmRhDrEYeNTh3sZ4H2/UpR8bKC3
+	 lrYaqTjDZH1l6oqm3b7kpdyRJv6OFMAUZpLmgck/eshKpURhorVsIGjFVQ7aoCN4sOGxc
+	 JXUAVs/rbybudxmIhujBvBbsu1U+pGI49sWJeUORvpAGONMRg9wMBI24UlavVAXW20w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334088;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=VXHG7XCiT9mot0tZKFlEU7jHJTOuSaxj4+HuSyIKErQ=;
-	b=iVDWUdKABgXVsQBMQAcmjOIVPYD1oBv75C6GF4QZAKqca/l+O6pjGCg/56zAS7XTlnkq
-	 C5pk6NnrmGDy9CBVNIRKhgauRX4BWDh6YW2PPyDnjyIONS+VsIFcRzbOOgpsEcBB9KtzR
-	 V1/p98ZnhmQ2YtWW3mKrNxOCP3S8HuKNv+azBh6NSUjZegGQtZ5VbZQnTeBVwOY1B7Y+7
-	 0tL0zOZLapZzsaLJpcmvErGd4ZuD4TuxQASHEmFYhKo/8cCOZ20Ye0X0OKcU1nUEJASfs
-	 RnHJ1Nqb/z5jx5v4PgYQIP5K+T+goEnXiFJrgqICRnNg9ze9nPwbUy6ubgX+lFbmO/g==
+	bh=Fmb5ObzJsj72PNr9XmaUg2Wdt4mnuY+qLuug++O8Fms=;
+	b=jyBHrKsBLxeUfRycLvZUnatQ7n0v9WQjB0TaKeRlWBEngZ6eLcSDJhclHyUtkCfFY0mT
+	 SxbXIHesLsRwWjZw5svsndDBbPZX0qWtMkzSKnW8Cmk4r341kYkSnbejXwdMH0ivwMHp2
+	 5yMOIZqD676u6Nr/WrJJ6MJZoMP6LZuu7+/QA0lzfRsHR3ytVx+OsHPXaV6H28GTAU5KK
+	 TbW4/u4kMJ3GLPTHtvF/krrHNZuurRevp8BqFPyBfCN9mY9rATzGk+Hf87r7dzonvasLU
+	 6atDmaYQVBhJHe27l/xyE5zTYpzNbBsSlkbVPqbo1pxwJckBo/lKa0D8ke6BtSQGxsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=VqxWhrMh;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Jg16uHbU;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AAB606A31D;
-	Tue, 15 Dec 2026 11:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8AAB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF42606A31D;
+	Tue, 15 Dec 2026 11:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF42606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=VqxWhrMh
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Jg16uHbU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=VXHG7XCiT9mot0tZKFlEU7jHJTOuSaxj4+HuSyIKErQ=; b=VqxWhrMha3So83x5jwxDDVnziT
-	5xbUeGJuhtgzvF6boqPF9tHlYEbS/LPeea/IBWnfzJ6zzC2LJEgW6OvPGOE0lKkxb/CDFA6bo9AhG
-	hiiMrOMMLxlxArNzpWeNG4sj6XH0rSYt3ZPeXv8bSGA5XufhqQ7Ha6fvs6HqihkvqH728DIMi3PiG
-	00rX/lU6MLygBEyXaT+8PN9jLgNpcitviFUP+alpO5WWVawZ4qGGbF3OHYLcS0ddZDLdpGhTdnA8U
-	dnB/PXelTIvZ3i6DDiCR/ujes2hIbgV8WvjyNkYsEF4KqLAgbuzGnizBHR9uy/OWk0iWgANE207/F
-	QiXG4LrA==;
+	bh=Fmb5ObzJsj72PNr9XmaUg2Wdt4mnuY+qLuug++O8Fms=; b=Jg16uHbUhu6K3UCl7S0FlcwaOb
+	89WCaEB5wCHRbQ8qfU51jmZhFrzewGqMdbPlRI3tEECe/n+ycmxTPxp15WPTQ7XR3h/m+dBevqTMQ
+	mqWeyDLAILh8f9AN2wQQh306mhVHySjvvnkd82GyUxfRyiZpIHEZFR20FMpS9On7MJh8ImBcyhATO
+	7cgRcCIql48/yNq2qZhOyJAYOYx0HYdNhIZR7fr03EH4AupH7GmAHKmdzoVNtneika0y3dWjwpjIu
+	HjTHrM55NvE719rqVxavAfeX/HsIH58Yt/qnnXm/LTUIF7zSji/xKYhhTMBRl7NF9sCMTg+uxD+K0
+	nyUn8oBg==;
 Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQg9-0000000GNUE-0Nga;
-	Tue, 15 Dec 2026 11:26:45 +0000
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdQhD-00000005XoO-1Dgw;
+	Tue, 15 Dec 2026 11:27:51 +0000
 Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 931B8300754; Tue, 15 Dec 2026 12:26:44 +0100 (CET)
-Date: Tue, 15 Dec 2026 12:26:44 +0100
+	id E99A8300754; Tue, 15 Dec 2026 12:27:49 +0100 (CET)
+Date: Tue, 15 Dec 2026 12:27:49 +0100
 From: Peter Zijlstra <peterz@infradead.org>
 To: Vincent Guittot <vincent.guittot@linaro.org>
 Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
@@ -63,11 +63,10 @@ Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
 	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
 	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
 	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 13/20 v4] sched/eevdf: Try to push short slice task on a
- better CPU
-Message-ID: <20261215112644.GF1925483@noisy.programming.kicks-ass.net>
+Subject: Re: [PATCH 14/20 v4] sched/core: Add rq flag to tick parameters
+Message-ID: <20261215112749.GG1925483@noisy.programming.kicks-ass.net>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-14-vincent.guittot@linaro.org>
+ <20261211141119.1442608-15-vincent.guittot@linaro.org>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -79,45 +78,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-14-vincent.guittot@linaro.org>
+In-Reply-To: <20261211141119.1442608-15-vincent.guittot@linaro.org>
 
-On Fri, Dec 11, 2026 at 03:11:11PM +0100, Vincent Guittot wrote:
-> When a task is put back in the runnable list, we check if we should try to
-> push it on a better CPU, i.e. when fair is preempted by a higher class or
-> the task is preempted by another fair task.
+On Fri, Dec 11, 2026 at 03:11:12PM +0100, Vincent Guittot wrote:
+> In order to force migration in tick, we need to unlock the rq
 > 
 > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
 > ---
->  kernel/sched/fair.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
+>  kernel/sched/core.c      | 6 +++---
+>  kernel/sched/deadline.c  | 2 +-
+>  kernel/sched/ext/ext.c   | 2 +-
+>  kernel/sched/fair.c      | 2 +-
+>  kernel/sched/idle.c      | 2 +-
+>  kernel/sched/rt.c        | 2 +-
+>  kernel/sched/sched.h     | 2 +-
+>  kernel/sched/stop_task.c | 2 +-
+>  8 files changed, 10 insertions(+), 10 deletions(-)
 > 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index cd29f0dc9be1..94f43faefee6 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -10163,8 +10163,28 @@ static inline bool  __check_pushable_fair_task(struct rq *rq, struct task_struct
->  	return true;
->  }
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 4277091f62e0..eb4c35839065 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -951,7 +951,7 @@ static enum hrtimer_restart hrtick(struct hrtimer *timer)
 >  
-> +static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *p)
-> +{
-> +	struct sched_entity *pse = &p->se;
-> +	struct cfs_rq *cfs_rq = &rq->cfs;
-> +
-> +	if (cfs_rq->h_nr_runnable <= 1)
-> +		return false;
-> +
-> +	if (!entity_eligible(cfs_rq, pse))
-> +		return false;
-> +
-> +	if (pse->slice < cfs_rq_max_slice(cfs_rq))
-> +		return true;
-> +
-> +	return false;
-> +}
+>  	rq_lock(rq, &rf);
+>  	update_rq_clock(rq);
+> -	rq->donor->sched_class->task_tick(rq, rq->donor, 1);
+> +	rq->donor->sched_class->task_tick(rq, rq->donor, &rf, 1);
+>  	rq_unlock(rq, &rf);
+>  
 
-nit:
-
-	return pse->slice < cfs_rq_max_slice(cfs_rq);
-
-
+Do we really want hrtick to start migrating tasks? That is, should we
+pass in NULL here?
