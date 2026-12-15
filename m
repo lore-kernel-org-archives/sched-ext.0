@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346697;
-	b=UVojMQ2vsE4RFyY18KxG8tG7PE0WmHpZ1hLGPE+T0gx8JMKQ5T9AL6GFVKxxb5X2QnLF
-	 +PKm75cuErr8J7b4IEFKEf+ssu0BVMfBYFAxr2GebtOaNuCh8NvgWTpOIYn0SC9TslnK4
-	 90pQ6bhJUV9NT0UtS/FWhwn09TpcSQ7g47uDzWykem6Oc8gd4xzo2jn6tCKFt5Ujpu3An
-	 P4+aNK+986oLZGk0Oza5VFD5EoPBlZ4zrD+uK2qwfcQeGbmWKW0dk1B/abbAcXGy80JhG
-	 ym70wM3yDLPvKxU0AeQPq1edUppqH91WZm1RPUm4JfdxoP+p5tDaAKvIjMm1zL6mRHA==
+	t=1797347880;
+	b=L1UO6NJHeOc1fHaVAGGbv+QtsevUCxykeAeJqe1K8BdxA85G6wiEbAAnW4QjiwVzQXVg
+	 4kYOjh1N+mn0OfI0/DRGEUrd0EsTa7i0mj6UjsWR8LL+LiCdmMq9R0c8IxzVrBMofGFJP
+	 NFjwlz6aSDoP8T7sx0j9elhRVrcoaxdz6/p5xZjw5iqf3BzBVXoq8lKfuGyaeDeY05cDg
+	 JQDhaBR0Vvi9vLAQYqAZyMc5sdGUvS0xEgXIOpgR+SRKMuLCggcS/EQRG2JewF8kJH0zR
+	 2F8Iq5AGWggZ/kU6SV20OU05sF2DHE50O3m39O5QSd2cqrbLWNoY0jvWa3C70ZOTvog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346697;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:From:To:Cc:
-	 Subject:Date:Message-Id:In-Reply-To:References;
-	bh=kkX0l254CFC54HXv4GcMbll85+MpxOH0iyB4oIJV9hE=;
-	b=viWPFbye54cXcYkZ5HNfNyLJdYUAZTJb/Fcue7T9aP0Zwkhp6zVd8W2Dzt/soGmP/5QZ
-	 fxGhZ0+bS3VG/gyQEhI3+B49eiwbagmYUPknDtQZdXGVqoeYaW33C6JgFQEMp2RbODYlo
-	 ScamlhIk2AKMIGwPwaIPVzGU2CsTP+iBYpuc1FsJqr82yWWykjxcn8iRKG8bqohKkBLav
-	 kcB3MDS8N98pPOpn4r3Nb9KoEDmmdQqFV7NSK/S5S75L+Rq0zOHEVEIiztYkvMRKShCFQ
-	 ngvPITQ/aqIW/pLOhoZc0VnEoZQKT3xyrMRp6wUqeArtiBf5ejSknMn6DM3vzaOtuEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347880;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aV5aufsfUrqcQoWDVJq/f6fBlv2ERQc6y09FWCDU/l4=;
+	b=N3POS740iVdTmAVXxbQwiUSURw6x76i9/KzpETzPJ3KuXvCz/nyudULTXD8++VtT6iai
+	 28HU8Gjl+dcnEcSV8rpI+Qo7j/nW1tWlMj/SG/ADgfJQ/0U2U6FatjFauzUQJ33FSEtFp
+	 Ax8j4caBluB1OEjyEv0GX2l8RLuSKV2Cli3SDexzHJfQ3KZa457ydVS5KSLhGEB4d/Eo2
+	 3kYXkrXCZaPpYyDb7C+x5yZ5r4XXGFKJS2Ui1SWhlvpYpH4eVr9hIX1WW+lv4xO40neks
+	 PSADw2f25hBZytmWTewhY7v4L7s7//jwjq4gGFL3z22rAaGsz8EUfshuSXotdAzJ8Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTN0IgUy;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B113606A31F
-	for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 14:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B113606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ip84mFk9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B5EC606A31F
+	for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 15:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B5EC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTN0IgUy
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f4f5bf835dso6688175ad.1
-        for <sched-ext@lists.linux.dev>; Tue, 15 Dec 2026 06:58:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797346696; x=1797951496; darn=lists.linux.dev;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kkX0l254CFC54HXv4GcMbll85+MpxOH0iyB4oIJV9hE=;
-        b=aTN0IgUygHslPdWluSfQyurxsOy3Fc5N8d5jtDEOeE916Byfwb/r6j4i842S7q1sd8
-         g0xkyCWx8XQHMOBHlTx/YyPv+hjVdHKjBq/JU66pjEJSl74OCjvCcbMjQcj6rEnvp7h0
-         H0RoN6i2I1wjK5v4x2qsuiKQRUKjszAwaD0+DOvgJECzE2uxXdRo5AFDd+u08OPtC4xW
-         +FK51PSWM6ihSI47aSc9/AYS4TgFgdXGqLDGJVK3P0CusTJh8bgPZTdbZppEa+YwgWtv
-         55mYdPMkei+nk6EhdqFBa/qSyfe/SIQUoCm05bFGmsyWmhaf57t/ZEuKHV6kmQ64XCjZ
-         +b7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346696; x=1797951496;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kkX0l254CFC54HXv4GcMbll85+MpxOH0iyB4oIJV9hE=;
-        b=nh5wbSMpczTsRp3svPJmYlQiIUQID8jY4P0KJ/s9Aj8bHwlh7FiVCz0OH4cM8YBGyL
-         pTRA9/4aZyObXcCTrzaazIeoKs6g4VXzJuXbk3IZOzAsLyfBqBrW9IGKfz/E1zR61rqV
-         G8o+qsJDfXzHu656OLNkCxLmiC0NFAhUDabqLwdIzbEqOzrWUeAEM6c2UGZENzeXaV+E
-         IH+W7V1TuV6nmJPdYE2R3Er8vWN4f3fLsgYus4xneILRgE1crSyDH3Z7s/VnwwsWbyhk
-         sg/6a7yyeDCC3c7l3duawE29LAvogQAQj7IwoyDWST1IFsfTXG4mA+5VYNa5AvT5FbeG
-         MMGw==
-X-Forwarded-Encrypted: i=1; AL+hErEMwZh3HB8LVf7cAt5fs9+sGsnzEJ5vbyAj3uzGkarHZv4NAfjuhelXUzSm4vEilhed3650npjOmOM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEMYiLMGR0Z/w6Hx3mfIJx+GZcE5joluwfMImdJG1PFhI9NJc5M
-	SA3w0+ZcrS7qQB35VTj0NT6FvE8K4E1MgTwkz2g/fSVZDfPRPNci93Fg
-X-Gm-Gg: AZFdTZcLy4x1z3JbRHNiXIXD1guw7PhnOEO1pdaoWeiOTMUlyne1/RdImwzWyNFyEzl
-	sBhZ++xMtbFuyI/nrwVlT2zpnQvBTRbbVUYgiMWf2AV8Ei5DjpaExKPOxjifk5yjdRfsUIb5ZJE
-	RKcCjRBmIqnKShORTbxj04l5mPGZqXnwqm8RKsL3o/if/zMOiyN375mDNn3HpWyFleRHcPZ1SUY
-	g23XuSBA9UGZKCPOI5qaYhNBRxHi0NAvkkBXwXXM1PJOE48NmkhLV3Tn9pxl0SGkY2X71u7Hg7W
-	mz9/YpPdI9vAD9XXiTJksvIIwBLy8BCnrLxUea6/Lg5FYd21IaYZ+IW6cVO2GV43j45U43M1xbV
-	/mdo6ualaW6ymMYGnHy99KTyr6ZG5yuK7gxq7cjcVtvztUeJCnrlXHfRy+Z67g27t1ekqBU2ELC
-	qilm9n3Qa889wrk2sSp9d4ty0p6Fzd9QS9w7WDfAH58+pWLWz7H+LQ8fgPuyqxFdcO/KpHfbtI3
-	W44BUoQIULjeyT2Iwy4xbO3KXnBH6f3EuxH1WIH3DxcvNpVwnZnsoWeWVpag0C8+S9YS98PsxNO
-	y9t2lVXcKW1Ffs9EOTVqx0vTbTQ3x+77C7fzAusQmjRaE9a7abxZ
-X-Received: by 2002:a17:903:1a10:b0:2f3:eaae:72bd with SMTP id d9443c01a7336-2f5047b96damr19672725ad.60.1797346695842;
-        Tue, 15 Dec 2026 06:58:15 -0800 (PST)
-Received: from [127.0.1.1] ([43.224.245.226])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm22885835ad.7.2026.12.15.06.58.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:58:15 -0800 (PST)
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ip84mFk9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BBE89143D;
+	Tue, 15 Dec 2026 07:17:55 -0800 (PST)
+Received: from [10.57.22.48] (unknown [10.57.22.48])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3363D3F632;
+	Tue, 15 Dec 2026 07:17:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797347878; bh=g4Oya6yBGtGDheI3CFUWDDjWzojuf+PV086+PbPd4cs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ip84mFk99jkeRIKSSZp4TP3A2vgfkVZumPWwjEqSDXYJxndEPkEsGBdH0Qfla7/AB
+	 qOipCM8/Abem+S/5QmwxyZYF+NWoxWutm/0WSAWZ9U0D4Q7z8mJrKuYtAlkSW6lyQE
+	 PHnZRxClNEThY2FG67rbGWYtrI2HUf5liwbMjtYA=
+Message-ID: <1e1f863e-2173-4098-9057-b3fe995d6b53@arm.com>
+Date: Tue, 15 Dec 2026 15:17:51 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -89,43 +53,70 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 18/20 v4] sched/fair: Rework feec() to use cost instead of
+ spare capacity
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
+ changwoo@igalia.com, void@manifault.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kprateek.nayak@amd.com, vschneid@redhat.com,
+ mgorman@suse.de, bsegall@google.com, rostedt@goodmis.org, arighi@nvidia.com,
+ juri.lelli@redhat.com, peterz@infradead.org, rafael@kernel.org,
+ mingo@redhat.com, pierre.gondois@arm.com, sshegde@linux.ibm.com,
+ kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com,
+ qiliang.yuan@linux.dev, dietmar.eggemann@arm.com, tj@kernel.org
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-19-vincent.guittot@linaro.org>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <20261211141119.1442608-19-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-From: zhidao su (Xiaomi) <soolaugust@gmail.com>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU has been idle
-Date: Tue, 15 Dec 2026 22:58:06 +0800
-Message-Id: <179734668668.2168950.11576230504418038432@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
-In-Reply-To: <ayFGYs8LuRNTorAg@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-4-vincent.guittot@linaro.org> <d576a9e3f2885540895860b644f88e9272921e3b.camel@linux.intel.com> <20261215103723.GA1925483@noisy.programming.kicks-ass.net> <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC> <ayFGYs8LuRNTorAg@scheduler.schedules>
 
-> FWIW, looking at DEQUEUE_SAVE alone is not enough as Prateek said
-> earlier in one of the versions. Class changes use it too. And in that
-> case we need to really increase it.
+Hi Vincent,
 
-Agreed, DEQUEUE_SAVE alone is too broad. I re-tested with the condition
+On 12/11/26 14:11, Vincent Guittot wrote:
+> feec() looks for the CPU with the highest spare capacity in a PD assuming
+> it will be the best CPU from an energy efficiency PoV because it will
+> require the smallest increase of OPP. Although this is true generally
+> speaking, this policy also filters some CPUs which would be as efficients
+> as they would use the same OPP.
+> 
+> In fact, we really care about the cost of the new OPP that will be
+> selected to handle the waking task. In many cases, several CPUs will end
+> up selecting the same OPP and consequently use the same energy cost. In
+> these cases, we can use other metrics to select the best CPU for the same
+> energy cost.
+> 
+> Rework feec() to look 1st for the lowest cost in a PD and then the most
+> performant CPU between CPUs. The cost of the OPP remains the first
+> criteria between Performance Domains.
+> 
+> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> ---
+>   kernel/sched/fair.c | 479 ++++++++++++++++++++++++--------------------
+>   1 file changed, 261 insertions(+), 218 deletions(-)
 
-  if (!rq->nr_running && (!(flags & DEQUEUE_SAVE) ||
-                          (flags & DEQUEUE_CLASS)))
+I have spent time reviewing these changes in feec() and I found existing
+issue with the EM runtime modification and inconsistent data.
 
-on the v4 series:
+In general your proposed changes are good, but suffer for the same
+EM inconsistent data. Please check my patch set [1] which will
+help you in your patch set. Unfortunately, my path 1/2 is a bug fix,
+so it would need a priority in review, so I will be grateful for
+a review.
 
-- setpriority() on the only runnable task (flags=0xa, DEQUEUE_SAVE|
-  DEQUEUE_NOCLOCK): no idle_seq bump; the sleeping pr/ttyS0 task kept
-  vlag=19612 (seq=0, idle_seq=0) across its wakeups.
-- a fair->RT class change via sched_setscheduler() (flags=0x4e,
-  includes DEQUEUE_CLASS): idle_seq bumped, then sleeping tasks lost
-  their lag via reason=seq, as expected for a real class leave.
+There is a function em_perf_state_from_pd_all() which would allow
+you to take the EM ps table once and use it many times for your
+find_pd_cost() for the same PD. You will get the consistent EM data
+in the PD energy simulation with that approach.
 
-I also checked the other DEQUEUE_SAVE users: a cgroup group move
-(flags=0xe, DEQUEUE_SAVE|DEQUEUE_MOVE|DEQUEUE_NOCLOCK) did not bump
-idle_seq; affinity migration and CPU hotplug use the same initial
-DEQUEUE_SAVE, and the actual move uses DEQUEUE_NOCLOCK, where the
-migration stopper keeps rq->nr_running > 0, so no bump happened either
-way (a pre-existing limitation, not caused by this condition).
+I will continue the review of your v4...
+With my small change your v5 would be also a bit smaller (for the EM
+part at least).
 
-I might be missing another flag or path that should count as the fair
-queue going idle (DEQUEUE_MOVE, hotplug?), but "skip DEQUEUE_SAVE
-unless DEQUEUE_CLASS" seems to separate the two cases. Is that the
-right direction, or is there a better way to tell a transient same-task
-dequeue from a class-leave dequeue?
+Regards,
+Lukasz
+
+[1] 
+https://lore.kernel.org/lkml/20261215150529.304774-1-lukasz.luba@arm.com/
