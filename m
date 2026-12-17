@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478923;
-	b=Vt2vuJyoW6Rr6odmRati7O3IhnSopmTUhUIHCfrT1sNw3I/nG4tqHoRgpc8xNHMfnBSY
-	 8Ks0vBcgNM/nvhBuxRyKDdIQvwiB/3M1qj7yZ0AVMPJMp2o6uWrwU3/wHOtzGxvWjbYSV
-	 mCj7XdKdnA+jYVbIpTlFqdbZHajDeTxasVmwKCigHn1vbqSx5yx1/5lKTnDowp8fcYeh0
-	 u0w0D9ExkW56gVmzeVcGRanLazHG669gJ5xuLZZTbJ3GxBotSf/2yRtCNMaecoRLKeegZ
-	 T+CVx4FQy2Uh48A6UGDW2Y/okv803KxmeqLi0/Y95mfRys2VRlnPz7dz5yQ0ccg8y3g==
+	t=1797478924;
+	b=y8BPsyp/O9l/LMIvXU3NWWsC8anZ3UBgp8Soo5wXQ1F68U32ik4EgRddD8BOnWU6aOSC
+	 hrUgHDS/dDLzuxncdY+5BsyZCKZa1Wd9+DTLjxrFWoTAa9+Yi9JxCCm/HpjgRxoV0vdDk
+	 8B8ttN4t/XeNNcXzYZW5Nm8GbPuRJAH9SE/eC/mbCURTiZf3J05zI3M8u7tSjEjZAtT+R
+	 gqnZOXdjBFLeR0oUlps12HG3ElhtGqySCAXmdMzAghixf04t25NGfTd3lmQHqjB5HVFQU
+	 dSzyrQaiQmkgM102f+ajsDRiiKKbmHYFM33EGMhvGshabedjoJ3GiHbb1qEd8Swjdaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=VLGWHld38Mc56rUA5cdYyLObkuJXWZNPv/yd8hQeLZ0=;
-	b=OsyZ1tT+38x2BoEVN/wtMiA6p53R3z8f4IHmDeMXCIWZSJ8dteTuX2Ed7kh9+oFoFuBR
-	 YL+3rXP4+D/QeEd6AOAtFZteOsMfstMBk90R2tavJOUAHCblsJ93WaUEoE5QZwd9+1EDB
-	 5Po6FieJZXusW4qdbN8YynwEQM5IJh4ZITGyg/V2r8aoDLzHHrn+5mDeRTf4oEIRLLqgW
-	 /LBOTw3MhcMznUArAzC2DlQ7KMN/nzlVKEaeTMYrs8WW8ErwoK7RYypYK+IBNZbTp/r/f
-	 WaVNaE6D64nQRoRt+I+iHslHq3AN8lIUpPmDXZOXv4pOuchZ34AjAe5z6nJGtwauWbQ==
+	bh=goAE38VM9+3VxLdxWJDaYS1NaUM/AETtbGOUUs0/1+I=;
+	b=QkSj5FFRH/hrFJEHzIhFtak1/GGY5F3F8Xbr9gYh8A8mVIXn91D3Vv/dkl78ByOKJsXS
+	 sbvSoT7pHF29bNOpblrlZsynAGtBCgeJQoHlQ7ikO+JrFYEFEsRVZYMJI2S3rf/ghS+7W
+	 dEm8zmbxqCJEhBIQchf6fM0m5pXJurdylcYY8IR0+1ZnF79U9BUjxSiTOg3Gs95pDBulT
+	 E46BXBxqzGV+Fbr476R7i5xbQLgBjQ1FPY7cnnHXc/MJpl5EgeyhSQpLh3cBbHT2QGaxQ
+	 fHdmTbYWg/oRENrIZdv016tpr/NCIh+F7lAcPB28LcFwNWj6EDVQKMxAWKnqk24eibg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7n9K8TM;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+2b5gNK;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54897606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22EFE606A321
 	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 03:42:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54897606A32E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22EFE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7n9K8TM
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso646978eec.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+2b5gNK
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so421633eec.1
         for <sched-ext@lists.linux.dev>; Wed, 16 Dec 2026 19:42:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478922; x=1798083722; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797478923; x=1798083723; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VLGWHld38Mc56rUA5cdYyLObkuJXWZNPv/yd8hQeLZ0=;
-        b=Y7n9K8TMxJSbgyidLsHmoYDRG0vfR7xKKwl53fHE0H1MljyfyRMn9rJwmFnsaQ0fDT
-         S5V30WU9kb4yuzt6OHDXwtgmr+HlwGgjkLI+h9fTinh8KQShbKCt1G3x4Jr2Nv1t8Q+Y
-         4XyesKhqOhO8U+rtHf6KuGYxKAtZHym5vM5yoBxbHucRsw1U6HY6dLf7hwawow7Loit3
-         dKGRp7jnGKB3JzSX4J8MoWt8gOH/Ii9W9cicWxgmp3irattmRg3oLmDmJOzg5XJZh5e9
-         gGg4ea/npN9ar6SuCJ4QYYMM4noA2oMSvoKPmREV/YVGpsPGV992gKFa86cIxHpMNT0H
-         8b7w==
+        bh=goAE38VM9+3VxLdxWJDaYS1NaUM/AETtbGOUUs0/1+I=;
+        b=I+2b5gNK9GnGPX/+8d91sZMK7OinjVpZocXHex61i+IR9LL269sc1CTQj1WN/9ki90
+         vx4cBg76rjHuQrAdRkOA53S99UvXrscFt7vPTxZfdn+BTDR+FQX63HBzXRz+1AE5fFX9
+         Gn+fVtX7OkgFXUMXwu7Q376UX57X2+RksYjmVZSMCABpNzJZE/Zdt3gc7M6HvZER59/i
+         yGVeUFhlzQ7B4Ei0HL7GLEv0voaqKj1PDu+F+820Yp68mJL3xf9+OSvLQqzvj+vrrrpz
+         O9MktsZ0ieGaLszcbUzcALmGUSMa1yvPMjyXalVp5bUZLptEzvHn+9TGgngA4APDg8zX
+         NQnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478922; x=1798083722;
+        d=1e100.net; s=20260707; t=1797478923; x=1798083723;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VLGWHld38Mc56rUA5cdYyLObkuJXWZNPv/yd8hQeLZ0=;
-        b=1wSo5Hjb0Fu+i6XTRpxbDwn57s0MnpbJNZJo+K9EnmGxZXKDvjNxEeRnovIDekx1vV
-         cyoUvwM/7d/kSHYs5RN1MUFOKDP43YgUrOYbqE4IEtZHFA7DtmdSWRcQOTrUD0/WmzMq
-         AohHJS1NTFE2VSepQ0dhzx23I0tE3K+0hMa08U12zh/veBVa3GcbSxwpBZOtikoO098s
-         Ds8t77lxw+xPxZfBgAbmr1lcpHFlfxW1w7wDb8HVQvDwlOUjIzpv/sQfqeLtcpZrUILb
-         Etgakv0IEWHTtS6caSpT6/jrKSbwOPpJbnW0AB8hRMNEqSs5SSILfzRrkglucB9tjUUD
-         CapA==
-X-Forwarded-Encrypted: i=1; AL+hErFSXYWTHlhxVWuRIHvzt2bRytfdX+ysp2VL7o7LAQw6u8pxa+HZiR+xONirBHA3WHNziNJbVRPcmc8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFsdjsxdY4IPhWO2CoTIlV+7jjfvUoxvbbNyUfqldpV6TwQzY2i
-	+qIxte4tgHyTkGp8mzY4/m+b5PbUz4Xp8BgHrOXdmoTl4OXglgcmloG7cBebQN4RFShZeXHQAS4
-	fYTW1LujtfEGhHSgeUw==
-X-Received: from dycqw27-n1.prod.google.com ([2002:a05:7300:c01b:10b0:387:69ff:6e29])
+        bh=goAE38VM9+3VxLdxWJDaYS1NaUM/AETtbGOUUs0/1+I=;
+        b=trGVMneLRdSTZKGTdSS4EoKIawjbHbgBKRszFYOtOVHR/FDDYDvH4j4QeZXITsbHAC
+         3Vjt7gPj3p7LbdtKGXakkThLzNu4vPbRQCjZiQAU4OBhBmWsLCSwjZJAbq1hPyIS8gpI
+         58ap5FwkOUw4sxhpKR0ztKtRHYiGW47j+MqeGzCZCZ+P5Fj96po5b69awLZPXUXn0cvp
+         E2UC9ga6dGnMPDZVsiJRSV2dCR2ECj3S+PbHPl4CV2Wd6/1lMXXZMfB2YZ/BPl58jvnM
+         i4CFISRX7aLOUQmUYZC9osTAK8XoGvOuiHOCCI2BxVMR5mDcUdWz4JCaoao9+7o4siH0
+         GJRA==
+X-Forwarded-Encrypted: i=1; AL+hErFwQAbR2T6D3eedXg1iW6brAJXIiswIikOQiTgtFgirS3VzTzofZU711ZSiFlwLgD+95mGflOTfJnY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHOYtNBoYCntMQdIsXjUF91/693i7grm8D3Al8ok2jfxm2gEpch
+	c08vqa80UzGBCDrweZZIuvr/Bgee3rTiA7uOO1CeCYiLqScrR5JdP1G5HXyodDvCfIortJi++tG
+	lrhrzRIEDh52cRV8Xgg==
+X-Received: from dybcr40.prod.google.com ([2002:a05:7300:aca8:b0:386:a9a2:8031])
  (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:2d08:b0:387:1be3:2c1b with SMTP id 5a478bee46e88-38a725c72cdmr571657eec.15.1797478922012;
+ 2002:a05:7300:691e:b0:38a:7078:1c21 with SMTP id 5a478bee46e88-38a725f02ccmr635897eec.20.1797478922908;
  Wed, 16 Dec 2026 19:42:02 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:41:58 -0800
+Date: Wed, 16 Dec 2026 19:41:59 -0800
 In-Reply-To: <cover.1797477291.git.penghuang@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797477291.git.penghuang@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <0b41e4443811f962ecd1b81d96677d53b7a56233.1797477291.git.penghuang@google.com>
-Subject: [PATCH v2 2/3] sched/proxy: Defer DL donor blocking into sched_change_begin()
+Message-ID: <751621ad76de0774f2876bf86058cb4399757387.1797477291.git.penghuang@google.com>
+Subject: [PATCH v2 3/3] sched_ext: Block proxy donor on all class switches to SCX
 From: Peng Huang <penghuang@google.com>
 To: Tejun Heo <tj@kernel.org>, Andrea Righi <arighi@nvidia.com>, 
 	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -95,202 +95,147 @@ Cc: David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>,
 	Peng Huang <penghuang@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When a retained SCHED_DEADLINE proxy donor switches to another class,
-calling sched_proxy_block_task() before sched_change_begin() runs
-dequeue_dl_entity(DEQUEUE_SLEEP) -> task_non_contending(&p->dl, true)
-and clears p->on_rq. If the donor's 0-lag point has already passed,
-inactive_timer is not armed, and switched_from_dl() then skips
-task_non_contending(&p->dl, false) because !task_on_rq_queued(p). This
-permanently leaks dl_b->total_bw and leaves stale p->dl parameters on
-the non-deadline task.
+Commit be8be8acb268 ("sched_ext: Block proxy donors before taking
+control") blocks retained proxy donors before entering sched_ext so a
+blocked task is not carried across scheduling classes without sched_ext
+admission. Two class-switch paths into ext_sched_class still miss this:
 
-Add sched_proxy_block_class_switch() which returns DEQUEUE_SLEEP for
-dl_sched_class donors so sched_change_begin() dequeues them as sleeping
-with DEQUEUE_CLASS, runs put_prev_task() and switched_from_dl() while
-p->on_rq is still set, and then finishes __block_task() with re-enqueue
-suppressed. Update dequeue_dl_entity() to release rq bandwidth and defer
-task_non_contending() to switched_from_dl() when DEQUEUE_CLASS is set
-with DEQUEUE_SLEEP.
+1. rt_mutex_setprio() does not block a retained RT/DL proxy donor when
+   PI deboost returns it to ext_sched_class.
+2. __sched_setscheduler() calls scx_prepare_setscheduler(), which checks
+   policy == SCHED_EXT instead of next_class == &ext_sched_class. Under
+   scx_switched_all(), switching a blocked RT/DL donor to SCHED_NORMAL,
+   SCHED_BATCH, or SCHED_IDLE enters ext_sched_class without blocking
+   it; conversely, setting policy to SCHED_EXT on a PI-boosted RT/DL
+   donor blocks it even though next_class stays RT/DL.
 
-Fixes: 57c75e3ae38c ("sched: Add helper to block retained proxy donors")
+Replace scx_prepare_setscheduler() with scx_prepare_class_switch(),
+which calls sched_proxy_block_class_switch() and returns any extra
+DEQUEUE_* flags for sched_change_begin(). Invoke it when
+prev_class != next_class in rt_mutex_setprio() and when
+!(attr->sched_flags & SCHED_FLAG_KEEP_PARAMS) && prev_class !=
+next_class in __sched_setscheduler() so SCHED_FLAG_KEEP_PARAMS does not
+trigger DEQUEUE_CLASS or donor blocking without changing sched_class.
+
+Fixes: be8be8acb268 ("sched_ext: Block proxy donors before taking control")
 Signed-off-by: Peng Huang <penghuang@google.com>
 ---
- kernel/sched/core.c     | 68 ++++++++++++++++++++++++++++++++++++-----
- kernel/sched/deadline.c | 11 +++++--
- kernel/sched/sched.h    |  7 +++++
- 3 files changed, 76 insertions(+), 10 deletions(-)
+ kernel/sched/core.c     |  4 +++-
+ kernel/sched/ext/ext.c  | 14 --------------
+ kernel/sched/ext/ext.h  | 24 ++++++++++++++++++++++--
+ kernel/sched/syscalls.c |  7 ++++---
+ 4 files changed, 29 insertions(+), 20 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ef3cb61b080c..42597102e3e3 100644
+index 42597102e3e3..d175afa94979 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2255,10 +2255,10 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
- 	dequeue_task(rq, p, flags);
- }
+@@ -7847,8 +7847,10 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+ 	prev_class = p->sched_class;
+ 	next_class = __setscheduler_class(p->policy, prio);
  
--static bool dequeue_block_task(struct rq *rq, struct task_struct *p,
--			       unsigned long task_state)
-+static bool __dequeue_block_task(struct rq *rq, struct task_struct *p,
-+				 unsigned long task_state, int flags)
- {
--	int flags = DEQUEUE_NOCLOCK;
-+	flags |= DEQUEUE_SLEEP | DEQUEUE_NOCLOCK;
- 
- 	p->sched_contributes_to_load =
- 		(task_state & TASK_UNINTERRUPTIBLE) &&
-@@ -2280,7 +2280,13 @@ static bool dequeue_block_task(struct rq *rq, struct task_struct *p,
- 	 * Once the caller invokes __block_task(), schedule() must not care about
- 	 * p->state any more.
- 	 */
--	return dequeue_task(rq, p, DEQUEUE_SLEEP | flags);
-+	return dequeue_task(rq, p, flags);
-+}
-+
-+static bool dequeue_block_task(struct rq *rq, struct task_struct *p,
-+			       unsigned long task_state)
-+{
-+	return __dequeue_block_task(rq, p, task_state, 0);
- }
- 
- static void block_task(struct rq *rq, struct task_struct *p, unsigned long task_state)
-@@ -6880,8 +6886,15 @@ static void proxy_deactivate(struct rq *rq, struct task_struct *donor)
-  * drops it from the runqueue. If DELAY_DEQUEUE keeps a blocked fair task
-  * queued, switching_from_fair() completes the dequeue in the immediately
-  * following sched_change_begin().
-+ *
-+ * When @class_switch is true and @p is on dl_sched_class, defer
-+ * blocking into sched_change_begin() via DEQUEUE_SLEEP so
-+ * switched_from_dl() still sees task_on_rq_queued(p) and releases
-+ * root-domain bandwidth before __block_task() clears p->on_rq.
-  */
--void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
-+static unsigned int __sched_proxy_block_task(struct rq *rq,
-+					     struct task_struct *p,
-+					     bool class_switch)
- {
- 	unsigned long state = READ_ONCE(p->__state);
- 
-@@ -6889,9 +6902,9 @@ void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
- 	lockdep_assert_rq_held(rq);
- 
- 	if (!p->is_blocked || !task_on_rq_queued(p))
--		return;
-+		return 0;
- 	if (WARN_ON_ONCE(state == TASK_RUNNING))
--		return;
-+		return 0;
- 
- 	/*
- 	 * Reset rq->donor only when @p is proxying for a different
-@@ -6902,10 +6915,25 @@ void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
- 	if (task_current_donor(rq, p) && !task_current(rq, p))
- 		proxy_reset_donor(rq);
- 
-+	if (class_switch && p->sched_class == &dl_sched_class)
-+		return DEQUEUE_SLEEP;
-+
- 	if (!p->se.sched_delayed)
- 		block_task(rq, p, state);
- 
- 	WARN_ON_ONCE(task_on_rq_queued(p) && !p->se.sched_delayed);
-+	return 0;
-+}
-+
-+void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
-+{
-+	__sched_proxy_block_task(rq, p, false);
-+}
-+
-+unsigned int sched_proxy_block_class_switch(struct rq *rq,
-+					    struct task_struct *p)
-+{
-+	return __sched_proxy_block_task(rq, p, true);
- }
- 
- static inline void proxy_release_rq_lock(struct rq *rq, struct rq_flags *rf)
-@@ -11231,6 +11259,32 @@ struct sched_change_ctx *sched_change_begin(struct task_struct *p, unsigned int
- 			ctx->prio = p->prio;
- 	}
- 
-+	if (flags & DEQUEUE_SLEEP) {
-+		unsigned long state = READ_ONCE(p->__state);
-+		bool dequeued;
-+
-+		/*
-+		 * Blocking a retained proxy donor while leaving its
-+		 * class: dequeue as sleeping with DEQUEUE_CLASS so
-+		 * switched_from() still sees p->on_rq set, then finish
-+		 * __block_task() and suppress re-enqueue on change end.
-+		 */
-+		WARN_ON_ONCE(!(flags & DEQUEUE_CLASS));
-+		WARN_ON_ONCE(!p->is_blocked || !ctx->queued);
-+		WARN_ON_ONCE(state == TASK_RUNNING);
-+
-+		dequeued = __dequeue_block_task(rq, p, state, DEQUEUE_CLASS);
-+		if (ctx->running)
-+			put_prev_task(rq, p);
-+		if (p->sched_class->switched_from)
-+			p->sched_class->switched_from(rq, p);
-+		if (dequeued)
-+			__block_task(rq, p);
-+		ctx->flags &= ~DEQUEUE_SLEEP;
-+		ctx->queued = false;
-+		return ctx;
+-	if (prev_class != next_class)
++	if (prev_class != next_class) {
++		queue_flag |= scx_prepare_class_switch(rq, p, next_class);
+ 		queue_flag |= DEQUEUE_CLASS;
 +	}
-+
- 	if (ctx->queued)
- 		dequeue_task(rq, p, flags);
- 	if (ctx->running)
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index c0ebdcde5fe5..47844a26d2d5 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2463,7 +2463,7 @@ static void dequeue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- {
- 	__dequeue_dl_entity(dl_se);
  
--	if (flags & (DEQUEUE_SAVE|DEQUEUE_MIGRATING)) {
-+	if (flags & (DEQUEUE_SAVE | DEQUEUE_MIGRATING | DEQUEUE_CLASS)) {
- 		struct dl_rq *dl_rq = dl_rq_of_se(dl_se);
- 
- 		sub_running_bw(dl_se, dl_rq);
-@@ -2477,9 +2477,14 @@ static void dequeue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 	 * (p->state == TASK_DEAD). We can handle the two cases in the same
- 	 * way, because from GRUB's point of view the same thing is happening
- 	 * (the task moves from "active contending" to "active non contending"
--	 * or "inactive")
-+	 * or "inactive").
-+	 *
-+	 * Skip when DEQUEUE_CLASS is set alongside DEQUEUE_SLEEP
-+	 * (blocking a proxy donor during a class switch), as
-+	 * switched_from_dl() runs immediately after and invokes
-+	 * task_non_contending(dl_se, false).
- 	 */
--	if (flags & DEQUEUE_SLEEP)
-+	if ((flags & DEQUEUE_SLEEP) && !(flags & DEQUEUE_CLASS))
- 		task_non_contending(dl_se, true);
+ 	scoped_guard (sched_change, p, queue_flag) {
+ 		/*
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 2fed78e6928e..3ea45de12032 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -5184,20 +5184,6 @@ int scx_check_setscheduler(struct task_struct *p, int policy)
+ 	return 0;
  }
  
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 017ebb5308df..5c9b02417873 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -2542,8 +2542,15 @@ static inline bool task_is_blocked(struct task_struct *p)
+-/*
+- * Don't carry a donor retained by another class into sched_ext. The caller
+- * has updated the rq clock and invokes this immediately before
+- * sched_change_begin() records the task's queued state.
+- */
+-void scx_prepare_setscheduler(struct task_struct *p, int policy)
+-{
+-	lockdep_assert_held(&p->pi_lock);
+-	lockdep_assert_rq_held(task_rq(p));
+-
+-	if (scx_enabled() && p->policy != policy && policy == SCHED_EXT)
+-		scx_block_proxy_donor(task_rq(p), p);
+-}
+-
+ static void process_ddsp_deferred_locals(struct rq *rq)
+ {
+ 	struct task_struct *p;
+diff --git a/kernel/sched/ext/ext.h b/kernel/sched/ext/ext.h
+index d32bc01071b0..65095cb0e6b0 100644
+--- a/kernel/sched/ext/ext.h
++++ b/kernel/sched/ext/ext.h
+@@ -18,7 +18,6 @@ bool scx_can_stop_tick(struct rq *rq);
+ void scx_rq_activate(struct rq *rq);
+ void scx_rq_deactivate(struct rq *rq);
+ int scx_check_setscheduler(struct task_struct *p, int policy);
+-void scx_prepare_setscheduler(struct task_struct *p, int policy);
+ bool task_should_scx(int policy);
+ bool scx_allow_ttwu_queue(const struct task_struct *p);
+ bool __scx_allow_proxy_exec(const struct task_struct *p);
+@@ -54,6 +53,22 @@ static inline bool task_on_scx(const struct task_struct *p)
+ 	return scx_enabled() && p->sched_class == &ext_sched_class;
+ }
  
- #ifdef CONFIG_SCHED_PROXY_EXEC
- void sched_proxy_block_task(struct rq *rq, struct task_struct *p);
-+unsigned int sched_proxy_block_class_switch(struct rq *rq,
-+					    struct task_struct *p);
- #else
- static inline void sched_proxy_block_task(struct rq *rq, struct task_struct *p) {}
++/*
++ * Don't carry a donor retained by another class into sched_ext. Caller
++ * holds @p->pi_lock and @rq's lock, has updated @rq's clock, and
++ * invokes this immediately before sched_change_begin() with
++ * DEQUEUE_CLASS set. Returns extra DEQUEUE_* flags for
++ * sched_change_begin().
++ */
 +static inline unsigned int
-+sched_proxy_block_class_switch(struct rq *rq, struct task_struct *p)
++scx_prepare_class_switch(struct rq *rq, struct task_struct *p,
++			 const struct sched_class *next_class)
++{
++	if (scx_enabled() && next_class == &ext_sched_class)
++		return sched_proxy_block_class_switch(rq, p);
++	return 0;
++}
++
+ #ifdef CONFIG_SCHED_CORE
+ bool scx_prio_less(const struct task_struct *a, const struct task_struct *b,
+ 		   bool in_fi);
+@@ -71,8 +86,13 @@ static inline bool scx_can_stop_tick(struct rq *rq) { return true; }
+ static inline void scx_rq_activate(struct rq *rq) {}
+ static inline void scx_rq_deactivate(struct rq *rq) {}
+ static inline int scx_check_setscheduler(struct task_struct *p, int policy) { return 0; }
+-static inline void scx_prepare_setscheduler(struct task_struct *p, int policy) {}
+ static inline bool task_on_scx(const struct task_struct *p) { return false; }
++static inline unsigned int
++scx_prepare_class_switch(struct rq *rq, struct task_struct *p,
++			 const struct sched_class *next_class)
 +{
 +	return 0;
 +}
- #endif
+ static inline bool scx_allow_ttwu_queue(const struct task_struct *p) { return true; }
+ static inline bool scx_allow_proxy_exec(const struct task_struct *p) { return true; }
+ static inline void scx_proxy_donor_start(struct rq *rq) {}
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index 45a127deeadd..092e3813168b 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -675,10 +675,11 @@ int __sched_setscheduler(struct task_struct *p,
+ 	prev_class = p->sched_class;
+ 	next_class = __setscheduler_class(policy, newprio);
  
- static inline int task_on_cpu(struct rq *rq, struct task_struct *p)
+-	if (prev_class != next_class)
++	if (!(attr->sched_flags & SCHED_FLAG_KEEP_PARAMS) &&
++	    prev_class != next_class) {
++		queue_flags |= scx_prepare_class_switch(rq, p, next_class);
+ 		queue_flags |= DEQUEUE_CLASS;
+-
+-	scx_prepare_setscheduler(p, policy);
++	}
+ 
+ 	scoped_guard (sched_change, p, queue_flags) {
+ 
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
