@@ -1,56 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479841;
-	b=uXgv4TU6QTB0MUqBHCVztgpFkT9xw9k7KVkUB4OM69YH8FAhhr9bSgsSI6vH/5azBuZv
-	 eP5BXVmjrDzJuTWoH7wpuIZvFeglrG3sG8/hFguCW6O+H67PnQGypZr8QAMyQ7OfGCUzs
-	 7MqjyQgWXo4Zoat4uKT3ozcmWuPOqFevZI03+IlqlDEjpLnUYJhswJCdkuNt3emaPQQJP
-	 Nk/Eh6WUyZkUkR9HowmP+qEgt2o/QxxJW5tmoG9gdl3Yoq4oDS/gz8/t4UotF1aKTXlnT
-	 OXxCwMRPBehygk2t9TvJO5DgU/aeWIFFjjTd4TOHR5cdyovgCi9vcvwjCs1JNVokj/w==
+	t=1797489459;
+	b=mnrrR1xePP4dOzIY9R2zh8oGQqfXA+kHHsAmA/S486HGyQeffYe4MKRM26g4qO6fSzu9
+	 GDkxTUDtqS72kSQBRsl2CTf+ixENl+iJ/ydoYQprMqNyoPnNbrrBeTDu/vokcKOGpNc/x
+	 XguexTbZvvqHdmFqs/bsbLdgfC3MyPJWj9g5XE1j616FVyLsdQvV11xFov26UMO7UZJ6k
+	 QkEYHC2qMEwHLqaCjRhDK9/NC+hlWISshyTjmylW+p4Hwl90Nk6PaS/n5TmgWB9TeS7Ym
+	 x7LzZdCMhhsugtblw8gmZ1UWgosOiwS1AoGhojGuk+2vBI1EsaIok8T/lh/GKdRggMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YQov0+cAy6IrDHhF25dlcIfc0wQd+TRbkDhYp17Nr0s=;
-	b=mRcGCAA0cOkqsfLGHIhZZJXWHWCkemFbwo8NrstGEeq19FFfyOP0/1IQMJRZB8gOfNjU
-	 sI3k2d+FZyHUH0HgTbk5oVHsP0179hvZ/ZDD9gl2+MdmCqszaWzteIWGLiUXHmIs0erEx
-	 GLsiOJFYg40cT9+DfpoFrw51YxNGHoKRIeeTeyoID/pDd05TqB6wKdN506OG7Va0icXjd
-	 /MaWHV5dc3zSQNndjHl6Ov+E+mjjNNg9Apd4bqFZc+tIHM1ldZUccjqnBgsCHBA77TcUD
-	 XThQ+ga1eAZG+UzMw8NBo1TM8lNLqa+VvnWmQr7tSIcSQ9RGCTaj1MK8v6Kh9XCg+Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489459;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vy4Afo+/ITZj1G8A/lqy5315/K2tW8CNt/rtcTLCbD0=;
+	b=I7uxjjRJJgcBJXB+GDPyWr1HW40+ML74K8bUgZArJqenYlylg6PtkLgXZCocqTMfbqpG
+	 oHeSVt+H8ZHlihohXumvsRWzfyxoKOxiHpKDY6zXWAQo1E/jxv75z7dvZ+mfjsBl8hhah
+	 7WVCCc8mc0/AC60TrH3YTjH8RG4aoYsp6Gz2/M4dsiv6ENmnrObtMK1hugwhG9bk3RAKE
+	 u6UIfTzYjPcJ+NWTXsChwpfYlHHg2YzybpbEbTup6Ppac+nK48CSI3LYg/Vjl4z2rgl1p
+	 QrNkCHn9veKAjtAKTrc7EhZ0xb2aOuimCdBv8Qv0ZAygtLkF4jXPvRqKIDxKLkm1+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnyJIel0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mm1zhFP8;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55116606A31D
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 03:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7338E606A321
+	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 06:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7338E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnyJIel0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5581F00936;
-	Thu, 17 Dec 2026 03:57:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797479841;
-	bh=YQov0+cAy6IrDHhF25dlcIfc0wQd+TRbkDhYp17Nr0s=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=GnyJIel0X39pJ396UYXvt/ckGifcqy6jI9evb/duiiwDzVOp6UKDCI5nlNu0LBJZK
-	 Bq5CQARotOx29UuH8IaYrTPvY1ztrsUWRW4ppXwgcn+HdBmehJLZbORlWy5HejDP0s
-	 ZWCLrOhZ1A8MFhFHKcXgzNBAnlwX+VnpkSIDmw+TXRunkGcga8zoIeYri1PR0tXQEc
-	 rM4Tx5wRmKTr/lK5oR8NCj0ebKwG13m7cWc3dv7aX3b7WR+lDHMXL98DLU9aIUPmvm
-	 MAh1FmaEEbh4xQoVmsNfXUoVVtr9FiSR6/lraL5jSvXQt2pj9EsFdh6HdAfaFOKXB0
-	 WwtQCJSlNQd3A==
-Message-ID: <sashiko-outbox-274436@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] sched/proxy: Defer DL donor blocking into
- sched_change_begin()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peng Huang" <penghuang@google.com>, sched-ext@lists.linux.dev
-In-Reply-To: <0b41e4443811f962ecd1b81d96677d53b7a56233.1797477291.git.penghuang@google.com>
-References: <cover.1797477291.git.penghuang@google.com>
- <0b41e4443811f962ecd1b81d96677d53b7a56233.1797477291.git.penghuang@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mm1zhFP8
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so215796a12.1
+        for <sched-ext@lists.linux.dev>; Wed, 16 Dec 2026 22:37:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797489459; x=1798094259; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vy4Afo+/ITZj1G8A/lqy5315/K2tW8CNt/rtcTLCbD0=;
+        b=mm1zhFP8IpWYvdPlR2pUz7twYyyGKDxqaBwDOLO+70BA/IsAk0blF5xyO2P5aGiP50
+         ZoWy8BuiR2hCS9t+6SNP/HEztux1c2I8DTqVBGDyHhOUkQgh1QLQ7HLz5TlFPj9C+Wnk
+         Pz7uXr3kimYTLrzksOwoZ+SKlj1TjFiG5C7P0tEsTPqRkLG4k5/EUWD6J8CzsZ+DGhHX
+         xO/kS8Sd5EA/+IHviYI+SDSQ3HRNg7UYfkJh9NOvlJI7TIxG5eelgHMqxj69Sg+h6B8N
+         eOU/QKMZASqhUHu1763naj3tAU1anqjIypd+2eAljeOh9PGikCZj0fXhA36aPD9aivcd
+         TPoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489459; x=1798094259;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vy4Afo+/ITZj1G8A/lqy5315/K2tW8CNt/rtcTLCbD0=;
+        b=SqWV6weJ8XuNaS2Jai4T5w3HmZeNDi1aGHgWcaUGuqIxFPjbDXD1TSRBPWdIeJs9Du
+         IBszur+2P8yuEN6+dwIK6JkaUuUhzJ3YzIRp+5KZRCDjt7QK+sWMMYN6ys59f2FkPot9
+         SbgCiP0Kk4YIkCZJ+hergA1PxF+Q20KiyKcy5SQgeIiVotyP6fBOm9avc30PGVA6AmEy
+         MRlwK492gfYQwvdj8q7R69NSqayU4RqP0foeDXDYUMXfVL85Ze89v6gxb7S+6kb8vmvB
+         Oh1bEck910+fabYwRIaqpCTPGV2/sIqwVEh84brDdosQ5mjYLSkj7lDOPPMI0qY2U/aK
+         395w==
+X-Forwarded-Encrypted: i=1; AL+hErEFgVzi6q3cD9Gk3yI2/UE023heW1NToH+u8wtV97FqYQzTm7PSke2to0YllF7Kyb0gdovg5y6c6qA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFNBU0DAEs+kjILCRmPCqJWWgppbfJdyhxku6bSC4HiVlLYSVgf
+	LJv2JR8B31lvcFfAmDzoViehCtg6/75+f74jbVaTMc/Xg5PXGGXY5Ir7
+X-Gm-Gg: AZFdTZchxr+jdVFeF6595mso6J4btco4aN0KO4A4zViHTJ07nOb8iCZyrQD5YEjK0XC
+	KUDYe4mVfTh2xD6pJtEQrzzsTHZF0WrvVoQxmcO1Vi07Ab1VGm+w7MehqSp5JruhaSBbJ7j8j9Q
+	HWAtTYMVRMV69gvHfqBL4YgCupuni2axnis5yz1E1JWoi1PrFYXByJzssRvaq3SCmUoadRZMUwe
+	po9GybvZH1sFARlIbAS+eVTDCCE/N2v5IeSp8l13GyFSTul3IfBjFJ4gfdSyejYppV4j5rxghfQ
+	nhITYG8N4/3ji5hgwux/QLlM1VI7hhOf94kUunAgUfFM8QFFd9rtYSROXlTjwNT3xyJsUCPcE0d
+	DxTwYcC2N9H/SmDr7xflgOzBEpKUx2i+exJ6ZmxuX/7XQV8imQbPRIksmD5VcsxPJrsHABYdJ0q
+	t/KLy1G7rMds1t3sGxoqnPSqtreCeSflR9D4UJrC+Bmo4MX9XufG+9OP/aD4SQRKkapp7DXJ/Ql
+	80Fy1mRiQAwN2D4lAwDGw7tgzLWV89Vei99m7TZ7s196lG9Fyl58ehJIppZhH+XR2I/c0UR42Mm
+	3ldBmmG/YU6iQ6jy5c5mn/+59Lo980gILLs+jgBvputSuj7GnTQYLEpAWcJhR1mW/WqwpzqGM/q
+	csn7dToiCfNdbTX1bVpqsI49k3RWm
+X-Received: by 2002:a05:6a20:748b:b0:41d:4793:bdf2 with SMTP id adf61e73a8af0-429e9a9b72dmr1003736637.89.1797489458574;
+        Wed, 16 Dec 2026 22:37:38 -0800 (PST)
+Received: from mi-HP-ProDesk-680-G6-PCI-Microtower-PC.mioffice.cn ([43.224.245.226])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf90c99sm4774582a12.28.2026.12.16.22.37.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:37:38 -0800 (PST)
+From: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Tim Chen <tim.c.chen@linux.intel.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	mingo@redhat.com,
+	juri.lelli@redhat.com,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	lukasz.luba@arm.com,
+	rafael@kernel.org,
+	linux-pm@vger.kernel.org,
+	tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com,
+	sched-ext@lists.linux.dev,
+	qyousef@layalina.io,
+	christian.loehle@arm.com,
+	pierre.gondois@arm.com,
+	sshegde@linux.ibm.com,
+	elif.topuz@arm.com,
+	qiliang.yuan@linux.dev,
+	zhidao su <soolaugust@gmail.com>
+Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+Date: Thu, 17 Dec 2026 14:37:28 +0800
+Message-ID: <20261217063727.4023795-2-soolaugust@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayKdfqM1CY_RKCeT@scheduler.schedules>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <ayKY7iNsNdyvJZuC@vingu-cube> <ayKdfqM1CY_RKCeT@scheduler.schedules>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,84 +123,47 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 03:57:20 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] sched/proxy: Complex sched_change_begin() workaround instead of
-  fixing switched_from_dl()
---
+On Thu, Dec 17, 2026 at 01:57:41AM +0300, Kayra Cizmeci wrote:
+> Let's say we have TA, TB and TC. That is by order their vruntimes are:
+> 5, 8, 2. And their weights are the same. Now the V equals to 5.
+> So the lags are again, in order 0, -3, and 3.
+> So now the real lags are:
+> TA = 0, TB = -3 and TC = 3. It is the same as above.
+> So, am I missing something? Which is a good possibility, I'm writing
+> this in 1 AM.
 
-commit 845a435591cc2694c4b76659a87ebd1399e7a13e
-Author: Peng Huang <penghuang@google.com>
+I think so, in the general case. I tried the same at runtime (single-vCPU
+QEMU, cpu.max=1ms/100ms, three tasks on one CPU, v4 at be663060d1 + the
+debug hooks):
 
-sched/proxy: Defer DL donor blocking into sched_change_begin()
+- The saved lag is taken at each task's own dequeue, so the later-dequeued
+  ones see a V that excludes the earlier ones and often get 0:
+  saved=[-86285, 0, -3451] vs all-queued [-86285, -136183, -205603].
 
-This commit adds sched_proxy_block_class_switch() to defer blocking
-SCHED_DEADLINE proxy donors into sched_change_begin() via DEQUEUE_SLEEP so
-switched_from_dl() runs while p->on_rq is still set.  It also updates
-dequeue_dl_entity() to release rq bandwidth and skip task_non_contending()
-when DEQUEUE_CLASS is combined with DEQUEUE_SLEEP.
+- At unthrottle each task keeps its saved vlag at placement, but
+  place_entity's inflation moves V and the lags of tasks already placed.
+  The final set differs from saved and the order flips in about 40% of
+  the cycles: saved=[-9434, 0, 553706] -> final=[-123046, -123046, 553705].
 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index ef3cb61b080c5..42597102e3e38 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-[ ... ]
-> @@ -6902,10 +6915,25 @@ void sched_proxy_block_task(struct rq *rq, struct=
- task_struct *p)
->  	if (task_current_donor(rq, p) && !task_current(rq, p))
->  		proxy_reset_donor(rq);
-> =20
-> +	if (class_switch && p->sched_class =3D=3D &dl_sched_class)
-> +		return DEQUEUE_SLEEP;
-[ ... ]
-> @@ -11231,6 +11259,32 @@ struct sched_change_ctx *sched_change_begin(stru=
-ct task_struct *p, unsigned int
->  			ctx->prio =3D p->prio;
->  	}
-> =20
-> +	if (flags & DEQUEUE_SLEEP) {
-> +		unsigned long state =3D READ_ONCE(p->__state);
-> +		bool dequeued;
-> +
-> +		/*
-> +		 * Blocking a retained proxy donor while leaving its
-> +		 * class: dequeue as sleeping with DEQUEUE_CLASS so
-> +		 * switched_from() still sees p->on_rq set, then finish
-> +		 * __block_task() and suppress re-enqueue on change end.
-> +		 */
-> +		WARN_ON_ONCE(!(flags & DEQUEUE_CLASS));
-> +		WARN_ON_ONCE(!p->is_blocked || !ctx->queued);
-> +		WARN_ON_ONCE(state =3D=3D TASK_RUNNING);
-> +
-> +		dequeued =3D __dequeue_block_task(rq, p, state, DEQUEUE_CLASS);
-> +		if (ctx->running)
-> +			put_prev_task(rq, p);
-> +		if (p->sched_class->switched_from)
-> +			p->sched_class->switched_from(rq, p);
-> +		if (dequeued)
-> +			__block_task(rq, p);
-> +		ctx->flags &=3D ~DEQUEUE_SLEEP;
-> +		ctx->queued =3D false;
-> +		return ctx;
-> +	}
+One catch: the throttle task_work is deferred, so a task can run between
+the throttle event and its own dequeue, and its saved vlag includes that
+service. So "all queued at the throttle event" and "lag at dequeue" are
+different instants.
 
-[Severity: Low]
-Could this be fixed directly in switched_from_dl() instead of adding
-sched_proxy_block_class_switch() and overloading DEQUEUE_SLEEP in
-sched_change_begin()?
+So your "back to the original set" holds for the equal-weight empty-tree
+case, not in general. I might be missing a path where the throttle is
+immediate, but that's not what I got.
 
-Working around switched_from_dl() here splits the proxy-blocking helper for
-one class, breaks sched_change_begin()'s matched-flag contract with an
-early-return path, and adds DEQUEUE_CLASS special-casing to
-dequeue_dl_entity(), while leaving the leak for ordinary sleeping tasks.
+For this series the unthrottle path matters: the task comes back carrying
+its saved vlag, and the idle shortcut in clear_entity_local_lag() would
+clear it on an idle CPU. Skipping it looks needed; my runs are consistent.
 
-Handling the !task_on_rq_queued(p) && p->dl.dl_runtime &&
-!dl_entity_is_special(&p->dl) && !hrtimer_active(&p->dl.inactive_timer) case
-in switched_from_dl() with __dl_sub() and __dl_clear_params() would fix both
-cases while letting callers keep using sched_proxy_block_task().
+FWIW, the same weight compression shows up with the series reverted
+(parent 2d488b2acc): ~43/32/24 at 1% quota vs ~41/32/27 with the series.
+So it doesn't look specific to this series - just an observation from my
+runs, not a review verdict.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797477291.gi=
-t.penghuang@google.com?part=3D2
+Is the equal-weight empty-tree case what you had in mind, or did you
+expect it to hold more generally?
