@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797513866;
-	b=q7bttVlJuNTwn9T/KB1HmwRMfcUXnZBIFyBn/P/vETsQ6PwRQb8APt6RwaaVbi//76B5
-	 yj9O9KSHW8/KiSlYU9KM/cyb0hNbwWUlrU9XlCAT1qq+cEf43kV+tSQS/Hp1QMgMuxPSC
-	 RWZbutcdgBNCBYZ/X3cntfzRj1E+UFBI1Bc1uPXtRx+hOkq2+9xQimi642lbwxifo/EaZ
-	 KbAuCzyGN6cAnOiTLFcg8L3Ex6yWM/k0RLYQZHeQ8OmD8BoFRGh9NullP8eQA/i7ioFLC
-	 MSyW/rJ7khH6kh6eZjO2Z/1MkvOO8/JAC+4CVEk9M8pBFCsa1jrryElTXgpOvT+brZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513866;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797518387;
+	b=pxVvfCbMG8uXRtIf0im3EGINiO4fpyGti3jCOuZMf2mOJCXi6X0lN9M2vXLdCmgRzrt2
+	 YX48fNH+9RuMq5wdmVraIHdpAYopTDUT5FEiKuC9+8s5EMviPDmHw5aEsVfX5eN6cs89D
+	 y9RN6ho7zYDZ2qbUPdBzLwU95Te4WG5d05qD/+HHjS08dE2uVdPiaa5sIQoKYsuMjaE6/
+	 t0KrTf7y927PzOa1ywqnppPLGvSLUgrwAmyq/bPnx8poyUp+kD36MxTb0NBhcTux3MuGK
+	 t33hD8LTaYJphfpCDkanHhlaNFWAViKjyD6pzYD5680MwoKdaEHs+QalI9GWMBuM9BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518387;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-	b=3LjaW9Al9KFNhVrD7wYTXWmNUEulqJTnEcUH1QanpyVfudrqt1R3qVbryoCxh1rcWz/Q
-	 3SkbAN13BpQaXcVhHBhSch5VcutThQSho2/kBvc3mbg2KFLyCRmJCFPeYh8mOz1fFZR+r
-	 blaHuOjZVMDk7S1YWAYecuaD0puGcPgC43KD0XvLFXE63TVYIYkXHRfexSOW1/aJFcVdi
-	 xw4y1Gai2+6hK8dgXVF7+nYhjlsW0pXyykYCC8PtTg9hcTlgXbKaMJVbWrpSSk6BC5w2O
-	 cLyV1GiT1i//LJLdKmnOIwaiqSDU2AjC5l3uuxaYpA9uWv9nq5EkjNbwmbQ7xvaDlyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YfWdU9pU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=NyMuX/RC9jkVbnE5pNQAcG1oTwBcrBgjybUI1F8Z24U=;
+	b=e0ra2+B8fdHC8j9gYZ+S2EyqaJT6nWPOdQbJxjueYW70ai2T9ghUUSuGY5jnmqP8Qjug
+	 tDUHLPU8ZAHvIPfCnqvmeRp3cdoQQDk2gIPKKomtOAOifWF/EEU7fp0Iswo2miYAXwzz5
+	 nvU6CAwLhvmOmKARJXEvTlsGn6FJ8oAA5hHpjh8jdi3trsyb4nebiNE2MwWXPEpzBtZjI
+	 DKppDGrEtsJpZX4peSki90/BXfXv97d962tPa1U9JdrHdMTHQkEUmYr4tli4rY8Q03FKc
+	 IEZzbJOcLs3bxwd/CTn4lw900fUhfERxReIV4zMu078L7r29/maIonCjYEIBZ6gxpwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aFV9Tixv;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD8A606A329
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 13:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD8A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC4C606A32D
+	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 14:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC4C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YfWdU9pU
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so747863a12.0
-        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 05:24:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797513864; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PMc7OSufR1Ors+Ibam0bZHf3hVSIoj1rEmH0XNKiWuQOH4mkV2Ab7ikE/eY4YOAruP
-         RGopkTMC5zEbLqS6MXyPaDyejCKuAj5e0wKe04OcPB+XaW0TG+XNfTYuORjSazZjA4mk
-         vW/Lca3FHnU0rvC917rmr1Pw41QgblAIRpw3APBHorNvOP/tZfSEpOsgRKSLJJ2LBcoj
-         IsT/nsc/i92rSy0JdhF7IWf7uTqiPEjuTi9Fgl5BbJx4XlKOXIzdZRVUG/fPjRte0iWi
-         aD0Qn4X9wIpHdoSJNOW/ILMI9UjLpCXWiDf/Oj1yF9Q1CJAT/Yh+ZweteBtqrgtDjwko
-         0LFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-        fh=zU5YsQfep94BnYJI5lLNCxON8Q3PRLJb0VjcRT7lwqI=;
-        b=QvjTCLgX2JJ37EdaazYJ5N2C1h1R3NfA8dlq0OD15RmsHm9o9Yclq/18jo6GN0jhEj
-         A8gVqHxEavhURJ14zuBzJhN/+CJtHEVnk4aox+d50WpcsmJhbDwGFwT5BGyHqX295a2G
-         1IVZVGvzX2e61Ng1v84F8aF3vG9JDCaW5BwlVFewHNdIyweJRPlC1GuUYhHU9Gj/4WkJ
-         iqqrwy1wlYbyjUqF/mtXOYcCFw5vJN3uZeNlNfwIkkgg5/NkcnCSVD6hQ9SoZMt9bDUa
-         TY1Kx7X0n4r4kU0GkFA+ilbbUcJWFbnYJAlhLmKq7JSdpaTc7IzdzhSirLsg8FCKo682
-         UcTw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aFV9Tixv
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbe929886dso10311365e9.2
+        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 06:39:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797513864; x=1798118664; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797518386; x=1798123186; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-        b=YfWdU9pUxlAqYMjOcMIx/Uc5vsT4tmjwyoFgpYJ7Hp5VKizyg8oa+7Isuojqp8VERV
-         +RiH1aU/dcJl+0DqolQkyCdRdyPB9dcSEFjVhJvsSMlvnlzITFB9gPG6zvDZxxg8UBoy
-         /RDfUmxwLDUPvVA1uPaAMJRwoH1OyAAfZCK6lLl+SAnEL9CIOlrkZpjefdIn+LCOeBFB
-         ISchoouvl//5yvvOxtMThoVJGRycHCYlUe+QbDxfsO0aMCValvS5HZaDWEG0CppmBu6q
-         gctnDgvUG0T6tyYBqTrIQMShK8wIdM9QMiLvHMe5IyPV2BXiGxzv9yhLlzIa3hd3ljna
-         8kdw==
+        bh=NyMuX/RC9jkVbnE5pNQAcG1oTwBcrBgjybUI1F8Z24U=;
+        b=aFV9TixvtT1RKRTKKEIxXiyYs1ZzweAPVepdaFv4//hNYwbN/ktXIhpGJJvKeXmJ4X
+         HSCllnNSTSJncIaMKh/U6bBF0MlBVdg0r8FDOjvHadwfbfuvt76GwixQLoAS+RcrK7Ur
+         5NKIYjtESKpLySHm1i+WfB2sKLGiTq0zzOFFbrj7RSlAsmx5jE95s9Y9dtLnaxWQQkAD
+         hXlh3OZQg+SKkO5yu76zVm2pKyWlbuvypSGphe0UKKz6IDM43zPdzfkPxbiLI3RwqWtq
+         uNDjEuvXwRr73XTIxYa7c5HXnfg23fRz1tvsHRnbmFnRllcDQCLZfvOWFLRe1XY0luG0
+         Zx6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513864; x=1798118664;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-        b=ix6uOL4KEk/nGv+LLpmrsTldof0a92i5deTdurNegw3TiiOMdaX0dZWpcb7OHFL24N
-         ApskBpDoTl8FmRvS2rrC3gIPVB2pMx6WH7Q2yPEIeuuGJqzl0f5E5L68dTZ6+V/WK500
-         eDnQ1pM9kqvuQhUIAh2EiPxI7an4DjWE8uANnSOLRbwQeco+dY9GK12WVGe0qfqZJgAN
-         FY11oba2jI++uD6neWBDF5t0F5Fa6poeQ5WZUMRhjFkgY2/ww+Lbs0XG3HzlMl1M2o/E
-         lzOPtCHIEFUyzRMXWrnR2wbUJbvxsAfpuJohzmoAdleTleIuNwPEdm66wGmHyhmHmNem
-         5Fsw==
-X-Forwarded-Encrypted: i=1; AL+hErFu7NU1T+btfiIkq+o8mLcdFYRMrdIXbxfqjr9B0OA8HV9JihtT0T93hq+Ar9m87qxgt2cp3t3HGZw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG2ee/To0XCfgpkFBCyZ54/ws9AG0GeCSHMqUxtesFSeMZ816xU
-	fXtQkjTzsUywPV7nwWo7BIQwhZJ6jQVvLPI4Uab6EY5rBBdeuejGDRADCJSZ6NVqhgFC4nhZLcZ
-	w60EawSA5o8cO6u3N6Gw/IwOYgYkxuq6AbXJqBhbGig==
-X-Gm-Gg: AZFdTZcHfi5gfo7eNoDdf3GkN08cDmQiHz805I9cgCen9Szqzogu4hYN2Yr6lGPYYbY
-	PlqRvAVfbz8lFKzGvebjznIV1loEN8Jwd7StqirFjnck9siMUcRqedQ9TczcvvRXpAy2LCs/VvN
-	clRLNwj9M771freQKBi82jJgJaXcO0UuXlEwhvBT0o5tfWrs+zm3m4tNQYRd3A5+8cs0XC+4cvU
-	rWBHr6wLt/8Th3yaeGRsPMmNu1Rh56ZpWIPR9UNXx9kq8qtBiE8JPVpex5Zw3718s63N18fD5bJ
-	CsKouVK1oCDMBrQZ/wgfKUTFOLiSceVVG1LHrYrtUw+qCHTfU1Qen0EtGSI/h3hy6i8i84PyEna
-	YheX8PWgho8sNmMgUgNevoJx70nvybQilo31UZBONQY27HT99QsMWJnILEiDq1qJi+brqJ/Fpij
-	g/sUiCoA3+3XzFCg==
-X-Received: by 2002:a05:6402:13c7:b0:6c7:6604:5673 with SMTP id
- 4fb4d7f45d1cf-6cb34d8fd1amr1157206a12.7.1797513863573; Thu, 17 Dec 2026
- 05:24:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797518386; x=1798123186;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NyMuX/RC9jkVbnE5pNQAcG1oTwBcrBgjybUI1F8Z24U=;
+        b=2yxfNeLkIqjw0kBVuvdFH8A3ixD8PfLtbrCrmGoGlwOf/TgAUdZt3oREm+zG4bQZhQ
+         6PgkdC7a08Fpi68V5CIguMEoUBiPTGifkTOCg/X2s5vvM3W2S0Kyt4gDf9b7bk/gaN9Q
+         lBP9zlAL9t0f7wjOdkVp2bfpRvf/45/MZS/RnhWi0c6l3T2/TsdckYWbsaN6035fmw/h
+         6+daPI5R2KRqtcIImGfu5w3Em8JrVfokoFqRjwSdOyFC1cX4RSgTlZFdfGgMtTEvDfik
+         Nn89Xch3AJ/yBMkzRCKm6w//tiqtMQ4Nx6e8+1zcGCIfh5vuhl7SnI16/D3VA3dF0VEW
+         30Hg==
+X-Forwarded-Encrypted: i=1; AL+hErFREmT3i3ZlD/vFlnNkeKSXio1CrqHstIrZvayOZ+GjHKtqAKCIlwL9w4KvtEGbJTZwMUp7eGWyAnU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH+avr6LhLMneDTOSHC3NOVHGRfOPLc79thKPcCJTaDM00MyMNH
+	FqWadpoALa5PRkKZWgRgwhRw3E4NbwzlO+CwDV0vZ/iOGAb9FFR61IvVXQtMtNQZ9o5VXjxGoKh
+	vbZDDzaH/Fhy1OQ==
+X-Received: from wmbz2.prod.google.com ([2002:a05:600c:c082:b0:4bd:8165:d056])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:e552:b0:4bd:83e3:2db4 with SMTP id 5b1f17b1804b1-4bd9e0cc917mr30999925e9.18.1797518385678;
+ Thu, 17 Dec 2026 06:39:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 14:39:44 +0000
+In-Reply-To: <20261216090127.GG2160990@noisy.programming.kicks-ass.net>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -103,124 +78,84 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-8-vincent.guittot@linaro.org> <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
- <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com> <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
-In-Reply-To: <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Thu, 17 Dec 2026 14:24:11 +0100
-X-Gm-Features: Aa3M54pYkpDHTlhqnd36pCTAASLa82EwsvmvIKagkuBecaby22qreTVVJFaKvl4
-Message-ID: <CAKfTPtCg05XiyHrmRWq5RYJcmrO9Q3hYjBTYfYvmm7rJUH46BQ@mail.gmail.com>
-Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting CPU
-To: Li kunyu <likunyu@open-hieco.net>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
-	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
-	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
-	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
+Mime-Version: 1.0
+References: <20261130130447.2225810-1-jpiecuch@google.com> <20261130130447.2225810-2-jpiecuch@google.com>
+ <20261216090127.GG2160990@noisy.programming.kicks-ass.net>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217143400.1425832-1-jpiecuch@google.com>
+Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 17 Dec 2026 at 11:27, Li kunyu <likunyu@open-hieco.net> wrote:
->
->
->
-> On 12/17/2026 5:56 PM, Vincent Guittot wrote:
-> > On Thu, 17 Dec 2026 at 09:22, Li kunyu <likunyu@open-hieco.net> wrote:
-> >>
-> >> Hi Vincent,
-> >>
-> >> On 12/11/2026 10:11 PM, Vincent Guittot wrote:
-> >>> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
-> >>>
-> >>>       for_each_cpu_wrap(cpu, cpus, target + 1) {
-> >>>               if (has_idle_core) {
-> >>> -                     i = select_idle_core(p, cpu, cpus, &idle_cpu);
-> >>> +                     i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
-> >>>                       if ((unsigned int)i < nr_cpumask_bits)
-> >>>                               return i;
-> >>>
-> >>>               } else {
-> >>>                       if (--nr <= 0)
-> >>> -                             return -1;
-> >>> -                     idle_cpu = __select_idle_cpu(cpu, p);
-> >>> +                             goto abort_idle_cpu;
-> >>> +                     idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
-> >>>                       if ((unsigned int)idle_cpu < nr_cpumask_bits)
-> >>>                               break;
-> >>>               }
-> >>> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
-> >>>       if (has_idle_core)
-> >>>               set_idle_cores(target, false);
-> >>>
-> >>> +abort_idle_cpu:
-> >>
-> >> I'd like to share my view. When we cannot select an idle CPU, we could try using
-> >> idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
-> >
-> > Accessing nohz.idle_cpus_mask is cureently costly (in particular on
-> > large/numa system) that's why we don't update it at each and every
-> > exit idle and why we don't use it here. Some proposals have tried to
-> > split it per Numa node/LLC to reduce the overhead of accessing it. If
-> > it were cheap, we would use it instead of looping through all CPUs in
-> > the domain.
->
-> Thank you for your reply. Next, I will check whether any patches have been
-> proposed to split nohz.idle_cpus_mask by LLC scheduling domain. If feasible, I
-> will implement this part in a follow-up patch.
+On Wed, 16 Dec 2026 09:01, Peter Zijlstra wrote:
+> Can someone test if we get better code-gen when WF_MIGRATED and
+> WF_RQ_SELECTED are consecutive bits? I think it should be able to do all
+> this with a few less bitops, but who knows.
 
-This would be a starting point:
-https://lore.kernel.org/all/20261001192849.74788-1-kprateek.nayak@amd.com/
+I tested on sched_ext/for-7.5 (defconfig) with GCC 12.5-15.2 and Clang
+19.1/21.1 on x86_64, plus Clang 21.1 on arm64 and riscv64.
+__ttwu_queue_wakelist() was inlined into ttwu_queue_wakelist() in all
+builds.
 
->
-> > Your proposal below add one more for_each loop which we don't want
-> >
-> >>
-> >> +#ifdef CONFIG_NO_HZ_COMMON
-> >> +       if (idle_cpu == -1) {
-> >> +               int nohz_idle_cpu = 0;
-> >> +               struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
-> >> +               struct cpumask *nohz_cpumask;
-> >> +               if (sd)
-> >> +                       nohz_cpumask = sched_domain_span(sd);
-> >> +               else
-> >> +                       nohz_cpumask = nohz.idle_cpus_mask;
-> >> +
-> >> +               /* Look for idle CPUs within the LLC sched domain. */
-> >> +               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
-> >> +                       if (!available_idle_cpu(nohz_idle_cpu))
-> >> +                               continue;
-> >> +
-> >> +                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
-> >> +                               continue;
-> >> +
-> >> +                       idle_cpu = nohz_idle_cpu;
-> >> +                       break;
-> >> +               }
-> >> +       }
-> >> +#endif /* CONFIG_NO_HZ_COMMON */
-> >>
-> >> As mentioned above, if the code performs one final idle CPU lookup in
-> >> select_idle_cpu when NOHZ is supported, do you think this final attempt is
-> >> necessary?
-> >>
-> >>> +     if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
-> >>> +             *best = slice_cpu;
-> >>> +
-> >>>       return idle_cpu;
-> >>>  }
-> >>>
-> >>
-> >> --
-> >> thanks,
-> >> kunyu
-> >>
->
-> --
-> thanks,
-> kunyu
->
+Making WF_MIGRATED and WF_RQ_SELECTED consecutive by swapping
+WF_RQ_SELECTED (0x80 -> 0x40) and WF_CURRENT_CPU (0x40 -> 0x80) gives
+the full win on Clang, dropping both sched_ttwu_pending() and
+ttwu_queue_wakelist() back to pre-patch instruction counts. GCC does not
+fold either site on its own and slightly regresses ttwu_queue_wakelist().
+Replacing the two :1 bitfields with a single 2-bit sched_wake_flags
+field plus FIELD_GET()/FIELD_PREP() gets the full win on GCC too.
+
+Below are the deltas for both functions (instructions / bytes, excluding
+alignment NOPs). "swap" swaps WF_RQ_SELECTED and WF_CURRENT_CPU with the
+C code unchanged; "2-bit" uses sched_wake_flags:2 with
+FIELD_GET()/FIELD_PREP():
+
+                          sched_ttwu_pending    ttwu_queue_wakelist
+                          swap       2-bit      swap       2-bit
+  x86_64 GCC 12.5/13.4    +0 /  +0B  -5 / -15B  +1 /  +3B  -5 / -14B
+  x86_64 GCC 14.3         +0 /  -1B  -5 / -17B  +2 /  +6B  -4 /  -9B
+  x86_64 GCC 15.2         +0 /  -1B  -5 / -18B  +2 /  +5B  -4 / -14B
+  x86_64 Clang 19.1/21.1  -4 / -11B  -4 / -11B  -4 / -16B  -4 / -17B
+  arm64 Clang 21.1        -2 /  -8B  -2 /  -8B  -4 / -16B  -4 / -16B
+  riscv64 Clang 21.1      -3 /  -8B  -3 /  -8B  -3 /  -8B  -3 /  -8B
+
+With "2-bit", both functions match pre-patch size and instruction count in
+every build tested (the 1B difference on x86_64 Clang vs "swap" is just
+a REX prefix on the store).
+
+- Clang: "swap" collapses the flag extraction/packing at both sites to a
+  single shift+mask on x86_64, and to single ubfiz/bfxil instructions on
+  arm64 (down from 3 and 5 bitops). This relies on WF_MIGRATED being the
+  lower bit (matching LE bitfield order); reversing them prevents
+  folding.
+
+- GCC: "swap" does not fold the two :1 bitfields (the -1B on GCC 14/15
+  is just 'or $0x80,%sil' -> 'or $0x40,%esi'). Moving WF_RQ_SELECTED off
+  bit 7 also drops an 8-bit 'shr $7' (which needed no 'and $1'), causing
+  the +1..2 insn growth in ttwu_queue_wakelist(). Putting the pair at
+  0x40/0x80 instead (WF_CURRENT_CPU=0x20) leaves GCC at +0 / +0B while
+  still folding on Clang.
+
+- Other functions in kernel/sched/{core,fair,build_utility}.o: moving
+  WF_RQ_SELECTED to 0x40 and WF_CURRENT_CPU to 0x80 also shrinks x86_64
+  ttwu_do_activate() by 2B (GCC and Clang), try_to_wake_up() by 3B
+  (Clang), and select_task_rq_fair() by 1B (Clang); other changes are
+  same-size immediate updates.
+
+I can send a follow-up patch if you'd like -- either reordering the
+flags (WF_CURRENT_CPU=0x20, WF_MIGRATED=0x40, WF_RQ_SELECTED=0x80), or
+switching to a 2-bit field with FIELD_GET()/FIELD_PREP()
+(WF_MIGRATED=0x20, WF_RQ_SELECTED=0x40, WF_CURRENT_CPU=0x80).
+
+Thanks,
+Kuba
+
+--
+
+AI transparency note: An AI agent drafted this email and ran the
+experiments, with independent verification of the results by another
+agent. I revised it manually.
