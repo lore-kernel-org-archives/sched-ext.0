@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525035;
-	b=SivGg17GoNUC/Bvr1o63T8SITo24+GZHkP7fEkMuykuIERpGvSqIZVEfzCRElD+1EJf8
-	 8scBn0Hv7FmfKWYF+n2ASAutpxXTjeIe87/mcJ6zWXZJrfeJdv4VCXras27y6saG3tiWw
-	 to3vejPjmwFMvF7V41fWSEWI42SICUzwYcNMqWPS5ltz2MGxGWYJU+oyP6jLMJltt9ckY
-	 bgqNMX225Lm6V4nn69EYuzigKGCuK5L12y7Ep4bdV5MprhhBihUs/vMdtKZWF+a3P+Tvb
-	 A6vLj1JMxuTxThyWRIeqbx/yKA1y2EgAu3ZQJazeeAzeOyvxOEaqrWA/et2g1i9WIOQ==
+	t=1797525778;
+	b=ot+RAYIivIAA1Tf/GxabCefKYnzj+mMLVpk0HkGOjLz8h7nbH8OfcngXhLa+GLdK/Ini
+	 L9OcZRqyQzVCUyMc4axhs8nzznZQdthIi/bW/LBALrM1hTTN3xr6brLxeq+VAQpRjsxZN
+	 5F69PggSluPDbQhPMj7x9UI/vN4iYnmyaYALX+EAQsn9pgTotbjYzCG8jCi147sBM6ygH
+	 FTFmiSmWtO2gZ3aAIIZH5npKbQ8IwFO7oO4NvUj8qHfN3MrjxGQKtlxyh9SA84M6bllYO
+	 PjwB2bNCVINUvrspNBbfAulwosPnANZgG5HdbVDvmFL2eaI8S4VAMekXgdF+eJlRiVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sDI2/O94GoKR/bKHfZ9jrWiAOZToTju5Bi7vmVeGvXw=;
-	b=gfH5H6fIjiv2wEUX/z6MwEyUGo6owQkWf07DzNzLTkr04uUQYo7huGQHvsdSzk2Z6scc
-	 Gi/ZDJ4Ul73uJcdX/PgoE8CVdz0TAe1VwVjmtIn8wz87hVcoODk9L2t3xPqTZrDyTrsex
-	 ML/awfoZJAPw0fFcumHyiW0N9LutfiU8/kv5k38UfPkSUS+lga7UyfAd8K9gs0VzBCQFZ
-	 6E4njtTz4NDrfO2tSK5yvYBmUn/OKTydFR/z2jRIE5GSzdmF5J1v3BQcmx6DGhdChxpNT
-	 zFm4WMIHLnqkqg9NE62KevjeiSwYJ5IbeQvnu0bo9IqLtIu+tDA/m9E8b0Uyi6nIdCg==
+	bh=/ifnFZwUlAEbTfVpH5vc8XmRnMrE6//9eV9uVtvd2IE=;
+	b=HsYqoPJb1Re2lHpu9cCArPHVSOu/syiBZD3LlhMBd5zFODXP8Hv7xfyh/768eT+k8I0S
+	 8jhKE6DDUJ5/SC7Ce3DO+Uxa2Kk+KUEkMMZVhue19jDpjPWXdtpyDFXmTDBYi4Rd7mgLL
+	 BP92bvLyb14shB2GzSqaP7sc06sBlPw/DHEwBkQD9Gm3RJj1Y3zzWeBi8GA4ugoCyLZvv
+	 jXYo7Aklmj55j+wkCl/oX1Pff7ch07kRhC2oUIC/XX/qBKHHPYyMZ6NqISm8MJkwVwKxH
+	 6E6qi6AEYK7RXMj6GhHyOD4ZEaUX62SvrlCVEW/Oty9JucBixSSOttWH4AisJYndj5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lkbPi0B9;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YESkpGeS;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EB9606A31D
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 16:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EB9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB544606A31D
+	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 16:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB544606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lkbPi0B9
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso7846455e9.3
-        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 08:30:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YESkpGeS
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4e4e1376c6fso693637f8f.1
+        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 08:42:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797525033; x=1798129833; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797525776; x=1798130576; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sDI2/O94GoKR/bKHfZ9jrWiAOZToTju5Bi7vmVeGvXw=;
-        b=lkbPi0B997Rp3yO5pvAhuJG7zxILSX2L09E/7uFYXs9OnklqJ0W+LO6VPWM3BjV6Et
-         7cThvkKozomnL7ppZCmrJRQ00bob73AqEmenK09ZbOntp3vnkJFRmF9p8MGfhoj2dk5Q
-         l1dNfxGuf1HzjHDTgYXP8PWUyT+EjSxEccKv3HOUEn42DbA3WBvPkzh3NCUnM1Y2XlY0
-         vaKIuaDSPsMTO/YUHGf+aHjQBb0w5GZPD3E8XMyQU6/kkTDZ21dzQOQLIt23PgnDyejK
-         Yj5MzjreckD8CLcMtrfG3/wBA3ZE88nAHsWWXbmGSCmVrgWnfsX9WZoFGRAdfmQURst5
-         jjeg==
+        bh=/ifnFZwUlAEbTfVpH5vc8XmRnMrE6//9eV9uVtvd2IE=;
+        b=YESkpGeS2gE+b/m4VxDjq/FJMOJsp6V1HSpcWQZvc95OyfSSmhKK81Jk8RjfjmQRjk
+         le52mwW92t+6aIRiQO6Cgv/lf/pspO5ZKBYVbhLCL32u0s/qfwx2qKtvDTjxeXkuPguz
+         +yg3/9Xekr+L1sdQ0MH2pqOZWUdxUixGacI3GcpgGGxMocRfohmkgko24tOsMBoVSIDe
+         gbYvAwLpO9l0Z8HkRF09TlARquvOIr/LNk3mXamLKywvaEL01Y6asOcM91GLV12vl9ZW
+         /q4x3uBSLQp4r8dqRBzvqd1P/48bHMYjtoh04t3jShVF6wfffXWxTKCuNhUvPpeK8iYJ
+         zxHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525033; x=1798129833;
+        d=1e100.net; s=20260707; t=1797525776; x=1798130576;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sDI2/O94GoKR/bKHfZ9jrWiAOZToTju5Bi7vmVeGvXw=;
-        b=Pynr6Xpyt6gl9if2h5V3Mx1Qv4Mv+ex+lac1Cm48GMYQ8RZyfbT6rnGpa6aZ2TWhcg
-         JY2yDCN65Bx50aMbGFV9ZzY+nYd0AjkSrhgGMoUV0pS49UNdozkIw3UGh1zE8F0QFqCH
-         8J0rvDKpIm1uARWNrdnAakqWPKIFQoKfqz6CUBfT+FDRoFvnx+ZuIIb7dH+5IEUCWu0P
-         sUgLIP0r6ceUAIJinf/ktHhLpvjkLrRQRzCOCrQTzwF+X8g8mHvzkbcufn2TKqJDfT1y
-         CxJlIAdBqGI2AehhqzyqaGdKnv+oZBVDu6utfWh7FaqjlJKp8beMzz/L3Nji8u4sKQRK
-         YFJQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAzrWKbYP7+8fxxk0tRVPPnUJiOR5Bfu8jppb3WN6/K3NIzKSw2T2YQqEt9d+Z6bD3cYkj2f6+0pg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG6uvOXS4xNlrTeZ6v9PvnsOXgpu8Wf88d6px21WZJY+Z8uCY4V
-	i2osgxF8tNq/maw+kS9icUb4AtOrAT7cylQGzZKQQ0EpUtwEWq04MboFLw+7Plz5R5Up9DA5GAc
-	EM7yxa0qpEt6ZPQ==
-X-Received: from wmbz18.prod.google.com ([2002:a05:600c:c092:b0:4bc:1d3f:4e3a])
+        bh=/ifnFZwUlAEbTfVpH5vc8XmRnMrE6//9eV9uVtvd2IE=;
+        b=DXaZuXrF/3Zatcs+bodAK0cWuWuivvklMKNKRTWUw+xPgseOdwFQlKK3xaud+bQzmg
+         1vUD98TuDpbwkDQKvo9qMaRVH6QUVbY7DfY7IuHOnBntw3l51wqS2bsvaMECA4fFH2l/
+         c00n/rwx1gBMo9HHzKPeH5bOR0sm0kwWnuVrfrgv0qJ3uHrDQwLvZPnryXrl0nhxZYWZ
+         JrYBj+kBFSStBtsJv+F0ADB3oZ0JRLUR5QHIeflipaRf1kA2guG+o/NDt0ezsphdVwSn
+         mTMvw8nr6xD5YX0zUpetfZ3orzjJZx9gpkxtpHzoI2mTJQlLhHLlWOw7Sr4bdCZdmbpo
+         6z/g==
+X-Forwarded-Encrypted: i=1; AL+hErGGPvoW/XyBuX4SD51NPhrQPMyf4SZfRq7PH9r6+e7VbisNG0mw6+X9v6Omv+hvuhzzkHsj4XO3Zhk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGexJnt8D6bYzmrzuKr7qfP2M8IHaQ5koVkWcOBHQS9Nr+bWS/r
+	5f8r26HnxxDKB4umsBvSpeAOouqF77Hk7WjE/cOGbmp/yqf8bKHxmGoERt93j5I56xc1rPHigcZ
+	Pm4u9Pv+gRfPP5g==
+X-Received: from wrbeu2.prod.google.com ([2002:a05:6000:2382:b0:4eb:3e25:1c4e])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:e553:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bd9e069903mr41935905e9.1.1797525032911;
- Thu, 17 Dec 2026 08:30:32 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:30:32 +0000
+ 2002:a05:6000:310f:b0:4ec:b2f9:5378 with SMTP id ffacd0b85a97d-4ecb2f95c39mr2258808f8f.47.1797525775656;
+ Thu, 17 Dec 2026 08:42:55 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:42:54 +0000
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -77,62 +77,81 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217162921.665049-1-jpiecuch@google.com>
-Subject: [PATCH sched_ext/for-7.5] sched/core: Renumber WF_MIGRATED and
- WF_RQ_SELECTED consecutively
+Message-ID: <20261217164208.3710940-1-jpiecuch@google.com>
+Subject: [PATCH 6.18.y v2] sched_ext: Skip put_prev_task_scx() ENQ_LAST
+ warning under core scheduling
 From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>
-Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+To: stable@vger.kernel.org
+Cc: Kuba Piecuch <jpiecuch@google.com>, Tejun Heo <tj@kernel.org>, 
+	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-__ttwu_queue_wakelist() and sched_ttwu_pending() propagate WF_MIGRATED
-and WF_RQ_SELECTED via the adjacent task_struct::sched_remote_wakeup:1
-and sched_rq_selected:1 bitfields.
+Stable commit 2907e9d0f05b ("sched_ext: Don't warn on core-sched forced
+idle in put_prev_task_scx()") (upstream b7d9c359e5cf) gated the missing
+SCX_OPS_ENQ_LAST warning in put_prev_task_scx() on
+sched_cpu_cookie_match(rq, p), assuming a forced-idle CPU always has a
+cookie mismatch with @p.
 
-Renumber WF_CURRENT_CPU (0x40 -> 0x20) and WF_MIGRATED (0x20 -> 0x40) so
-that WF_MIGRATED and WF_RQ_SELECTED (0x80) occupy consecutive bits in the
-same order as the task_struct bitfields. This allows Clang to fold the
-flag extraction and packing at both sites into single shift+mask or
-bitfield instructions, while keeping WF_RQ_SELECTED at bit 7 avoids a GCC
-code-generation regression in ttwu_queue_wakelist().
+Core scheduling can also force a CPU idle when both @p and the core have
+cookie 0. If @p is an untagged sched_ext task with an expired slice, a
+cookied task is picked for this CPU (from a higher class or the local DSQ),
+and an untagged task on an SMT sibling wins the core, pick_next_task() sets
+rq->core->core_cookie to 0 and skips sched_core_find() (core_tree only
+holds cookied tasks), forcing this CPU idle. put_prev_task_scx() then sees
+sched_cpu_cookie_match(rq, p) == true (0 == 0) and trips WARN_ON_ONCE when
+SCX_OPS_ENQ_LAST is unset.
 
-No functional change.
+Replace sched_cpu_cookie_match(rq, p) with !sched_core_enabled(rq),
+matching the relaxation in mainline commit d954004205c1 ("sched_ext: Fix
+rq->core_pick corruption under core scheduling").
 
-Link: https://lore.kernel.org/all/20261217144841.GK2160990@noisy.programming.kicks-ass.net/
+This is a stable-only fix: mainline made this change in v7.3-rc1 as part
+of d954004205c1, whose remaining hunks depend on commit 4c95380701f5
+("sched/ext: Fold balance_scx() into pick_task_scx()") from v6.19 and
+cannot be backported to 6.18.y.
+
+Fixes: 2907e9d0f05b ("sched_ext: Don't warn on core-sched forced idle in put_prev_task_scx()")
 Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
-This patch targets sched_ext/for-7.5 since it depends on "sched/core:
-Preserve WF_RQ_SELECTED across queued wakeups" (77a227669756).
-
 This patch was written with the help of an AI coding assistant. I have
 reviewed the patch and verified the tests run by the tool.
 
- kernel/sched/sched.h | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Changes in v2:
+- Rewrite the comment for the 6.18.y code instead of copying the one
+  from d954004205c1, which refers to do_pick_task_scx() (Sasha Levin,
+  Sashiko).
+- Fix the release of d954004205c1 in the changelog: v7.3-rc1, not v7.2
+  (Sasha Levin).
 
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index d14e5d776b3c..3ccf890935b5 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -2567,8 +2567,12 @@ static inline int task_on_rq_migrating(struct task_struct *p)
-  * preserve CPU locality or make the wakee run next.
-  */
- #define WF_SYNC			0x10
--#define WF_MIGRATED		0x20 /* Internal use, task got migrated */
--#define WF_CURRENT_CPU		0x40 /* Prefer to move the wakee to the current CPU. */
-+#define WF_CURRENT_CPU		0x20 /* Prefer to move the wakee to the current CPU. */
-+/*
-+ * Keep WF_MIGRATED and WF_RQ_SELECTED consecutive in the same order as
-+ * task_struct::{sched_remote_wakeup,sched_rq_selected} for better codegen.
-+ */
-+#define WF_MIGRATED		0x40 /* Internal use, task got migrated */
- #define WF_RQ_SELECTED		0x80 /* ->select_task_rq() was called */
- #define WF_TTWU_RQ		0x100 /* Wakeup completed through ttwu_runnable() */
+v1: https://lore.kernel.org/all/20261214141447.2096622-1-jpiecuch@google.com/
+
+ kernel/sched/ext.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 793a4e0e509a..dccf84d893d8 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -2452,11 +2452,12 @@ static void put_prev_task_scx(struct rq *rq, struct task_struct *p,
+ 		 * ops.enqueue() that @p is the only one available for this cpu.
+ 		 *
+ 		 * Core scheduling can force this CPU idle while @p stays
+-		 * runnable. @p's cookie then won't match the core's, so skip
+-		 * the warning in that case.
++		 * runnable. @p's cookie then either doesn't match the core's
++		 * or both are 0, so skip the warning when core scheduling is
++		 * enabled.
+ 		 */
+ 		if (next && sched_class_above(&ext_sched_class, next->sched_class)) {
+-			WARN_ON_ONCE(sched_cpu_cookie_match(rq, p) &&
++			WARN_ON_ONCE(!sched_core_enabled(rq) &&
+ 				     !(sch->ops.flags & SCX_OPS_ENQ_LAST));
+ 			do_enqueue_task(rq, p, SCX_ENQ_LAST, -1);
  
 
-base-commit: 822f7ebbcd14c02358029ac72d5a2f1cedcdaab4
+base-commit: a3c82e3f4eda6662daba4bc5b67b4078cc76aa60
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.56.1.987.g2ec0ab4260-goog
 
