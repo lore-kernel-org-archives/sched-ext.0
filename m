@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478921;
-	b=sqzdIKS8Eh6jjctMKjPHxPRJdu990e8Qv6ZLGc9bvhww3qPMPoFLDHSp/7QiR74jsO55
-	 qxDKKAbrymkl/6fG9qr11dbYS7WyDCnhidv27i+BBSFyTDAmRHbKborMAlD4JOQAKpQ3S
-	 zGkCzh5lyXzBRW4FNwh1hV0T1AEwpR5vqIQ3+RuoNbl4CyCw6Voqclqsz5yBrB3u/cTzq
-	 SpOLdssV9KTqVOdCMr6KimTYIp4mxgvPoA0+mKKDaIeCGHsp30ShwQcqlucyphva22kvA
-	 tmoR1BYt43FepE35NC7Gl/iJPEp5UN1SEES0aaf4uljLcXA/FDCoLeTI3C0fdNhpYlA==
+	t=1797478922;
+	b=LcNWFd3GeneaXupl0qzzBhc58FlFBOmyfpx3rbKD3BeGHYm8wMbmzfQI4GTs24F+bFRF
+	 4DQbfdDoAGP+Hov+fe2XPe5sDkaoehzHIEC/QHP9RuveO8b5y1eXxly9ZrDkVmMli+N0U
+	 zwnBvCVG/sbi9d9br83mkM2AcZhf3j6DFFNdOidG83+61NDuwqWHs+4tDFDjtvIs1fmn5
+	 d+JQDPukIk2IyL3TY/N0eTsykAFabXw4TJBf+uM6V0q2dfAFyPaTQMPpnU4TshAoyKzv/
+	 F1M5Z+3pFSJuCrs8zuO7u4cBqNqOh15x9vI0qJv7mnKx5+YMWHtBDgwVOpkS703tB+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478922;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=47rfLw/n81q5Yzj9XTfboLvbdQziVhLNKP7A6jt1Bpc=;
-	b=OhDgXpM7jSb9JQkJVq1rgsl/vIlQ6T+EIKFZrdOB03MJNVVCYRm9dnjS/hqFEHD4UULi
-	 Gc8LseYAq5apC981mM1DFlbHRlRbEXNCrdKtqTZtBc0OKB78Fo3/hbIUrRwUTs4oiDjf4
-	 WO6z3qYiHiNcBnQezD+v1aCUe1c1ObEF3r6f8LRnF8Qcn1kPNorotNvka1kxKa8zTLGDT
-	 PF1b+OHT1L0Vsvek5MiB9k2Zs41qlDk1TYbgkl4/lcxMoXmKrVn7NumKoUoQNBZuVQGtz
-	 woL0BDDudcc6W2OBy7/PCbn39qpyqYinjjUWME7QoGtyJbMMXSDEmx1H2X5kEB3FxgQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=BtdAZLAmJdNiizM7Sd28TI1A+9QjjkR5N2fuWcP2Xv4=;
+	b=c7Pwfbo95KkMwimtFsv3X+gG/0K3vIzy4LD6Tk7zZxSBEuyX9YdHonf5xHZ6LcBfv3I9
+	 z4Ob/PKVFH+DYZfv74XW1pnldqdvQS115zW9Aaa4o0kY4q/CcqGGjKc/ijmvh8QDymjFh
+	 dgKzt/gOLF809xL19Pv6Vb28g2ILYdZI+3hjcc8hpuwrpm+cffoC0mauwrvOJj5KmVn3Q
+	 1dpGpJVgF4/cMdNyk94kxWnGSUGyuGurSA0HaAfl3pB+ffEB58lDhHTwYwJgGWypgfdNs
+	 wupF/aYv+CUa/Z1yigUUTYjVRLh+RY24NXtPH2imdNM0H/3T9zyT3NmoOnYK9I3Hk9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GvzK9MdN;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eySENfAx;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686E0606A320
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 03:42:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 686E0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76657606A322
+	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 03:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76657606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GvzK9MdN
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a0f79047so297196eec.1
-        for <sched-ext@lists.linux.dev>; Wed, 16 Dec 2026 19:42:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eySENfAx
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso370484c88.0
+        for <sched-ext@lists.linux.dev>; Wed, 16 Dec 2026 19:42:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478920; x=1798083720; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=47rfLw/n81q5Yzj9XTfboLvbdQziVhLNKP7A6jt1Bpc=;
-        b=GvzK9MdNXfG13AeOAIllBL9q4IdKddrkmEXprj1Yp81O4+VMzqdNNKH+yfFC/f07Nk
-         vXnT5PYJysBw/GMxggwl7zErUd7GzJxYO/jgw/QMUJi5xyAPazwYUOEhpZbircIxLOg8
-         67ZRhCXiok1UvxbfYJU5GkACbpgkS/hKTHWSrzbDDe0PqWZ41Sjq8nCB8ywtdCqcXQvp
-         EwPcL7767CpiLz3lcSkJSePa64OMqRWj6ClTqgw/YAAXwcqolclsUlrSbp/ZoQOApBTW
-         Fsnq+AeLBB06ZfH5Z0jLkuY2s4QXFx7q15e/EUJDSIoyXPPWwv0GoBJDKF2v26CzZBoN
-         DmNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478920; x=1798083720;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797478922; x=1798083722; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=47rfLw/n81q5Yzj9XTfboLvbdQziVhLNKP7A6jt1Bpc=;
-        b=SS5QBi86yMJ0/1KZCayX6QcjVX8JJfsRgSSRwdRuCQKfLJbOpr1qBi8HB/J2wywNB7
-         HYIoQlBkVkUpcAa8ED09uySp8NWrEN/Kw1ZoN0DW3EZHOylYGuwvmYopWxQ+Gb30FDod
-         ZPMGSZNEyqEpuWhlrbfhR7yEY9b2J0uJ1fmuzafkP48LLI0HNv73se23WQvosRxAMgUX
-         FWpWyyRPNzOouZYfOEd6WcQd4spN0UNNiYjXtwtFEqGlnf+dSYXjSKrRUbHiJNP5+Nzx
-         gsTVnb3KGjwU6BlOQq7L4awvyn5jHPBZ1Lwh1K+P/C9m+RRMl1WfLXsbxzy6rzL2OGQG
-         qd3g==
-X-Forwarded-Encrypted: i=1; AL+hErGceTy8BmRx2pEs+g+ZmUrkhKXpj1nnvbOpgpwYT85YSZhaWqmy4vcpCYpX66UN0m+I4khSMS1VT0E=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFhdpkeC8n3SWkRpSfNWkDLtuShi/PuH9VLo2Qhz6fukAYJe/c0
-	cXLv9WisZhJM3P20Wd4e5nKNNTW4zizAYK+tvjYJWukM6Lux0UyRdKd6gYIQOxVfm3CERAIQpTe
-	/knp8xxWYHmde4Vc86A==
-X-Received: from dybic53.prod.google.com ([2002:a05:7300:c735:b0:387:27c3:7fd9])
+        bh=BtdAZLAmJdNiizM7Sd28TI1A+9QjjkR5N2fuWcP2Xv4=;
+        b=eySENfAxoriXg/msf3U6nQo/QMmtShyBL0yr35lR+qBaP+nuVyv08+e1tML/Lld0Fz
+         Inn5iHjcPa62Ctm5i8YwffViFueTck/ZnJ0g8BvQ86O0g+lMjmSxrdl1vP/pkogU3PVx
+         xQJT9CC9ME7gbuafRTOCBD8dhTTctsgboKRzN0767N+MLx6OnW4m4+GQuFkaPzI6fz4C
+         zhqp41TPTAbWB+bGCOjdSbI5psSB0db0MSdK1mcz2eNwFMc9Rkbq7xsbtwBQ/+t281xP
+         hUMOYpnWis46ssdKyRsoSthGgkNkbwnaWi5YjWlCIVl74pABUehuoo59jUywOXTSN6wI
+         +w/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797478922; x=1798083722;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BtdAZLAmJdNiizM7Sd28TI1A+9QjjkR5N2fuWcP2Xv4=;
+        b=YFeZX9CX8YOOn05dPBUyneDDaERyzdtDQBdAmZUquYFYo2yV8m7I4fdlwGNsrDJKU1
+         ZhVw5dkVR6bgQE7yK++L4hCTLvIidwuKWsiDZlSyBXHv9ghUez1GyECmq7r3AgMczLsM
+         ru4WTLPnDAGJhY7c9RMHI27T+3Sh7Wd+z54Iim3Ry5/B/jU8wEwcsZKne8RD8PuNuST+
+         IP81H7TsAQrAxwPPyZ4/bgQFwNsWFTjRsqn6G91ZuOLezxpAi7C5OcQulFZKG3s5Q152
+         +FAEG06u4fuqEG1I1QEQRz/D4nyztBxiNfm6PpzWqXP5wMnmCHst8nC0M2FlXrBSKc4D
+         sD7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHWwLkSeg5lZIMBHYNWQ1gL540gCvu1MmJC+sCDCKu3Y04PpY3F6aIzGb9bgcnk04w7YIqehB4TjV8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH6GmDETjjpp18wx8UObeUZHxda2QthnpVcVvXAdREWpeeIZOBj
+	YDz8cQVAj2se5cmAP9Uc7xunvCj5h2qB9hZ5xEe1sXOAnfWIV8gun00A2NV/m1g02lGy5cW22/B
+	NseeY5d+zhH7sKV8skA==
+X-Received: from dlbvg13.prod.google.com ([2002:a05:7022:7f0d:b0:1b2:4da6:71c1])
  (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:6147:b0:387:4f69:3c1a with SMTP id 5a478bee46e88-38a72215163mr646040eec.1.1797478920034;
- Wed, 16 Dec 2026 19:42:00 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:41:56 -0800
+ 2002:a05:7023:c9d0:20b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1bc0a6fbd31mr409639c88.16.1797478921141;
+ Wed, 16 Dec 2026 19:42:01 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:41:57 -0800
+In-Reply-To: <cover.1797477291.git.penghuang@google.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <cover.1797477291.git.penghuang@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <cover.1797477291.git.penghuang@google.com>
-Subject: [PATCH v2 0/3] sched_ext: Fix proxy donor blocking on class switches
+Message-ID: <f3118be4892e7aafe2865fb30af7a5b408add480.1797477291.git.penghuang@google.com>
+Subject: [PATCH v2 1/3] sched/proxy: Don't reset donor when blocking current task
 From: Peng Huang <penghuang@google.com>
 To: Tejun Heo <tj@kernel.org>, Andrea Righi <arighi@nvidia.com>, 
 	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -91,61 +95,47 @@ Cc: David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>,
 	Peng Huang <penghuang@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Commit be8be8acb268 ("sched_ext: Block proxy donors before taking
-control") blocks retained proxy donors before entering sched_ext so a
-blocked task is not carried across scheduling classes without sched_ext
-admission.
+When a running task blocks on a mutex in __schedule(),
+try_to_block_task() sets p->is_blocked = 1 while keeping
+rq->curr == rq->donor == p queued. If pick_next_task() then drops
+rq->lock (for example in balance_dl(), balance_rt(), or
+dispatch_core_pick() under CONFIG_SCHED_CORE), a concurrent class
+change can invoke sched_proxy_block_task(rq, p).
 
-This series closes the remaining class-switch gaps into ext_sched_class
-and fixes two latent issues exposed when blocking proxy donors across
-all class-switch paths:
+Because task_current_donor(rq, p) is true while rq->donor == rq->curr,
+sched_proxy_block_task() calls proxy_reset_donor(rq), which hits
+WARN_ON_ONCE(rq->donor == rq->curr).
 
-1. Avoid calling proxy_reset_donor() in sched_proxy_block_task() when
-   p == rq->curr (for example during a mid-__schedule() rq lock drop),
-   which otherwise hits WARN_ON_ONCE(rq->donor == rq->curr).
-2. Defer blocking a retained SCHED_DEADLINE proxy donor into
-   sched_change_begin() so switched_from_dl() still sees
-   task_on_rq_queued(p) and runs task_non_contending(&p->dl, false)
-   before __block_task() clears p->on_rq.
-3. Replace scx_prepare_setscheduler() with scx_prepare_class_switch()
-   in both __sched_setscheduler() and rt_mutex_setprio(), keyed on
-   prev_class != next_class && next_class == &ext_sched_class (and
-   guarded against SCHED_FLAG_KEEP_PARAMS in __sched_setscheduler()).
+Guard proxy_reset_donor(rq) with !task_current(rq, p) so donor reset
+only runs when p is proxying for a different rq->curr. When p is
+rq->curr itself, block_task() transitions it off the runqueue like an
+ordinary sleep before pick_next_task() resumes.
 
-Changes in v2:
-- Add patch 1 to guard proxy_reset_donor() against task_current(rq, p)
-  in sched_proxy_block_task().
-- Add patch 2 to defer DL proxy donor blocking into sched_change_begin()
-  so root-domain bandwidth is properly released via switched_from_dl().
-- Replace scx_prepare_setscheduler() with scx_prepare_class_switch() in
-  __sched_setscheduler() as well, fixing the scx_switched_all() gap
-  (RT/DL to SCHED_NORMAL/BATCH/IDLE), PI-boosted SCHED_EXT false
-  positive, and unguarded SCHED_FLAG_KEEP_PARAMS class-switch path.
-- Rebase onto sched_ext/for-7.4-fixes (c65f28c86c4b).
+Fixes: 57c75e3ae38c ("sched: Add helper to block retained proxy donors")
+Signed-off-by: Peng Huang <penghuang@google.com>
+---
+ kernel/sched/core.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-v1: https://lore.kernel.org/r/20261122042605.2996910-1-penghuang@google.com
-
-Tool disclosure (Documentation/process/generated-content.rst): an
-LLM-based coding assistant (Gemini) helped review the series, identify
-the prerequisite edge cases, and draft parts of the patches and
-changelogs. I reviewed, verified, and tested all changes and take full
-responsibility for the series.
-
-Peng Huang (3):
-  sched/proxy: Don't reset donor when blocking current task
-  sched/proxy: Defer DL donor blocking into sched_change_begin()
-  sched_ext: Block proxy donor on all class switches to SCX
-
- kernel/sched/core.c     | 80 ++++++++++++++++++++++++++++++++++++-----
- kernel/sched/deadline.c | 11 ++++--
- kernel/sched/ext/ext.c  | 14 --------
- kernel/sched/ext/ext.h  | 24 +++++++++++--
- kernel/sched/sched.h    |  7 ++++
- kernel/sched/syscalls.c |  7 ++--
- 6 files changed, 112 insertions(+), 31 deletions(-)
-
-
-base-commit: c65f28c86c4b80643df67e5835c2f6fc3e9dbefa
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index f7a452123ef5..ef3cb61b080c 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6893,7 +6893,13 @@ void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
+ 	if (WARN_ON_ONCE(state == TASK_RUNNING))
+ 		return;
+ 
+-	if (task_current_donor(rq, p))
++	/*
++	 * Reset rq->donor only when @p is proxying for a different
++	 * rq->curr. If @p is rq->curr itself (for example during a
++	 * mid-__schedule() rq lock drop after try_to_block_task()),
++	 * block_task() below transitions it like a regular sleep.
++	 */
++	if (task_current_donor(rq, p) && !task_current(rq, p))
+ 		proxy_reset_donor(rq);
+ 
+ 	if (!p->se.sched_delayed)
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
