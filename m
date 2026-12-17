@@ -1,72 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525809;
-	b=Y+gy8QcxKqvhQ4SjHt9Wu+tMW0pmShRiQ5MxPCmyeB4sYyTeytAsU15HVSuwdak4rhuZ
-	 /qaejRiCIRtnjFnJqr9HIGgTVpvrG5VaMJp6iBuSw/y6nprevggvPLFysxopVVXiORgu4
-	 srY+JqJuhq+IIMJ9pF0DMDOStLCIMxQd8mrNDLRxHwUg1L00tXC5f24rg3WS+RtnmKjGl
-	 66FcB+Ud4bts3PusZ1VzR/lQ590pSGVNsMVqfm36z+24/dFCWBbfYG2lZC4kXjk9BoDzK
-	 jGoi0Qr86AzGFRj2LAZlcvZ9TAveymgF9NYoSPipiW3AgkpXle9SDa2px/f8rNHiqzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9MyCppZoMoBgh7pKVeGQ/BytLnpyf/Bxw7Ei46s0T5g=;
-	b=p+fdYSKXSt8RMTGUzhtMiB4ZT448sQR1AHw6/cV48ab55XifcfKiQwVzpiGIHeTBxFYK
-	 m6APIXj0M1vMkKAXmc/BFW98ldoBT1//jB6+XbFCUoaG712v6aibPHMVNdOOVLbeioHMX
-	 MErZiJxMRf2yXItg5Bq6fKG1oux/6IYakxCxDa1QDKl5CPSD8ZbVtUo4PdsfW7DnEXFv7
-	 1qNoD5woB8ZnTy+Qb7bGWv0qEY/v+G4tUDE9zbBvZ/G8nalI7SUJ33vUgW41Ox1Xapa7G
-	 cS4he8HaKlw68oypKxdM/9fXMI3SHtsOhijOWOSzZAgfQqKt+uxVbZ7O4m+jAT8+D/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=od2eNVII;
-	arc=none smtp.remote-ip=209.85.128.70
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797526442;
+	b=TYcqfU6hfWOJfqhjK+c2/r7Ywv8y8h2pO6kJX2peNpVPHLuC20y9M2mYeKditEeWcCrO
+	 LlKojmoRILkdgH6DUeAnJZS1WUAp2UdFw7kN8SAiIfpYMZ77W+S9BkvprleyZPrvASNXK
+	 bvoNgXWjZXv/dUWkP3yxOZ8nAjF7eItnUoKdY0GFhUiTkxTLJZOpS9wpfUhURoBV2Vnta
+	 EbvvgBg4uGDkqT/DoJscSKeYUzeOR+T4jQvlRmCjE1QCvaJRL1lu3Y3t6U/tJ2WHt5pDm
+	 UVho08xTunAd2cXb3XNctC0zpeSSRZYsYVNYQWDdRbIWwng3FnRFOUlEPKI7A3fP3BA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526442;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2a809+MEKsN6zWuG+HDrFK5EUIgMe8BsgntE2yU0U3E=;
+	b=q4xEkCImOzwjB2vi6K8q3eXj5QhHUrmjbRI71Au3FzZREhfrhSCuHFgT1as7trCNXzQg
+	 MAMlb7Uy1tREBxi5jAPkrSkfIGptSLlwJ8c2qLt+C0gNzS9Uhr4fVae3Z/K40ku1Sv6PK
+	 XIjEX8T75H/dS77oq2YVlHIc53n9OgHoTHwD2dmFW3E9W6LxBk7jUgh8Fvppfd7C88NKn
+	 kGrB2Hvm/syLBx07EvdQOsu1oChFyK7Di67T+qhP/WQCEUYEP2hMlj59VZCuzyFOzMR9f
+	 eL3XI7k057peO7SUNH+NV8OwQIAQlYf5KU3vGzjcABCq06rzDXCxXE31m5wpzdX3P3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lItqSNkC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010058.outbound.protection.outlook.com [52.101.85.58])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985F8606A31D
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 16:43:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A239E606A32E
+	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 16:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A239E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=od2eNVII
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bbe929886dso11810875e9.2
-        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 08:43:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797525807; x=1798130607; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9MyCppZoMoBgh7pKVeGQ/BytLnpyf/Bxw7Ei46s0T5g=;
-        b=od2eNVIIV4dCjGe0NfUdrDOdluZ+D7KHe20sbKuXPMXHcPNQOV9X6ECGdMeWb78p49
-         dzb9sA2kNeuOK02yvYU1zEEtsAaQGWx0Vc2uFTRhSElcFxym3TQ7lV/Pect95UzZfHly
-         3OebjniDkLi/VzFB1PPd7wmLHdSXfKlTx0E0Ga7jF0kovEQBvlkjGgll15BbfXDF+KSJ
-         rGMiesP9abLNqKhUXD1ErLSZBLBGk8esIJzG96KVgsWTWCqBJEf2oPQjxZxNu1vXwHId
-         kGsfYshvDOU92t7ko3GverV9W/Pf9RP1ePlZuPARLeJBSUvW0FJaA5/vUf7d3ZrGbALc
-         +XXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525807; x=1798130607;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9MyCppZoMoBgh7pKVeGQ/BytLnpyf/Bxw7Ei46s0T5g=;
-        b=mnZfIB1PKjWylivdMo6k5q6cWwwS89z2vxbvHF5P07EI67G0eqtboJKsWNZ+kd38Mv
-         xcKPI5eFHDPJosZGgBMQrjtunNoGht1NtisHrSVu3RLAdIxEjEbexORpeTAzv7CQP4VH
-         PkZN45tylkxAQw3V56l88R+VY/pXHvwWgXz1BO/aYrYErBA3oAKekM4B7hiDLx/5USAa
-         Jx4Th4NdYVkcUmvobCAzy/rfcyvjy1MzrpxOYZctWolneHsyMDWNIGKR1AXry/yDwFLr
-         CUn8OaUuoBrmjIz3OYptokbN7ExqPfkfqFblzRQuG171mAXV5dqfn3QW5hJ1KIYDvLsH
-         UXiw==
-X-Forwarded-Encrypted: i=1; AL+hErH6ZVXM7NSZ0xcFASfWhjrjRvZfmQzgitbCfHpH0668nP9L/6Cmg1JoNTPWzvEImhwAIl92cpxlS18=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHJBNqWNhTLWveHpU38Z+D7BMcabl5PTeHOzEcl1qYFLHPuP2P3
-	OYvevF66AkAnezKXdT+6S3NXbnwQ3hCgDbctVQ49tPvvKn4bc44oG3FUQIJ5SOoiCdzZDv8JJpj
-	beoHxm4IOMSF5nQ==
-X-Received: from wmsy2.prod.google.com ([2002:a05:600d:6002:b0:4bb:73d5:ab38])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1f91:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bd9e0ebc00mr45759325e9.25.1797525806786;
- Thu, 17 Dec 2026 08:43:26 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:43:25 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lItqSNkC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VwBCYe1r//5Q3v7U6FTbcNTWxt3r2Cuy/p/PZ9fik7i8mNddcaLfwXMKvDNY0FIM5EYTzMf1suNVN+xRAfM6ioQqtdah+pasucLWlx5pc1gf0DJn9OdyYFIzWBWNQfChA+8bj29EdNXybEwQD7RRpbIBvQl0nPP9bFi1cArTiKwm8jFbQW8MTH4JQMBkFihixvnqFxZpwU6IeDAapmfzih+aloUgpw4M0UsaPJvYhungdHpNh4m98vN+3+B3JggBaepU2flrYnwTh7yu738rm4lYYKn45ukGzgFnXOqUusP7SX8ezqM+x6kvUEXlGkm5NH2ahCiPyGuHwSqegPV4MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2a809+MEKsN6zWuG+HDrFK5EUIgMe8BsgntE2yU0U3E=;
+ b=m53ayEGqdwJI7VATq+X6jj2POHAFvuI64DxJU2Q9xcpAneqy/Y5aVVQZ8lX2v2j8/mSRTU6ROwLZ9775eS7n1OK1XRqMPAmo4URP0iBqe4rE2AHDjlIzFFZHzpOVBGlIL5RwxT3xiIl8eF9RUjQwe24n1biaGisWQVLRJSv3xPOCXF7Rq50HcVYuu19cgNJiUP51EEyTbC+XcyjxU1v53hxL5lYxNRwrQsdvEVUm19kkYbss1vwcy/hkU5C/jPz8g8FUrcdOaufWlzi87oJ5BgY8rZqoAhtZ0oeAZM0XGLWbOKExPYOSaHEOasgpu2xbuUBPXwAX7sFZxwbqBEQmMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2a809+MEKsN6zWuG+HDrFK5EUIgMe8BsgntE2yU0U3E=;
+ b=lItqSNkCdZ115WaLG6ki30tCjLZvpLuP2T2fUjodDs1x9MWsb0492ZpDqUx7e12bkxvThqLJ//Al2y8LxKSWwtZRbwuWGnB6cX01GBHBiOQ/1oa2L9B3mRGEA9J9TMTHhUzd2L1Kb2h7I7ba6AO/vB0eWVJUKr1ZwlvR+mIjnyioDaH2E/8tLmMKN020BuVBaScXb/c5O7c8DJ5l3ih5rvNGM76iX3Kr28V1Vv5AGqa5MlFjEmAFiWatpbUmbnoRfz70fVryEI3UfR/S1xAezhdEgPtT/Ifmczf5ITZmHLx3mgzuupBWS5aznMda2xnehfqxerru9nrokY9uQXfm+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by BY5PR12MB4243.namprd12.prod.outlook.com (2603:10b6:a03:20f::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Thu, 17 Dec
+ 2026 16:53:55 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 16:53:53 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Tejun Heo <tj@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	John Stultz <jstultz@google.com>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Tao Cui <cuitao@kylinos.cn>,
+	Peng Huang <penghuang@google.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/4] sched/proxy: Handle retained donors on scheduling class transitions
+Date: Thu, 17 Dec 2026 17:52:33 +0100
+Message-ID: <20261217165341.2976299-1-arighi@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR2P281CA0029.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:14::16) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -75,77 +108,154 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217164304.911435-1-jpiecuch@google.com>
-Subject: [PATCH 6.12.y] sched_ext: Skip put_prev_task_scx() ENQ_LAST warning
- under core scheduling
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Kuba Piecuch <jpiecuch@google.com>, Tejun Heo <tj@kernel.org>, 
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|BY5PR12MB4243:EE_
+X-MS-Office365-Filtering-Correlation-Id: a3447955-739e-46d0-e9e3-08df5c5e54ef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|261022075727099003|18002099003|261028144727099003|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|6133799003|11063799006|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	25k/Suz35fQR8gRMtylzhlmqTPqV18kGQFc/2IsO4PqFZCL8gwNp6gBb+M4L5qqbGgaVXJW9xn+lX3j3kq3U7fQO4YHLLZPt7INyJ9DVs/77+q74CFL29V4UYouJCWQWiDgsTOACraj8bUBvcU1VFaJZ+XBGEe4JDYdzIBLvmIjY1y1b89tC9Os/iG1/kZ0wA9nv8htYSOl3eyCNmlm5huzXCFUlwaF5ASF1+s/hYUUQL/2mQugX/H411JPYuaytG+pOpyCaz+tWHkPqQ39qe8E1yU+n5ikuqzcmZj8oglpoYDZM8Ytix2IkE6DOBjL0oT49AhXzES4lnBE1jmmbbzwH3aINSuclzLAoZs4LhEy1/ql/ug0awBWEu++ElHG08hs4DW5XoHJO/3XVccSJ9DCV9aSZ6X3Qt7lW4JGeU0nWxnNBoc9ooJMd/eJMwuMkUp1t61QU8/KfiqEkcXGOLc4f2WH720iOVPark5YrW8yA8e/uQr+xI3i1Zc4jS6bZQmk7bjMofSwcWkFf9OcPxWcouJYS/QsBsOIrXsoSIhOK1NIQMNIHn00H3FdVWbmpr6glnGJFRFAqQWuxZt+JJbChx67YhN0gmZfd33GhzQGO6xTrIMOUks7GPqdS4t8lKq7snWeS5xr9qyehQTOLpWEIH05if+dgKjnkrwwKSJs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(261022075727099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(6133799003)(11063799006)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?dEsPbTT4mLcF+r0ehTkbQfC18LeUeo97IywcmXlcfl6I7RFyt5uBoo2hyF4M?=
+ =?us-ascii?Q?8yK9Jc3Y+TliOSS6BXqzDbgCj2DB2XUwA7pyuQo6UlNJvaIUXYWx//b9+AXg?=
+ =?us-ascii?Q?YajreBrxp9O1b9QnqP5VKNWGQuiqL+u38vrl7vc1/r6VQtUYZQu/elHeBgUN?=
+ =?us-ascii?Q?eZM3S6D7P2KYrZm997gMc5yhWZu8nc3+vWnZhovKL1Fe0g0gL5t+z5KEiuXY?=
+ =?us-ascii?Q?cSuMcZG9vtJLB8CZ7bpOFn+cIaC4uuYC9r6zxTcjxZGnrQptSwkhEmGwo098?=
+ =?us-ascii?Q?GRa25H2169e85Y+8pcCA20usXfOktD+8cG9gNGw88Lr5uKEh6LOrJzVcRKxA?=
+ =?us-ascii?Q?bVJ3HhL2oK56EmO7tmvcu9TnY944oJfl0UvPhm0Pn/oOVNR3nYR5IYXlbxko?=
+ =?us-ascii?Q?55HotvVjrg86IEdpEcocAFGBKP8wLS0moYij7RXkjrpdC88LVl3SqSWCAUHx?=
+ =?us-ascii?Q?bhGsKgY2M1NtRCJnKtDZUvFnlnoEBQOo0UIbwwUijKpehpmi9eOiC5cVdjCd?=
+ =?us-ascii?Q?X+8G5Vk+VG1G47oqD5xgKm7ggB9/tBN6pXltmN0egX6TzqH+Fi42NVAMm224?=
+ =?us-ascii?Q?aLBlD4rspWI/RKv3R5Uj7bJnj8dbw6JEKyIczQ3FGX9tRaUJfKbJZ95UnUq6?=
+ =?us-ascii?Q?M0/igEOTidzKY0DAtwdJ3TGkS1aEZbTaRL4VW1v2LhNca8PkPFCNh9xolQ6C?=
+ =?us-ascii?Q?oLqaqb6PE+rZJ9MZqARERNjd9yYNW9sJ9Pn5z0w7AieZgi+bZFcQ896uylts?=
+ =?us-ascii?Q?E1J/aa5cqE0TZvKm17yI419i0TwLVr4PtzlvrpKiGdbtX2Jh5CmjNSorKZvg?=
+ =?us-ascii?Q?VNQq/O1Ows7IkR6qYV7sPlrvTDkqHfP8hUvbQc+3JWvEvu/mt3rhgYU0uNep?=
+ =?us-ascii?Q?A3X2IUKrqWtPHHPJ2Sm/DX2ha5yA/4q9EBCzb2f7DWBL2WysSMgpNaMUFhCR?=
+ =?us-ascii?Q?BbBJs4zwCDSDT1R6muBnLUDtHam9waagtchdHPcQnd4vEOj6GeuRpmIceUf1?=
+ =?us-ascii?Q?W2bEIJrz6ePLO/vkEvAHRQno9eh5IOj0Ug42w02ouEqz1bkFKXt0aS999GE8?=
+ =?us-ascii?Q?c9RgkVdfMxMzOHYvOtcFicPlu1lu2XAchlhuObYaFwZp8kZkwwZQGHiJkzSw?=
+ =?us-ascii?Q?J1Snrh53mfbaCPyxI8QI/JMpIgBA+xEQBPvmw8lahi+OCIarxMJfIWh/LFEe?=
+ =?us-ascii?Q?qTSqsM6WlnrU0LUPNcFqAtzbaqMwNmCOcb/qBr5oNzvhN5LEontC7tCinuKv?=
+ =?us-ascii?Q?knv4XrBA2hoADMfBk+AZ68MVTZhCnSzm/uaVOItxEdsa8cmkNJvdFJO4CnRD?=
+ =?us-ascii?Q?V3ZOGTwiQm61Y2P9ytoFfEiJ3fJ4VgF6GVpB5KeAcM8lV4o6SGbuFH9btAm9?=
+ =?us-ascii?Q?zHn6UkhVs9rDpAQFCo0YK38XKqvfLGioH5T5NiXdzNzKOlsLOr2hE/2fQvjj?=
+ =?us-ascii?Q?UbyB9Bt+rGvg1uRuEQsHcKvJq3mekWdk/DwCVwPZw+XHNbAw405A/v883J6q?=
+ =?us-ascii?Q?ht3jh6IDXD3gFqICfTrGw7apbTEsVrmWooSNdApn7gnW0W+sKD37Coc+aAfe?=
+ =?us-ascii?Q?7oYu1b4QGGfR6d+GXLF8peiO8wNw4EoECFo5Lp68KDeUrWUTmJf8SHgxtKca?=
+ =?us-ascii?Q?U5kTWIW3s9+Ay9JAwAoCGuJ7sKkkOHuWEtlgcfJREcR0Mr5lHdBsBrVc/JxC?=
+ =?us-ascii?Q?H3iKFb/ZcYS63e1x4Tl3BsMIN5Os3Y2Wcni+cxpWKAzN8s8PsK1w9rrCp0po?=
+ =?us-ascii?Q?yLTCY7kyFw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3447955-739e-46d0-e9e3-08df5c5e54ef
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:53:53.7349
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9K3CZpxMjPpWv5QECjdQSi4aYZCZmOPfoCSB1joLOW7NeLHsyXDvC5PuU+btP98rr4Mkc9i2yT3KQ2zGejhJLQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4243
 
-Stable commit 6267ebee9f2f ("sched_ext: Don't warn on core-sched forced
-idle in put_prev_task_scx()") (upstream b7d9c359e5cf) gated the missing
-SCX_OPS_ENQ_LAST warning in put_prev_task_scx() on
-sched_cpu_cookie_match(rq, p), assuming a forced-idle CPU always has a
-cookie mismatch with @p.
+Proxy execution keeps mutex-blocked donors on the runqueue. A BPF
+scheduler with SCX_OPS_ENQ_BLOCKED admits donors that block while it
+owns them, but sched_ext is not currently designed to pass it donors
+retained elsewhere, regardless of SCX_OPS_ENQ_BLOCKED. To enforce this,
+explicit hooks at the entry points into sched_ext block a retained donor
+before sched_change_begin() records its queued state.
 
-Core scheduling can also force a CPU idle when both @p and the core have
-cookie 0. If @p is an untagged sched_ext task with an expired slice, a
-cookied task is picked for this CPU (from a higher class or the local DSQ),
-and an untagged task on an SMT sibling wins the core, pick_next_task() sets
-rq->core->core_cookie to 0 and skips sched_core_find() (core_tree only
-holds cookied tasks), forcing this CPU idle. put_prev_task_scx() then sees
-sched_cpu_cookie_match(rq, p) == true (0 == 0) and trips WARN_ON_ONCE when
-SCX_OPS_ENQ_LAST is unset.
+Tao Cui reported [1] that rt_mutex_setprio() has no such hook: an EXT
+task that is PI-boosted into RT/DL and blocks on a second mutex while
+boosted is retained by RT/DL, and when the boost goes away it is handed
+back to sched_ext as a queued blocked donor that the BPF scheduler never
+admitted.
 
-Replace sched_cpu_cookie_match(rq, p) with !sched_core_enabled(rq),
-matching the relaxation in mainline commit d954004205c1 ("sched_ext: Fix
-rq->core_pick corruption under core scheduling").
+The same can happen in __sched_setscheduler(). It calls
+scx_prepare_setscheduler() to block a retained donor, but only when the
+requested policy is SCHED_EXT. When the BPF scheduler takes over all
+tasks (no SCX_OPS_SWITCH_PARTIAL), switching an RT/DL task to
+SCHED_NORMAL, e.g., via sched_setscheduler(2) or sysrq-n, also moves it
+into EXT without blocking the donor. In both cases, a BPF scheduler
+without SCX_OPS_ENQ_BLOCKED receives a queued blocked donor it never
+admitted: the donor is enqueued without SCX_ENQ_BLOCKED and, once
+picked, proxy execution runs the mutex owner on its behalf, even though
+the BPF scheduler opted out of it.
 
-This is a stable-only fix: mainline made this change in v7.3-rc1 as part
-of d954004205c1, whose remaining hunks depend on commit 4c95380701f5
-("sched/ext: Fold balance_scx() into pick_task_scx()") from v6.19 and
-cannot be backported to 6.12.y.
+As suggested by Peter [2], instead of adding more hooks, let the
+incoming class decide: switching_to() now returns whether the class
+accepts a retained proxy donor, and sched_change_end() blocks the task
+when it doesn't. This handles every class transition into sched_ext,
+including PI deboost, and replaces the existing explicit hooks.
 
-Fixes: 6267ebee9f2f ("sched_ext: Don't warn on core-sched forced idle in put_prev_task_scx()")
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-This patch was written with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
+Moreover, moving a task between BPF schedulers (sub-sched enable,
+rehome, punt) doesn't change its sched_class, so switching_to() doesn't
+run there. Rather than keeping a separate hook for these paths, let the
+root scheduler decide donor admission for the whole hierarchy, as
+suggested by Peter [3] and Tejun [4]: if the root sets
+SCX_OPS_ENQ_BLOCKED, a sub-scheduler must set it too or it fails to
+load; if it doesn't, a sub-scheduler's flag only declares that it
+supports blocked donors. This makes the remaining scx-specific donor
+blocking, and sched_proxy_block_task(), unnecessary.
 
-Sasha asked for this 6.12.y version of the 6.18.y fix:
-https://lore.kernel.org/all/2026-12-14-1-daily-reply-0015@kernel.org/
+Behavior change: a BPF scheduler with SCX_OPS_ENQ_BLOCKED now inherits
+retained donors on class entry instead of having them blocked. A queued
+donor is passed to ops.enqueue() with SCX_ENQ_BLOCKED as soon as the
+scheduler isn't bypassing. The current donor, like any running task
+entering sched_ext, keeps running without going through ops.enqueue(),
+and gets SCX_ENQ_BLOCKED the next time it does.
 
- kernel/sched/ext.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+This also supersedes Peng Huang's series [5], which fixes the same
+problem with an scx-specific hook in core.
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index b460a15796d8..11d3dc5850a9 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -3107,11 +3107,12 @@ static void put_prev_task_scx(struct rq *rq, struct task_struct *p,
- 		 * ops.enqueue() that @p is the only one available for this cpu.
- 		 *
- 		 * Core scheduling can force this CPU idle while @p stays
--		 * runnable. @p's cookie then won't match the core's, so skip
--		 * the warning in that case.
-+		 * runnable. @p's cookie then either doesn't match the core's
-+		 * or both are 0, so skip the warning when core scheduling is
-+		 * enabled.
- 		 */
- 		if (sched_class_above(&ext_sched_class, next->sched_class)) {
--			WARN_ON_ONCE(sched_cpu_cookie_match(rq, p) &&
-+			WARN_ON_ONCE(!sched_core_enabled(rq) &&
- 				     !static_branch_unlikely(&scx_ops_enq_last));
- 			do_enqueue_task(rq, p, SCX_ENQ_LAST, -1);
- 
+[1] https://lore.kernel.org/r/20261112144935.583937-3-cui.tao@linux.dev
+[2] https://lore.kernel.org/r/20261112160136.GF1922751@noisy.programming.kicks-ass.net
+[3] https://lore.kernel.org/r/20261112164149.GE1813469@noisy.programming.kicks-ass.net
+[4] https://lore.kernel.org/r/0e09857f3adcb5a83711458cd7d1b6f9@kernel.org
+[5] https://lore.kernel.org/r/cover.1797477291.git.penghuang@google.com
 
-base-commit: d55bde4653692400e0cbb40c5400b295da34bf82
--- 
-2.56.1.987.g2ec0ab4260-goog
+Git tree: git://git.kernel.org/pub/scm/linux/kernel/git/arighi/linux.git scx-proxy-donors
 
+Changes in v2:
+ - Assert DEQUEUE_SAVE in sched_change_block_task() (Peter).
+ - Let the root scheduler alone decide donor admission: a sub-scheduler
+   with SCX_OPS_ENQ_BLOCKED now loads under a root without it, and
+   scx_allow_proxy_exec() becomes a static key set at root enable
+   (Tejun).
+ - When sched_change_block_task() hands the donor role back to
+   rq->curr, drop the balance callbacks queued by that set_next_task(),
+   like proxy_reset_donor() does, but keep the pulls queued earlier by
+   switched_from_rt/dl(). rt_mutex_setprio() runs balance callbacks with
+   p->pi_lock held, and sched_ext's kick_sync wait would drop the rq
+   lock, enable IRQs and spin on other CPUs there. The next pick queues
+   them again.
+ - Do sched_core_dequeue()'s forced idle reschedule after blocking the
+   donor, which the DEQUEUE_SAVE dequeue skipped.
+ - Rebase on tip/master.
+ - Link to v1: https://lore.kernel.org/r/20261126111649.208476-1-arighi@nvidia.com
+
+Andrea Righi (4):
+  sched: Let switching_to() decide whether to keep a retained proxy donor
+  sched_ext: Make SCX_OPS_ENQ_BLOCKED a hierarchy-wide setting
+  sched: Remove sched_proxy_block_task()
+  selftests/sched_ext: Check that blocked donors are never enqueued unadmitted
+
+ kernel/sched/core.c                               | 188 ++++++++++++++------
+ kernel/sched/ext/ext.c                            | 106 ++++-------
+ kernel/sched/ext/ext.h                            |  10 +-
+ kernel/sched/ext/internal.h                       |   5 +-
+ kernel/sched/ext/sub.c                            |  12 +-
+ kernel/sched/idle.c                               |   2 +-
+ kernel/sched/sched.h                              |  16 +-
+ kernel/sched/stop_task.c                          |   2 +-
+ kernel/sched/syscalls.c                           |   2 -
+ tools/sched_ext/scx_qmap.c                        |   2 +-
+ .../testing/selftests/sched_ext/enq_blocked.bpf.c |   9 +
+ tools/testing/selftests/sched_ext/enq_blocked.c   |  18 +-
+ 12 files changed, 222 insertions(+), 150 deletions(-)
