@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528173;
-	b=wVb+sRzySspZzF66BBnToRr7xzUq7C7KrAlbXVx4dUqDDwdrxziDTRCeOXHMfIoAGas9
-	 ezwNKP4oShbaqWU36+33DQXI237o0zBnLq9zTBlhzOeqOfhIi3Tlj0XhCJr1Nf5mkJgyQ
-	 Qu1nAAtFQ5x+zb6D+JQlAo6lMu3xrqFsMHAVbs7JIuwBeXPGSyuolwM0LFBwwqTz47d4E
-	 j1zMfPW/PM721zYvVn4G0y2E2Y7U+8e/grrx42xP4/BioHVX7a2AqXGOQJaMiHfwMI4nQ
-	 SnZImHZiYVM4Fq8rZ1e6ttw1I3JmN6TNdvhZqja5A1UbfqzljrGvr5l6TNby4k9dFtw==
+	t=1797529427;
+	b=As3EOHPTZdH3ZL5lh5vpjp9h0R6OARtvksVMP7mNr8MwkQEQBwM9yZa14sOuUk4qJN/E
+	 DzbOjDiBVc00320dkplnpyy3MNLECYq6ZRE66KYqeegV3BcmMQQcrb580HtscL8I+qvgZ
+	 acwjRN+4wNKLrQ/yY6R7kkCqqwV2E4cia/PjsTbLVcTsWB2iN3cwPAeTP0GEPyBoxmWMx
+	 /GeqjeJ5IZzZ4s3y8UUY2rHozEa3e9Z01MaJd9jNmKaBdUQtp6nT8nHiq62jGn+fPNnxs
+	 ofyTQRLCxHU2A7JQ73i4UWSZzn8RvvwDHpUiUW3XR61cK92hKRsABt/EgXziPTHOkEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528173;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7LoHkzK9CUciVB9YPQY2nmlfyt9Bw75ZBi31iLZii3w=;
-	b=Vv/OXv6l8PrlzNpuq1g/4+2FV8Hj1jHeR5B/yFx/6li1kH6942CV/Z4D8a4i5Vi3jsWk
-	 yJJs3tgap0sS29EZ4lc+aZJvyvcWF4KpEaN5d5s+XOcGJuxh59QYUMzLeU4bBlWAqE6E+
-	 MvI47EPNEqRhXo5MCaFyNuzsufB7dGF3R3349zv5JhoSpJlkmfp/24/Wi9h7gPkVHFgcl
-	 tDYIDxEsCpyNd3yEzVMDvkXG0RGRGqLZTd2Pamx+yZoheqPMAdT4dFkklibcvebBwfR63
-	 a2M0d/5B/CiYjuE0ekvKdM33aBMXnj3d6Gu+6Nl0ust4qBvYzXfq/HhMhImMeFqo/hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=RdPTZILs9XMRH0FoB987raISll69cHVZya5T41AIydw=;
+	b=KdahR3UJXDJKSv6sYQCpMxXoTXIVqk3mwKHiUQU+soyVUbC6XCcEdL2GJFD6hS2U2hfA
+	 hWWviPMNOXrB9pmG5g0LYrhmKHIYl6ol+VGhQ+W9/vbay2a50YU/fz5hoWXPZjfpgj0Ql
+	 OZeERcJPTgofGTNtB0V7jQhR7OFetxkfFw7lpN5/6kw96XX5gPhlspoXLfYmKDikIzX2Y
+	 f5qnWXl1ZeGmdhq8W/Hs2l214fbybwqmIAUv65z4K4jPhj69CR857kTfP57uTPQjtahzc
+	 P73YhfgAJwVWrqq/bM+bVk98o1Nn0j/SoqoA0X0peBtb4PMai0DJ//6fzc06fw072sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TXdyuz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="T+Uii68/";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4AF606A681
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 17:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A6F606A329
+	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 17:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A6F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TXdyuz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B650C1F000DA;
-	Thu, 17 Dec 2026 17:22:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797528172;
-	bh=7LoHkzK9CUciVB9YPQY2nmlfyt9Bw75ZBi31iLZii3w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c4TXdyuzlw73Lr0syWs/DBcnFco023HvosANfxlaxOuV9yeobe5Mke8mgECGSbszI
-	 8gL8hD2CiYoIAF24pObeo9GO/4HNeFjbP5n1bQ7toouI7287EVDyQ17ovCHUXikXL2
-	 X5uiEW4kpva9TvtYwcM0scTZQtPM0W5M9K8JrUBMN00dMedmPoCjV83Hkhp6SIiVr5
-	 gUC9NNFD3k75rmsXT9QnkeQo7uhxH1qPvE5rf6nQxtruZer9NTJmKt06FeQj2YQol4
-	 IbgmcSTAAbxtT95bvldF1ze6P85xx3b6G2XOtdUqZxEXwlaOp3Sr3e8IjbTMFaci7J
-	 gzDXtZEg7R7jQ==
-Message-ID: <sashiko-outbox-275758@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
- retained proxy donor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrea Righi" <arighi@nvidia.com>
-Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261217165341.2976299-2-arighi@nvidia.com>
-References: <20261217165341.2976299-1-arighi@nvidia.com>
- <20261217165341.2976299-2-arighi@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T+Uii68/
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso1158546eec.1
+        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 09:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797529426; x=1798134226; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RdPTZILs9XMRH0FoB987raISll69cHVZya5T41AIydw=;
+        b=T+Uii68/RMj/4o8EF1LS1lgun4aiCiAfHUzR2pF+V3rJF62n7WRiogJanXJs19t7Ug
+         DZ/4Qq+BVXS8NkbuKIg410qJKG1MTm1wXLFmTF/oTP7kloSTSryseQhYslZ6VZmXr/d8
+         b3UYf9VtQhbZiKl528djFLPPBanFafNln20i3GbzxP/OWlPWjdc6Cs/i3zcj4zCqTu4u
+         3/1SkmPNCBnoEsz3hXHU7B0nBzQQN0PQy2Va/V+tt8jIzFDx/ksPTXdEi14SOSlHEVd4
+         m4bxwKxS+eVTuug/186qtgIts0utfeeMBIgS8/TVpbB9+GC/0oRxRhItOjwGMqr6whha
+         2Neg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797529426; x=1798134226;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RdPTZILs9XMRH0FoB987raISll69cHVZya5T41AIydw=;
+        b=LInZjCGy2Q5NCSYtDPWGwFsk+7arC7u8Fv73Dwmn2j/AQdFMAwV40wdohZLRcVCLsR
+         C2cSw/4myAk+SDc08gaQ+c/fXKtWQka02i+EYiEJ1Fd6TLU6ti/JQQLyYHdpdFWsW3tf
+         AiGpFi2QFLUy3hJmyRcGjg+45ntFMVk5MVFsgLLjk6xxfF5MuDyQWdbVlw0iu1Zs/Z0h
+         4BeM6CkVhl0FA0inCYyuGUIMyUxLMC7mwHFhCqjbjWNuMoyimMu4tLmjJNTqaQn1/WQN
+         t+qqU8WSOE3dk7mXJ2fjpsUnFVipSoBA3A2b9051FoweL/w/8KEzslwf08eiclTNJaWe
+         svhA==
+X-Forwarded-Encrypted: i=1; AL+hErG8k6MuR9V/kGcFqY7Cx6+dDfGVjbHk+WJYRcpTWjNaiut1ZXiSu4VieLK/wMwCAfBV5Ca3MNJc8QQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFozaG5D530OxsbNa/LEMzXeXUooCau5En80KRWfer8QNaw12t5
+	K8MF8f0znXWrmdp6Z2CAy/d76Q58/LgKNsZ+lULlVyPI9JnUTRUPaI2JmafjVIYwXPTU/J7VjgI
+	uF51NmxWks93gWcTFwg==
+X-Received: from dycqv10.prod.google.com ([2002:a05:7300:df4a:b0:38a:4162:1231])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:7487:b0:38a:4b1b:1b3 with SMTP id 5a478bee46e88-38a72613d85mr3391831eec.20.1797529425022;
+ Thu, 17 Dec 2026 09:43:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:43:41 -0800
+In-Reply-To: <ayOTyR-jZ0G1RyCP@gpd4>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,105 +77,31 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:22:52 +0000
+Mime-Version: 1.0
+References: <cover.1797477291.git.penghuang@google.com> <ayOTyR-jZ0G1RyCP@gpd4>
+Message-ID: <20261217174341.3069717-1-penghuang@google.com>
+Subject: Re: [PATCH v2 0/3] sched_ext: Fix proxy donor blocking on class switches
+From: Peng Huang <penghuang@google.com>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Tejun Heo <tj@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, sched-ext@lists.linux.dev, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Tao Cui <cui.tao@linux.dev>, linux-kernel@vger.kernel.org, 
+	Peng Huang <penghuang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] sched: sched_change_block_task() transfers stale
-  rq->dl_server to curr
-- [Medium] sched: sched_change_block_task() calls set_next_task_fair()
-  on delayed curr
---
+Hi Andrea,
 
-commit 1bc10cdebc39965e5df0d47eeb2a346f53f9ff7f
-Author: Andrea Righi <arighi@nvidia.com>
+Makes sense, your switching_to() approach is much cleaner. I'll drop
+this series.
 
-sched: Let switching_to() decide whether to keep a retained proxy donor
+I found the DL total_bw leak by code inspection, so I don't have a
+reproducer to run on your v2.
 
-This commit changes sched_class::switching_to() to return whether the
-incoming class accepts a retained proxy donor, and has sched_change_end()
-block the task when it does not. This replaces the explicit sched_ext
-hooks in __sched_setscheduler() and scx_root_enable_workfn().
+I'll send the SCHED_FLAG_KEEP_PARAMS fix as a separate patch.
 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 6dbe73c127117..b84fda75c86a9 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-
-[ ... ]
-
-> @@ -11408,6 +11431,92 @@ struct sched_change_ctx *sched_change_begin(stru=
-ct task_struct *p, unsigned int
->  	return ctx;
->  }
-
-[ ... ]
-
-> +static void sched_change_block_task(struct rq *rq, struct sched_change_c=
-tx *ctx)
-> +{
-
-[ ... ]
-
-> +	if (ctx->running && rq->curr !=3D p) {
-> +		struct balance_callback *head =3D rq->balance_callback;
-> +		struct task_struct *curr =3D rq->curr;
-> +
-> +		__put_prev_set_next_dl_server(rq, p, curr);
-
-[Severity: Medium]
-Can __put_prev_set_next_dl_server() copy an unrelated rq->dl_server onto
-curr->dl_server here?
-
-Under CONFIG_SCHED_CORE, pick_next_task() on a sibling CPU can pick a
-DL-server task for this rq and release the core lock with rq->dl_server
-still set, because out_set_next only clears the picking CPU's rq.
-
-If sched_change_block_task() runs on this rq during that window, it
-transfers that stale pointer onto curr->dl_server. Because prio_less()
-ranks rq->core_tree entries using task->dl_server, this corrupts
-core_tree priority ordering until curr is put.
-
-Should this clear p->dl_server =3D NULL directly instead of copying
-rq->dl_server to curr?
-
-> +		curr->sched_class->set_next_task(rq, curr, SNT_PICK);
-> +		zap_balance_callbacks_since(rq, head);
-> +		proxy_set_curr_donor(rq);
-> +		ctx->running =3D false;
-> +	}
-
-[Severity: Medium]
-Can curr be a delayed-dequeued fair task when set_next_task() is called
-here?
-
-When proxy donor p is boosting a fair mutex owner O (rq->donor =3D=3D p,
-rq->curr =3D=3D O) and O blocks on another primitive, try_to_block_task() c=
-an
-leave O->se.sched_delayed set with O->se.on_rq still 1.
-
-If pick_next_task() then drops rq->__lock (for example in balance_dl() ->
-pull_dl_task()), another CPU can switch p into a donor-refusing class:
-
-CPU0                            CPU1
-__schedule() (donor=3Dp, curr=3DO)
-  try_to_block_task(rq, O, ...)
-    set_delayed(&O->se)
-  pick_next_task()
-    balance_dl()
-      /* drops rq->__lock */
-                                rt_mutex_setprio(p)
-                                  sched_change_end()
-                                    sched_change_block_task()
-                                      set_next_task_fair(rq, O, ...)
-                                        <-- WARN_ON_ONCE(se->sched_delayed)
-
-Because O->se.on_rq is set, set_next_task_fair() dequeues the delayed
-entity from the CFS rbtree, sets cfs_rq->curr, and triggers
-WARN_ON_ONCE(se->sched_delayed). proxy_set_curr_donor() then installs
-the sleeping delayed task as rq->donor with h_nr_runnable decremented.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217165341.2976=
-299-1-arighi@nvidia.com?part=3D1
+Thanks,
+Peng
