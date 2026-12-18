@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585228;
-	b=cIOeyumwQB+ugAhnJesVn8tI0h0BMh/dFdywX5t6rVd8I3+nFTFUh71qzEKUiFX9Hi5f
-	 B9vCd3RDi/eU/1/hjuIQ8/6CSoTJUKxe/d3nmMOdsR1wwpawPjf13pkga8pKhSasYsA5u
-	 HfevAVg+ruxOcETNT4fYy6Z1lF2PwsU2Ix4q9bvrA6f/q114+zf+om/KdsBXw20NOcqR1
-	 7XobiitIM+BiYuTNG8qkp6fGvzkCY4RUbV/0cxt9r531CE4Gyo6AjRf/sauvida6JOtOT
-	 S4FxhdaFLxa8A8VSG8qdBF/HpVczLAooYeZxi05EbXnmukLEtfInLjFhqZIGmaBXWOA==
+	t=1797588851;
+	b=GN7+Wg/RdpNU5JkUEbaq3fpSetRZ242o/mdraZD/TbDMAEg5nVzTYwI1PKH2HrrD8lKz
+	 ztN/m1kxREOhLWZLZKeZZl44/TYg+i5LnSj5MxUjvRBRyJHPp1FuYskdGmUtt+vWUUhAM
+	 zS4UmIJpgGnUai+nZ1ZGvfld912jiRDM3zFKOsZPF08GAmnCKhonGNW1lp/3BH9PsfeXg
+	 rkLKePmLC4oj5Ltw/v6yWGQGtNVAvLg1G8KYwX95e0yA0c+jZ9rfUBqjCTjoc1PhSBUFs
+	 0lFQXEp/X6T8O9uPwe4t/MwDW9WCkBTcHIVlA+s5O3Ltom04tbm4+PJtAlNDJBBmInQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585228;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=opK6KF6Foej8ZTGuqtdCcNrFk5O7N9wzZ2pjJ9cRBys=;
-	b=vb5zNALcBs4n07Rs/3V/mPoHHi4HU2GZC1dG/x8Q2wJB6aMLYb8at/uQgvlUWwHQw+Rn
-	 cbU43CtxrAyZOS3EtSuGPbLir+oeswba9/lxmteZbz6xxmh/SjMTQyVggT031xGvr2oeE
-	 Ox9u/uvVuPWUab21zUVDLzJxRIbHoH7+LyykdvN9yIiUXmNllYbgqlDOYakhTsyLgIvy9
-	 eAmbrgp8YFZgnLOF/KWDfEKepSZMEoCJUL9RVgqd5UKn5KN9/sSalfVLlHhLf20rydPbU
-	 kJt+QI+AV/NNz/rO3qbAXvqzaEMLrBaDPKfNJ8CRAhvvG8gnSC7lJSkoL53BANYRYZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588851;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=zjzf4g3RClIJp3Fw20p6ZSSsScxZH14Malzc+2TUEZw=;
+	b=BynOrF9uEdWOphqxWftuN45eRLZb6cC/rEmxyxPzVY3sQLOsATVDfF69lhbI+/Z9l1ZR
+	 qRsf7x9Hp7/eKh4sbDNTtwm/clZk1ADhEl+ZGyX0+oXZW/jpXjjmBc6WMCF4TGxL5DdEF
+	 Y5ZFhY6O3C3VMjDqtugy8Iwh2eQUNw0GammhLVZ8J8lsy3pC4RPlJ89JpdhBV8HR+A9YD
+	 hhrJzkzPvUSvmb8mbe9t46OVjpU/cn9v6lf137DX6soxfu9E/QVkUtGosMLj9nmgq1abI
+	 cDLtWq5my23prIuLLZlWYa883W/nukXoaAMXhKlbPBbseLCCqqO5eVjD/vsQDPN/5Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NlVW01xA;
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="UK2/Tye6";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB7E606A685
-	for <sched-ext@lists.linux.dev>; Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB7E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDD4606A32D;
+	Fri, 18 Dec 2026 10:14:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDD4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NlVW01xA
-X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=opK6KF6Foej8ZTGuqtdCcNrFk5O7N9wzZ2pjJ9cRBys=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797585226; v=1; x=1798190026;
- b=NlVW01xA69d+MKrTfUOQvXz4c/z8+g8F2OBBju4OHdRlem4EJ8TxVzNI9/n+TQqCjf2qBMRG
- JfchuiviUtS63YJ9vs8Ps99EdlO14+BkX1xFTg/7YOJC3jCr/FhvPVneqTi79Prq/JYH8VAfqcu
- hiIBrUVecpBPEBoZXlfnNhQs=
-X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 1a947ab31507cc76;
-	Fri, 18 Dec 2026 09:13:45 +0000
-X-Mizu-Trace-ID: 1a947ab31507cc76
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6385bf21-cc24-413a-86d5-217580ec8144@linux.dev>
-Date: Fri, 18 Dec 2026 17:13:40 +0800
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=UK2/Tye6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=zjzf4g3RClIJp3Fw20p6ZSSsScxZH14Malzc+2TUEZw=; b=UK2/Tye62ZsnB5eSkCvBeV08MF
+	kaJ1Bv+8i/vQOnbZaq8ekWqHJo3Xf56LR9Zs8jpu7nErVRmnz+jtNXAzwq3Sgofi4uxLnN8c2V92N
+	WZ/ve8wdn9CKobTOCfroFwquwhVk3L2qEca9vp0qfjjCkc1qqPM0Fhx5qakQY9Ozf+b+DHncP6ZVc
+	jWYKYSiBnzSC3XKHWWAlEOi7llzn+UoSgYCftuoTZQEOsCQdq2q6V2l3OrJmExgIBsIrzkM4QjHz9
+	WZ0vS2RIcDvefA8YEEqZYXN9w7+MZbtqdpHqQc7R2cD+ykNIvFKUjbhLEhu4amNbbariuGSmAcjq9
+	JtnPbh0g==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeUyR-00000008QTK-0j0y;
+	Fri, 18 Dec 2026 10:14:03 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 69A9230301A; Fri, 18 Dec 2026 11:14:01 +0100 (CET)
+Date: Fri, 18 Dec 2026 11:14:01 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: John Stultz <jstultz@google.com>
+Cc: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>,
+	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
+ retained proxy donor
+Message-ID: <20261218101401.GC1480904@noisy.programming.kicks-ass.net>
+References: <20261217165341.2976299-1-arighi@nvidia.com>
+ <20261217165341.2976299-2-arighi@nvidia.com>
+ <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -58,51 +79,72 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, Justin Suess <utilityemal77@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Josh Don <joshdon@google.com>,
- Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>,
- sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] tools/sched_ext: scx_flatcg: Free the stashed
- cgv_node on cgroup exit
-To: Mahdi Alizadeh <alizademhdi@gmail.com>, Tejun Heo <tj@kernel.org>,
- David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>
-References: <20261216200145.99303-1-alizademhdi@gmail.com>
- <20261216200145.99303-3-alizademhdi@gmail.com>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261216200145.99303-3-alizademhdi@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
 
-Hello, Mahdi,
+On Thu, Dec 17, 2026 at 01:56:30PM -0800, John Stultz wrote:
+> On Thu, Dec 17, 2026 at 8:54 AM Andrea Righi <arighi@nvidia.com> wrote:
+> >
+> > Proxy execution retains mutex-blocked donors on the runqueue. A BPF
+> > scheduler with SCX_OPS_ENQ_BLOCKED admits donors that block while it
+> > owns them, but sched_ext is not currently designed to pass it donors
+> > retained elsewhere, regardless of SCX_OPS_ENQ_BLOCKED. To enforce this,
+> > explicit hooks in __sched_setscheduler() and in the root enable path
+> > block a retained donor before sched_change_begin() records its queued
+> > state.
+> >
+> > These hooks don't cover every way into sched_ext. For example,
+> > rt_mutex_setprio() has no such hook: an EXT task that is PI-boosted into
+> > RT/DL and blocks on a second mutex while boosted is retained by RT/DL
+> > and handed back to sched_ext as a queued blocked donor on deboost. The
+> > __sched_setscheduler() hook also only triggers when the requested policy
+> > is SCHED_EXT. When the BPF scheduler takes over all tasks (no
+> > SCX_OPS_SWITCH_PARTIAL), switching an RT/DL task to SCHED_NORMAL, e.g.,
+> > via sched_setscheduler(2) or sysrq-n, also moves it into EXT without
+> > blocking the donor. In both cases, a BPF scheduler without
+> > SCX_OPS_ENQ_BLOCKED receives a queued blocked donor it never admitted:
+> > the donor is enqueued without SCX_ENQ_BLOCKED and, once picked, proxy
+> > execution runs the mutex owner on its behalf, even though the BPF
+> > scheduler opted out of it.
+> >
+> > Rather than adding more hooks, let the incoming class decide: make
+> > switching_to() return whether the class accepts a retained proxy donor.
+> > When it doesn't, sched_change_end() blocks the task instead of
+> > enqueueing it; sched_change_begin() already dequeued the task from its
+> > old class, so finish the block without dequeueing it again: hand the
+> > donor role back to rq->curr if needed, account the sleep and clear
+> > p->on_rq. The callers hold p->pi_lock, so the task cannot be woken and
+> > migrated underneath.
+> >
+> > On the sched_ext side, switching_to_scx() refuses retained donors unless
+> > the BPF scheduler admits them, which covers every class transition into
+> > sched_ext, so the explicit hooks can go. The root enable path also drops
+> > DEQUEUE_NOCLOCK, since the hook was the one updating the rq clock.
+> >
+> > A BPF scheduler with SCX_OPS_ENQ_BLOCKED now inherits retained donors on
+> > class entry instead of having them blocked. A queued donor is passed to
+> > ops.enqueue() with SCX_ENQ_BLOCKED as soon as the scheduler isn't
+> > bypassing. The current donor, like any running task entering sched_ext,
+> > keeps running without going through ops.enqueue(), and gets
+> > SCX_ENQ_BLOCKED the next time it does.
+> >
+> > Update the enq_blocked selftest, which checked the donor state after
+> > root enable, accordingly.
+> >
+> > Fixes: be8be8acb268 ("sched_ext: Block proxy donors before taking control")
+> > Reported-by: Tao Cui <cuitao@kylinos.cn>
+> > Closes: https://lore.kernel.org/r/20261112144935.583937-3-cui.tao@linux.dev
+> > Reported-by: Peng Huang <penghuang@google.com>
+> > Closes: https://lore.kernel.org/r/20261122042605.2996910-1-penghuang@google.com
+> > Suggested-by: Peter Zijlstra <peterz@infradead.org>
+> > Signed-off-by: Andrea Righi <arighi@nvidia.com>
+> 
+> I have also been getting automated AI review reports on this, similar
+> to what Tao and Peng raised, so I'm glad to see this getting sorted!
 
-在 2026/12/17 04:01, Mahdi Alizadeh 写道:
-> Take the node out of the stash and free it in fcg_cgroup_exit() before
-> deleting the element. Also drop a node found in a fresh element in
-> fcg_cgroup_init() instead of failing: try_pick_next_cgroup() can still
-> put a node back into the element right after fcg_cgroup_exit() deleted
-> it, which the commit above mentions as parallel users recreating freed
-> fields.
+Yeah, if only those AI things could actually search LKML and find
+duplicates and discussions on the issues they find... :-(
 
-What prevents try_pick_next_cgroup() from putting the old node back
-after fcg_cgroup_init() has installed the new one?
 
-If the stash element has already been reused by another cgroup, the
-xchg would replace the new node with the old one and still hit the
-"unexpected !NULL cgv_node stash" error.
-
-I checked that disabling the CPU controller succeeds while flatcg is
-running, so the cgroup itself can still be around when
-fcg_cgroup_exit() runs.
-
-I haven't reproduced this race, though, and it appears to predate
-the patch. Am I missing some synchronization that rules it out?
-
-I also tested the mkdir/rmdir reproducer with empty cgroups. Stock
-flatcg exited within seconds. With the series applied, it was still
-running after 1200 cycles.
-
-Thanks,
-Tao
