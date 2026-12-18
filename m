@@ -1,67 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614212;
-	b=cfmpLRiL7FOjH7Kpb32Ds4KMzwNuSn+UCAFj0DSRW12uegGjttiKXqSmI1JWFjydxGK3
-	 WE4bAnWNvwF/g9L3vWwFFClisW4DkOjuHC6/J9Y16saBJq7NdsyQFhPuP0i8ODxQtzm49
-	 CuMQQvetMVUUoK+XHEcpUgW3Pli18AC06Mp3hCTZfgF2MVkwwPsn0uupgwXFADXLXe2ip
-	 7aUzz+/IiVC6H0cP73zrfmvcrGRAlgybBRJXGCVlGmf5K/mz1pQcs/eL9M6wcVg/bUcPF
-	 Ei7coLGIsNrtiXdIs1sXYoDm1nfjpk+8wQl7ia5h0udz5S4oXWkATKvs34tO+FQc1Pg==
+	t=1797615330;
+	b=CmvUdDH2Gyo3zgR+JHwgIGqSdPQi3EbBoFWbxmvwvFwRK2IfqkwumWD3vE3C0QUpTmUw
+	 QCGQl5cc0TzgZf0a4kEHPOF5jxI4vGsj1SRgLfpGdtvt1bZgXgF0gZZZTlOSw+zYuJs/E
+	 hcCXXtRaWyJh1VK/VQQBuznW8ycPzjOJbYtg43eLeSWyS8b2eyFFY79W+VG312Dv5iVI/
+	 0arHISy+U5puph/G4gbufk4HghPHeEtQV9+kQsXamKudqnoapT8ymtRmNY5oy0eiSh82d
+	 ExXywaI2vPf72Er1uJTR8bwriEVq4yMMdwlmBJTzYkdK+VaJa9+CbaYmfo2PRuEVWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614212;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615330;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PP9IuMU8lskwSloI49txTQMIsu1bsct2IUsxU3O+7xo=;
-	b=NnyG7Gfb/eA3W2iT5+aTmL2MMRL7fNZKkjoTW8K8TsQGjpoR4tjgd55VDR2u9fGa7EKD
-	 kfoH1X3hDPZGU9JreflYO8khVASTeMJCQmf/PKpH2GBLhUi8l6xuY30l2Xl5zu+/YXxTp
-	 m4FfMuqjnJwtMkgpn9dw0PBrFplU8c5HKPLotmtqEuo9ik+vJGALsybIz/76awVzB96Ag
-	 1N0dLU2KWB/ZQi8wut3FCJjX/jhKGXWEiS9PRvzV9HMWXqDZMjh97z8zweWmE770EVCw0
-	 tHagoBQwUthreZ5dgDSjmoKKS1x4Qxf2SVyNPmBBndL86cT8akk8Ol54iTzcYmwkiWA==
+	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
+	b=liYXL9V4oC/4+X7IcyJz1w7AFPrVWRGWYKFKMZk1mPOOUMhtmW9V5QpOu0vOdYUm5SPc
+	 TabmCwy5mwS43/Vs7fh0hATylDBovva93X2Q6JGWVKQt2z4q9i4AsQaJlCEs7IyTbApWh
+	 brFyuc8HBHn/Y1DupcgOXuQN966pR4A/YtWNfMDZ+YwzsRPmVPLwuAYHUvTkCa8dHoWNv
+	 any+BZTZ/1QDe6oYw7jwC1pRJeXqTA6UNuzKGUlKeZRIgaidIW1ogXwo5WPjrrUmJ987e
+	 PIJlf+sY4hyqz3rS0StUNTY5Cg4yWbxtuePRIrNU9+6iJPPUFykm6Gm7zXI3VSyh0IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kIlPnpFW;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD0960A263B
-	for <sched-ext@lists.linux.dev>; Fri, 18 Dec 2026 17:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD0960A263B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B059F606A338;
+	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kIlPnpFW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614211;
-	bh=PP9IuMU8lskwSloI49txTQMIsu1bsct2IUsxU3O+7xo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kIlPnpFWOmJr3TfFRQNu4NdzR4RVs9miDcskdt5vLMzyTXdDuSjUk9JwRcvX3iMzr
-	 7iVxOAa/I0J4tMwCr4SFRNq2BaYnrRV9s8UFHIoP4m5H1DXOYeWS1ELIBzvmikE/qH
-	 WgjE5VWnIyrR0FKLKq/QYDZyJRnpbDTRGXIMLuRjjUc2saDkvKiPeWM9heWYMo0+m+
-	 9nwIoNypoQOcl1MGJMoGPjOtAMjDeA76nu9cCuyw4B7S5ssHoClnBxuj9pLOafoF0u
-	 zZhlm3epztN33xHUbhHyXBs5fcmfxQPikKhX3yRmcrG0rEi7nwvgEefktthqxb28Kn
-	 k9dtizzqTj1UA==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ834GWvzjHV;
-	Fri, 18 Dec 2026 12:16:51 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com,
-	sched-ext@lists.linux.dev
-Subject: [RFC PATCH v17 50/51] sched/debug: Keep a dl server write out of a root domain rebuild
-Date: Fri, 18 Dec 2026 12:16:42 -0500
-Message-ID: <a1183360163083dd9ce4bb897d82af0ece4fabba.1797611987.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E351F000D9;
+	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797615330;
+	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=No6fUi4gY3VfNBRZcjcT2oEY1VNEJs7SlMqVLfs0Lt4WBU8trOH9BatpKe0XBu/Rz
+	 C8IE73b1QFpdRHNK3Pq6tzUaEXGuxVnzW7Mjgk013KLnEfo5jYHThpX3D5nFAQWJoh
+	 9Fn0kVGNo+J0u+5LOTW94rZNN8AAU/Uu+Q+l7+y6ZDvCvWIzZcWrBmswVnaA3+Ejii
+	 3NZ8ngHqx+xfC1tld3oP6CKDcmSlvZTzNzcjeIvlv8bu+pUkURb7bajsPPUcMH0ejH
+	 CMxNgFN+FWFJL/n0F/SQeLTenbugmdkmohQYI7/XwNwzVfE4IbFXzffzd63xGXIGNI
+	 /b4KjL626B35Q==
+Date: Fri, 18 Dec 2026 07:35:29 -1000
+Message-ID: <623c31de3a0cb08bbb168a2a44009b9a@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Mahdi Alizadeh <alizademhdi@gmail.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, Josh Don <joshdon@google.com>, Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>, sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
+In-Reply-To: <20261216200009.99151-1-alizademhdi@gmail.com>
+References: <20261216200009.99151-1-alizademhdi@gmail.com>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -71,224 +57,24 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-A write to the runtime or period file of a dl server in debugfs is an
-admission. dl_server_apply_params() tests the new bandwidth against the
-total_bw of the root domain. The enable and the disable of sched_ext
-admit server bandwidth too, when they attach the ext or fair server.
+Hello, Mahdi.
 
-CPU hotplug and a change of a cpuset partition rebuild the root
-domains. A rebuild clears their total_bw, then walks the task list to
-count the deadline tasks again. In between, total_bw lacks the tasks.
-So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
-without cpusets, as the rebuild does. The server admissions take
-neither lock. Inside a rebuild, they can go wrong in two ways:
-- An admission can pass where it should fail. The root domain then
-  holds more bandwidth than its limit, and its deadline tasks could miss
-  their deadlines.
-- A CPU passes through def_root_domain during a rebuild. An admission
-  there is tested against the wrong root domain, and can fail. When the
-  disable of sched_ext fails to attach the fair server, an RT task can
-  starve the fair tasks of that CPU.
+On Wed, Dec 16, 2026 at 12:00:09PM -0800, Mahdi Alizadeh wrote:
+> Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
+> A CPU it then returns with @is_idle set was idle and has been claimed
+> for the task, so the local insert can't land behind a running waker,
+> and the CPU calls ops.dispatch() again as soon as its task stops.
 
-Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
-server admissions. They do not wait for a cpuset attach, unlike
-__sched_setscheduler(): an attach moves tasks, not servers.
+Wouldn't adding a comment be enough here? These are example schedulers and
+don't have to be fully correct, and it's more useful for them to
+demonstrate sync wakeups. A real scheduler that does sync wakeups would
+need to keep track of the tasks that can only run on that CPU but aren't on
+its local DSQ.
 
-The lock order holds:
-- The debugfs write holds no lock when it takes them.
-- sched_ext takes them under scx_enable_mutex. Its enable already takes
-  cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
-- No holder of cpuset_mutex waits for the disable work.
+Thanks.
 
-A test hit both failures. The kernel was tip sched/core with
-"sched/deadline: Clear the default root domain in a rebuild of the
-accounting". The test kept CPUs 6-7 in a partition root. In a loop, it
-made and unmade a partition root of CPU 7 below it. Meanwhile, it
-enabled and disabled scx_simple 300 times. Deadline tasks filled the
-root domain of CPUs 0-5, and the enable attaches a server on each CPU.
-So no enable should pass. In 2 guests of 8 CPUs, 292 and 295 enables
-passed. One disable warned "failed to re-attach fair_server on CPU 6".
-With this patch, no enable passed. With room left in the root domain,
-all 300 enables and disables passed, with no warning. Lockdep reported
-nothing.
-
-Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
-the root domains' accounting from the task list", only cpusets rebuilt
-the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
-Auto-register/unregister dl_server reservations") need only the
-debugfs part.
-
-Fixes: d741f297bcea ("sched/fair: Fair server interface")
-Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reservations")
-Fixes: 97e1c7d467d0 ("sched_ext: Attach fair_server before tasks fall back to fair on disable")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- kernel/sched/deadline.c |  2 ++
- kernel/sched/debug.c    | 24 ++++++++++++++++++------
- kernel/sched/ext/ext.c  | 40 +++++++++++++++++++++++++++++++++++-----
- 3 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 5fb6803a9609..554a87435355 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -5010,6 +5010,8 @@ static void dl_clear_root_domain(struct root_domain *rd)
-  * __sched_setscheduler() takes it for a change into, out of or within
-  * SCHED_DEADLINE, except when normalize_rt_tasks() is the caller.
-  * sched_setaffinity() takes it for a deadline task.
-+ * A change of a dl server's bandwidth takes it too: a debugfs write, and
-+ * the attach or swap of a server by sched_ext.
-  * partition_sched_domains() holds it across the attachment of the new
-  * root domains and the rebuild.
-  */
-diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
-index ae221bf214e3..de627e1d087c 100644
---- a/kernel/sched/debug.c
-+++ b/kernel/sched/debug.c
-@@ -377,6 +377,13 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
- 	if (err)
- 		return err;
- 
-+	/*
-+	 * A change of the server's bandwidth is an admission. Keep it out of
-+	 * a rebuild of the root domains' accounting, like the admission of a
-+	 * task (see dl_accounting_lock()).
-+	 */
-+	cpuset_lock();
-+	dl_accounting_lock();
- 	scoped_guard (rq_lock_irqsave, rq) {
- 		old_runtime = runtime = dl_se->dl_runtime;
- 		period = dl_se->dl_period;
-@@ -397,7 +404,8 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
- 		if (runtime > period ||
- 		    period > dl_server_period_max ||
- 		    period < dl_server_period_min) {
--			return  -EINVAL;
-+			retval = -EINVAL;
-+			break;
- 		}
- 
- 		/*
-@@ -409,17 +417,21 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
- 		 * counts it. cpu_active() is set before that. On the way
- 		 * down, cpu_active() is cleared first.
- 		 */
--		if (!rq->online || !cpu_active(cpu_of(rq)))
--			return -EBUSY;
-+		if (!rq->online || !cpu_active(cpu_of(rq))) {
-+			retval = -EBUSY;
-+			break;
-+		}
- 
- 		update_rq_clock(rq);
- 		dl_server_stop(dl_se);
- 		retval = dl_server_apply_params(dl_se, runtime, period, 0);
- 		dl_server_start(dl_se);
--
--		if (retval < 0)
--			return retval;
- 	}
-+	dl_accounting_unlock();
-+	cpuset_unlock();
-+
-+	if (retval < 0)
-+		return retval;
- 
- 	if (!!old_runtime ^ !!runtime) {
- 		pr_info("%s server %sabled on CPU %d%s.\n",
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 81018f6fa45c..1fb780ef6b3e 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -7631,8 +7631,13 @@ static void scx_root_disable(struct scx_sched *sch)
- 	 * Tasks fall back to fair from here on. Attach fair_server now, or an
- 	 * RT task can starve them while we wait for RCU grace periods below.
- 	 * If its bandwidth doesn't fit, the swap at the end attaches it.
-+	 *
-+	 * The attach is an admission: keep it out of a rebuild of the root
-+	 * domains' accounting, as the enable path does.
- 	 */
- 	if (was_switched_all) {
-+		cpuset_lock();
-+		dl_accounting_lock();
- 		for_each_possible_cpu(cpu) {
- 			struct rq *rq = cpu_rq(cpu);
- 
-@@ -7640,6 +7645,8 @@ static void scx_root_disable(struct scx_sched *sch)
- 			update_rq_clock(rq);
- 			dl_server_attach_bw(&rq->fair_server);
- 		}
-+		dl_accounting_unlock();
-+		cpuset_unlock();
- 	}
- 
- 	static_branch_disable(&__scx_switched_all);
-@@ -7702,7 +7709,16 @@ static void scx_root_disable(struct scx_sched *sch)
- 	 * The swap can still fail with -EBUSY if someone bumped ext_server's
- 	 * runtime via debugfs between enable and disable; in that narrow case
- 	 * both servers end up detached and we just WARN.
-+	 *
-+	 * The swap is an admission too. Take cpuset_lock(), then
-+	 * dl_accounting_lock(), as the enable path does. Inside a rebuild,
-+	 * the CPU can sit in a root domain it is only passing through, and
-+	 * the swap would be tested there. This disable holds
-+	 * scx_enable_mutex. Only the enable and disable works take it, and
-+	 * no holder of cpuset_mutex waits for them.
- 	 */
-+	cpuset_lock();
-+	dl_accounting_lock();
- 	for_each_possible_cpu(cpu) {
- 		struct rq *rq = cpu_rq(cpu);
- 
-@@ -7717,6 +7733,8 @@ static void scx_root_disable(struct scx_sched *sch)
- 			}
- 		}
- 	}
-+	dl_accounting_unlock();
-+	cpuset_unlock();
- 
- 	scx_ops_cid_sched_updated_disable(sch);
- 
-@@ -8910,7 +8928,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	 * On failure, err_disable funnels into scx_root_disable() which
- 	 * detaches ext_server, so partially-attached state is cleaned up
- 	 * automatically.
-+	 *
-+	 * The attach is an admission. Keep it out of a rebuild of the root
-+	 * domains' accounting, as a debugfs write to a server does: take
-+	 * cpuset_lock(), then dl_accounting_lock(). A rebuild clears total_bw
-+	 * before it counts the tasks again, and an attach in between would
-+	 * be tested without them.
- 	 */
-+	cpuset_lock();
-+	dl_accounting_lock();
- 	for_each_possible_cpu(cpu) {
- 		struct rq *rq = cpu_rq(cpu);
- 
-@@ -8918,11 +8944,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 			update_rq_clock(rq);
- 			ret = dl_server_attach_bw(&rq->ext_server);
- 		}
--		if (ret) {
--			pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
--				cpu, ret);
--			goto err_disable;
--		}
-+		if (ret)
-+			break;
-+	}
-+	dl_accounting_unlock();
-+	cpuset_unlock();
-+	if (ret) {
-+		pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
-+			cpu, ret);
-+		goto err_disable;
- 	}
- 
- 	/*
--- 
-2.47.3
-
+--
+tejun
