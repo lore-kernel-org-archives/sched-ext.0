@@ -1,103 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797544604;
-	b=u+w8/ewqSwKF/8QM9HAr305jer+SFrlUJKMuR0oOF1D7P3OPgzqxwMWgxw4MPBDOz1yf
-	 7dxlI4gbGtFyqgFPlJo3kU6JgZf20wEONGI/vS6A3NwAqFw4bHGLlbX+/Y0/Nb4P4w+Uh
-	 vifB63AwylCaTSHFFVfYgeJm0VKNzy9jW6o+6XyJkKXKDITG54CyAWrMTzFN6bjlH5bNu
-	 wfxdywtCYAMUkOaSgnTeDKCGpLpCtx1lRcwZXZgQQDU7vYWgekNN58eVsx4G49nuDCMj8
-	 PDvbKgCoFjtV+uJzljqKyDlw4OUo+HeB7Gv7gqR45J1OhYQrXk8cEzBlMPEXJtKvVoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
-	b=3zC9sIHSF/V4MHNt0qJ4A6YbGnWxARtGQ4qflHyVsuZTLxftEFw4HlejT+WFyqBOYn5V
-	 w0RQw8/Nr6/6ch0s7Nw2P/qYhZEqzlqH+Uajem2dxdKNk+UMEwmkQeL7pDy19FsHYXuJV
-	 qQ2avzJFcePsUfy+nx58JDqHeUf1j/tVIZ91xnzji1VniRbq1ZN3pyzHuzbKdRRhVf/Q6
-	 hfyYen+MQQ87pqRcgu/4+EoFpGISuuvInux6po3UaWe3vUhm/MxIiBUsGx7BuoHJL46Hn
-	 7RKVFqDrPHn57xdxctSWWR2l7+QCrhtinfrV1+q5VTMGUXvV/1x3kF7UmlOBlQJ4TOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gu7HNfs7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797557909;
+	b=Ut9mMMDDWdEcmBAmseJFfyaFuD3NYBoN6P8Ow6Altjg4f9akZ+PqGEoQdafyTACC1jAX
+	 wHfj6ETw0ba12mcMoaM/KL9AGdFHzS1LrdtX43u5T9T2Yxln6lvVzrQ7NuXB+4m8xtkkr
+	 jdKRqnypmqBV+mKUZsP28mgcPfX3lBP87x/sFFNX1S3ibDGcoIpAjhtfAKi3l4j95n4vr
+	 QzGaz4paXAa1v/ENR2to84urGyiAfpngXAGa5ElSvIm0p4KgtlW0dHzVcOaIQqDdeDyGF
+	 PVrZDwQahBXOJz+OwRVtK6t9mUiI3ah1eD8xf/z1UeRu7AT4k6UByOLuNqEpJxFNltQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557909;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GFefIa7KtAkP3vCV76stbqYbWokuKYM5hRkjVLzyzAo=;
+	b=4S6L+sFtqjL0gx7+3ftYjiPuOWbhig0Mw31I8cbX24j8Fm4qBB4zre19peyXp7c+DdoZ
+	 AH/6nj/Xp4qOgCQ8sCc6nyZiy8z/T5if4Zg6KjnlNnQlQuWS3gGd5Rzi0oFbw9ylni3IR
+	 r0M2UZkPbED9iOCdykVmxenHj//Lx2GWqIuvTFeXWS2Y3+rJeap38yr0v5KrwC/eFuJH3
+	 ds++f3stGHhmbjGktEV0zrK8oEAsEsF7F1bCmmsmM2xSqVmgwtM01GKBrxRL/qo0yVG/D
+	 UCGZF3NaqGe77y5BLW8Fnj4IaecnN5J8KU/oT8tZjlhfDfv+fevZtBrdjwDcee78vlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.100
+Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6713E606A323
-	for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 21:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6713E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gu7HNfs7
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so13669f8f.3
-        for <sched-ext@lists.linux.dev>; Thu, 17 Dec 2026 13:56:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797544603; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SaE1PjxSEPKv1Ksk27s/S4X7daifwApz5/2vDVYcf31s+g8lbDEFRG/37ES8SCYLDq
-         yDmg61Q7Rzck2jb9la2fpDZyJM7QxPoTadg/2jz216K4IDgwiDxEMZx7uqjwTOJd+9j/
-         6cl4gkUIl4FuEA8g+k48kZfAbS/qELNkyNsK3TqCHtrTftBD22L9d+xUWfXxLO+JqUte
-         3QkyF71ZXF//fFh2b9i6RxQMwkOinBhRpjLWcgsH4JTxUot1yKefSSYyycu9lJ5wcsiz
-         ygfn+a1SrPA+/X8r0zLHjCfs20MbsGoG3QwgXgj56s5cMaH7WiDwdUtZ+wprcop9d4Pi
-         zUfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
-        fh=0q2iyiyul8jZPU1UYqDfUC0RhjwxFifaz+G4Zzw664k=;
-        b=M5l5Ierby+GynV/pZhAQ4w6ipyql1/3uFv6KTRvgSPoWZA+XyODYmfAN8Blkg9BWFZ
-         TNDUVM4p0RyZCc8OccePUwqTR+BFH2iCTL3aXo/A4/j6bs1b8SaMYYirS8uxMVu30Owh
-         qx/rM26BqKz52VhSWIb/FsEfOrNM18MkG+Sua/SMGQL124uY9aw++gpYAimJomYXzlmW
-         SoZptCwnz6f7pPdnrDX/d8fw3TWFgOAiJESTzpD0IASONJUtTd/xrb7gxcRcDl97IQQa
-         Sb7zffY/vOHlSvUrJPOYyOdoIF0CXJabY1G70npK65OAJHbOgOEoVr773aYAvzUNFeO2
-         1NpA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797544603; x=1798149403; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
-        b=gu7HNfs7XZsvfkRG8FSvkgpofDpgTpSrEmrD/jSNi3QwQIBCtEeTX4v0pNHlJRL/vt
-         E1oiqZ5yJPJJ+NpRrhuE0uOvN4FcwKLRCGFXBwyMJpTMzu1XjlafzwsFYxwOsRdujDr3
-         IgMI/+gDvXy4RbqTBvrnKyVtsSARYA53ktMZihLkESp8+QlL6+01qc2UjmuD1WvG27Tq
-         gvAzVyEYbyjPyt2JhruJut2j8GalDwnINq2TN5hU454c0nRVzleoZnZ6QrqI+xhfqW6R
-         jqMdnF0kTbJgea3L+gxZZKtWcIK+qaACzbutjqr+aXOkcEfb9DxyqfUhZCM47VVSqzlk
-         /x8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797544603; x=1798149403;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
-        b=EqXnam/QyIFFSSUbAM01TaLgz1CoVOAbYS/Q5UVxs/1q38qEK4s8n0blk5PZjlU669
-         KFKUrN+9fGSAaiuJq189E3lAE18sRE3PCRsvgxmYRiQ+cdZWgi80sSOtEOV600u56T0a
-         1XiSq+EaghgdrB9Gg9c6/GztvV3PzJ5pRGl36XuvuLRhZz9fr19gKcdZzerdXtIpWEMp
-         TA5SMxvSJAIp68IEWsDQDqBUPYQSexyHyONEDNGuxO1QKqagjPhfGOo3zT93xk09LR90
-         EFw0CvaMdHwlwYvfmwGmYWSUgjRTadRJY4SdsORIr99GAyE4OE7FyyEItiaPDzTYMV1f
-         o4cg==
-X-Forwarded-Encrypted: i=1; AL+hErFGPQ4klOkhRSP/HY5UkpD7oJdHqIa/09Bq490/5qOjXv57/28aynqtLYD7OoVPuOuqllEUoTu1W5g=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGTt/Yvsr2VhtLatuL8eKXDuhchtrAFAVaNWEOekHqNlH5faP5y
-	dlNs/EsnQ2Atrcpda/GU3PN6Sps19/EccjijdTkoji+rsNsS5dpuYV8G1ZIadLnBGdqDOrNfi+z
-	zl7jvyVHZH7LJYdMNH6Xsg2Kd202gf4QhP8jbBJA=
-X-Gm-Gg: AZFdTZec+ZGeKynsK5m9SPTvXFlvvlapdXvsGRAPJ7qT/CRlkyd04v1/mZoX2uSulkH
-	jixVUwkUasMbGOOKDvYw7TefjsRVct5+XwYox0MwzdU+69GHZZFpFhtsi6zGIhHANeAr/bkjmXp
-	8FFOeMMWMR3JXV9OsCHt6l1vXsnISimm7Melz06nLWEU0SAbX6mIkG34F7qRbUAp2rFzRdWcwZu
-	gVt2cewPdRha/f57OuOcTNmOTntC0zxf/DGKdsILEwfYLbbVD0Xx5Z45PZtOsejGB+GIjWw+N/d
-	Wv380kuHsqJoXsGuK6L/cZme1ePhFAbZdMhSyWK9nWsAdQ9fDjBJEZoGr8rInkACBcKtQg5ngtT
-	uDTQtCWvZAvIO/rlCt9clo5zjI6O1vYaLgQin9sLZHivXWFbKAAYPlfCaZmQgi/7GXbo9vim3EB
-	45yeyKZcs3kJ7kY07gVwr3hGAt/AWiQPQZkAWP8Fbhv28VlCWCUQWaHm1LpNuLalBTBkWlFbLp7
-	ou28WC8DUlBeeAgWl+UhmIhKOK7U0dr5g5aK8+VqCsxlDyu9nDKxu0Q1r5YSKJ960OSugZxtVA0
-	MfI5d+IcyxmslZT9xgCQ
-X-Received: by 2002:a05:6000:29cd:b0:4e8:ce77:9a6f with SMTP id
- ffacd0b85a97d-4ec1d891d4dmr4210533f8f.14.1797544602303; Thu, 17 Dec 2026
- 13:56:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157A2606A31D
+	for <sched-ext@lists.linux.dev>; Fri, 18 Dec 2026 01:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 157A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07447901|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.513685-0.00305416-0.483261;FP=11808368250457807966|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kQZq7OZ_1797557897;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kQZq7OZ_1797557897 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 09:38:19 +0800
+Message-ID: <e449e715-593e-46d8-95dc-f23f343c1b27@open-hieco.net>
+Date: Fri, 18 Dec 2026 09:38:20 +0800
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -107,148 +45,138 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217165341.2976299-1-arighi@nvidia.com> <20261217165341.2976299-2-arighi@nvidia.com>
-In-Reply-To: <20261217165341.2976299-2-arighi@nvidia.com>
-From: John Stultz <jstultz@google.com>
-Date: Thu, 17 Dec 2026 13:56:30 -0800
-X-Gm-Features: Aa3M54qKyBc0V32_7HCfhdHH2_388FGikytLr_FHCEitdL_KpSnwKR-Ihbzs3jc
-Message-ID: <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
-Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
- retained proxy donor
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>, 
-	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Dec 17, 2026 at 8:54=E2=80=AFAM Andrea Righi <arighi@nvidia.com> wr=
-ote:
->
-> Proxy execution retains mutex-blocked donors on the runqueue. A BPF
-> scheduler with SCX_OPS_ENQ_BLOCKED admits donors that block while it
-> owns them, but sched_ext is not currently designed to pass it donors
-> retained elsewhere, regardless of SCX_OPS_ENQ_BLOCKED. To enforce this,
-> explicit hooks in __sched_setscheduler() and in the root enable path
-> block a retained donor before sched_change_begin() records its queued
-> state.
->
-> These hooks don't cover every way into sched_ext. For example,
-> rt_mutex_setprio() has no such hook: an EXT task that is PI-boosted into
-> RT/DL and blocks on a second mutex while boosted is retained by RT/DL
-> and handed back to sched_ext as a queued blocked donor on deboost. The
-> __sched_setscheduler() hook also only triggers when the requested policy
-> is SCHED_EXT. When the BPF scheduler takes over all tasks (no
-> SCX_OPS_SWITCH_PARTIAL), switching an RT/DL task to SCHED_NORMAL, e.g.,
-> via sched_setscheduler(2) or sysrq-n, also moves it into EXT without
-> blocking the donor. In both cases, a BPF scheduler without
-> SCX_OPS_ENQ_BLOCKED receives a queued blocked donor it never admitted:
-> the donor is enqueued without SCX_ENQ_BLOCKED and, once picked, proxy
-> execution runs the mutex owner on its behalf, even though the BPF
-> scheduler opted out of it.
->
-> Rather than adding more hooks, let the incoming class decide: make
-> switching_to() return whether the class accepts a retained proxy donor.
-> When it doesn't, sched_change_end() blocks the task instead of
-> enqueueing it; sched_change_begin() already dequeued the task from its
-> old class, so finish the block without dequeueing it again: hand the
-> donor role back to rq->curr if needed, account the sleep and clear
-> p->on_rq. The callers hold p->pi_lock, so the task cannot be woken and
-> migrated underneath.
->
-> On the sched_ext side, switching_to_scx() refuses retained donors unless
-> the BPF scheduler admits them, which covers every class transition into
-> sched_ext, so the explicit hooks can go. The root enable path also drops
-> DEQUEUE_NOCLOCK, since the hook was the one updating the rq clock.
->
-> A BPF scheduler with SCX_OPS_ENQ_BLOCKED now inherits retained donors on
-> class entry instead of having them blocked. A queued donor is passed to
-> ops.enqueue() with SCX_ENQ_BLOCKED as soon as the scheduler isn't
-> bypassing. The current donor, like any running task entering sched_ext,
-> keeps running without going through ops.enqueue(), and gets
-> SCX_ENQ_BLOCKED the next time it does.
->
-> Update the enq_blocked selftest, which checked the donor state after
-> root enable, accordingly.
->
-> Fixes: be8be8acb268 ("sched_ext: Block proxy donors before taking control=
-")
-> Reported-by: Tao Cui <cuitao@kylinos.cn>
-> Closes: https://lore.kernel.org/r/20261112144935.583937-3-cui.tao@linux.d=
-ev
-> Reported-by: Peng Huang <penghuang@google.com>
-> Closes: https://lore.kernel.org/r/20261122042605.2996910-1-penghuang@goog=
-le.com
-> Suggested-by: Peter Zijlstra <peterz@infradead.org>
-> Signed-off-by: Andrea Righi <arighi@nvidia.com>
-
-I have also been getting automated AI review reports on this, similar
-to what Tao and Peng raised, so I'm glad to see this getting sorted!
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting
+ CPU
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org,
+ linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com,
+ arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
+ qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-8-vincent.guittot@linaro.org>
+ <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
+ <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com>
+ <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
+ <CAKfTPtCg05XiyHrmRWq5RYJcmrO9Q3hYjBTYfYvmm7rJUH46BQ@mail.gmail.com>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <CAKfTPtCg05XiyHrmRWq5RYJcmrO9Q3hYjBTYfYvmm7rJUH46BQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
-> -#ifdef CONFIG_SCHED_PROXY_EXEC
-> -static void zap_balance_callbacks(struct rq *rq);
-> -
-> -static inline void proxy_reset_donor(struct rq *rq)
-> +/*
-> + * Make the execution context the donor again once the old donor has bee=
-n put
-> + * and rq->curr has been set as the next task.
-> + */
-> +static inline void proxy_set_curr_donor(struct rq *rq)
->  {
-> -       WARN_ON_ONCE(rq->donor =3D=3D rq->curr);
-> -
-> -       put_prev_set_next_task(rq, rq->donor, rq->curr);
->         /*
->          * A pick that dropped the rq lock checks next_class after relock=
-ing to
->          * catch a higher class wakeup, see rq_modified_above(). Don't lo=
-wer it.
-> @@ -3856,10 +3868,21 @@ static inline void proxy_reset_donor(struct rq *r=
-q)
->         if (sched_class_above(rq->curr->sched_class, rq->next_class))
->                 rq->next_class =3D rq->curr->sched_class;
->         rq_set_donor(rq, rq->curr);
-> -       zap_balance_callbacks(rq);
->         resched_curr(rq);
->  }
->
-> +#ifdef CONFIG_SCHED_PROXY_EXEC
-> +static void zap_balance_callbacks(struct rq *rq);
-> +
-> +static inline void proxy_reset_donor(struct rq *rq)
-> +{
-> +       WARN_ON_ONCE(rq->donor =3D=3D rq->curr);
-> +
-> +       put_prev_set_next_task(rq, rq->donor, rq->curr);
-> +       proxy_set_curr_donor(rq);
-> +       zap_balance_callbacks(rq);
-> +}
 
-So something here I'm trying to work out in my own fixes series that
-has been driven by AI reports, which collides a bit with your change:
-I'm thinking of going back (basically) to proxy_resched_idle() instead
-of proxy_reset_donor().  I've gotten a lot of different issue reports
-that all come back to proxy_reset_donor() being called when a
-rq->donor is woken.  Switching rq->donor suddenly from what
-pick_next_task() gave us, to the owner (rq->curr), means we can end up
-running a task that just blocked, or a throttled task (which can cause
-list corruption), or with a sched_ext task where we skip
-dispatch_one().  The older method of breifly switching the donor to
-idle before rescheduling seems like the safest approach (though I'm
-trying to recall if K Prateek's original suggestion for
-proxy_reset_donor() this was driven by a corrrectness issue or
-efficiency).
+On 12/17/2026 9:24 PM, Vincent Guittot wrote:
+> On Thu, 17 Dec 2026 at 11:27, Li kunyu <likunyu@open-hieco.net> wrote:
+>>
+>>
+>>
+>> On 12/17/2026 5:56 PM, Vincent Guittot wrote:
+>>> On Thu, 17 Dec 2026 at 09:22, Li kunyu <likunyu@open-hieco.net> wrote:
+>>>>
+>>>> Hi Vincent,
+>>>>
+>>>> On 12/11/2026 10:11 PM, Vincent Guittot wrote:
+>>>>> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>>>>>
+>>>>>       for_each_cpu_wrap(cpu, cpus, target + 1) {
+>>>>>               if (has_idle_core) {
+>>>>> -                     i = select_idle_core(p, cpu, cpus, &idle_cpu);
+>>>>> +                     i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
+>>>>>                       if ((unsigned int)i < nr_cpumask_bits)
+>>>>>                               return i;
+>>>>>
+>>>>>               } else {
+>>>>>                       if (--nr <= 0)
+>>>>> -                             return -1;
+>>>>> -                     idle_cpu = __select_idle_cpu(cpu, p);
+>>>>> +                             goto abort_idle_cpu;
+>>>>> +                     idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
+>>>>>                       if ((unsigned int)idle_cpu < nr_cpumask_bits)
+>>>>>                               break;
+>>>>>               }
+>>>>> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>>>>>       if (has_idle_core)
+>>>>>               set_idle_cores(target, false);
+>>>>>
+>>>>> +abort_idle_cpu:
+>>>>
+>>>> I'd like to share my view. When we cannot select an idle CPU, we could try using
+>>>> idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
+>>>
+>>> Accessing nohz.idle_cpus_mask is cureently costly (in particular on
+>>> large/numa system) that's why we don't update it at each and every
+>>> exit idle and why we don't use it here. Some proposals have tried to
+>>> split it per Numa node/LLC to reduce the overhead of accessing it. If
+>>> it were cheap, we would use it instead of looping through all CPUs in
+>>> the domain.
+>>
+>> Thank you for your reply. Next, I will check whether any patches have been
+>> proposed to split nohz.idle_cpus_mask by LLC scheduling domain. If feasible, I
+>> will implement this part in a follow-up patch.
+> 
+> This would be a starting point:
+> https://lore.kernel.org/all/20261001192849.74788-1-kprateek.nayak@amd.com/
 
-I don't know if that might reduce the need for some of the logical
-changes here, or not, but I wanted to raise it, as this seems to be
-the source of a lot of trouble in edge cases.
+Thank you very much for the recommendation. I'll first review the work in this
+RFC series, and then see whether I can contribute to it or build on it in some way.
 
-thanks
--john
+>>
+>>> Your proposal below add one more for_each loop which we don't want
+>>>
+>>>>
+>>>> +#ifdef CONFIG_NO_HZ_COMMON
+>>>> +       if (idle_cpu == -1) {
+>>>> +               int nohz_idle_cpu = 0;
+>>>> +               struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
+>>>> +               struct cpumask *nohz_cpumask;
+>>>> +               if (sd)
+>>>> +                       nohz_cpumask = sched_domain_span(sd);
+>>>> +               else
+>>>> +                       nohz_cpumask = nohz.idle_cpus_mask;
+>>>> +
+>>>> +               /* Look for idle CPUs within the LLC sched domain. */
+>>>> +               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
+>>>> +                       if (!available_idle_cpu(nohz_idle_cpu))
+>>>> +                               continue;
+>>>> +
+>>>> +                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
+>>>> +                               continue;
+>>>> +
+>>>> +                       idle_cpu = nohz_idle_cpu;
+>>>> +                       break;
+>>>> +               }
+>>>> +       }
+>>>> +#endif /* CONFIG_NO_HZ_COMMON */
+>>>>
+>>>> As mentioned above, if the code performs one final idle CPU lookup in
+>>>> select_idle_cpu when NOHZ is supported, do you think this final attempt is
+>>>> necessary?
+>>>>
+>>>>> +     if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
+>>>>> +             *best = slice_cpu;
+>>>>> +
+>>>>>       return idle_cpu;
+>>>>>  }
+>>>>>
+>>>>
+>>>> --
+>>>> thanks,
+>>>> kunyu
+>>>>
+>>
+>> --
+>> thanks,
+>> kunyu
+>>
+
+-- 
+thanks,
+kunyu
+
