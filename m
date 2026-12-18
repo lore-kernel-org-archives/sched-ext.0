@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615330;
-	b=CmvUdDH2Gyo3zgR+JHwgIGqSdPQi3EbBoFWbxmvwvFwRK2IfqkwumWD3vE3C0QUpTmUw
-	 QCGQl5cc0TzgZf0a4kEHPOF5jxI4vGsj1SRgLfpGdtvt1bZgXgF0gZZZTlOSw+zYuJs/E
-	 hcCXXtRaWyJh1VK/VQQBuznW8ycPzjOJbYtg43eLeSWyS8b2eyFFY79W+VG312Dv5iVI/
-	 0arHISy+U5puph/G4gbufk4HghPHeEtQV9+kQsXamKudqnoapT8ymtRmNY5oy0eiSh82d
-	 ExXywaI2vPf72Er1uJTR8bwriEVq4yMMdwlmBJTzYkdK+VaJa9+CbaYmfo2PRuEVWpw==
+	t=1797615656;
+	b=PTOvZx4vRp0krTnbRZNjMJyB6wqWQPFsTkIDRkN+L/Iph3P+TdGpVc2ly14rjW1JNQt6
+	 Z5mNTY+Rz9+Dk2xKZXUk6n4jCiV9wSZZkvPmVeHy+IjeJ+9jh6McDTT6kU50tJGjUEsWj
+	 F/NvsHJnmSWyrOc4+ej2cDeiXnp6KzXHD0mAWqSM9en4Js+TOEeIiKiCLMoEPsuVNp1Ip
+	 2SDqJfVX3nZVxvB9csEFEQsKJpYHToV4MsVFWBWJ4HPB/ZPL+OiamLbfQ/pogl6cO6Jhx
+	 71yEvQWe17mKvk5CQtsP3QDabn1AP9DWpG8DSrpXoQaQ+Up0av5BhmYUPfXhouRsPDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615330;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
-	b=liYXL9V4oC/4+X7IcyJz1w7AFPrVWRGWYKFKMZk1mPOOUMhtmW9V5QpOu0vOdYUm5SPc
-	 TabmCwy5mwS43/Vs7fh0hATylDBovva93X2Q6JGWVKQt2z4q9i4AsQaJlCEs7IyTbApWh
-	 brFyuc8HBHn/Y1DupcgOXuQN966pR4A/YtWNfMDZ+YwzsRPmVPLwuAYHUvTkCa8dHoWNv
-	 any+BZTZ/1QDe6oYw7jwC1pRJeXqTA6UNuzKGUlKeZRIgaidIW1ogXwo5WPjrrUmJ987e
-	 PIJlf+sY4hyqz3rS0StUNTY5Cg4yWbxtuePRIrNU9+6iJPPUFykm6Gm7zXI3VSyh0IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615656;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MFB6s5umM9v3saWICdYzmd5axH4wBQy7jZZYHopptp8=;
+	b=mOTqOD0Ep1x3PYFes4XZbEknkhozEHp7z8tB28VCH13uGL82nf45lR9uB9ShdnftiBLS
+	 Qu//q/EOFJvkvE45eLYZE+8GhqI+4+4j09GNgxkqN1cCWys17tE2o7ifPfJRUxd1vPESw
+	 +IK/6fU0/i1RBT4Rbql3HLi1bFLILxQhX2rjUVaij+/SMmTR70nLBrxd587otZ9T6yvDD
+	 eyvoWXl8+1rYdydbowe/t92W2bprh8E518945bqd0LBBoQnfo0WNyV0+mV+jyV9g0m7gN
+	 iBYVDka9L7OtUtPFZnhfuk32uhoa5LKPOPTUVBeO4ukc3Hw9h0GsysCdHpeiKvOvC4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVooaAgq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B059F606A338;
-	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43366606A32D;
+	Fri, 18 Dec 2026 17:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E351F000D9;
-	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVooaAgq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E769A1F000D9;
+	Fri, 18 Dec 2026 17:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615330;
-	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=No6fUi4gY3VfNBRZcjcT2oEY1VNEJs7SlMqVLfs0Lt4WBU8trOH9BatpKe0XBu/Rz
-	 C8IE73b1QFpdRHNK3Pq6tzUaEXGuxVnzW7Mjgk013KLnEfo5jYHThpX3D5nFAQWJoh
-	 9Fn0kVGNo+J0u+5LOTW94rZNN8AAU/Uu+Q+l7+y6ZDvCvWIzZcWrBmswVnaA3+Ejii
-	 3NZ8ngHqx+xfC1tld3oP6CKDcmSlvZTzNzcjeIvlv8bu+pUkURb7bajsPPUcMH0ejH
-	 CMxNgFN+FWFJL/n0F/SQeLTenbugmdkmohQYI7/XwNwzVfE4IbFXzffzd63xGXIGNI
-	 /b4KjL626B35Q==
-Date: Fri, 18 Dec 2026 07:35:29 -1000
-Message-ID: <623c31de3a0cb08bbb168a2a44009b9a@kernel.org>
+	s=k20260515; t=1797615656;
+	bh=MFB6s5umM9v3saWICdYzmd5axH4wBQy7jZZYHopptp8=;
+	h=From:To:Cc:Subject:Date;
+	b=kVooaAgqU8AfyL6lI71phKv9B2Rfv6iYFUtkwLNbBJr8EB3Q+hDK2r79XpO3KXnQX
+	 XLl/adxx75pepLxQ32BZ9mdOqSWP/3JgcPycpNG0e/66KGSV+HuFp5FnHqkpFxrbUE
+	 IMdUvAuGl7418Zv0tp9CxuQutmCBqxfBc21V99TWEDixn8RFYZc+zHCGRoeCUiT7Az
+	 MffJN0NH28t6FspVLPW7cKhY0HDcDFOJB15oSgXa5m3bH+1de0UbnU6MjZXUY3BHSP
+	 tkwRNzkBPXB2WDQ+paph1Q4nKTAM4CkkC+c5NPCBQC8O5qYTKmsNresxKHqoZHi3pD
+	 8Npl6avosR5Vw==
 From: Tejun Heo <tj@kernel.org>
-To: Mahdi Alizadeh <alizademhdi@gmail.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, Josh Don <joshdon@google.com>, Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>, sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
-In-Reply-To: <20261216200009.99151-1-alizademhdi@gmail.com>
-References: <20261216200009.99151-1-alizademhdi@gmail.com>
+To: David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>
+Cc: Kuba Piecuch <jpiecuch@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	David Dai <david.dai@linux.dev>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RESEND sched_ext/for-7.5] sched_ext: Expose WF_CURRENT_CPU as SCX_WAKE_CURRENT_CPU
+Date: Fri, 18 Dec 2026 07:40:55 -1000
+Message-ID: <20261218174055.1964442-1-tj@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -57,24 +62,36 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello, Mahdi.
+BPF schedulers that want to keep the wakee on the waking CPU for
+WF_CURRENT_CPU wakeups test the raw bit in the wake flags that
+ops.select_cpu() and ops.select_cid() receive, because enum scx_wake_flags
+doesn't expose it. 5d3b64b97096 ("sched/core: Renumber WF_MIGRATED and
+WF_RQ_SELECTED consecutively") moved the bit from 0x40 to 0x20, which
+silently turns those tests off.
 
-On Wed, Dec 16, 2026 at 12:00:09PM -0800, Mahdi Alizadeh wrote:
-> Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
-> A CPU it then returns with @is_idle set was idle and has been claimed
-> for the task, so the local insert can't land behind a running waker,
-> and the CPU calls ops.dispatch() again as soon as its task stops.
+Add SCX_WAKE_CURRENT_CPU to enum scx_wake_flags so that schedulers can read
+the value from BTF. On a kernel without the enumerator, the bit is 0x40.
 
-Wouldn't adding a comment be enough here? These are example schedulers and
-don't have to be fully correct, and it's more useful for them to
-demonstrate sync wakeups. A real scheduler that does sync wakeups would
-need to keep track of the tasks that can only run on that CPU but aren't on
-its local DSQ.
+Cc: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+---
+ kernel/sched/ext/internal.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks.
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index 9dde434e4365..01967c0edebd 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -1875,6 +1875,7 @@ enum scx_wake_flags {
+ 	SCX_WAKE_FORK		= WF_FORK,
+ 	SCX_WAKE_TTWU		= WF_TTWU,
+ 	SCX_WAKE_SYNC		= WF_SYNC,
++	SCX_WAKE_CURRENT_CPU	= WF_CURRENT_CPU,
+ };
+ 
+ enum scx_enq_flags {
+-- 
+2.56.1
 
---
-tejun
