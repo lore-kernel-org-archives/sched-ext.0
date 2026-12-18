@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619991;
-	b=hG/gAQXWVLW8YajZJ+bKcFmSl0XOq/Kk6vYrQJazaJ16ZbjHv8TWTtw49vNQ/63Y8tn+
-	 +f+uCK02NKYGN8yk75nq2O2uPjxgfTt3MB8oxFuy0y6UZByi36WR2r3tdka/p2XPhMn94
-	 MMe/natDwEIjqogJfAA1NpShVcPTKSpWvqylWohSzeIpPy/MS9+QqNWZTNgxDgi+DCfpb
-	 XEBvKXZOUEmuqparF+rNeiWzM+JF+8z49LYEf8RE0zQWGEc/3LAapumvQZ5PKK3euyNRj
-	 ePTVVw+OSVL3tykxKqD0C5/mRwCXLYeDwRm5BLAwV0OUuqn+9usVRTbVDaoU3XMKOmA==
+	t=1797619997;
+	b=Pqvm/p0B2NlslZwotFpQ7Xon/dM+oqT+KIg0FKsYa5y6FHLqaSGq2EpID4tz9fy0UZeD
+	 LIdBsII5tj4EuC9XoXmIOZ2WCCvqiCw7UR05LDp5tZInRME1B4BsRoZrimHJatwDDZq6f
+	 HWWTrLwaH8up1B8Pgjt8JURujcto3AAnKr5cNm/DLqeHbizht45ltl417pG9aIGL3esmr
+	 kUj3srwepELcprk3o51n1W44IwLA0LC2z5Wd2HiM5m3df6yWITHY21eUhNUB9aHlFEJIb
+	 IYp1Wr8x1MV3VML7brQhHMUShfMFCoV1T8gqBPoC1FQ1sGHxGCoQipkgjScAuHcg9nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619997;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PDEBcBaHOuRFHhf6y3ygul96vvnV4j/5b1aSU5S69K8=;
-	b=v3Pon8boXNL9D6VOwmkyw7OaHA/odOzJw6jlcUQviA0XJnv7UI5iBGAhbpCFGfa71w03
-	 u+0hUWjXO0sPp4a3uFFIMvaOtpBDmKoV4vQY51RKb5o1S1AxgmzwRea0yzmWM3EaV40b2
-	 BrY3b1Y3HdYOkiknKtUp+J2DLSJQ2tebJ753+55WrBj8o8Mky2rOdE+T+6wn6a8mon9fN
-	 VPwAtFW5ictKlgwYrF5R/DFEAu7qM6SgLnE2CffQA/8UT2IuJXmwm1E8NKUlTV2hQEqNp
-	 3KDVup7pC0GV2EQ9WpJky5riAOwllJFtxChhweWPcn4yDtPr5EPz3PCxdUBfKuSiIWw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ePWm3AGTuah0F7QnHu12aM26Y7CRgVDijuqHf4JPEdk=;
+	b=RHBbH0M93VTijeREEZkv2OOL5VOV7ooTGDqQEL2wFExBK0jVAa/IJ+cUdkHrdIjXX2+t
+	 uGQuZycJGzt80v0Sz8g6nntLccQUvtOdGzHGadK6c/hLSHCkSqNDmttvLfu9LCCKAGqGy
+	 QjgqF1KfwWrxc+n35WdhvVPihppeTKlXLqC/9ppOAIVPadfVpIFxUrN6P9iMn5jEPbNt5
+	 aKcyU3qrbIGWOBl2s9cDXFoYygsKZ11fuFvBasGNS1FlpDEZhinhLtu+Ex8twUSQa5G5M
+	 mb0e9Y/G4TaQfauMU6VPfwJDuwx821lngloDf1bUYrO1FZBWlUgXMzmCcu2PkJA+lIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XxKQZeuF;
-	arc=none smtp.remote-ip=95.215.58.190
-Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NwWehcJw;
+	arc=none smtp.remote-ip=91.218.175.115
+Received: from mta0.migadu.com (out-115.mta0.migadu.com [91.218.175.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5762606A32D
-	for <sched-ext@lists.linux.dev>; Fri, 18 Dec 2026 18:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5762606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47B1606A33D
+	for <sched-ext@lists.linux.dev>; Fri, 18 Dec 2026 18:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B47B1606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XxKQZeuF
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NwWehcJw
 X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=hkkIbqvTdE7LlnMDdNzNP43jUBLHMo9djBiSsfrDqT8=;
+DKIM-Signature: a=rsa-sha256; bh=DxkfZgg/v9Krc0RQwotU5+5sGS2/oQFTDrlVtOvsXs0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797619988; v=1; x=1798224788;
- b=XxKQZeuFUvf5u+CLXtkQUG5fYLqSmZ50E55ljB0kJ59bgzMUhUQTJhGQYLyEzZTE67wpiM/Z
- 3ihMltEE/KUX3jxJrxzA6fQNwEkX4IMBBSwXhX3luqxnQbf4vkt8UP2t+lMWzPtG1mCSx6fJoQ+
- o+TsxXRw/zCo5bEWk4xN2Wts=
+ t=1797619994; v=1; x=1798224794;
+ b=NwWehcJwNH1nzaWZwt3BByaoqiQtYuNvxeXKJRmqj/qtqptVAxRuw6BJlp01ViVJUBtbZ/V1
+ Hb2NG/PdwcZEA5afwUSEafBpW73wzfSMq7JoOM0TgjxxQ1OG23g15YC1Pu+vpkSWyK5QlIg/aLk
+ 54jB2P2tduijtI9Uz6jF1TW4=
 X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id d3c15314e68f2e1a;
-	Fri, 18 Dec 2026 18:53:08 +0000
-X-Mizu-Trace-ID: d3c15314e68f2e1a
+Received: by smtp.migadu.com with ESMTPS id bccf62845d5d80c5;
+	Fri, 18 Dec 2026 18:53:14 +0000
+X-Mizu-Trace-ID: bccf62845d5d80c5
 X-Migadu-Flow: FLOW_OUT
 From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 To: sched-ext@lists.linux.dev,
@@ -56,10 +57,12 @@ Cc: Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
 	Chia-Ping Tsai <chia7712@gmail.com>,
 	yphbchou0911@gmail.com,
 	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [RFC PATCH sched_ext/for-7.5 0/2] selftests/sched_ext: Add skel and attach helpers
-Date: Sat, 19 Dec 2026 02:52:28 +0800
-Message-ID: <20261218185234.19850-1-cheng-yang.chou@linux.dev>
+Subject: [RFC PATCH 1/2] selftests/sched_ext: Add skel and attach helpers
+Date: Sat, 19 Dec 2026 02:52:29 +0800
+Message-ID: <20261218185234.19850-2-cheng-yang.chou@linux.dev>
 X-Mailer: git-send-email 2.48.1
+In-Reply-To: <20261218185234.19850-1-cheng-yang.chou@linux.dev>
+References: <20261218185234.19850-1-cheng-yang.chou@linux.dev>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -71,120 +74,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Most sched_ext selftests repeat the same setup(), attach and cleanup()
-boilerplate, and every new test copies it. Add SCX_SKEL_SETUP(),
-SCX_SKEL_CLEANUP() and SCX_ATTACH(), and convert the tests that match
-them verbatim.
+Most sched_ext selftests load a scheduler through its BPF skeleton and
+carry an identical setup() and cleanup() pair. The setup() opens the
+skeleton, runs SCX_ENUM_INIT(), loads it and hands it to run() through
+@ctx. The cleanup() destroys it. Every new test copies the pair and
+renames the skeleton, and a copy that drops SCX_ENUM_INIT() fails only
+on some kernels.
 
-The only functional change is that six attach sites now report "Failed
-to attach scheduler" instead of "Failed to attach struct_ops".
+Attaching the scheduler is also open coded in every test. The error
+check comes in two shapes, and the message is "Failed to attach
+scheduler" in some tests and "Failed to attach struct_ops" in others.
 
-The main benefit I see is for new tests. A copied setup() can no longer
-lose SCX_ENUM_INIT(), the attach error message is uniform, and a change
-to the common flow needs one edit.
+Add SCX_SKEL_SETUP() and SCX_SKEL_CLEANUP() to define the two
+callbacks for a given skeleton, and SCX_ATTACH() to attach a
+struct_ops map and fail the test if that fails.
 
-Send this as an RFC to check whether this is worth the churn.
+No functional change. The next patch converts the existing users.
 
-Usage
-=====
-
-The runner calls setup(), run() and cleanup() in that order. cleanup()
-also runs when run() fails or skips, but not when setup() fails.
-
-A new test that loads one scheduler through its skeleton is laid out
-like this:
-
-  SCX_SKEL_SETUP(foo)
-
-  static enum scx_test_status run(void *ctx)
-  {
-	struct foo *skel = ctx;
-	struct bpf_link *link;
-
-	SCX_ATTACH(skel, link, foo_ops);
-
-	/* exercise scheduler */
-
-	SCX_ASSERT_ALIVE(skel, uei);
-
-	bpf_link__destroy(link);
-
-	SCX_EQ(skel->data->uei.kind, EXIT_KIND(SCX_EXIT_UNREG));
-	SCX_EQ(skel->bss->nr_foo, 1);
-
-	return SCX_TEST_PASS;
-  }
-
-  SCX_SKEL_CLEANUP(foo)
-
-  struct scx_test foo = {
-	.name = "foo",
-	.description = "...",
-	.setup = setup,
-	.run = run,
-	.cleanup = cleanup,
-  };
-  REGISTER_SCX_TEST(&foo)
-
-Limits
-======
-
-The macros cover the common case only. A test whose setup() or
-cleanup() does anything else, for example a skip check, extra state in
-@ctx or more than one skeleton, keeps writing it. So does a test that
-must clean up or report a different message when the attach fails.
-
-Testing
-=======
-
-The whole runner in a vng VM: 42 passed, 0 failed, 3 skipped for
-environment reasons (nohz_tick, sub_core_caps, enq_blocked). None of
-the skipped tests is converted here.
-
-AI disclosure
-=============
-
-Patch 1: Wrote the implementation myself.
-Patch 2: Used an AI tool to convert all the existing selftests.
-
-Merry Xmas,
-Cheng-Yang
-
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 ---
-Cheng-Yang Chou (2):
-  selftests/sched_ext: Add skel and attach helpers
-  selftests/sched_ext: Use the new helpers
+ tools/testing/selftests/sched_ext/scx_test.h | 40 ++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
- .../selftests/sched_ext/allowed_cpus.c        | 21 +---------
- .../selftests/sched_ext/class_switch_stall.c  |  7 +---
- .../testing/selftests/sched_ext/create_dsq.c  | 27 ++-----------
- .../selftests/sched_ext/cyclic_kick_wait.c    | 13 +-----
- .../selftests/sched_ext/ddsp_bogus_dsq_fail.c | 24 ++---------
- .../sched_ext/ddsp_vtimelocal_fail.c          | 24 ++---------
- tools/testing/selftests/sched_ext/dequeue.c   |  7 +---
- .../selftests/sched_ext/dequeue_iter.c        | 24 ++---------
- .../selftests/sched_ext/dequeue_remote.c      |  7 +---
- .../selftests/sched_ext/dsp_local_on.c        | 10 +----
- .../selftests/sched_ext/enable_cmask.c        |  3 +-
- .../selftests/sched_ext/enq_cpu_selected.c    | 10 +----
- .../sched_ext/enq_last_no_enq_fails.c         | 21 +---------
- .../selftests/sched_ext/enq_select_cpu.c      | 27 ++-----------
- .../selftests/sched_ext/init_enable_count.c   |  6 +--
- tools/testing/selftests/sched_ext/maximal.c   | 10 +----
- tools/testing/selftests/sched_ext/minimal.c   | 27 ++-----------
- tools/testing/selftests/sched_ext/numa.c      | 10 +----
- tools/testing/selftests/sched_ext/peek_dsq.c  | 14 +------
- tools/testing/selftests/sched_ext/prog_run.c  | 21 +---------
- tools/testing/selftests/sched_ext/scx_test.h  | 40 +++++++++++++++++++
- .../selftests/sched_ext/select_cpu_dfl.c      |  3 +-
- .../sched_ext/select_cpu_dfl_nodispatch.c     | 24 ++---------
- .../selftests/sched_ext/select_cpu_dispatch.c | 24 ++---------
- .../sched_ext/select_cpu_dispatch_bad_dsq.c   | 24 ++---------
- .../sched_ext/select_cpu_dispatch_dbl_dsp.c   | 24 ++---------
- .../selftests/sched_ext/select_cpu_vtime.c    | 24 ++---------
- tools/testing/selftests/sched_ext/total_bw.c  |  6 +--
- 28 files changed, 98 insertions(+), 384 deletions(-)
-
+diff --git a/tools/testing/selftests/sched_ext/scx_test.h b/tools/testing/selftests/sched_ext/scx_test.h
+index 8490b01fff74..74a16c9f91b4 100644
+--- a/tools/testing/selftests/sched_ext/scx_test.h
++++ b/tools/testing/selftests/sched_ext/scx_test.h
+@@ -108,6 +108,46 @@ void scx_test_register(struct scx_test *test);
+ #define SCX_ASSERT(_x) SCX_FAIL_IF(!(_x), "Expected %s to be true (%lu)",		\
+ 				   #_x, (u64)(_x))
+ 
++/*
++ * SCX_SKEL_SETUP - Define the common setup() callback of a test whose
++ * scheduler skeleton is "struct @__name", from <@__name>.bpf.skel.h.
++ * It opens and loads the skeleton, runs SCX_ENUM_INIT() and passes
++ * the skeleton to run() and cleanup() through @ctx.
++ */
++#define SCX_SKEL_SETUP(__name)							\
++static enum scx_test_status setup(void **ctx)					\
++{										\
++	struct __name *skel;							\
++	skel = __name##__open();						\
++	SCX_FAIL_IF(!skel, "Failed to open");					\
++	SCX_ENUM_INIT(skel);							\
++	SCX_FAIL_IF(__name##__load(skel), "Failed to load skel");		\
++	*ctx = skel;								\
++	return SCX_TEST_PASS;							\
++}
++
++/*
++ * SCX_SKEL_CLEANUP - Define the cleanup() callback that destroys the
++ * skeleton passed in @ctx.
++ */
++#define SCX_SKEL_CLEANUP(__name)						\
++static void cleanup(void *ctx)							\
++{										\
++	struct __name *skel = ctx;						\
++	__name##__destroy(skel);						\
++}
++
++/*
++ * SCX_ATTACH - Attach the struct_ops map @__ops of skeleton @__skel and
++ * store the resulting link in @__link. Fail the test if it cannot be
++ * attached.
++ */
++#define SCX_ATTACH(__skel, __link, __ops)					\
++	do {									\
++		__link = bpf_map__attach_struct_ops((__skel)->maps.__ops);	\
++		SCX_FAIL_IF(!__link, "Failed to attach scheduler");		\
++	} while (0)
++
+ /*
+  * SCX_ASSERT_ALIVE - Fail the test if the scheduler under test exited
+  * on its own between attach and this check, e.g. from a runtime error.
 
 base-commit: 8c5152f540fb3d9811aef1c94b8c3c959c62a2b3
 -- 
