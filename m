@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668066;
-	b=Usz3jqsAewvyqd2vlj4Gz+TCySoU6iG1TTzhkbzjF48uNqf6mqyxnST9fFzJdj3+crD9
-	 aFpXt1zC8Gh8xn5w97aViwjfIJfOpnfdfqvPsWCPyKvAghlEdkzVlh5vn6XiWZFVo6QwY
-	 3TlH3Ble/sTub8+7y2O7/OrGkSo852jN8adjgHygiA1x74dHTk+YRBx9acKZHCc/qM08Y
-	 5T+JbF+WRiAtmZTBEKaPIdtcDD/tIQkGVz8GABrTSxcvWsNHBlf0YX7mZK8Oy5lV8yi4n
-	 Ctp0PmsnhfJGIAjOe+OElMKAncJYjYxP2QscvqLWQMRY5TVSRbqiSZ5tzcg5Uf6TeEw==
+	t=1797670018;
+	b=xct4OSKFmAMDZ+bCH7EOupU1OKKGnW7qVCjCJQkoLkHHWJsT5DVjy0q0VjqT94pyoGiZ
+	 poMc24c9WzekHPi/bxVysnyZIvGddAloHYtey+SWvx/1WChThryjjiSno/QJ1LD+IefPB
+	 96L1YAkd82zcfz3aaIBYh0u9OsW3Eb8LNr/f1kYJCOuRUxL7P4Nd+i+CXk6fnGMdalywg
+	 cNVlwaAfav1Pgr3QofKnsgSbmgZ5TxesSl39/JUUU4dVU00Ny0RWZ1Qw2P3h3ozUYySbZ
+	 ZHsjaXVjeV0s+uCEZqfA8GKkMcADs3rKDmAnso4WghxyuQFIKymiP3e3mCgvI6ZAwPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670018;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=EMgIGn8PRf2Ze15RnXo0ZfIxFWbrDEBm1bRm0+eZxDo=;
-	b=TxXbq30X/NQY2+7djngKNhbyogLCGjUSDQcZ8Yt8xJCeuiOMTHMLdNOVbFlJQxyIf/Vb
-	 MSo5wTNg1rQqTkbRN921yZ6kAJYRMiz3OeGul1l5HtiXnGdsK/MTuBjIApCQ8d689WP0q
-	 QDzBjJHT6lLxc2/GZmPivB9UOtfJ2J6v3PkTPNpVxLRcAPSZ78lHX3G2ANFxAZh2iiAjb
-	 xFsCsXl/4Nd6fjjv6XWPMhd/rX0rYyGneo95tAVEsUuWUU/2YAVmhqN5o4ejCFWSsNpDA
-	 xg53VokXVongwowi4P18/Qu4cgPxDFmWsC1AS8Scyl9w7wj3g5npf+/C/zBZqa8CHjg==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6yFSvry5H/yX9MxyxvQPuH2oAGKyGMRpWOzANLn+gYc=;
+	b=p0Q+A7mNIK/pm/XzKQk+k/YmzJX61keZXaDaGCvJLIaWQz8RrE4n20kDskdRjq4D8JFw
+	 sgMq1UxCQOK97gDEFMytnu3WnYf68yOAEnB5BWRJcI+FHyo6SR5YuSV99HAj2pnVaUSND
+	 WodT4FVZb0MUNpDnM1EtEh4iGKp5rtUAaTFVjo7wwYl/AsGPJ/uUQlvqdizQkMlldc9yu
+	 lWyzXr/DVo11ixttHQEle3x5agh2xMNf7MzW7wIYObnM6VPxfUzRmN9cVGKr9oOpFWbyG
+	 SSJ/JWzFBfvwnKMNjR3yVWtcDfWrslgAWBy14q0t2IHkmp7PQUPo2wMKn6VygyOGBpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="oYq/tHZ3";
-	arc=none smtp.remote-ip=91.218.175.150
-Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kJB+Co7e;
+	arc=none smtp.remote-ip=91.218.175.132
+Received: from mta0.migadu.com (out-132.mta0.migadu.com [91.218.175.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E550A606A32F
-	for <sched-ext@lists.linux.dev>; Sat, 19 Dec 2026 08:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E550A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367AD606A331
+	for <sched-ext@lists.linux.dev>; Sat, 19 Dec 2026 08:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367AD606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oYq/tHZ3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kJB+Co7e
 X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OzkOtArGOMk6G6kSEvPh1puaJ/ULxATZ7d6wau/le+Y=;
+DKIM-Signature: a=rsa-sha256; bh=9worOXXqrB1dZ1wp6PUGlz0gdDn4cXkpDhauiLLfYos=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797668063; v=1; x=1798272863;
- b=oYq/tHZ3RO6TmJGyOM9QTiKg9dhyg81s14sk5chyIbZqOQRdHqmCf34e9vsRrtX1uK+1qMWD
- 3YvtXy4xt3FpxyUERwfTfpWtaPK5biMCgnJuxpz771m8kn0ap4zye91eJDSR/2f23gr1+HRDzBV
- tKvEdsx7irVDLcWbJSztdaj0=
+ t=1797670015; v=1; x=1798274815;
+ b=kJB+Co7e+I0PlDBkySwIQkjK6Dpzft/6sNcE7AuwzeaUbATD03mGgCLgm1eeaGVnEus7S+Hf
+ ShZMoinw7F/lGSgLTN0VmhkkgEWiwq3fR3EVn08aAZpeSqmslj84qF3En9Z5plP10LAkT5NWosg
+ AG9THjRLW7YzP7v0bazBEqTk=
 X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 421f7cc1867b236a;
-	Sat, 19 Dec 2026 08:14:23 +0000
-X-Mizu-Trace-ID: 421f7cc1867b236a
+Received: by smtp.migadu.com with ESMTPS id 1a416a3e6e0c8cf0;
+	Sat, 19 Dec 2026 08:46:55 +0000
+X-Mizu-Trace-ID: 1a416a3e6e0c8cf0
 X-Migadu-Flow: FLOW_OUT
-Date: Sat, 19 Dec 2026 16:14:14 +0800
 From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: sched-ext@lists.linux.dev, jserv@ccns.ncku.edu.tw
-Subject: Re: [RFC PATCH 2/2] selftests/sched_ext: Use the new helpers
-Message-ID: <20261219161138.d57f@ccyhp.duckdns.org>
-References: <20261218185234.19850-1-cheng-yang.chou@linux.dev>
- <20261218185234.19850-3-cheng-yang.chou@linux.dev>
- <sashiko-outbox-278466@kernel.org>
+To: sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>
+Cc: Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	yphbchou0911@gmail.com,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH sched_ext/for-7.5 0/2] selftests/sched_ext: Two minor fixes
+Date: Sat, 19 Dec 2026 16:46:06 +0800
+Message-ID: <20261219084636.47800-1-cheng-yang.chou@linux.dev>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -65,65 +69,36 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-278466@kernel.org>
 
-Hi sashiko-bot,
+Two minor fixes for the sched_ext selftests.
 
-On Fri, Dec 18, 2026 at 07:01:33PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] selftests/sched_ext: missed helper conversions contradict commit
->   message
-> --
-> 
-> commit 45591cdcf9e3d33e26c204bc8b5c0ce8e6f7f8c0
-> Author: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-> 
-> selftests/sched_ext: Use the new helpers
-> 
-> This commit converts existing sched_ext selftests to use the SCX_SKEL_SETUP(),
-> SCX_SKEL_CLEANUP(), and SCX_ATTACH() helper macros.
-> 
-> > Convert the existing tests to the new helpers so that the copied
-> > boilerplate is gone and new tests have in-tree users to follow. A test
-> > is converted when its setup(), cleanup() or attach step matches the
-> > corresponding helper verbatim.
-> >
-> > SCX_ATTACH() reports "Failed to attach scheduler". Six sites in
-> > ddsp_bogus_dsq_fail, ddsp_vtimelocal_fail, dsp_local_on, enable_cmask
-> > and init_enable_count reported "Failed to attach struct_ops" before,
-> > so the attach error message is now uniform.
-> 
-> [Severity: Low]
-> Were a few matching sites missed in this conversion?
->
-> In tools/testing/selftests/sched_ext/rt_stall.c, run() calls
-> bpf_map__attach_struct_ops(skel->maps.rt_stall_ops) followed by
-> SCX_FAIL_IF(!link, "Failed to attach scheduler"), which matches
-> SCX_ATTACH(skel, link, rt_stall_ops) verbatim.
-> 
-> In tools/testing/selftests/sched_ext/peek_dsq.c, run() still attaches
-> skel->maps.peek_dsq_ops and prints "Failed to attach struct_ops" on failure,
-> so the attach error message is not yet uniform; declaring link at the top of
-> run() would allow converting it to SCX_ATTACH(skel, link, peek_dsq_ops).
-> 
-> In tools/testing/selftests/sched_ext/dequeue.c, setup() also matches
-> SCX_SKEL_SETUP(dequeue) apart from printing "Failed to open skel" instead of
-> "Failed to open".
-Yes. I can convert dequeue and peek_dsq in next version.
+Patch 1: Remove select_cpu_dispatch_bad_dsq, which duplicates
+         ddsp_bogus_dsq_fail.
+Patch 2: Fix select_cpu_dfl, which never matched its own tasks
+         and so never failed.
 
-I would leave rt_stall as is. Its setup() has a skip check and its
-cleanup() restores the CPU affinity, so they don't match the helpers.
+Tested in vng without failures.
 
-Thanks.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261218185234.19850-1-cheng-yang.chou@linux.dev?part=2
-> 
-
--- 
 Cheers,
 Cheng-Yang
+
+---
+Cheng-Yang Chou (2):
+  selftests/sched_ext: Remove duplicate bad DSQ test
+  selftests/sched_ext: Fix select_cpu_dfl idle check
+
+ tools/testing/selftests/sched_ext/Makefile    |  1 -
+ .../selftests/sched_ext/select_cpu_dfl.bpf.c  | 36 +++++++----
+ .../selftests/sched_ext/select_cpu_dfl.c      | 17 +++++-
+ .../select_cpu_dispatch_bad_dsq.bpf.c         | 37 ------------
+ .../sched_ext/select_cpu_dispatch_bad_dsq.c   | 59 -------------------
+ 5 files changed, 41 insertions(+), 109 deletions(-)
+ delete mode 100644 tools/testing/selftests/sched_ext/select_cpu_dispatch_bad_dsq.bpf.c
+ delete mode 100644 tools/testing/selftests/sched_ext/select_cpu_dispatch_bad_dsq.c
+
+
+base-commit: 5d3b64b97096309f02a830a40d30f054d64cda29
+-- 
+2.56.0
+
