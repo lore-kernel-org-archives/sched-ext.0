@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797670172;
-	b=QGBw1NTbdk+XVTdO6W3S0wcLc2fyl4VkMuGDGZDN6Aag7ndLgNllCm/xk0zp4M6NR2eA
-	 SOl3yfFJDBEQpJAhDPQWSG9XhimTglMFs4roSQP/ZNKQEh5xqpr3X//h6QhwNoCGeXgOc
-	 2MneSvhv8W/C3blSlLnynJswxO2Kb7tOa5XjVdPmc7qocqTAiSRP6qpAkyP1WnLA7BGBt
-	 pSa+MU4n3tD7WRuavJKP8A1rOtlrLw9NycVq9+qaXvWLclMKLCj5C66e3WNoPPpCdZGWh
-	 ZRmOPQcJL6DUEOOnjkwGHCyeWvBNVubvCvLazF8YmazXj6m3zBXUqGbeCqFCZSjU/GA==
+	t=1797670556;
+	b=xe7+fCPRqmh4BMn8K0sWuiZmjDwstS9Tk0J3JNESoYAhNpA0J7L2N4MEbu2EMFuTCDT/
+	 G3K6PYyOzRn594LNSkdbYCkRjldY0Cvgwehc146K5asOtEVloT6WbQUEQ6h4ag6wGnTvF
+	 Ns0TP+yX/S+XP04FFWlXxJgqj23I4dlA6W9Z3wMmga5mADbWcZSoaxK/IWL85baoiU5Pg
+	 6Mf1xS3CcMvu/h9V6VmX+HK+8VoUw2ZxwvOBCs1Fo5qLYA8+4vrjZ4PRVARJ+TvSyoXMX
+	 yzTyTuLukLFZkY7neR2ZoUbhe6C8Um2JoY5kGTxCe+ETFZqKr8GpXItJktluYSRKDjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797670172;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dijMf4yoXsQJ+Nv78mbyqteVBBoZrwpOx1THwd9JNbQ=;
-	b=1q94ZhMb0Vv+5eIGMpIBg9AWo0uDtMVBV4FjxtqIfHLobwYW6rYutpoIdme/i+XakekF
-	 3CjiJlBLcJTof9mLYGpMOm66Ico4snN4R7rBGUDAsCJzpuc8Hx1yolv/Az5y3S2JSBeDQ
-	 WLigBE+JG6J4mXtIBJfzO4mQj3zOW0NpDSDnRb2/w3c1prKz5/0mxQGvSg5Q7lb/jqyhV
-	 hZ2++vkbSCrBg8F4mhyhwDdQEpZgrQ8UyKJO+soTy7PhMVUHAhanej/pHaedSFLJWlLZF
-	 jUuwfbg/1+otIWoO7dtNT/pdN0iF0QT6NZIjmtuLDUj8w//AV3im0pwaUUoqRD5O2Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670556;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xAwKST/6GbSUG7kBBf63G53d5W3Vpg12eG2CxF0dbiY=;
+	b=M6J/d9WrZzC+ZE8loksYLBl+MwITxwlIedvbh1S3C4ER894X7LUvF3ppzrEDTKXIfEUR
+	 NbHbtsGRQmQ+TM8LwZkThxPltKdT8+zm5Ger4uvUK2BIiSNWCNWgRZxIic01EM+HXL3Lm
+	 EzoXjE5O17GyWP2UMRlqdRnx564nCxfz2LxP0n4cc3N7cFSxNMuWYtZaf/ip6Gp2bPBzY
+	 JuoqMyuZCq4siUwQwtMHoRhs/AA/QzpCwjlPKJ4H6y/n7KfM37sLY+CueiPj45cok0yMm
+	 YCQV1g8C4OogpelYAJjpb/a29FtZ2LTz3OiMZDSeC8crtD5rSiPeo4YndXAOTwhstgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lgoXks88;
-	arc=none smtp.remote-ip=91.218.175.154
-Received: from mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+1bDGZv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6F8606A32F
-	for <sched-ext@lists.linux.dev>; Sat, 19 Dec 2026 08:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE6F8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB293606A331
+	for <sched-ext@lists.linux.dev>; Sat, 19 Dec 2026 08:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lgoXks88
-X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=+X46X4wopqhQKAIXPCQV+1ljpF92veGCNZVbJsSy9K8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797670169; v=1; x=1798274969;
- b=lgoXks88V6Bvgi9PKMQEPat+kTdz/O6wZc8VL7RELvuP7ts8uIF6HvzI6YrNWs/XagmanT2r
- qMpY3Q3RnIWFsDIGNWyu/MZ5tRcbDjHs9VsCbpaw6OKndUzlmBnYaGXii3/QTXTJuNgSB7Sz0pp
- +FQXB3ALLa8bdk5aGOvFksII=
-X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2a8321362311379a;
-	Sat, 19 Dec 2026 08:49:29 +0000
-X-Mizu-Trace-ID: 2a8321362311379a
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH sched_ext/for-7.5 2/2] selftests/sched_ext: Fix select_cpu_dfl idle check
-Date: Sat, 19 Dec 2026 16:49:08 +0800
-Message-ID: <20261219084908.48108-2-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <20261219084636.47800-1-cheng-yang.chou@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+1bDGZv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47C111F000DB;
+	Sat, 19 Dec 2026 08:55:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797670556;
+	bh=xAwKST/6GbSUG7kBBf63G53d5W3Vpg12eG2CxF0dbiY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=j+1bDGZvLVmAECIomgra7cczvxeUjdjXrknfiw3a4O28cDmAWh5HNece4pxUJSh9P
+	 9MttyshFzGGILTDzoIKwgRko6WUxNJH4P9hKw6EhOnSQMrR2+M513Dk1u+LyV5aHyv
+	 Gpa6R0wKo8nsdEdspgOSwp6j6rwVrxsI5+VPNF/bUyy9inrv+hG2xbw49/MupC5TX4
+	 pLHU9JanZuTjcsy8TdT0K75GyxQqwlQ0YD6cVpT/KjyTzJZFZkzcxwSehjsUgDjYWq
+	 USvpIVS6xWUcEQnl1V5DxTLfJTQx8zUvJygm0auzZC0DpXsEdN4bjQAThcQj8HEWZq
+	 Fofh2Xe2Sq+MA==
+Message-ID: <sashiko-outbox-279242@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5 1/2] selftests/sched_ext: Remove
+ duplicate bad DSQ test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cheng-Yang Chou" <cheng-yang.chou@linux.dev>, sched-ext@lists.linux.dev
+In-Reply-To: <20261219084908.48108-1-cheng-yang.chou@linux.dev>
 References: <20261219084636.47800-1-cheng-yang.chou@linux.dev>
+ <20261219084908.48108-1-cheng-yang.chou@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -72,143 +60,58 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 08:55:55 +0000
 
-select_cpu_dfl fails if one of its tasks reaches ops.enqueue() while its
-CPU is idle. It expects the tasks to be named "select_cpu", but we
-typically run the tests with "./runner -t", so they are named "runner".
-No task ever matches, so the check has never failed since the test was
-added.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/sched_ext: removing bad DSQ test drops FIFO
+  bogus-DSQ coverage
+--
 
-Fixing the name isn't enough. A CPU can become idle between
-ops.select_cpu() and ops.enqueue(), which would fail the test on a
-working kernel.
+commit 25fc228ea23d5a84565d4aa1224c2fbc2e0c8b2a
+Author: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 
-Check that fewer tasks reach ops.enqueue() than were woken up instead,
-as the default ops.select_cpu() skips it when it finds an idle CPU. An
-exiting scheduler skips it too, so also check that the scheduler is
-still alive.
+selftests/sched_ext: Remove duplicate bad DSQ test
 
-Spread the wakeups so that some of them find an idle CPU. Skip the test
-on a single CPU, where ops.select_cpu() isn't called.
+This commit removes the select_cpu_dispatch_bad_dsq selftest from the
+sched_ext test suite and Makefile, treating it as a duplicate of
+ddsp_bogus_dsq_fail.
 
-Fixes: a5db7817af78 ("sched_ext: Add selftests")
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
- .../selftests/sched_ext/select_cpu_dfl.bpf.c  | 36 +++++++++++++------
- .../selftests/sched_ext/select_cpu_dfl.c      | 17 +++++++--
- 2 files changed, 41 insertions(+), 12 deletions(-)
+> diff --git a/tools/testing/selftests/sched_ext/select_cpu_dispatch_bad_ds=
+q.bpf.c b/tools/testing/selftests/sched_ext/select_cpu_dispatch_bad_dsq.bpf=
+.c
+> deleted file mode 100644
+> index 2a75de11b2cfd..0000000000000
+> --- a/tools/testing/selftests/sched_ext/select_cpu_dispatch_bad_dsq.bpf.c
+> +++ /dev/null
 
-diff --git a/tools/testing/selftests/sched_ext/select_cpu_dfl.bpf.c b/tools/testing/selftests/sched_ext/select_cpu_dfl.bpf.c
-index 13d0f5be788d..bbf4c5c80729 100644
---- a/tools/testing/selftests/sched_ext/select_cpu_dfl.bpf.c
-+++ b/tools/testing/selftests/sched_ext/select_cpu_dfl.bpf.c
-@@ -12,29 +12,45 @@
- 
- char _license[] SEC("license") = "GPL";
- 
--bool saw_local = false;
-+UEI_DEFINE(uei);
- 
--static bool task_is_test(const struct task_struct *p)
-+u64 nr_wakeups, nr_enqueued;
-+
-+/* All tests run in the runner binary */
-+static bool is_test_wakeup(const struct task_struct *p, u64 enq_flags)
- {
--	return !bpf_strncmp(p->comm, 9, "select_cpu");
-+	return (enq_flags & SCX_ENQ_WAKEUP) &&
-+		!bpf_strncmp(p->comm, 7, "runner");
- }
- 
--void BPF_STRUCT_OPS(select_cpu_dfl_enqueue, struct task_struct *p,
-+void BPF_STRUCT_OPS(select_cpu_dfl_runnable, struct task_struct *p,
- 		    u64 enq_flags)
- {
--	const struct cpumask *idle_mask = scx_bpf_get_idle_cpumask();
-+	if (is_test_wakeup(p, enq_flags))
-+		__sync_fetch_and_add(&nr_wakeups, 1);
-+}
- 
--	if (task_is_test(p) &&
--	    bpf_cpumask_test_cpu(scx_bpf_task_cpu(p), idle_mask)) {
--		saw_local = true;
--	}
--	scx_bpf_put_idle_cpumask(idle_mask);
-+void BPF_STRUCT_OPS(select_cpu_dfl_enqueue, struct task_struct *p,
-+		    u64 enq_flags)
-+{
-+	if (is_test_wakeup(p, enq_flags))
-+		__sync_fetch_and_add(&nr_enqueued, 1);
- 
- 	scx_bpf_dsq_insert(p, SCX_DSQ_GLOBAL, SCX_SLICE_DFL, enq_flags);
- }
- 
-+void BPF_STRUCT_OPS(select_cpu_dfl_exit, struct scx_exit_info *ei)
-+{
-+	UEI_RECORD(uei, ei);
-+}
-+
- SEC(".struct_ops.link")
- struct sched_ext_ops select_cpu_dfl_ops = {
-+	.runnable		= (void *) select_cpu_dfl_runnable,
- 	.enqueue		= (void *) select_cpu_dfl_enqueue,
-+	.exit			= (void *) select_cpu_dfl_exit,
-+	/* Only a direct dispatch should skip ops.enqueue() */
-+	.flags			= SCX_OPS_ENQ_EXITING |
-+				  SCX_OPS_ENQ_MIGRATION_DISABLED,
- 	.name			= "select_cpu_dfl",
- };
-diff --git a/tools/testing/selftests/sched_ext/select_cpu_dfl.c b/tools/testing/selftests/sched_ext/select_cpu_dfl.c
-index 7e342c0cec65..e5fb64296fa3 100644
---- a/tools/testing/selftests/sched_ext/select_cpu_dfl.c
-+++ b/tools/testing/selftests/sched_ext/select_cpu_dfl.c
-@@ -4,7 +4,9 @@
-  * Copyright (c) 2023 David Vernet <dvernet@meta.com>
-  * Copyright (c) 2023 Tejun Heo <tj@kernel.org>
-  */
-+#define _GNU_SOURCE
- #include <bpf/bpf.h>
-+#include <sched.h>
- #include <scx/common.h>
- #include <stdlib.h>
- #include <sys/wait.h>
-@@ -49,6 +51,14 @@ static enum scx_test_status run(void *ctx)
- 	struct select_cpu_dfl_ctx *tctx = ctx;
- 	pid_t pids[NUM_CHILDREN];
- 	int i, status, nforked = 0;
-+	cpu_set_t cpus;
-+
-+	/* ops.select_cpu() isn't called for tasks that can only use one CPU */
-+	if (!sched_getaffinity(0, sizeof(cpus), &cpus) &&
-+	    CPU_COUNT(&cpus) < 2) {
-+		fprintf(stderr, "SKIP: needs at least 2 CPUs\n");
-+		return SCX_TEST_SKIP;
-+	}
- 
- 	tctx->link = bpf_map__attach_struct_ops(tctx->skel->maps.select_cpu_dfl_ops);
- 	SCX_FAIL_IF(!tctx->link, "Failed to attach scheduler");
-@@ -56,7 +66,8 @@ static enum scx_test_status run(void *ctx)
- 	for (i = 0; i < NUM_CHILDREN; i++) {
- 		pids[i] = fork();
- 		if (pids[i] == 0) {
--			sleep(1);
-+			/* Spread the wakeups so that some find an idle CPU */
-+			usleep(i * 1000);
- 			exit(0);
- 		}
- 		if (pids[i] > 0)
-@@ -71,7 +82,9 @@ static enum scx_test_status run(void *ctx)
- 	}
- 
- 	SCX_GT(nforked, 0);
--	SCX_ASSERT(!tctx->skel->bss->saw_local);
-+	/* A scheduler that exits skips ops.enqueue() too */
-+	SCX_ASSERT_ALIVE(tctx->skel, uei);
-+	SCX_GT(tctx->skel->bss->nr_wakeups, tctx->skel->bss->nr_enqueued);
- 
- 	return SCX_TEST_PASS;
- }
--- 
-2.56.0
+[ ... ]
 
+> -s32 BPF_STRUCT_OPS(select_cpu_dispatch_bad_dsq_select_cpu, struct task_s=
+truct *p,
+> -		   s32 prev_cpu, u64 wake_flags)
+> -{
+> -	/* Dispatching to a random DSQ should fail. */
+> -	scx_bpf_dsq_insert(p, 0xcafef00d, SCX_SLICE_DFL, 0);
+> -
+> -	return prev_cpu;
+> -}
+
+[Severity: Medium]
+Does removing select_cpu_dispatch_bad_dsq drop the only test covering
+non-vtime scx_bpf_dsq_insert() with a non-existent DSQ?
+
+Unlike this test, ddsp_bogus_dsq_fail calls scx_bpf_dsq_insert_vtime(),
+which sets SCX_ENQ_DSQ_PRIQ.  When find_dsq_for_dispatch() falls back to
+the built-in global DSQ, scx_dispatch_enqueue() independently calls
+scx_error() for using vtime ordering on a built-in DSQ.
+
+Because ddsp_bogus_dsq_fail only checks uei.kind =3D=3D SCX_EXIT_ERROR with=
+out
+inspecting uei.msg, it would still pass even if find_dsq_for_dispatch()
+stopped reporting an error.  If consolidating these tests, should
+ddsp_bogus_dsq_fail cover both FIFO and vtime insertions or verify uei.msg?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219084636.4780=
+0-1-cheng-yang.chou@linux.dev?part=3D1
