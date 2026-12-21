@@ -1,53 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883950;
-	b=N4ivujTzpTPc0U8ci/O/f1B22CD/Z/KJNsACojsoawIo7w9Cz5p+ivNzT7EiK3wzE7rH
-	 kNXRHzuN8pTo1m0ZQo4vFwVdlm5lFfFljg2rhKexwRFLb32IsEcLuedUC/jPEdWpL37aN
-	 ikPIw9DEQBnwHUNHW+HP+J1TmrhDbAaZTnxPlht04F/mqLMHrgQ4ANoL6dQm4v6fs6HX3
-	 B/yH094avziLsUaVeg9YLXKzTrHrF/38lX1huZLhi/9696OkyqkWHrtLmfe7TmZ8eX+px
-	 hkRqhDQFZN2n+UYRdJjAZYZqO2qE6vJs0Ah+6vD6XnBW7zaww3BRXoHYY5zfioHuRMA==
+	t=1797887826;
+	b=Wt5ZhDwaeXsgj7F2gncVDgXHV7TJdCqe90yECts9ze2+r/drTFdA4vxemUSC7cw7CCcF
+	 MbILJ2ACxfWbzEYxuwU3I0Zun4BeN8iAT7gtPuuMWeGfXJ7IZ06v29+COkzhbb1JjyUBK
+	 RVP10j/qrNhOHVr5IdxMQw8A6zdC/ZDxLc8m8OYmzw+Ria/fN+0HmFW6cvvZXjskrvFki
+	 oR4WaIZxBIWB68Hu//8TEgu1FMQSgivEoYSShZqn+em5xrVijjVzVhC7DBNdJRG16r/v3
+	 XBfBeDYHdPpKKtbxDi/fhO/m3M7MYl+fWP+zrnBzGiPsAqckqgX56FgO6pfcjNwZYdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883950;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RyMux4n84xPPc1mSqXMcLzkDFyzJHxxdcESBxRkmoyg=;
-	b=zo9UaoFJs91b0gHgbfWmVUUyXPNye2WWdLkTP5odLzQjVojuNeu5HrfkcIKv0H5k8v2D
-	 jLmgzj41o0ccyhaPJdVUB+gmVQZLvoz7vNt+6NuAkmUNAhFntKlfV7mjcn/Pzqo7B+JG7
-	 +SOpLU+Bj8KnkJeYlGb1KoUhYHz8KV+AEoEcagQTK/4ehHPX1qQApeoNHkBwJ6ZnXhQ4A
-	 e1Y1fpFlUdCQ8/acbVbjVo42Vd4Kk0eFdp3SP+w2HC/AZEdr0KsCdf4j0BzBgLTO2jK22
-	 1wLrWEWZDkkjwEL8ayvwua09QlAyHbXmAeWpe4KJ5ma937MXqjNQP0E4H94jh63d2BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887826;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=Cz0J6cpuj0hij3QDTrd53vgp/RT4DElTW34I/rYSHDc=;
+	b=ArAaE14bc4GbStPnHZjLYsspYayq+LU5jrf92g9S5PoLrkIi8TeUgSMTUees7uTa8G1M
+	 FtrL3D3DHwpOsdLp3NKdFzgtair+mzwMpmyFw4NoF8Z6GxU/6Fw98XWtWzfjPTlnsLC5B
+	 dgQc4mdzdApQ1Sitx0bYs8vlLi8lYeQwkYsRXZLrBM3/LJO11gHs6g9e2lgTVKNBpCbFB
+	 hqYRC+5YEeMx4aNtUCvWQpU8NRGs1dcsVr/mL7tPU/3dvbN6G6A8DWhcdT/WpnykM8AjO
+	 B8vLC5LWU2U2YkGmJhufjj1M4IVHAjocOAIxospcBsGHx1CJBT3evqGyy4B1Vi7RFRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2DlCgNZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEfdwpS1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6072606A330;
-	Mon, 21 Dec 2026 20:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63126606A31A;
+	Mon, 21 Dec 2026 21:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2DlCgNZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678F71F000D9;
-	Mon, 21 Dec 2026 20:12:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEfdwpS1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C93C1F000D9;
+	Mon, 21 Dec 2026 21:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883950;
-	bh=RyMux4n84xPPc1mSqXMcLzkDFyzJHxxdcESBxRkmoyg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=a2DlCgNZ43Tc+zf4BHWGmleU2XnRPxL2r+ipOi6AMz5gGiT1qZs9phAnryeVlN6QX
-	 4McjDxpDD/g1fRn1vRE2YTLQkcwcdh8/eavQoaxzP/2ei51w2lNHfDyPvyJMRTW+Xe
-	 grar200Uik3mLP9GW3Y3H9Tqo6ZLOEQ8PktUZX5+DPgNjz4Mi+vf+MQH/lzzR07sUM
-	 pczcVlfLU/wSmjGTjgq0S17b2y2pQs5a4FjYwLjCPFwgCxqcXBO2u6vJ2cwK5eGXOa
-	 mat+3QPdcNSrFqIJ6Gt9H451tG6zlH8iSugMvYzZlmSn3IT+IVtnEt8rEzRL86Dg5N
-	 Co3bTjg6AmNwA==
-Date: Mon, 21 Dec 2026 10:12:29 -1000
-Message-ID: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 5/7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-In-Reply-To: <20261221052824.545151-6-changwoo@igalia.com>
-References: <20261221052824.545151-1-changwoo@igalia.com> <20261221052824.545151-6-changwoo@igalia.com>
+	s=k20260515; t=1797887826;
+	bh=Cz0J6cpuj0hij3QDTrd53vgp/RT4DElTW34I/rYSHDc=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=kEfdwpS1NNXrji74+UhRMWDWDga8ThMPG5iVh/qyWlvyaTjLtZ2NaAQzqSSLUYDes
+	 z5YI4QQnTDYn+VApWqZ1McSpwAvHT+zvVziPDChecASkNit6RtLfNYj6ndlgqdwmMk
+	 vEmEgcRf8CsvzaJyWK1gNTGmQ/uNxZ6uKnSG9lbDtAcXIATs60SbC3R5T5FBf2mBGC
+	 FgnUJzTuvBLnpKged7lcDVk7aDuQJqo6nKFB/X2QtbWuU0rujdJ/wPIl7D/Oubm1u8
+	 1hK3BOsZ3soAih/vfJiTWRQSyithg+LKtJi74yuHFx0yWEbAJb+B9CzH/kfqxPG0Lq
+	 tzw5pVlsliUGQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32BB53808236;
+	Mon, 21 Dec 2026 21:17:06 +0000 (UTC)
+Subject: Re: [GIT PULL] sched_ext: Changes for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <40ebb1d471935cf59d60a0ea567f22e1@kernel.org>
+References: <40ebb1d471935cf59d60a0ea567f22e1@kernel.org>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <40ebb1d471935cf59d60a0ea567f22e1@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.5
+X-PR-Tracked-Commit-Id: afaeb6719b9a33b248254f1fa849dc2b87529f2f
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 0d1d3648e7331692c29f62632422c39d9555fd85
+Message-Id: <179788782489.405509.8190612928290149410.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 21:17:04 +0000
+To: Tejun Heo <tj@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, David Dai <david.dai@linux.dev>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -56,39 +67,16 @@ List-Subscribe: <mailto:sched-ext+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 
-Hello, Changwoo.
+The pull request you sent on Mon, 21 Dec 2026 06:58:10 -1000:
 
-On Mon, Dec 21, 2026 at 02:28:22PM +0900, Changwoo Min wrote:
-> + * p->scx.bpf_priv caches @p's task_ctx so that lookup_task_ctx() takes a load
-> + * instead of a task storage lookup. The field holds whatever the sched owning
-> + * @p set, and a qmap sched also sees tasks of its sub-scheds, e.g. in
-> + * qmap_core_sched_before() and qmap_dump_task(). So the cached value carries
-> + * this sched's id as a tag:
-...
-> +	if (key && (u32)(priv >> 32) == (u32)key)
-> +		return (task_ctx_t *)((key & ~0xffffffffULL) | (u32)priv);
+> https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.5
 
-Wouldn't it be simpler to store the plain task_ctx pointer and test the
-ownership only where qmap can see another scheduler's task? I don't want
-every bpf_priv user to have to do something like this.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/0d1d3648e7331692c29f62632422c39d9555fd85
 
-- The ops called for a task only run for tasks the scheduler owns, so they
-  can use p->scx.bpf_priv as-is.
+Thank you!
 
-- qmap_core_sched_before() and qmap_dump_task() can see other schedulers'
-  tasks but run with the task's rq locked, so they can compare
-  scx_task_sched_id() with scx_bpf_sched_id().
-
-- scan_shared_dsq() doesn't have to be exact. The kernel rechecks the task
-  when it's moved or re-enqueued, so a plain read is fine there too.
-  update_core_sched_head_seq() can take the task_ctx its caller already
-  has.
-
-Thanks.
-
---
-tejun
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
