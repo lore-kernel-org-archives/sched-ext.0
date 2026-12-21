@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.61
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797834165;
-	b=PsLLtLyv5Y4nR+d2zjWClH1rtzfrionlodWxTJA6BKs75JJz2lKx40qn2Y7LXoQGSErB
-	 0MZLUHBybCPQFFDv5c920LQEEPDKHUBXnOPvpO2U268t2vALgaRarEddH7YfHcuIiZtgT
-	 l9qFAcVmVg6G1LI5lzyzkyK35tZGLl4BAm4K8q9XtgJ9ar1hGE9tZl8dqziFVFC75CUfo
-	 NrWESxHTSL+pz9cNUhu3vAcwhC2rFGum+yCOEr5KCbRzCVKFdD4rYPbJpsGGGkp+7Jl5A
-	 /qV7zWn6NczoUBBpiXi1TG875tKLDZ1/NQxeXqHOpMMSVEYLqQzHFyE+1Lz39CpNtVw==
+	t=1797839231;
+	b=TFv1+JyC9omAoOVns2RoZL9ntngIB+1mO4W/hkTUkKlXuvzfNXJY83R8e9PHIyvsbrRm
+	 OzOoCgobpGO6beJETS7Ie0BjxqNbqpEYkGT0SvejBYoIj2DvDWZBn69Qs0/MXqTgRmhlI
+	 QsFdZ0QBThOGMF3JStOi1zCwus7rpXEKjOTdbx09PCusGHht0ucCtP3WGajUsGdhbAmga
+	 mcoz9leqk34uxMva5scMmdJUeklP/zQtzMNqJwY3huic0AErlWubPZ8p07wgA4r4q9MlN
+	 oSJuEONlpUSCODWHTL+LmqjECROh0b5DU0tWyZy4gs/4fPESjOQebKGXsANvYWW96gg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797834165;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839231;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -24,67 +24,69 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=buBkK5BsDubQHZ++fTq4xY+wjsZLdIZAFvfMP4h0DlI=;
-	b=sR0Gza7Qg14fM/Uz+mJmjP/lXPRblcl1iS5XeN0rIe1otLdcwsxRR6R6Lxna95brSb5U
-	 perVrEN9uwx9uhrx+Hq/ZcxbxhiOwXDKwm1gZOKX3QrC5n3gI2iUdGyMFGyu9IbaHL8uu
-	 ysRvdml9envQp4jXbjDpvz1Co50smlo0VvWRz8ayFu9GPmjoph9MrAXrz7V/7DT/SjCCD
-	 SgWcRXlhz8yOgpkWA4dKZaOpSzf3hosWndnnn7hmkOv2t315otrgroxdeJSP1Kia7Ej+w
-	 FyW34NHqGRLyKwqxFlYgU5nOlDl3B4+WbglyjRKVtH/7Qyj9enLLlWqIHg4Bl4Yq9rw==
+	bh=dwi8hEzScVjr8fiIL1irowyIqnQIV/baxYUvK6m9wP4=;
+	b=ykZDLPSazpeICKZh+4ZS/prysJjQjTn5r9xlbnQI9ovtKbVw6YNUfw07L0fofEpqVY9H
+	 vuBwN8DipkTpYKhRF9a+VeK/3nRY+KRWK0YI9gPWfdwy1bKvroyPJIjJQ5aRlDKR4/X0Q
+	 sNpsxzEpoWcnaxFYQTis1sl+D35lkeBFGZbE1KDTq7N/6vwqhIewSJ7MOADnR8pev+NuS
+	 Vygz2u41KGLfIHk7YvaU7usGeodecoSZnEi6P0NiNE2WfkH6uFXdXkA9M3HqSqzpJWQVq
+	 BgloPWqfAUwYolXg4hesiqXuNrX3GNYLR8B7v6NZ0VcZzOfSIPqltMbNlz1/FyoTv8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RYLeD1g8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.7
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011007.outbound.protection.outlook.com [52.101.62.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ece5p728;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.61
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010061.outbound.protection.outlook.com [52.101.56.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6AF606A333
-	for <sched-ext@lists.linux.dev>; Mon, 21 Dec 2026 06:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6AF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABD0606A31A
+	for <sched-ext@lists.linux.dev>; Mon, 21 Dec 2026 07:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABD0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RYLeD1g8
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ece5p728
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Vc8ujcM7VDnIUZ9oZ1baJFx2OJSdi0jY7fIP2h9fvqaMIrkXhjoriQJVo4ndrzUw911Kyl/5OLDKqNd4FVGxxXg5cIlS2ZpIZ7iD5Zbk4KdGctC8/DhFxbtgrumqW1WIC7LTCRieDtl16THQG0npruPY1Nf6tbIGM7KDRqRE6aPhXia5/92UnV+mg8fdDKc9AACYcDmp98tyu+6Jzs0PPxBSzNGnfHAG5MH6FUCf4NM7feCwNCAINmgcHqyZAp0oqnE7gEw0RZi6pIkVXJS2or/kk+652ny9aSkGD7/YCC+Cq1rls0LLQvmsR1PEdTN78TLr8HqwVfCBUAD8oh23PQ==
+ b=DutP10BozTCp1decq0UlMduHpPIPbtn693fMh7M8P5vNELrwb0d4eM0m77A2sez51zVsDZ//+2UNScJbAN3XJtqyT5jmVSwzmtGSKVv/FV8LpfHiRYgK2paNEimsh0kK0BwGQzWKzILegKMp1TFzOM/JARRpU8JeckC1dCR7IPmm2zAl4CDs6h3FocA1w2etjJl3VPUne/jmiLrCZt8VjjEz7dhPcNuzvt0N9bX4YdZG04ppVl6xFDLBa59xXfg2bYoKmdWklL9i5GWmHCZo+rG7GkByfgvgrgXQkMWLycTAgpdldDkkH5mLcoqoQaQBmi5emhYjRCE1tK5cgl1fdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=buBkK5BsDubQHZ++fTq4xY+wjsZLdIZAFvfMP4h0DlI=;
- b=EltGajrWcqWPzvr3RNYGpGVVnUqwqpc13CT4DRbR9h98Ht5XrYvKSl9sq/4eagBq6maV0Tpk//QqUg2MsNb88VvJF2SXqLJZrec/40qfb/fHgm8ICL9tG74KkWvjg5rG5Yd1+8LMOVRqAGpkncL/k8qSwGn/4voVMZaMDMUBxVfQNCrt3h8y2ovBnXWxWHWhvDeySKHPTnpWklk8+yueDAEOcOGxgINoe+DeCn1xb8ffUi55f4ePp274re9j47WHYdTjS4+lQislbDUHZ3e171whzMQd4+rjKmx+pq9HsOd6oWO4AwdOodtUgk9kOA1v9xCEBbeVICItmYP1E1SFTQ==
+ bh=dwi8hEzScVjr8fiIL1irowyIqnQIV/baxYUvK6m9wP4=;
+ b=SwLiAJJpS1y6cHWmPyu7zzxmXkJyXpcbuLQnbK+HaNhZ4/FcoYhRKewMBpKkYMh4k0MgTTjIaXakKfofpOj0iYCYjIb6E6GQE8UiksseDmsynIdVmNGukDvUHFTSKoqTWvl6ACudp4QPM4xaRFFR0wsfLnOC4D1tt0RdFOWDrRNVxHdQZuTy3/r/diZGWXGCRsYL5Tj74KXL+MKXj7H5otBzLA5jIL/oyv/H2Zuwa0JuD9u4iku6V58KpxVIEh/NWvHV3txKilgnuY9scdywDU1S91sqdewbj1l1u4ZMhm/6M+J55M+i4qMfomys7aCK4lom6Ifnjld1NFyKX250zA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=buBkK5BsDubQHZ++fTq4xY+wjsZLdIZAFvfMP4h0DlI=;
- b=RYLeD1g82MkU+dE5j9rdmh3ZgkEpXC35e1C+UfxP3e0YwYATuQPa99ZLZaAceZaOpjNVhUhGuAzWLwzBQIk+HqPZKSDL6+LADV2kdV+4qwQrmjvpbb9Ra4FTQJwrONBM/c2b333BK55umZsald8fMyvv/bWvFCAMve6PisxFghH23OPuqBgPILZODRgsVB/mvzqqdqA0FDZFGEhQVz2qLh25l6xfXn9zfAGusEwpJUhytIScw5bfiDQVwgQubdPphwuuSgqms7OV3RIVdIIjkLCrVY57g9taium6kqtRu7s6zK0FqEu6RszMe3UabDK6+GUIULI1/mcxvGSzB/p1sA==
+ bh=dwi8hEzScVjr8fiIL1irowyIqnQIV/baxYUvK6m9wP4=;
+ b=ece5p728jkRO19IhS5LJtuse4ykzxMNQ0+/F6fVf7im5S8AbcMlH6e4DaeJfgA2rlKpN3x1V/dWKYk+q9C2GxnXqwwwGTiEFABXOokVgND4THUIivnHEX9y5ktf4FEc0RIfokV09Y8lvsLZ9Z1dZPUo/z11fsfefVTXULCuKd/IAR9HVUjCuo7OviKBv780H300qN8BH8pIr5Gr8CDxklBg0jZGm0OONlmH95+6mb6b8Z/e3wWJJxtiGii79aRRZ2O44NsS6+o2Etikb+d11fFsMlFIh0eUAnwd6+jYABD+1eK0d1n8RSBrxdNmBHbtv8wf38xYo7KFWkfnlO7JAig==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CY8PR12MB7633.namprd12.prod.outlook.com (2603:10b6:930:9c::19) with
+ by DS5PPFBABE93B01.namprd12.prod.outlook.com (2603:10b6:f:fc00::65f) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Mon, 21 Dec
- 2026 06:22:41 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 07:45:36 +0000
 Received: from BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
  ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:22:40 +0000
+ 07:45:36 +0000
+Date: Mon, 21 Dec 2026 08:45:25 +0100
 From: Andrea Righi <arighi@nvidia.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 sched_ext/for-7.4-fixes] sched_ext: Keep the PM bypass balanced across root replacement
-Date: Mon, 21 Dec 2026 07:22:29 +0100
-Message-ID: <20261221062229.4022841-1-arighi@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF000008D3.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::433) To BL1PR12MB5174.namprd12.prod.outlook.com
+To: Changwoo Min <changwoo@igalia.com>
+Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 0/7] sched_ext: Add p->scx.bpf_priv for O(1) task
+ context lookup
+Message-ID: <ayjZFfwtdBSVc34h@gpd4>
+References: <20261221052824.545151-1-changwoo@igalia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221052824.545151-1-changwoo@igalia.com>
+X-ClientProxiedBy: MI1PEPF000015D3.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::619) To BL1PR12MB5174.namprd12.prod.outlook.com
  (2603:10b6:208:31c::19)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -96,256 +98,268 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CY8PR12MB7633:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9e7b25f1-0662-4c48-6847-08df5f2ad07c
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS5PPFBABE93B01:EE_
+X-MS-Office365-Filtering-Correlation-Id: 138aa05c-54c0-49da-739c-08df5f36665f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|6133799003|3023799007|18002099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|56012099006|11063799006|5023799004|11062099010|18002099003|22082099003|7136999003|6133799003|10067099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	dUxG2r1NOshQ2h9R93vGerSR4H9fq5UCkFBRaXOnIG3g7l1dlx+UXQ6gmuV1QCk/LBH5lsCqn+0uwahV/eCMKuliTurFEt2QPbC4qlcn17bW5Tdo+yxkxRJ+88LTG/riFcJUxXge+yGy4sKXPo9PUGwALeAMsQg16KEDWRGldgjpI8/02bK4BJ6+8EIYgu+ZxzEQ0suQ2ieKMvSrvVAdeH1F8JWL79r8vlZFYMg/PXnWEgTNcR9wYggft4IDvQ0rqTUKuxn5WWSePmeq3vO+29z0FT6YhWqB/Lsk8qvDDU3XiNp2Slo3DvcecAHSFPXYNcxgBu+VAnT8B9anXVEYfuyn+eDVIyUtG0pRjrlVsznVpPyahpt6OjTEwj/ILQcJewYJAuMF9OflHnRBVau2bReUJ6FgRltOSHjRgPDd4UpBtjStsnx+/VDhxHjN+mycUyrrBW/cXEsvA1dO90Nqw2l3zbzY4lWdmbj2BkWfDUvLywUM2eCDHAHAtjF7jdg1195PJNxHOyWyad9OCdW17a0hPZrsn7Rez435u/xeBBillnpRoMltm7RUrl3+MdCY3IWbjchUYjz8eOZQcDLMwzJyxQrx5tJSJATa02AnWz+LFSDN6dddrpwNBfEAu8jKUdRxHTEZyxlkIbhRr3V/suSEdjWCFwIAmJIFfUGoSL0=
+	cxmMhVEU+QKKlzpdKYSo5WttYiid9owWD+9IZfbdU96LrbKalkAtDFhM/rdYAaVHzNYnB6XF8xMrby3Gs1GpzoqNuwEcycYT4ELzqaXEZn5xhwh4kXzB64DMY1oOXAiNcsvxzZk69ax8yUq9nDGivQxUZNpEbdvuDqcLOi01EaAcAqzPkSp0ThBUYE1AQ2t8Bj08ZUR2qynnnzH0jlUQP41Kkh3rFkuJVmupxnJ4fJnLJRD/Hz1yU6Z2SO6irooRCVAUKtPeHT45ekd7xs3WvRe6ktNW+g7yiwd4EWdbxQJiFdNmd0RbUcnAiqlOF8PNv5R/Fa8C3nKd7LZTT9i+fC2j0OiJPeS0DL9FBQduo4SNQ+zQiiRmPVlmCwLlbWxkBnyDwWjzOEojHnUm/iEkQyNHAQgL9nQ52QcyrgTirJGa7JsSX9ePN6rFHuRm409j8JH7r6KZs/9fYegpLpdNwsKKJgEoIHiN3LPROg2aO4UOJoF8ZfqZE81gSry+kfNFzYMbcUnqHmFtX5CALRa6d4hyfE6FdYdPDYnDgHr+9NJUFL2I2C717g2aquIvuqa4cLqc2dk9Idzs9NFegj4nIAV64mdV8Liy/XAULMnc3C6fMziinFnz+PnF6PQW5CFF6BqW27u75A60msJy8Ee6YLi1BmHeF7tIByGNgE7weLw=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(11063799006)(5023799004)(11062099010)(18002099003)(22082099003)(7136999003)(6133799003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xS8cRk7Uax4BkI6FJHvif/tcO9k0R49M36C6BzVOtYV0F/iQWtexap5yuL+p?=
- =?us-ascii?Q?6VOx2Mqpc1Zanxrfm6lCA9kTl3EaSf9RMMe16qAfhHuXCfVyfYCzHdVYlVcn?=
- =?us-ascii?Q?lu4TTSnrvidRRC+3VzVW5VBf3IxWmF2s1IZJ5ACr8M0oTrDKW8R217u+4XeA?=
- =?us-ascii?Q?OCAHqQ0B9pPLw9Ept+Ep/VsckMxR1JwVhiOGyOUiL33CNidvbz8Me8bPyAxf?=
- =?us-ascii?Q?WG3IncS19SCGzfSJ31Tgn9WIH5VkWKtYmRpoyUuX1QZFfFwc06Pc6aFlx0jU?=
- =?us-ascii?Q?L9UYBMEEkS9GBAIxc3ZnVVYOUPHctW4HoGNLTg+oJh9lPM9rOcZpMrGwOknC?=
- =?us-ascii?Q?Im8gSuHfbUPdQkbuGeZ6B0UZPWhmOBjprWOVX6X0QAySmDRiUhnmB2vAz0VC?=
- =?us-ascii?Q?1DUw69X2fEzRWl1DJnH2J/BACaw/WdfhJrW1RiQ70M1N+Zyt2LHiFOczl8g/?=
- =?us-ascii?Q?OQKmb1pnbMoq/G6442ZWq7XUO1W2eyjlm89ZswhLzN6St7IUjRe4VzY1Z+N1?=
- =?us-ascii?Q?jFcT16gpCGwfaUO5QGbMGgxQhnnakJyJDxrx9vlcfBtGhNFYFGZqZp4yjuhr?=
- =?us-ascii?Q?/q4/VqzTxVzLI4MldBAn3UsSI+7XhokYYVFtXvx6tyckZgsdRGY3fZlDjqOe?=
- =?us-ascii?Q?7dvfykYFDSdX8C5bVeU9fcxArRf/aSApNFbu0vqFuuaFdbvbdBc82+F27uD7?=
- =?us-ascii?Q?HAgFL7o5ehlB/ZugWQ1hQ7ERv6bFWD918azUCw7qrIR56cuDH/tTS4xov9di?=
- =?us-ascii?Q?gveT3PJnOMT7Z8/056fLVTbjlx2SVcIz8EJEgB0/NShhjEYdRDOsMZB+t2p+?=
- =?us-ascii?Q?weYjTOcAczFCUQ8RK0hGFjekPpt/zF9GmMpZngjaV6PBYYDEBjrY4aGMU87K?=
- =?us-ascii?Q?A1ISHnypfcIUQcQrnETUEvysQimuC2j8BiGNcIWTR/voARq9+cvY701CBebb?=
- =?us-ascii?Q?NTra/wIIsGMfmn4se8pO5iKAEVFcK1F0lEMrFrLbLtLKwQFAFkdmFRlJ2VQs?=
- =?us-ascii?Q?VMQt1/H5dLRxABIK+wrEkPDs0vCvE2EUWdkvbvHRsyPYxnbCynVcilL7+pSc?=
- =?us-ascii?Q?e7zNo8vpLCZB3zdvGZC1/reJVzShqeAd5Co7sI1wVBTOBM4HAKmDJBjThTVf?=
- =?us-ascii?Q?KtESxpHk3mF3vxQdVVPlADXGJFEXa6ktMMaoywoxyrBZYwODELO4S4fYj8Pt?=
- =?us-ascii?Q?DSoZBxg0kjJjsFxLJN/6IoYkeCKt/GtLVC0JaZ5LkTR8fuzy53I6Z6h8sd/X?=
- =?us-ascii?Q?VoMTGYGT9d2SDXb78fAoiWKl4a1WWNKcsW1iKxFuqvXLpIAaPlAP3FWPkmjC?=
- =?us-ascii?Q?IBmWrjG8+qNgMVGod+rcQf6dipmT0x5XpO5xQc2dS02RLfy/KAj5XJDjtaSI?=
- =?us-ascii?Q?4pWzvVzzSpW9tEF//esNYTJVyoHO6kP9QKJm/y7HcZEcREqGVNtTgklbIl/3?=
- =?us-ascii?Q?fvgjD2UgZ2An3530MfETH3FZmoBrVMktlH41ymsecw7evzGMQT7mOMZasV+6?=
- =?us-ascii?Q?f8raIdZ3/VCyzjA2mN68f0b2Qx9jhQYKoftJClMvZ9lKqGrjLMJ+QWm/a/EP?=
- =?us-ascii?Q?jRA4+59v/RBbtPVC3hxrEsG5M7J3f6M2rOzC6IJXByHCP5marsKMa+fYgIOX?=
- =?us-ascii?Q?jkF7cS6s3o8T4QoSQJpdSRT86nc6X7BQrfySP1HIFR/6HmflGFNq3LAC2yAT?=
- =?us-ascii?Q?ocXMBWM5Z6gE9qcQ3m4+UQ0RMx2xczoslVNLTsP05xJnAqJS8XWj5rmuSUvA?=
- =?us-ascii?Q?07HV/WkIxA=3D=3D?=
+	=?us-ascii?Q?0A46Aghrb0SXD0CqSZ4B7xeX9GBPq1MBzDYdBTOhhkAnhNWjGDjP7zgo+0wS?=
+ =?us-ascii?Q?vuXboCEC4bSRaCKSGiYWc6O6H5k0OJmIwdA3+SarMAb7bXIHyS+z7QOEeh7K?=
+ =?us-ascii?Q?1hhHwjZjmgVTmmufGTwebzCu7ZnBP7LpwCCMrbwXOmR3mYkbI5fG7Bcj52fH?=
+ =?us-ascii?Q?443pysQ91BpWZ5AIGrON4WcPFE7KrM3o9Gw9CIrhelTIXBwGbLxUu2+EfnJ7?=
+ =?us-ascii?Q?Yci0aXYQ6w+churzLn8u2B4QjMGkqoo4iQYYCltWNlFbYNwxZghQiovw4r/l?=
+ =?us-ascii?Q?+Jo2zGxj43Gtyymw2TL6CT71c4T7Hj5cAiPdqd2RMrY/YOWYwqkIt8cIatYG?=
+ =?us-ascii?Q?o4ZcJJYzrudqQpJ/iMcVVAQx7jlBABw+196y/cbV2ElOQiNQpVa+wPsnEqdm?=
+ =?us-ascii?Q?9Ad8qtoPaiOnY2B7w2Zj1lkiQYevKZSakR6MQaJyw6Jy68Ol8Wh1ssOxLTre?=
+ =?us-ascii?Q?MZuEPqFOUa3D3mf04BpYRNC8VE+kzOSybg6BcVryTs6pbPe8FM1bNz4fDMr8?=
+ =?us-ascii?Q?jgYn/JXAsiWPoSjOohNY8ks4z3B3bDAdO9SpzMSjEcOhlHveZgeMaL8AQSSV?=
+ =?us-ascii?Q?KVPoKXXP8xfq4+2gswa+Fpmxta/QLDY2dKgsuT2xUbWhCBuj08zRwRB/GF5I?=
+ =?us-ascii?Q?OYCHO8Kutg5krXIRKj04KdhHnQSQF2A4UHU71JyXDkWL1GkHTwmy7ivjJ/Ym?=
+ =?us-ascii?Q?cBjCry5/2QK6gLWQL0chF1H7ceeNo3jVbXDa/HboM3d64sHlQvUPa4dwmlzJ?=
+ =?us-ascii?Q?9j7CsYUhTHakLJwT5bTDnwe3hKf5/j2mk/rpI26eHVE45Vgh5qnHk3zs5EoY?=
+ =?us-ascii?Q?Ob4m0fHReVlzXo92+3m3KkFqsrK6l/5Ke9tvqHHHXeZ2gAe4RlCPef68v0kt?=
+ =?us-ascii?Q?e27MI/GRiIqbfxqvp2FJGenRNeZuu1kPPcz+mv29Hr06aIeM/WfC5YmmmY8+?=
+ =?us-ascii?Q?wBiwXn3JzM90ux4mEx8fHNti+hbAJ+PXbfjCDMJKS8iMxazPdVaK38H0lEPq?=
+ =?us-ascii?Q?7NntGyD4Nq1mVsKpFMgfOAs4yOtoXHTxqDlY2sMgWmURQTUHZbf80GzhxW1R?=
+ =?us-ascii?Q?F2bQ4YHUFFGx397XFbE2E/GCfs/IIyeMaQ3KAGC5BMsmTN+bOiXhbzKUbJKA?=
+ =?us-ascii?Q?Qxa+fvFNV9ve58s9ncbClg75HL2zOsJC1SQFiRE+oUNCY25Z9kk3OPQR602V?=
+ =?us-ascii?Q?SBOicilxZj2EZKPjEYrnqDvBPcnRBQm3/ZbR1MQMONuaMiYQtgGiNIF+wVPm?=
+ =?us-ascii?Q?j3POY34XkFqQNiUenhEJuqbTcc+MMqw3U9vfYmDBDv9czEe6eTuSfdPIQ+t2?=
+ =?us-ascii?Q?U478P69wufMleO8sVtxc4shM6kkJgdlm8yaEVtDP/mjJrXTnhRWURzSVmTNO?=
+ =?us-ascii?Q?QtT4LTEO0gD8UHcLm0Hxv5NQm6u5TSBgcdan3Ze85u0Cw56Il5M8VXcHYGKJ?=
+ =?us-ascii?Q?WEeOV29hL5IsX89K6LJxajfTZa5VRKfF6Nf+R8HssJDvP6xhG3N8KPYaeYnB?=
+ =?us-ascii?Q?GxVfOeviPZL5dUz65hhOynM+tIkrosNJx4/z9wt6k9qTexZalgcSE+uDQ9NM?=
+ =?us-ascii?Q?ciKcPLOUkLko7P13qlD0N5hvddAtsUUEUuXhxQhSJ2xxVzCQ5g5Do3tj0mdQ?=
+ =?us-ascii?Q?T2vvbQVzd7T55ul17ZLNCJlqeWJ7E8r0iLcpgsV9XiAHHfX7F6Iq4EenKx6a?=
+ =?us-ascii?Q?IOsBG3QLM69G5LCCJZnjOENtKOZdcNnkBy5mpdQKZQNv9ApF8UwtFwpqrPMN?=
+ =?us-ascii?Q?41q8SC3SuA=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e7b25f1-0662-4c48-6847-08df5f2ad07c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 138aa05c-54c0-49da-739c-08df5f36665f
 X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:22:40.6101
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 07:45:36.5438
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gVmmc5tTH79dkEPytfc8XWquMbkp4xdZJqYSrnOZMGy69xglYm9/uKELFXfbDEHGvg2Mf+f/UQPeH8lPb+jmhg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7633
+X-MS-Exchange-CrossTenant-UserPrincipalName: AaidglI4deJb+clu5OiASiHNpMuQBya2XUux5SWuhsxgA+Oq6AfjFD1r1eV5MnXin5c4XBPWMMeQTpKggDkFlQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPFBABE93B01
 
-scx_pm_handler() bypasses scx_root on PM_*_PREPARE and unbypasses it on
-PM_POST_*, looking up scx_root each time. Since bypass_depth became
-per-scx_sched, the two calls are no longer guaranteed to hit the same
-instance: userspace runs between PREPARE and the freeze and between the
-thaw and POST, so a scheduler service can unload the root and load a new
-one in the middle of a PM cycle.
+Hi Changwoo,
 
-The new root starts with bypass_depth == 0, so POST drives it to -1 and
-triggers the WARN in dec_bypass_depth():
+On Mon, Dec 21, 2026 at 02:28:17PM +0900, Changwoo Min wrote:
+> BPF schedulers keep their per-task context in task local storage, or in
+> an arena allocation reached through it, and look it up in nearly every
+> callback. Each lookup is a bpf_task_storage_get() call.
+> 
+> This series adds p->scx.bpf_priv, an opaque u64 of the scheduler that
+> owns the task, typically an arena pointer to its task context. Any BPF
+> program, tracing programs included, reads it with a plain load.
+> 
+> ops.init_task() sets the value in scx_init_task_args, and
+> ops.exit_task() gets it back in scx_exit_task_args. The kernel installs
+> the value when the task switches to the scheduler and clears it before
+> ops.exit_task(). If the task never switches, ops.exit_task() still gets
+> the value back. So each scheduler gets back exactly what it set, and
+> p->scx.bpf_priv always holds the owner's value.
+> 
+> With sub-schedulers, a task that a scheduler reaches may belong to
+> another scheduler. scx_bpf_sched_id() returns the calling scheduler's
+> id, which is never reused, and scx_task_sched_id() in compat.bpf.h the
+> id of the task's owner. A reader holding the task's locks compares the
+> two, and a lockless one tags the value with its id.
 
-  WARNING: kernel/sched/ext/ext.c:7123 at dec_bypass_depth+0x8b/0xa0, CPU#2: bash/113
-  CPU: 2 UID: 0 PID: 113 Comm: bash Not tainted 7.4.0-rc7-virtme #1 PREEMPT(full)
-  Sched_ext: cosmos_1.1.8_x86_64_unknown_linux_gnu (enabled+all), task: runnable_at=-8ms
-  RIP: 0010:dec_bypass_depth+0x8b/0xa0
-  Call Trace:
-   <TASK>
-   scx_bypass+0x4d/0x740
-   scx_pm_handler+0x114/0x180
-   notifier_call_chain+0x7a/0x130
-   blocking_notifier_call_chain+0x45/0x70
-   snapshot_release+0x74/0x90
-   __fput+0x10e/0x290
-   __x64_sys_close+0x3d/0x80
-   do_syscall_64+0x156/0x4e0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+I like this much better than the scx_bpf_task_set_priv() kfunc and the
+series looks good to me. The issues reported by Sashiko seem to be all
+minor nits.
 
-and the next PREPARE triggers the WARN in inc_bypass_depth():
+I also tested this in virtme-ng with lockdep enabled: the new selftests
+pass, scx_qmap works fine, and moving tasks between the root and a
+sub-sched via cgroup migration, including a rejected migration, works as
+expected.
 
-  WARNING: kernel/sched/ext/ext.c:7108 at inc_bypass_depth+0x94/0xb0, CPU#0: bash/113
-  CPU: 0 UID: 0 PID: 113 Comm: bash Tainted: G        W           7.4.0-rc7-virtme #1 PREEMPT(full)
-  Sched_ext: cosmos_1.1.8_x86_64_unknown_linux_gnu (enabled+all), task: runnable_at=-10ms
-  RIP: 0010:inc_bypass_depth+0x94/0xb0
-  Call Trace:
-   <TASK>
-   scx_bypass+0x37/0x740
-   scx_pm_handler+0x114/0x180
-   notifier_call_chain+0x7a/0x130
-   blocking_notifier_call_chain_robust+0x66/0xc0
-   pm_notifier_call_chain_robust+0x20/0x40
-   snapshot_open+0x10e/0x160
-   misc_open+0x12f/0x160
-   chrdev_open+0xc3/0x250
-   do_dentry_open+0x13a/0x3f0
-   vfs_open_consume+0x3b/0xf0
-   path_openat+0x53e/0x680
-   do_file_open+0xd7/0x190
-   do_sys_openat2+0x7a/0xf0
-   __x64_sys_openat+0x80/0xa0
-   do_syscall_64+0x156/0x4e0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+For the whole series:
 
-From then on the root is off by one. The next PREPARE only brings it
-back to 0, so that PM cycle runs without bypass, and when the root is
-eventually disabled, scx_root_disable() runs without the forward progress
-guarantee it relies on.
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
 
-This was first hit on a laptop doing suspend/resume cycles with
-scx_cosmos run by a systemd service that restarted it during the
-suspend. It can be reproduced deterministically in virtme-ng with
-CONFIG_HIBERNATION_SNAPSHOT_DEV=y: opening /dev/snapshot read-only sends
-PM_HIBERNATION_PREPARE and closing it sends PM_POST_HIBERNATION, while
-userspace keeps running in between. Inside the guest, as root:
+Thanks,
+-Andrea
 
-  scx_cosmos 3<&- &                    # root A
-  exec 3</dev/snapshot                 # PREPARE: bypass A
-  kill -INT %1; wait                   # unload A
-  scx_cosmos 3<&- &                    # root B, not bypassed
-  exec 3<&-                            # POST: unbypass B, WARN
-  exec 3</dev/snapshot                 # PREPARE: B -1 -> 0, WARN
-
-The scheduler must not inherit the snapshot fd, or closing it in the
-shell won't release the file and send POST.
-
-Count the open PM cycles with scx_pm_depth, protected by scx_pm_mutex. The
-cycles can nest, as a suspend can run while /dev/snapshot holds a
-hibernation cycle open, so scx_pm_handler() bypasses the root on the first
-PREPARE and unbypasses it on the last POST.
-
-Publish scx_root under scx_pm_mutex and take the PM bypass there if a cycle
-is open, so that the published root holds the PM bypass iff scx_pm_depth is
-non-zero. A root loaded mid-cycle thus stays bypassed until the last POST,
-as intended by PREPARE.
-
-A root disabled mid-cycle is no longer visible to POST and stays bypassed
-until it is freed. This is harmless and already happens when enable fails
-after turning on bypass.
-
-Fixes: 5c8d98a1b4de ("sched_ext: Move bypass state into scx_sched")
-Cc: stable@vger.kernel.org # v7.1+
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
----
-Changes in v3:
- - Take the PM bypass where scx_root is published, in the same scx_pm_mutex
-   section, and only act on the first PREPARE and the last POST in
-   scx_pm_handler(), dropping sch->pm_bypassed (Tejun Heo)
- - Don't release the PM bypass in scx_root_disable(), a disabled root staying
-   bypassed until it's freed is harmless (Tejun Heo)
- - Link to v2: https://lore.kernel.org/r/20261216232109.2625703-1-arighi@nvidia.com
-
-Changes in v2:
- - Count the open PM cycles with scx_pm_depth instead of a bool, so that a
-   suspend nested in a hibernation cycle held open by /dev/snapshot
-   doesn't drop the PM bypass early (Sashiko)
- - Release the PM bypass in scx_root_disable(), so that a root disabled
-   during a PM cycle doesn't stay bypassed with its bypass load balancing
-   timer running until it's freed
- - Link to v1: https://lore.kernel.org/r/20261216223259.2578255-1-arighi@nvidia.com
-
- kernel/sched/ext/ext.c | 43 +++++++++++++++++++++++++++++++++---------
- 1 file changed, 34 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 2fed78e6928ed..304fd11dd70f1 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -133,6 +133,17 @@ DEFINE_STATIC_KEY_FALSE(__scx_enabled);
- DEFINE_PERCPU_RWSEM(scx_fork_rwsem);
- static atomic_t scx_enable_state_var = ATOMIC_INIT(SCX_DISABLED);
- static DEFINE_RAW_SPINLOCK(scx_bypass_lock);
-+
-+/*
-+ * PM bypass state. scx_pm_depth counts the PM cycles in progress, from their
-+ * PREPARE to their POST notification. Use a counter because PM cycles can nest.
-+ * scx_root is published under scx_pm_mutex, so that the published root holds
-+ * the PM bypass iff scx_pm_depth is non-zero, even if the root is replaced
-+ * during a PM cycle.
-+ */
-+static DEFINE_MUTEX(scx_pm_mutex);
-+static int scx_pm_depth;
-+
- static bool scx_init_task_enabled;
- static bool scx_task_switch_enabled;
- static bool scx_switching_all;
-@@ -8834,8 +8845,16 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	/*
- 	 * Make the scheduler instance visible. Must be inside cpus_read_lock().
- 	 * See handle_hotplug().
-+	 *
-+	 * If a PM cycle is in progress, the PREPARE bypass was taken on the
-+	 * previous root, if any. Take it on @sch while publishing it under
-+	 * scx_pm_mutex, so that the last POST finds it held.
- 	 */
--	rcu_assign_pointer(scx_root, sch);
-+	scoped_guard (mutex, &scx_pm_mutex) {
-+		rcu_assign_pointer(scx_root, sch);
-+		if (scx_pm_depth)
-+			scx_bypass(sch, true);
-+	}
- 
- 	ret = scx_link_sched(sch);
- 	if (ret) {
-@@ -9956,28 +9975,34 @@ static int scx_pm_handler(struct notifier_block *nb, unsigned long event, void *
- 		break;
- 	}
- 
--	guard(rcu)();
--
--	sch = rcu_dereference(scx_root);
--	if (!sch)
--		return NOTIFY_OK;
--
- 	/*
- 	 * SCX schedulers often have userspace components which are sometimes
- 	 * involved in critial scheduling paths. PM operations involve freezing
- 	 * userspace which can lead to scheduling misbehaviors including stalls.
- 	 * Let's bypass while PM operations are in progress.
-+	 *
-+	 * PM cycles can nest, and the root can be replaced during a PM cycle. A
-+	 * root published while scx_pm_depth is non-zero takes the PM bypass in
-+	 * scx_root_enable_workfn(), so only the first PREPARE and the last POST
-+	 * need to act on the root.
- 	 */
-+	guard(mutex)(&scx_pm_mutex);
-+	guard(rcu)();
-+
-+	sch = rcu_dereference(scx_root);
-+
- 	switch (event) {
- 	case PM_HIBERNATION_PREPARE:
- 	case PM_SUSPEND_PREPARE:
- 	case PM_RESTORE_PREPARE:
--		scx_bypass(sch, true);
-+		if (!scx_pm_depth++ && sch)
-+			scx_bypass(sch, true);
- 		break;
- 	case PM_POST_HIBERNATION:
- 	case PM_POST_SUSPEND:
- 	case PM_POST_RESTORE:
--		scx_bypass(sch, false);
-+		if (!--scx_pm_depth && sch)
-+			scx_bypass(sch, false);
- 		break;
- 	}
- 
--- 
-2.56.1
-
+> 
+> - Patch 1 adds scx_bpf_sched_id() and scx_task_sched_id().
+> - Patch 2 moves common selftest helpers into util.c.
+> - Patch 4 adds p->scx.bpf_priv.
+> - Patch 5 converts scx_qmap as an example.
+> - Patches 3, 6 and 7 add selftests.
+> 
+> The scx side uses the field in its shared task data library and in
+> scx_lavd:
+> 
+>   https://github.com/multics69/scx/tree/changwoo/taskc-caching
+> 
+> scx_lavd without and with that branch was compared on a 2-socket AMD
+> EPYC 9R45 machine with 192 CPUs (SMT off), running 7.4-rc6 with this
+> series. Under sysbench OLTP against MariaDB, at a fixed request rate of
+> 60% of the saturation throughput, bpf_stats shows ops.select_cpu() 12%
+> and ops.running() 18% cheaper per call. The BPF programs of scx_lavd
+> use 11% less of the total CPU time.
+> 
+> The other workloads were MariaDB at a fixed rate of 80% and with one
+> closed-loop connection per CPU, memcached under memtier, schbench,
+> stress-ng futex, fork and exec, and rt-app. None got worse.
+> 
+> The series is based on sched_ext/for-next (b9029d4fb8e6).
+> 
+> ChangeLog v5 -> v6:
+>  - Drop scx_bpf_task_set_priv(). ops.init_task() sets the value in
+>    scx_init_task_args, and ops.exit_task() gets it back in
+>    scx_exit_task_args, also when the task never switched. A cancelled
+>    init lost the value staged by the kfunc, and ops.exit_task() saw the
+>    value of the scheduler the task was still on (Tejun).
+>  - Clear p->scx.bpf_priv before ops.exit_task() instead of after it, as
+>    no BPF code can set it anymore.
+>  - With the kfunc gone, drop the task pinning helper and keep
+>    rq->scx.in_select_cpu.
+>  - Leave out p->scx.bpf_priv and its init/exit args on 32-bit kernels,
+>    where BPF schedulers can't run, so the compat helpers fall back.
+>  - compat.bpf.h: Replace scx_bpf_task_set_priv() with
+>    scx_init_task_args_set_priv() and scx_exit_task_args_priv().
+>  - scx_qmap: Set the value in qmap_init_task()'s args, and stop clearing
+>    it in qmap_exit_task().
+>  - Selftests: Check the values the kernel hands ops.init_task() and
+>    ops.exit_task(). In sub_handoff, cancel an init with a sub-scheduler
+>    whose ops.init_task() fails, and unload the root.
+>  - Drop Andrea's Reviewed-by from patches 4 to 7, which changed with the
+>    design.
+> 
+> ChangeLog v4 -> v5:
+>  - scx_bpf_task_set_priv(): Stage only a call from the ops.init_task()
+>    program itself, identified by its struct_ops member. An op that ran
+>    while ops.init_task() slept or was preempted saw the same current and
+>    could stage its value for the new scheduler (Tejun, Sashiko).
+>  - Selftests: Take the runner off SCHED_EXT before task_bpf_priv loads
+>    its scheduler (Tejun). Stop the sub_handoff target and wait for it
+>    with waitpid() instead of reading /proc, which may belong to another
+>    PID namespace (Tejun). Build util.o after libbpf installs its headers
+>    (Sashiko). Skip task_bpf_priv on kernels without
+>    scx_bpf_task_set_priv().
+> 
+> ChangeLog v3 -> v4:
+>  - Maintain p->scx.sched also without CONFIG_EXT_SUB_SCHED, so that
+>    scx_task_sched_id() is a single load under RCU. Drop the task state
+>    check and the scx_set_task_state() change (Tejun, Andrea).
+>  - Let ops.init_task() set the value. It's staged in
+>    p->scx.bpf_priv_oob and installed when p->scx.sched switches, which
+>    also clears the old scheduler's value (Tejun).
+>  - scx_bpf_task_set_priv(): Check the ownership with p->scx.sched alone
+>    and drop the fast path (Tejun). Pin the task with the op's lock or,
+>    with no lock held, its pi_lock, and trigger an error elsewhere, with
+>    a helper shared with select_cpu_from_kfunc() (Tejun). Publish the
+>    value with smp_store_release() (Tejun). Provide the kfunc only on
+>    64-bit kernels (Tejun, Andrea, Sashiko). Reject it from
+>    ops.sub_caps_updated() (Tejun, Sashiko). Make scx_bpf_task_priv()
+>    take a const pointer (Sashiko).
+>  - Drop rq->scx.in_select_cpu, which nothing reads anymore.
+>  - scx_qmap: Cache the value from qmap_init_task() and drop
+>    qmap_enable(). Don't overstate what the tag guards against (Sashiko).
+>  - Selftests: Don't match every child of the runner (Tejun) or
+>    dereference p->real_parent in ops.exit_task() (Sashiko). Test staging
+>    from ops.init_task() when the scheduler loads, on fork and in the
+>    sub-scheduler handoffs. Share common helpers in util.c (new
+>    patch 2, Sashiko), avoid SCX_EQ() evaluating calls twice (Sashiko),
+>    report why a scheduler exited when a check fails, and open the
+>    skeletons before creating the sub cgroup.
+> 
+> ChangeLog v2 -> v3:
+>  - Address all the review comments from Tejun, Andrea and Sashiko.
+>  - Drop "sched_ext: Reset task fields after ops.exit_task()", applied
+>    as 82cd5232be43.
+>  - Drop "sched_ext: Mark a task enabled before ops.enable()" (Tejun).
+>  - The value belongs to the task's owner, from after ops.init_task()
+>    until ops.exit_task(), and is cleared after ops.exit_task() (Tejun).
+>  - scx_bpf_task_set_priv() checks the ownership under the task's locks,
+>    like scx_bpf_cpuperf_set(), and tracing programs can't call it
+>    (Tejun). Publish the value with smp_wmb() and WRITE_ONCE().
+>  - Replace the scx_bpf_task_sched_id() kfunc with the CO-RE helper
+>    scx_task_sched_id() (Andrea), which reports 0 for an unowned task
+>    (Tejun). Set the task state in one store, as the helper reads it.
+>  - Document how a reader checks the owner: compare the ids under the
+>    task's locks, or tag the value.
+>  - scx_qmap: Clear the value in qmap_exit_task(), use it in
+>    qmap_dump_task() (Tejun), and read it with scx_bpf_task_priv().
+>  - Selftests: Test the new lifetime, the locking rules and
+>    ops.init_task() in sub-scheduler handoffs. Count only the test's own
+>    tasks and work in a PID namespace (Tejun). Associate the syscall
+>    programs with the scheduler, use SCHED_OTHER instead of SCHED_FIFO,
+>    fix the skeleton leaks and SCX_EQ() double evaluations, check that
+>    the ops and writes the tests depend on actually ran, and skip where
+>    sub-schedulers aren't supported (Sashiko).
+> 
+> ChangeLog v1 -> v2:
+>  - Rename p->scx.bpf_data to p->scx.bpf_priv, scx_bpf_task_set_data() to
+>    scx_bpf_task_set_priv() and the compat reader scx_bpf_task_data() to
+>    scx_bpf_task_priv() (Andrea).
+>  - Reset the task fields after ops.exit_task() instead of before it
+>    (new patch 1). ops.exit_task() could set a value that reached the
+>    next scheduler in a sub-scheduler handoff (reported by Andrea).
+>  - Mark a task enabled before ops.enable() (new patch 2, suggested by
+>    Andrea). scx_bpf_task_set_priv() now accepts only enabled tasks,
+>    which drops v1's exception for ops.enable().
+>  - Add a selftest for the sub-scheduler handoffs (new patch 8).
+> 
+> v1: https://lore.kernel.org/r/20261201054850.780664-1-changwoo@igalia.com
+> v2: https://lore.kernel.org/r/20261203045618.982539-1-changwoo@igalia.com
+> v3: https://lore.kernel.org/r/20261206053728.2026272-1-changwoo@igalia.com
+> v4: https://lore.kernel.org/r/20261209154450.1281432-1-changwoo@igalia.com
+> v5: https://lore.kernel.org/r/20261212014406.2730744-1-changwoo@igalia.com
+> 
+> Changwoo Min (7):
+>   sched_ext: Add scx_bpf_sched_id() and scx_task_sched_id()
+>   selftests/sched_ext: Share common test helpers in util.c
+>   selftests/sched_ext: Test scx_bpf_sched_id() and scx_task_sched_id()
+>   sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+>   sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+>   selftests/sched_ext: Test p->scx.bpf_priv across class changes
+>   selftests/sched_ext: Test task field reset across sub-scheduler
+>     handoffs
+> 
+>  include/linux/sched/ext.h                     |  23 +-
+>  kernel/sched/ext/ext.c                        |  59 ++-
+>  kernel/sched/ext/internal.h                   |  11 +
+>  kernel/sched/ext/sub.c                        |   5 -
+>  kernel/sched/ext/sub.h                        |  21 +-
+>  tools/sched_ext/include/scx/compat.bpf.h      |  93 +++++
+>  tools/sched_ext/scx_qmap.bpf.c                |  58 ++-
+>  tools/testing/selftests/sched_ext/Makefile    |   5 +-
+>  .../selftests/sched_ext/cgroup_nr_cpus.c      |  26 +-
+>  .../selftests/sched_ext/sched_id.bpf.c        |  43 ++
+>  tools/testing/selftests/sched_ext/sched_id.c  | 119 ++++++
+>  .../selftests/sched_ext/sub_core_caps.c       |  69 +---
+>  .../selftests/sched_ext/sub_handoff.bpf.c     | 230 +++++++++++
+>  .../testing/selftests/sched_ext/sub_handoff.c | 370 ++++++++++++++++++
+>  .../selftests/sched_ext/task_bpf_priv.bpf.c   | 162 ++++++++
+>  .../selftests/sched_ext/task_bpf_priv.c       | 180 +++++++++
+>  .../selftests/sched_ext/task_bpf_priv.h       |  19 +
+>  tools/testing/selftests/sched_ext/util.c      |  82 ++++
+>  tools/testing/selftests/sched_ext/util.h      |   8 +
+>  19 files changed, 1483 insertions(+), 100 deletions(-)
+>  create mode 100644 tools/testing/selftests/sched_ext/sched_id.bpf.c
+>  create mode 100644 tools/testing/selftests/sched_ext/sched_id.c
+>  create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.bpf.c
+>  create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.c
+>  create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
+>  create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.c
+>  create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.h
+> 
+> 
+> base-commit: b9029d4fb8e6c88085ed0cbc36c0db4bdaa43f1e
+> -- 
+> 2.56.1
+> 
