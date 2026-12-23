@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066518;
-	b=VcSnCDk5E3N4c4pCrah+ynsL3Dwp6Pd/162QDe3cLmTPUJ8FaJV8ugtq9DXtCDoSgof1
-	 5dOPD2YdrJDOZb48UoTiITCdkFQbDgIAHRWvDIEqRPW5pZhigdWh14FxP2AXppj/RLBDI
-	 5CwVRVwpJ4bnwIIhKOywfutG5JHyG2IF9otes05LHeHzod0TcL0GqOJOO9dwPwsyPKoSi
-	 vJZFlF4N2sAGRd9eIliAEgSRuTVR5+Ngwt0d5iuCgdWnfLbrhqoz7oTqlw1oRbtFxfcuI
-	 TwpvcYkPvfaW6TMYH/UfkgZoU8a4MjK8wqL2fLfFXvjmfcZzKCIQLcFBXuYQaamZU0Q==
+	t=1798069388;
+	b=zszsYPZzNC8T1aSxonMlDQWqQdCu7aRbH7V2V1bss9xcBfHsiZhmV9Zv3D4At/cxbAbM
+	 xlZ67eBM3EbVDi8mYUCBCJvb5Iev0/r26bY2GmbKDL6Z92r1rmrPj5kHAh+y2zmvbOHPe
+	 zRhf7Iy1gw21ChEqWCvXtR6rH4tLMfZTOCZtu68NxkwoE+uSqdYXN+5rUWxEVbaSovfN5
+	 4uGB9PYMsn1Bg194ngTHwzzdOPDaZ13P/THCSA7eTvht8HMreJpTDcU2Y9ExfVVJSAG6L
+	 GGncO2fJA+hgIZVeSD5HN9P/Pb+HOkuZqWQj6+yzTRINXQ5apnQFh2B+SPzKgiSzvKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798069388;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mjKi34PvEQiu1T6S3oCiQBNJ/c3Zjoje6LvI/e8YYbM=;
-	b=vucBShgFq7SUncJiPtzudnfvRYu0Ii8CajTPAxNXnDvUDLqCtm+O61UrfWN+KNgbE7o9
-	 lpx6I9bee7vYNKxNTlyP0+bvhtS/fv59HUqmuy07Qq8zQu8bbbThFV66+HFrmRovMIzpm
-	 sdyAkMmki1E3Sy0Y0UzKXs3zjKbZlKgG/4/LsiVgyfW2es7cgbVWkQ0Tw2sOQxM5e85JJ
-	 mZdGyf4za4HxTFJaqHPas2KiM3bh5TWSNFw9T30gnJN9bXnQ2Okpq8Mibf0Sof0wg6Uki
-	 ZOF+HTL7fUkpq8CqhDd1f3fR6l484RX5q8QSlyumgJr5IQIKBgEHOoXRFltQAmPqi7A==
+	bh=Y7og/m05y5zbSV4rJq4NGKp2vVu1g354kEgnq0YogvI=;
+	b=tSxE5sKURZBfhvNM5kYuwOj9rpHjTo4XShg66up1Korj6MJR2uns9+ehOIfYxl2XEJep
+	 RdOz7iuY5KvkzdZeYB8gfgl6k9aQmJCcTlSXCJlj7nGa41iQvc521XAnvAOgr9TD6ZAr3
+	 0Q2q8/+Q+7pKHO0tBACOu5j6kqSfLiEzoXTrX1436z/zkMjUJ1Y935jYAzqsSilLkjq9Z
+	 isbMy31TSycCOTus/yZ7Rw1pG3qO0/bvibIbY9c0J/++00ODchlhmnEv1FEyIKhCywWzj
+	 GOFDmJ5By0Ln5Eh7l32A3ZOMzeXIpzdVWaHZI2faearLHhvIBudxeI5tGEBA+DjaJYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xh0xYkGY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aKC9/wB8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644FE606A31A;
-	Wed, 23 Dec 2026 22:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D21606A333;
+	Wed, 23 Dec 2026 23:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xh0xYkGY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150661F000D9;
-	Wed, 23 Dec 2026 22:55:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKC9/wB8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060F91F000D9;
+	Wed, 23 Dec 2026 23:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798066518;
-	bh=mjKi34PvEQiu1T6S3oCiQBNJ/c3Zjoje6LvI/e8YYbM=;
+	s=k20260515; t=1798069388;
+	bh=Y7og/m05y5zbSV4rJq4NGKp2vVu1g354kEgnq0YogvI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Xh0xYkGYXmBmE/+1q/i4sdXwT6V2TDxjnVj+82rE7EU0rjB6FFkNdcSK1IdvpG7E0
-	 MugCeXBBF+ydwNd5X2JdzWhp+tfrVmPti9IadajND3NmxH0Z5AHgUapJwOrmtUy+C4
-	 4jSZMZ8kW7Lu121wP8d1xhaT8hXPIcC88aOIzONkubKTuZhG6KX8L24V3IlCZTqqxZ
-	 lomcsU+hxT0a2wCl6OXjCyJ4i78rQIajF0Vh6XqzmuTaHn5kKHGeOztoABvflLIZhb
-	 Ss1ciVnl28MiricFJpbTwWBgIT0v/bprxkc9GjyqM/fcwvZOSq2SBhjJsk4AeWuOp+
-	 SFvMyrGRt4ImA==
-Date: Wed, 23 Dec 2026 12:55:17 -1000
-Message-ID: <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
+	b=aKC9/wB8lp7yofSe11/oRN2zCdmSbfYnEkFsKUfypYs3DqLO4TuYhYG+YJhCKvLlE
+	 gVqbiQbhHwRHGy8Oi8/qSCDcFMN3DqYB69Ro7e+SR/LjaQ7HxmsSQSU0cyaLR2oSlb
+	 cELlbAtWXldRXqxAqPVeiChcyqAq9nvdL4tgG6HeyQGyBceq7bXsI3A/gtA9pr9JoF
+	 FKjX1gGBeCPSIMQg0iYyUUYPOw/hlg2LgT+APZwl+rjam0Ud573nNW1FxraUi13uep
+	 dfQL43Uvcpqn9uepl4EVaUdT9o0byZDyATys27sr2HySK8/oMLyZ1VmmEK/dr+jKSi
+	 0wdAhOnyPSRTg==
+Date: Wed, 23 Dec 2026 13:43:07 -1000
+Message-ID: <50d3166d0deb27373a2bc60394e0eba6@kernel.org>
 From: Tejun Heo <tj@kernel.org>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-In-Reply-To: <20261223130259.311038-1-changwoo@igalia.com>
-References: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org> <20261223130259.311038-1-changwoo@igalia.com>
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: sched-ext@lists.linux.dev, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, ihor.solodrai@linux.dev, jpiecuch@google.com
+Subject: Re: [PATCH sched_ext/for-7.5-fixes] selftests/sched_ext: Fix sub_caps_kfunc failure
+In-Reply-To: <20261223122046.11075-1-cheng-yang.chou@linux.dev>
+References: <20261223122046.11075-1-cheng-yang.chou@linux.dev>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,32 +60,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-Hello, Changwoo.
+On Wed, Dec 23, 2026 at 08:20:24PM +0800, Cheng-Yang Chou wrote:
+> libbpf no longer resolves scx_bpf_reenqueue_local___v2___compat() since
+> commit 222a47a64742 ("libbpf: Resolve kfunc variants by prototype"), so
+> the test program is rejected with -EINVAL, not the expected -EACCES.
+>
+> Call scx_bpf_reenqueue_local___v2() instead, as compat.bpf.h does since
+> commit fb54cf39d92b ("sched_ext: Prefer ___v2 kfunc names in compat.bpf.h").
+>
+> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 
-On Wed, Dec 23, 2026 at 10:02:59PM +0900, Changwoo Min wrote:
-> + * qmap_exit_task(). The field holds the value of the sched owning @p, and the
-> + * ops called for @p run only while this sched owns it. Where qmap can see the
+Acked-by: Tejun Heo <tj@kernel.org>
 
-This doesn't hold for @prev in qmap_dispatch(), which is what Sashiko
-reported. scx_bpf_dsq_move_to_local() and scan_shared_dsq() can drop the rq
-lock and @prev can move to another sched before the prev: label is reached.
-lookup_task_ctx(prev) then returns that sched's value and core_sched_seq is
-stored through it. It reproduces here with a root and a sub qmap and tasks
-moving between the two, but only rarely and with the window widened.
-
-I'm worried that this is too easy to get wrong, and too subtle and difficult
-to reproduce to debug easily. I don't want to push it onto each scheduler
-implementation either. Would it make sense to have the kernel also keep the
-owning sched's id and a sequence count next to bpf_priv, updated whenever
-the owner changes, and have scx_bpf_task_priv() do the safe thing? It can
-read the sequence, the value, the owner id and the sequence again, and
-return 0 unless the sequence is stable and the id is the caller's, caching
-its own sched id on first use. A scheduler which knows better is still free
-to read the field directly.
-
-The reads would need to be acquire loads for the weakly ordered archs. An
-acquire load of a task field written in inline asm loads fine here from the
-ops' task arguments and from a DSQ iterator's task.
+The sched_ext tree doesn't have 222a47a64742 yet and, without it, libbpf
+resolves scx_bpf_reenqueue_local___v2() to the old
+scx_bpf_reenqueue_local(), so I agree that this should go through the bpf
+tree.
 
 Thanks.
 
