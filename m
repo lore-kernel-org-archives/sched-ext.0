@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028465;
-	b=PHkahTStS8itBcXmrQqAmDSTxo44JUt9G31SDhGrIAtPiFH0TThA2/ueS9tnAI8bnRij
-	 Ac/mTeccJnfuA5JEem74k3M0EpVcWnVjlv1tgD77m/OPI/ipG/o8scrAuxNgyA2TjnSwH
-	 HMFUhRj/FHNGalOCu33pWqGc3S0V2LUFPAHj2LA4YvYg17kvDhKXsbMPwO3FsIC+R+awr
-	 adzaII1HfZbo++YGooi77vjA9OJnweaDwyJQ4demzDOthRm3NG/paWi4toyHhhTzcODxw
-	 /qFyqCN4x9+RoJTZ7FOxt3TYHbRhGToKLKUKURcRNxH5eW2oHJxuOauN4hudNVk0knw==
+	t=1798028947;
+	b=JZFAj+rZWhFtWaGBCGkaAltwZ9jFvMgJPkmu+NgbQOMj4h/Hl+nvDhv2w6CP9UdW4Mbt
+	 Q+ZvLw6t9zvRMLNX378M633cFTJujMfr/i3gE29S5sPZFMRO73FzmI/ZKyt9WwAito0OH
+	 kWCRMwRTcyYLVqBoph/STWB+3HMBE8qau7gEpF2zjqE2XSbuS5X4PTn6SYFYpHU3TPI4J
+	 nHRa0KG2q5vJTeLzoe/DteWFEuEklAdnTa7DyVRRRw8YfKtxVvDzSlbmsMFGcxW1+pBH/
+	 yDXfbF/o1HLND5fDychTN+7yVdhAUN5yHPBroVVJ+vBaQBPD8SXlFWpQSqiBZ/j5Vrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028465;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=52nwg9C8bZtJdQaaeCJrThxYUfF4EeGHjhDzGdeflCk=;
-	b=djKJfOFM3GC+h2NZLxDl/YoDkrDrEM3Fi3SwVd0gY9e96qOOF3yYsLStsKSR9V64z+oT
-	 JM2gVhHK0qJaCpLZNgAitnicxhQ9R+zkkQQtrUsrdyYnIQYk/UsQXw+AOdL98H4L0Lbcj
-	 xwoBeQUUNVjbQSzovIc8b4ZiRg5h3waE0RVrD/44WXyHb5ga2evERLcWBNkqkNCizo39c
-	 sV0V5VEQZ/Uq7g5xChDvhwcxxkrpFm4qS6H7ttlT9UdnZ6QNsxJ+VWKawQZo1Hz6PWavI
-	 n6kFaSE6uNwtn7kaEFDlG7XRdV0bCzUmvmcWQUpRec3gKcRn7pBPfVZfQANotGySLKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028947;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UucTKMb5MvN2oYPH2DM1TSkKOhhZirhZavew4Y5jG4E=;
+	b=aFCTp5NSIT84e6Gl8ht8qPHhTzp0BYZR0EF0FWv9Ev4Bz0ymnjKJz0NBIBcxA2Ibew5/
+	 1BXW6I8WvYhGuiopO7cvTggPjpVajXtTCxXoo1PAke8+axkxlUTCS4PUduxAcWuUqj+d+
+	 Ks0LYBg9+ozaYrmDHFTSK2qtiNoOr2h3XLN9tTBGniYZaDG57lSoOVZ7AUW4iUVB53p/B
+	 ZgEer25hDQ9jnplFhs/q8bv523ERWBjdlD8ccEH3z6ZToniyFh7s8KrVqOMRdQ1x/QyfR
+	 klif7kKWWV4s49APkJ3V/GtDORnULNw0vcXP2vJVEmJAOFqGnVjek0YWAusuEXQgGjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e0DXyW8M;
-	arc=none smtp.remote-ip=91.218.175.135
-Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht6IPm+7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CBB606A33F
-	for <sched-ext@lists.linux.dev>; Wed, 23 Dec 2026 12:21:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CBB606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F244606A31A
+	for <sched-ext@lists.linux.dev>; Wed, 23 Dec 2026 12:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e0DXyW8M
-X-Envelope-To: sched-ext@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=gBR1LEb3rvVyOnIHg7bXZbnVdro5SPD0DwpL960ft+Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798028462; v=1; x=1798633262;
- b=e0DXyW8MJvkd+wn97YnamEutP67vqaDkX3P1gpR/uc0AqsiW88S6IjBJFizmIMkg1X6PuygX
- G83sdLrKSZ7DCHs+Fn4ZpCdsBiNEllETfcx3vLBzXALZ4LCL217KJcH/Htswn1tDSfFZHha1DkV
- u6Ia/aQrVvd5N2QgBFkWP3fA=
-X-Envelope-To: sched-ext@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 79099babf2baeba1;
-	Wed, 23 Dec 2026 12:21:02 +0000
-X-Mizu-Trace-ID: 79099babf2baeba1
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH sched_ext/for-7.5-fixes] selftests/sched_ext: Fix sub_caps_kfunc failure
-Date: Wed, 23 Dec 2026 20:20:24 +0800
-Message-ID: <20261223122046.11075-1-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht6IPm+7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B900D1F000D9;
+	Wed, 23 Dec 2026 12:29:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798028946;
+	bh=UucTKMb5MvN2oYPH2DM1TSkKOhhZirhZavew4Y5jG4E=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=ht6IPm+7Q45Bt2BGyyiU237q4DST30FXLwpd+3cAnmRJ8AWxMdqE0si0qitEMOdZg
+	 e0Fzw7mZr1GTqliqmu4awgTwiNDY+qcnwBemEdM2jzvWwPq7hezfTZQLeZA9z1iXqR
+	 n5fzEijMMQBHIu7Jn9isIoDRt1Zgs4nLCd3ozdyhj2xhDmKC0fyQ/OynCF44JTuHds
+	 DMn+jFxd/Do0N8jCzsWrvK+TV40CgcXvFURYo73YYgzqhbPNfqLtqQHqYAp+q2MdNu
+	 c4hZuf2He6//d9gJaUN1ijpz81bOQk3DkmulLQv1DdPQGt1v2f9YSv27xytUmwxvUS
+	 5jxAWDr6NCY6A==
+Message-ID: <sashiko-outbox-286088@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5-fixes] selftests/sched_ext: Fix
+ sub_caps_kfunc failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cheng-Yang Chou" <cheng-yang.chou@linux.dev>, sched-ext@lists.linux.dev
+In-Reply-To: <20261223122046.11075-1-cheng-yang.chou@linux.dev>
+References: <20261223122046.11075-1-cheng-yang.chou@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -69,38 +59,35 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 12:29:03 +0000
 
-libbpf no longer resolves scx_bpf_reenqueue_local___v2___compat() since
-commit 222a47a64742 ("libbpf: Resolve kfunc variants by prototype"), so
-the test program is rejected with -EINVAL, not the expected -EACCES.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/sched_ext: missing Fixes trailer for commit
+  222a47a64742
+--
 
-Call scx_bpf_reenqueue_local___v2() instead, as compat.bpf.h does since
-commit fb54cf39d92b ("sched_ext: Prefer ___v2 kfunc names in compat.bpf.h").
+commit 35b411a0a00cec905c9c1552e5445bc819ebe252
+Author: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
-Both commits aren't in sched_ext/for-7.5-fixes yet.
-This patch should wait for them.
+> selftests/sched_ext: Fix sub_caps_kfunc failure
+>
+> libbpf no longer resolves scx_bpf_reenqueue_local___v2___compat() since
+> commit 222a47a64742 ("libbpf: Resolve kfunc variants by prototype"), so
+> the test program is rejected with -EINVAL, not the expected -EACCES.
+>
+> Call scx_bpf_reenqueue_local___v2() instead, as compat.bpf.h does since
+> commit fb54cf39d92b ("sched_ext: Prefer ___v2 kfunc names in compat.bpf.h=
+").
+>
+> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 
- tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: Low]
+This fixes a selftest regression introduced when libbpf dropped stacked
+kfunc suffix resolution.  Should this include:
 
-diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-index c33e030c62df..b091ce7e0289 100644
---- a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-+++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-@@ -74,7 +74,7 @@ SCX_OPS_CID_DEFINE(fail_dsq_reenq_ops,
- void BPF_STRUCT_OPS(fail_reenq_local_cb, const struct scx_cmask *cmask, u64 caps)
- {
- 	assoc_arena();
--	scx_bpf_reenqueue_local___v2___compat();
-+	scx_bpf_reenqueue_local___v2();
- }
- 
- SCX_OPS_CID_DEFINE(fail_reenq_local_ops,
+  Fixes: 222a47a64742 ("libbpf: Resolve kfunc variants by prototype")
 
-base-commit: 72b3a0e6557f818be7b3c23b27c6e65cb9b501c4
--- 
-2.56.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223122046.1107=
+5-1-cheng-yang.chou@linux.dev?part=3D1
