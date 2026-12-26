@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.92
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798310522;
-	b=rb00gUWJ2dFO8q/ZqNcUUhC5fxd20JnnZ/evbbG9F0Ln/bPmDD/KymCmhgdSPF/oLPCQ
-	 UTb9vSmlR6QfE+1amOb5ebiRxP2i6NRadOtHF0IvO5bPR+XoU7gWAAwCaLqIMVfIlsNh5
-	 O6ktJaBkp/+ZUJ/6trIPWyL/AT6Toqhr9BUnMTnUA3g4qAOTaAmYe6g/atGrzFE63UAqT
-	 y9M2szrJrR1Q3BnjJdYUvqFHZtdLUaWe7Cln+XJTTMcBYGXNLshTGev2xCr81RKzYYj/j
-	 xcny+69qDci8JTOpMB/dfjDQz1uvd3SGLsV0dyJvRrmXz0ebXXZ/sC+Y0AYam/GcoVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310522;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
-	 X-Zoho-CM-AccountID:X-ZohoMailClient;
-	bh=XMfxfo/jY5T8bYus8A2Nr1LI9nm7u7aCpuZBh2AJh9A=;
-	b=uK9xNNMaWFlC9N2NAT8EBCa8EYAygwAtMZeCTL0O58hTXo0NSOXNwGYiii/ZC+POe2JV
-	 +/mtl8qy5sgX7e7DdcJSROCMJmN8JWra1D/t/TfIp2eMzUdOY38kIbCQ8P21LhuLslyGU
-	 8zTr9MTxWLTpyziluREQvZ3ZK8dM+gNdU0oa9abHD+Jjl9xXUdg0OigV2BQhWT1ou7EUi
-	 NAzOU8r3n6Dk0CNmXKtuoVqboVTCfrfdedfxeFcaxHiTHTWM8oZwYsSYRr/wbDKs+H/zg
-	 eoE2Zp3OAqMAb7xqKLE2DOOM7/EmMDcrOCTAStgg+B6joJbdVBzTEwNYsfqq6LaaH1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zohomail.com;
-	spf=pass smtp.mailfrom=zohomail.com;
-	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b="E2APEpW/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.92
-Received: from sender6-pp-o92.zoho.com (sender6-pp-o92.zoho.com [165.173.180.92])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798311203;
+	b=WBQEvILRSMvTxQnh5zsyA3RcjA1ZKlG6bnwGeUAawDwA4GTWfw0ea+3mMfG5fO768oVm
+	 jMZI1Fo4lP1NOJiZsel5L5CxvyFpyMb0xp1g9WY/pFn9QCmRyqv6e2x6t30bE8QRmpb+2
+	 gvvozxdgVyCARG8Lujjg2nIyJcF229KpI48alBF1qP1KF7qE75jaQZXiXP1uEofDpAxci
+	 4wuQ3VTA4+bTX75XAk/oqgjEjDKuwnDXMsTS+8YAO8HKfG5EASI0n+2LJ5/6VvN6CeAfn
+	 EFFhm8wk/Ab/0W8rO+AXf5Od6A/cBhabfrdi7l6cOUQALaKxkrw6PwSKebrAg5jhdqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798311203;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cvakfb3ycVOpdnyriFFRBy6OvFgxPdrmZLMHlM7sfP0=;
+	b=D87tfRLXAIEZ97egWk1Ktq4fwzh2N1AejrLIaBJpMg8qIZOlgn4bRYMjCG2pAKasS3Bg
+	 gXGzcVSF6EhXaBALJwZ/TIUOQjIU6qxcp1UlAQA34FdK9pck3ffXdl4WEJPY5c45naj5r
+	 nNP2BB8TfySF3NQQnFwovXuPh4Eity0ie8nKctF+uSJFxi8sandZinQgMZvLLWGRjZSz9
+	 EY/c5DpD+68mtrYZfieX2xcQEP29HDcEPNCyAig9y86qpZdeIqP5ge85xaI1Yg5YmZxWH
+	 SWYjU+2td4Vnmd02F7BrXrimYdR1acgITVMT5N9ppHSLAb6HHdhCUW1cu0RiyTEGHgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLYT0BLG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9AC606A31A
-	for <sched-ext@lists.linux.dev>; Sat, 26 Dec 2026 18:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9AC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A94606A320
+	for <sched-ext@lists.linux.dev>; Sat, 26 Dec 2026 18:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=E2APEpW/
-ARC-Seal: i=1; a=rsa-sha256; t=1798310495; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NL+l4kIQSePt1g7sD8NRjUcY0lMnmwalqywKuLnEYQOHq0yxoJLNyXnrhsGAnrHFUUYFc+7vy5RIXYA73PegM1VxNN776DITfNpTMphGASXUEhnPl5FbQCifM4FRKPC3vJNRM3iCRyD058ShsOQK66GllwOGSu0yYpovat/9Igs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798310495; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XMfxfo/jY5T8bYus8A2Nr1LI9nm7u7aCpuZBh2AJh9A=; 
-	b=cLPm4BnFBIjKEPAss7zXJo2G1cH63onyrBICsnjK7Qmg/ONfvtypjW6WONTaJna4b7urYDSnKu1t0eczlcv/8IycQy+4cZCuBIMcuTLbtCF0gu+KYShAeiPF+7/warX6yUjK6hVyHeNqfrQj6MbnhhyGNJIxfoslZfhquKdevEI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=zohomail.com;
-	spf=pass  smtp.mailfrom=kingxukai@zohomail.com;
-	dmarc=pass header.from=<kingxukai@zohomail.com>
-DKIM-Signature: a=rsa-sha256; b=E2APEpW/WpdT+q2xXQbeLGAiPae2xg0MSTvMwo3wJGeBUg/VUa8k6y6+A8VKvEKxfR2sJF16mRYXFBHRKnOpP32IVMFZoBH+H2FZ2R30x+R7ruOPhpyWiLV44c231H0j3s+6STmP3uXlh5S09s1kZt23r8P1ti/jMgyr7/EV5Bs=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=XMfxfo/jY5T8bYus8A2Nr1LI9nm7u7aCpuZBh2AJh9A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798310493077270.2504183436913;
-	Sat, 26 Dec 2026 10:41:33 -0800 (PST)
-Message-ID: <7922dbbc-f328-42c9-9cd4-ee36c18ef63e@zohomail.com>
-Date: Sun, 27 Dec 2026 02:41:26 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLYT0BLG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1B11F000DA;
+	Sat, 26 Dec 2026 18:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798311203;
+	bh=cvakfb3ycVOpdnyriFFRBy6OvFgxPdrmZLMHlM7sfP0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BLYT0BLGFn/EQXKEeaoyp5K2Fus9Vy+kxIbOH6UWK5zuWXxLXL5hqpQZcqtv4sr1c
+	 5rwuZzzH1vl/669A7jrN/+MZKzLy6qUsr2OCe6tDcIE3ukgUooL5rJNhsoPCDw9UWw
+	 iNc2SilHDxKJzObze4dDMX4kcASAzZBqhxWm57InzpOGObuNYllWtfynk4kEluIXvb
+	 FcGa7Qyrigg/vvXugS0P26d8RL2wVV3dKM5mPTHvEa2zfaaJB6e2C7LE7rMvXt6y2p
+	 q9WilOLiZKvTHou8R1vLt2GgoXgdMyOSicgbEidX3TwxNDg5e7hooyFTswY8zxE7+0
+	 n/7mih2QQnS4g==
+Message-ID: <sashiko-outbox-289189@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
+ commit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xukai Wang" <kingxukai@zohomail.com>
+Cc: sched-ext@lists.linux.dev
+In-Reply-To: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
+References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -59,43 +60,71 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
- commit
-To: Ingo Molnar <mingo@redhat.com>, John Stultz <jstultz@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
- David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev
-References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
-From: Xukai Wang <kingxukai@zohomail.com>
-Content-Language: en-US
-In-Reply-To: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Feedback-ID: zu08011227c98f0794d4db86cc5ee24446000007ad508a6d44da443a4d52b834acca41a680e99743c185fbe5:ZohoMail
-X-Zoho-CM-AccountID: 2ee5dd3c83366259b2ba1e9826250ffebed1ef2dd213857d649ad25aba73b429
-X-ZohoMailClient: External
+Date: Sat, 26 Dec 2026 18:53:22 +0000
 
-Hi all,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched/ext: proxy_resched_idle() skips ops.cpu_release() on
+  higher-class pick
+--
 
-Sorry for the long gap since v3 was posted in August.
+commit 4d53b419ccd275e75b31178eb7f51825ff5c258a
+Author: Xukai Wang <kingxukai@zohomail.com>
 
-With the addition of sched_ext support for proxy execution, I ended up
-substantially reworking the patch, particularly around the separation of
-task selection from donor commitment and its interaction with sched_ext.
-The rework and testing took longer than I had initially expected.
+sched/core: Separate task selection from donor commit
 
-There is no rush to review this over the holidays.
+This commit defers put_prev_set_next_task() and rq_set_donor() from
+pick_next_task() until after proxy resolution succeeds, and updates
+sched_ext to scope its proxy-idle handling to proxy_resched_idle().
 
-Merry Christmas and Happy New Year!
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 4d6353082339c..2eb0216de501f 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
 
--- 
-Best regards,
-Xukai
+[ ... ]
 
+> @@ -6934,32 +6925,45 @@ static inline void proxy_set_task_cpu(struct task=
+_struct *p, int cpu)
+>  	p->wake_cpu =3D wake_cpu;
+>  }
+> =20
+> -static inline struct task_struct *proxy_resched_idle(struct rq *rq)
+> +static inline struct task_struct *
+> +proxy_resched_idle(struct rq *rq, struct task_struct *donor)
+>  {
+> -	put_prev_set_next_task(rq, rq->donor, rq->idle);
+> +	struct task_struct *prev_donor =3D rq->donor;
+> +
+> +	/* Do not attach the candidate's DL server to idle. */
+> +	rq->dl_server =3D NULL;
+> +	scx_set_proxy_idle(rq, prev_donor, donor);
+> +	put_prev_set_next_task(rq, prev_donor, rq->idle);
+> +	scx_clear_proxy_idle(rq);
+
+[Severity: Medium]
+Can passing rq->idle here cause sched_ext to miss ops.cpu_release() when a
+blocked higher-priority donor preempts a sched_ext task?
+
+Suppose a non-IMMED sched_ext task with slice remaining is the committed
+rq->donor, and pick_next_task() selects a blocked RT or DL donor whose
+find_proxy_task() hits proxy_resched_idle() (for example, while the lock
+owner is migrating).
+
+Because put_prev_set_next_task() was deferred, put_prev_task_scx() sees
+next =3D=3D rq->idle, reinserts prev_donor onto rq->scx.local_dsq, and calls
+switch_class(rq, rq->idle).  switch_class() returns early for idle without
+invoking ops.cpu_release() or setting rq->scx.cpu_released.
+
+On the immediate retry, __schedule() transitions from rq->idle to the
+higher-priority donor without invoking switch_class(), and
+scx_proxy_reenqueue_retry() only reenqueues local_dsq when rq->scx.nr_immed
+is non-zero.
+
+Non-IMMED tasks on local_dsq are then never evacuated via ops.cpu_release()
+and remain stranded while the higher-priority class runs, risking task
+starvation or a sched_ext watchdog abort.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-sched-prox=
+y-v4-1-0c32caf2e939@zohomail.com?part=3D1
