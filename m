@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206979;
-	b=Y/v9OWvO5VPa92iLg6w7Um6QoXepdH6iXAHXiP5/VJ9b1zpV57GieKFvYAsXWZ4yb27V
-	 zHmAB1fYC9i5n5xz12N9ShJwq1XTTvublt/oYOhzhQUVrmHYs7RIpVEktEuIHVNTAncNW
-	 9TxWEhdg+2vwC8j0ReRvA4iC91OqYhOt2aM6E/vlqgW28VNi4uqTFsDvS77dCwnZsLhrA
-	 rW+DxIUvlNnwJ9Nj5/gZLf+jdAW4Mnq7kIfXcxfk7SEmC6+XP4hsmcVCo+7n7KUTwRdq8
-	 LAkWjwA/b6TpuCUZiU2rJyeQ48mhtpwvUgt6OjOgjzooSI96JUXpX203MNI+S+k0V8w==
+	t=1798283894;
+	b=k1HY5rV+8M6uDoTGgLmZzd8LrO+9DYKypuEEHKDhtEfIJRT3WOHhGR/hO+Oa1YcJfy65
+	 EyTY4p8SjYAEx0WuuZfLlkTSvSyY/cYbnjhXCqMtGfom+EtACcqI/3Wr16mUQIbRft4u6
+	 aCvvF8HJ5Kfjx/ameq1SsqazEx7S6TCrCH/LiekMUTJq7gkXBQ83ek/yBYU1q8JoUj4vV
+	 DrxyO1gVxl9l7Gt9zUdkgfeF5g6VfPaA71pCi6GTXgd9fhqHifAYLJXM/ysVwinkHLpYj
+	 7VQ9WuI12aMzybjVKfCYeQNffih9C5vffdk2tBm5r73WBrOsoKG0CC64JfNueYPkOiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206979;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1aPFzqBFqb18+b3X+BPLtia+zt4Zt4JpwLWH6y1I1PM=;
-	b=z/8DD1W5wkpytshd4aeIvvC9c/kjksELWtG1UCxIigptiqdxQoENa1WL28uNmLJoy+xK
-	 9w8L/z7NCatv/PbNofkoQkUuri+bQWzE+hBAQNw0ASBcXpv6G5zYCEfyvtgVysSkfTKbw
-	 GN1nLhEGeyp9fBHIQKBBVZYwJKLW1VyeEC6y3t7fZEVJnaU1/exEqSC1j9mzqjK9n06X3
-	 wP3L4ZepLEQOfGhxzGHreSlnXIWZ44++HDmSkF1SXtv/dxoJqsltVt7ECr7gjqARdeFU/
-	 VHqkiBCLfBGrQHoi5mOgV5baDBAuu2TUNkbLHlveZAmsHpIaglocEqUWsIucthZxGBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798283894;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RtYBYCj55Uu1vYxUe2iYatVvJis0Hl1k5yg9WpAk/g0=;
+	b=AUeHwruf8n723Y6+Qo/xN/A/MBnILkp5DIqsTxuJl5P26ays4tMqujm11g5XG4nTIsyD
+	 M/op3lXAjio2eLWa8c1iA/ek2ftqMB6B0LQKA5JC5J1QzPDgFtitf324X2mHXWjGU9qBx
+	 BbmhThdTap2wTX3Ff6if7q/n2+nfL6ulEFSrPrqj/7kF265piA7ny5dzNhdrD7qHhAwHT
+	 sR/JX/pvLjPiPUxpdsS1MIVKW+pamFJ76teKSF17Aic+IivkCtP+dTJqNYmNzgm0GE6gM
+	 E725BPHxbmZ7Wbmh7VKeebqQvAZgXxd3iwZojbvKkKdimr8OOEgvckX64rBGng/nxIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNgi+mC2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=d+xPUqX1;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA134606A31A;
-	Fri, 25 Dec 2026 13:56:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E70606A31F
+	for <sched-ext@lists.linux.dev>; Sat, 26 Dec 2026 11:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E70606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNgi+mC2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B401F000DA;
-	Fri, 25 Dec 2026 13:56:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798206979;
-	bh=1aPFzqBFqb18+b3X+BPLtia+zt4Zt4JpwLWH6y1I1PM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nNgi+mC23FWKO38Zp3VzTOH1+DDIakmrMAhqPJkGOKM1FtQq90h/peeD5l1XPd/SN
-	 nFtIWE3dSGIgrX67/qmH5t4N0UPa7cl/K65udCwBsuyRx/mgKvwrZOo6k2FnobBLTx
-	 iUgKRTRfm4f4b3wII4flupgywBbfzYGMt+Jh39UYM4u4uI4+QgVcN0sGkfl8hAECMy
-	 DUMItrXd78srq2Xww3qoIy3HbXrcik8FzjZJeVjKoNTDk5vxXaosgbU66U/ZJp8WK3
-	 7XYuCk+GLZXoRJKrXehf/AUiYrpM0/V+wNQyMLCYxcb4HUduezrFxKEF8nzMLWWpQr
-	 s5SoHsb0NTdPA==
-Message-ID: <sashiko-outbox-288290@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] sched_ext: Mark tasks cancelled when root enable fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nhat-Trieu Huynh-Pham" <vikingtc4@gmail.com>
-Cc: sched-ext@lists.linux.dev, bpf@vger.kernel.org
-In-Reply-To: <20261225134540.330298-1-vikingtc4@gmail.com>
-References: <20261225134540.330298-1-vikingtc4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=d+xPUqX1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798283890; x=1798543090;
+	bh=RtYBYCj55Uu1vYxUe2iYatVvJis0Hl1k5yg9WpAk/g0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=d+xPUqX1uBtjfOfF4rEDKXd/pRLTYbhm8XvWyctM1H+jAWCGaJeLmAMbjrCLqZDNk
+	 ue4S/PdpuF10OzU7s1mNu39qDRUjm0NH2FwLyqH0vPH+XfNpprIWpaLcKXQtEDrI7a
+	 ZPBki1OQ4zUdpHgteWJc9O7CGGt1Lct7RW98CcG75MpymZXXEE0rFKsRjUKNMub+/u
+	 /NH8pIiPygx2RjqtdrdfMmhVmH4dRo8r8WpAjam/zqv1N9iIPOvIY5OhTvzUJMIYVR
+	 vtfwyqhPaq1DNECPRuTMoDpKlb7ILYH+WVuTcHtwj9PJa3PRrw3uZippm7DQ1Bbpm2
+	 clJcazgIbSOqw==
+Date: Sat, 26 Dec 2026 11:18:05 +0000
+To: Tejun Heo <tj@kernel.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH sched_ext/for-7.5-fixes] sched_ext: Don't count remote activations as select_cpu() fallbacks
+Message-ID: <20261226111758.1312885-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: cca330527f9ea74af0a506af1021470618f2d397
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -59,123 +61,111 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 13:56:18 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] sched_ext: late publish and reset of enable_committed breaks
-  root cancelled
-- [Medium] sched_ext: late enable_committed publish in
-  scx_sub_enable_workfn()
---
+enqueue_task_scx() increments SCX_EV_SELECT_CPU_FALLBACK if
+SCX_ENQ_CPU_SELECTED is set and the CPU the task ends up on differs
+from p->scx.selected_cpu.
 
-commit cb9c068b1f1c325c08c1bf407e3f6ff94348fb6b
-Author: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+This is fine if ops.select_cpu() picks a CPU the task cannot run on
+and the core has to pick another one.
 
-sched_ext: Mark tasks cancelled when root enable fails
+Now consider a task that the BPF scheduler puts on the local DSQ of
+another CPU with SCX_DSQ_LOCAL_ON, either from ops.select_cpu() or
+from ops.enqueue().
 
-This commit adds an enable_committed flag to struct scx_sched so that
-__scx_disable_and_exit_task() passes args.cancelled =3D true to
-ops.exit_task() for SCX_TASK_READY tasks when root enable fails.
+Say ops.select_cpu() picks CPU 0 and the scheduler puts the task on
+the local DSQ of CPU 1. The core enqueues the task on CPU 0.
+move_remote_task_to_local_dsq() then moves it to CPU 1.
 
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index 81018f6fa45c0..8a3ad513b7b5b 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
+The move saves the flags of the first enqueue in
+remote_activate_enq_flags of the destination rq and activates the
+task there. enqueue_task_scx() adds the saved flags back in.
+SCX_ENQ_CPU_SELECTED is still set, and the task is now on CPU 1.
+This counts as a fallback.
 
-[ ... ]
+The core picked CPU 0, as asked. There was no fallback.
 
-> @@ -9083,7 +9085,10 @@ static void scx_root_enable_workfn(struct kthread_=
-work *work)
-> =20
->  	scx_bypass(sch, false);
-> =20
-> +	WRITE_ONCE(sch->enable_committed, true);
-> +
->  	if (!scx_tryset_enable_state(SCX_ENABLED, SCX_ENABLING)) {
-> +		WRITE_ONCE(sch->enable_committed, false);
->  		WARN_ON_ONCE(atomic_read(&sch->exit_kind) =3D=3D SCX_EXIT_NONE);
->  		ret =3D -EBUSY;
->  		goto err_disable;
+A scheduler that does this often gets a large count. Mine showed
+15607739 after six days. Real fallbacks are lost in it, and the event
+no longer tells whether ops.select_cpu() returns CPUs the task cannot
+run on.
 
-[Severity: Medium]
-Can publishing sch->enable_committed here and clearing it when
-scx_tryset_enable_state() fails report args.cancelled =3D true for tasks
-that already ran ops.enable() and ops.disable()?
+Check SCX_ENQ_CPU_SELECTED in core_enq_flags instead of enq_flags,
+as we already do for ENQUEUE_WAKEUP.
 
-By this point, the second loop has already switched eligible tasks onto
-ext_sched_class and scx_bypass(sch, false) has let them run.  If
-scx_bpf_error() or unregister sets SCX_DISABLING before
-scx_tryset_enable_state(), this path resets sch->enable_committed to false.
+The test scripts, the bpftrace probes and the test scheduler below
+were written with the help of an LLM. I ran the tests and checked the
+numbers.
 
-When scx_root_disable() then tears down live tasks, switching them off
-ext_sched_class calls switched_from_scx() -> scx_disable_task(), which
-runs ops.disable() and moves them back to SCX_TASK_READY.
+All tests run on 4 vCPUs, on the same kernel before and after the
+patch.
 
-__scx_disable_and_exit_task() then sees !sch->enable_committed and calls
-ops.exit_task() with args.cancelled =3D true, even though those tasks
-already ran on sched_ext.  Between the speculative store to true and the
-reset to false, a concurrent sched_ext_dead() can also see cancelled =3D fa=
-lse.
+The first two tests use a BPF scheduler that uses SCX_DSQ_LOCAL_ON
+from ops.enqueue() to preempt a task on another CPU.
 
-Leaving sch->enable_committed false across the second loop and
-scx_bypass(sch, false) also opens a window during normal enable where
-SCX_TASK_READY tasks exiting via sched_ext_dead() (such as partial-mode
-tasks or tasks switched off ext_sched_class) falsely get cancelled =3D true.
+The first test runs busy loops and forks tasks. This gives the
+scheduler plenty of opportunities to preempt tasks on other CPUs.
 
-Setting sch->enable_committed =3D true right after the first task-init loop
-succeeds, before dropping scx_fork_rwsem and setting
-scx_task_switch_enabled, and never clearing it avoids these issues.
+The second test changes the CPU affinity of a sleeping task and
+wakes it up with all CPUs busy. If ops.select_cpu() returns a CPU
+that is no longer allowed, the core has to pick another CPU.
 
-[ ... ]
+The third test uses scx_simple, changed so that ops.select_cpu()
+returns the CPU it picked but puts the task on the local DSQ of the
+next allowed CPU.
 
-> diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-> index 7c069a2897660..432b945ac8798 100644
-> --- a/kernel/sched/ext/sub.c
-> +++ b/kernel/sched/ext/sub.c
-> @@ -2521,6 +2521,8 @@ void scx_sub_enable_workfn(struct kthread_work *wor=
-k)
->  	ecaps_enable(sch);
->  	ecaps_report(sch);
-> =20
-> +	WRITE_ONCE(sch->enable_committed, true);
-> +
->  	scx_bypass(sch, false);
-> =20
->  	pr_info("sched_ext: BPF sub-scheduler \"%s\" enabled\n", sch->ops.name);
+"event" is the change in SCX_EV_SELECT_CPU_FALLBACK. "real" counts
+calls to select_fallback_rq() and "moved" counts remote activations
+with SCX_ENQ_CPU_SELECTED set. Both are counted with bpftrace.
 
-[Severity: Medium]
-Does placing WRITE_ONCE(sch->enable_committed, true) after ecaps_report()
-introduce a regression where committed sub-scheduler tasks receive
-args.cancelled =3D true?
+                                      event   real   moved
+Busy loops and forks
+        before                        10568      0   10570
+        after                             0      0   10702
 
-Once the first loop in scx_sub_enable_workfn() finishes, enable cannot
-abort.  The second loop assigns tasks to sch, and scx_cgroup_unlock() and
-percpu_up_write(&scx_fork_rwsem) unblock concurrent exits and cgroup
-migrations before ecaps_report() sleeps in rcuwait_wait_event():
+Change affinity while asleep,
+no idle CPU
+        before                         9354   8990     364
+        after                          9064   9064     366
 
-CPU0                                CPU1
-scx_sub_enable_workfn()
-  scx_set_task_sched(p, sch)
-  scx_cgroup_unlock()
-  ecaps_report(sch)
-    rcuwait_wait_event(...)
-                                    scx_cgroup_task_migrated()
-                                      scx_rehome_task()
-                                        __scx_disable_and_exit_task()
-                                          !sch->enable_committed
-                                            <-- args.cancelled =3D true
-  sch->enable_committed =3D true
+LOCAL_ON from ops.select_cpu()
+        before                       450575      0  452168
+        after                             0      0  438451
 
-Any SCX_TASK_READY task owned by sch (such as a non-ext task in partial
-mode or a task that switched off ext_sched_class) that exits or migrates
-out of sch->cgrp before ecaps_report() returns sees !sch->enable_committed
-and falsely gets args.cancelled =3D true in ops.exit_task().
+Without the patch, the event count is the sum of "real" and "moved".
+With the patch, it matches "real". bpftrace runs a little longer than
+the event window, so "moved" can be slightly larger.
 
-Setting sch->enable_committed =3D true right after the first loop completes,
-before the second loop starts while scx_cgroup_lock() and scx_fork_rwsem
-are still held, closes this window.
+Fixes: f7f6142107f0 ("sched_ext: Add an event, SCX_EV_SELECT_CPU_FALLBACK")
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
+---
+ kernel/sched/ext/ext.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 09e8b0beda73..b8274a6b87a9 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -2538,7 +2538,12 @@ static void enqueue_task_scx(struct rq *rq, struct t=
+ask_struct *p, int core_enq_
+ out:
+ =09rq->scx.flags &=3D ~SCX_RQ_IN_WAKEUP;
+=20
+-=09if ((enq_flags & SCX_ENQ_CPU_SELECTED) &&
++=09/*
++=09 * Only the core's placement can override ops.select_cpu(). The flags
++=09 * stashed for a remote activation may carry SCX_ENQ_CPU_SELECTED from
++=09 * the enqueue the BPF scheduler moved the task away from.
++=09 */
++=09if ((core_enq_flags & SCX_ENQ_CPU_SELECTED) &&
+ =09    unlikely(cpu_of(rq) !=3D p->scx.selected_cpu))
+ =09=09__scx_add_event(sch, SCX_EV_SELECT_CPU_FALLBACK, 1);
+ }
+
+base-commit: 4ec66cd8c8d6a87fd5823b491548d26b06737b15
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225134540.3302=
-98-1-vikingtc4@gmail.com?part=3D1
+2.98.0
+
+
