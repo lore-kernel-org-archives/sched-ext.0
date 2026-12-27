@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798333431;
-	b=J6IdANrZ0SvtpRwHHqmgPxbcmjts3iXgpJO0g2VkmqHjM7htxjeJCg+iGrvuToO+Hjnn
-	 HLg9b42wEuG2hZ+GTMhSGrcCkbOCeqzOK4UTMHeMTqFcfnes731/Y5k03JkBGb4CpHJ1s
-	 PWoQnrXP22aqjjs8w+XUHUr+/o8dW36lSDgofNtunUnq8Mha0fSwzrkyYiS9OCsEq25qw
-	 o96Ncgdq4/WCD/YIvWxw7PBuxfIcG0Iq6QDtVakLzO4LXxyTDAVp4eqnC/cUcGzDtL6iV
-	 QBt8/k89rbjAJ5/aEi7PqOrNimfyuiHmefVbMpVMv9SYOh7uqOGDJAr9ZiUl0J+QFQw==
+	t=1798333441;
+	b=CWZ+ZZWoAKUiWSde13LYnNZcClQufmMWLa6oE6j8w97vpki/doR1q1EMNodczBy2Z1q+
+	 CE4MPX5zYKs7yeshlUHFObfFBEED7n5l13DyfP7sgjqLXiiP4NAfTX3+ikGmXFqXRvR9l
+	 B07qlqc/0bcm/olXCyZbkSUwUX5FdE915QEzwyPJjab28YM80GOEM9D7LEOBGE+WMaaA9
+	 VUtinF96kHjNyIl5uBuF+sC2crONyRofWkV22j+ghdOvkEahNkiFSDA+f5pc5cHX6iYD6
+	 GZfztXWagxNtjkhijT7yrMFlz0BQdTTgdpVqccPe2JkauLuHXRWMfw5EafnneOoNYWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798333431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798333441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8LZlQn1jTi08HJiicAiisZnJF0kE7xmALdxL0E99JBM=;
-	b=lY87NHKCBrE8oTe/McVBY3O1ufqaruHjMorEh3UzQqYFzdjOll0V2Vuy3Mlb/dkVoeVe
-	 0eoje9ROGaRb8xPTn5K7wljUedexVmon9LH1c0AzBrM8g4+ZBgde9gF4vY71INoH7KqZt
-	 mAsejfn9lsWoZzjiDL29E5iaIzsHOrG56CyNMyfKy2KdmhysyhtO6x+a/IypzQFAk/crM
-	 dtnKWjdjZYncwTLP8/68lp+jT3Z0yc6h8xHIo/STBEJjokPGhh8bGE7fcGM7+wsaSlb5q
-	 BQHruRmE9NgoFfOsWM7ouan5sF2NPEf+pFLSXy13U2Tcnzj4hN6Fq2Ty30B5uNp9BGg==
+	bh=nZBRyKVccit2otvXapsLfFv5i6RnmRP3IrNstYkMKTo=;
+	b=bs8haL0EWK8Z/Y8Xq/i3K5aZhJwKApol5+khTMyqok9p5KmOJFe2iCo/b+h2O+swVqbF
+	 V6uGYfaOGY+RlgKcNMQPD2Q24iVXY1S3QAd3sT8x9LPMBpYY9ZmPM5MVebzxh/Y7J7Cwx
+	 mDWhPOKX6a6IlxqJKMQTUkQYd19FlUExTS/J+NiejZQGFyz1eAVrV2MwQ55m0SXM69fCz
+	 rl26bN0Wwsyh3chk5qFHUWv/weoA6icQu4kcgnwOBT21oUYZEkfHkua1mYLy0tJzZR/UW
+	 VgcXhFH0nBD42Zj/1f4ham0py88eJME24CZuqAtAsyMDDrTh9yv/y4565SSyELod14A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="khlx/oJW";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eaifpH4L;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B46606A31A
-	for <sched-ext@lists.linux.dev>; Sun, 27 Dec 2026 01:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B46606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ACF606A320
+	for <sched-ext@lists.linux.dev>; Sun, 27 Dec 2026 01:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32ACF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=khlx/oJW
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38abd922fc3so6588883eec.0
-        for <sched-ext@lists.linux.dev>; Sat, 26 Dec 2026 17:03:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eaifpH4L
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6108323c88.1
+        for <sched-ext@lists.linux.dev>; Sat, 26 Dec 2026 17:04:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798333430; x=1798938230; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798333440; x=1798938240; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8LZlQn1jTi08HJiicAiisZnJF0kE7xmALdxL0E99JBM=;
-        b=khlx/oJWWCkVi7i9x0oBKVzYo1rUf31Ez9hJpVqRgq2t27bgUuNkYFHtzui1ijdWGW
-         zzlCPjQaVKqmZU0yqd4vqHGWfuK29kamq3ZqfL3mMBWqK4oj/eBHJ3cm8JZddCdaY/Ze
-         51geueM9jPU3UR29kYoIZwd6lHd5D27+gpSTUZ5X8Q78iGN3nB9C9AvMtJKgmMql2Jrx
-         y5/16nukoMoGZG2d4Yl42t8yW9Pi9se+g7+oc5BwZ3usbPjierG8N6luZLG4hIZYrMPH
-         PuKlb5UHcM9xAlQliyspy6IEd2Xkq5gUiYF9esq2/BsZxzVniCDSDdf1qgYQpg0TTD4T
-         vXmw==
+        bh=nZBRyKVccit2otvXapsLfFv5i6RnmRP3IrNstYkMKTo=;
+        b=eaifpH4LqhzgiM79tr5pS898xvJnlt1kqdG8C++Q3CDXd/9Hkfl60eUNC+59EWuDtp
+         aZ9nEj+B4wd19v4VwgMCDtA9WPxoX41VS6BOflmttxAyTYawOSF+oson94qJivBBnDNp
+         hSp0PcXPyvC1UMu557o3GzzJsir2H5hdloJMdxhTbe6DZ36Y1+v4COTKaR+JmCfqeH96
+         VO7nhJ7VbVlgPkAYLCuGn0XblEanJSIPwT0e+go8ignuqBDb4rtzbEYqbuu/5Jy4+SLO
+         nIJi4YWwcgwGgAnxxjxN9q8/PQ6a9ts48PlkFvHTw2U3U0RiXBgsZE/rQfT9m1rBY+9R
+         1atw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798333430; x=1798938230;
+        d=1e100.net; s=20260707; t=1798333440; x=1798938240;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8LZlQn1jTi08HJiicAiisZnJF0kE7xmALdxL0E99JBM=;
-        b=fhYJIe0RhKcH/FTegzLDDIf6+cfcuAs/1HgZW+K1Je6Ug64nOrFYJ2T96ufEVdb6+a
-         IssoBUNWZVBvYFmiwComT9skjAPDgVe/QTcnI+N/5wJpbpwyCT4Cffbb6g6MRoaFhHtP
-         wnXRKjIM3V1nn2aY7l1s4Bq+dekeEdTmg2op6xKRVcLb3e0GyQWTTMYq5wR5ZbONAlQ0
-         tv5dCOqSrLZFXHV2ibSuJO6YDi6KjHXWP7umIlNHFvNsDrapiy+uwqDEFsXl6WZ2opcI
-         +d3QeDjhxSnAjbduBth1QmSPm4LIMTn7vLwoenwlLL9mLuANyEWP6R/UEzRsP7wFOsk3
-         0Ryg==
-X-Forwarded-Encrypted: i=1; AL+hErH+zz3Bc+X9qPNJE87whxaUT6gDhqQDy7IWndFw92JHG6hgU20EbqI0S5XqKSxSR3j0t1nzoWm7zMI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEyBkARts8mdzPAcaR1LHVVj9JOeWq0WAOwm4UHTOZZZ7cMl2eD
-	5sd9Co9VHe1imNXf5UmrUGIj7yRUisLbj7KtArTORTBi3L84gGJ/zjTn
-X-Gm-Gg: AZFdTZfbs3rzXcmX06CYBjamW6+XbIQlmcZmZiC/v1S+kCn4gYmMF7ut9xIKhNdvPU2
-	9NI4YdlJ+khTPCuigbnM+tLnsq80ZyqbHSvgq5a3AO5RuKjaTEBl/8pntSoeAu8nN/WTOy37E/6
-	3u2fXiLOCJSvpsBUDCdyDafavBeNrbK83IiusdfD+/j6Jl16di0OnBfSK7DISJPJzrOYGxRyp7y
-	/bDuA4F1p0x/TKnlP4ZDoy971YKqf4uNDw6O6qiXyMI75EnCxxS4Wj0e2EDKat/3Tnh7IeiT1e6
-	Tgk1c1brQWIXg9ugbDaTBt+GFZIg6e4vzzpfmroEmOpj4Iv1BQDx9FYE9jbyeCn4wVNufqf6DQB
-	N+lH6Vc8kb/ClHQWKEkzq/DiRxm+b2WEmBuw7WcEWQjNabtAdvE+fLQsnGx4G3JMcRaW7lAgAXM
-	uxKlrELEkMLqXLSIAi5PYnnARhbxVS9w/v5Q854eIyXP+RoFxsiXLJyFqWeYF8DtMTIJ/3Vaqb+
-	3mCRtMaLTREAmM/2nPAhkc8SM5QOOJ2IOp9ox//0QDRW3096A/ooc/MGaT5kUSDnRU2OfGxVQVT
-	KuFPtCTPkD3s8LzbidMpMjiqGCj9sRqZnAfV/b40KzpytCcL4cLZmWjGAHYLSBYpIkJ7jAc7P2G
-	U9Io7J2ssquRfk2gUc1PMbbS69kyH488DsRge
-X-Received: by 2002:a05:7301:1691:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38b278ff3camr22507681eec.27.1798333429527;
-        Sat, 26 Dec 2026 17:03:49 -0800 (PST)
+        bh=nZBRyKVccit2otvXapsLfFv5i6RnmRP3IrNstYkMKTo=;
+        b=NU/34BbU4wOFA8uuwlvoMzgi0nNsMtIjX5jni/lm5PdwUYZ6mn5QTD91bp3JgT8lGb
+         sorozNZlCbr33eb2ur5WCyeboLwR3BBVMnK327D75zIQlkjRPxpvaAjmeHQEkgK2rOEE
+         LC8sM8LHvAsgWO95YNQuEh7d2qPcExCsiBppTPoroUl3NTovc3Qa4CdddG/6Ov4wLin2
+         PDcym44y/xbFT+gfVDSC6SWvPeaMeytMhhmb08e4yoym7aGgTYPdw9LBqHNCcmNqJDtP
+         2zVyBpek67bHUqMEIKnPTbG7RpzH2E1eTbRyxzJq2lZynDh5VW+DbtiOGW4jAk/Rw/PT
+         LJBw==
+X-Forwarded-Encrypted: i=1; AL+hErEiLB1lre5m91Yr3lkOledG0TWZyBMQbpOdfeW8riKOZmqlwfUPi7RCcCrSZClKnyZ0DZma+xz28CY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFc8ChatOR0q++1HLs0PPSiHzBy+rJPWMsfL4KP2Je9VkVp1Gzx
+	dcBzgMx7EeUgtuZEDP71ZO3oAZ82KugqZWtsT7z4sL1baWUbpEuCUKBW
+X-Gm-Gg: AZFdTZcQR6BkkqPHQ+I4zEhIk6R+ZnhSPVbyPVkwByd5SUYkM6RVy8dNlAN4wR3F6/S
+	yURPgWOE4Ye1W/ICHMwtQ0dO/J0UAbR/c5Z8PgZXaYuvBiKeYpV/eHEvt11fZB1NllIDsyGiO0j
+	RLxmO1csMrtwp3tynJ1l+XnSXILwbNcIL+YI/OZPcKyjvTnJOCcv2pOYKyU8XrV28Ee5xmNbUlx
+	J+lVWn901mXpYVdh4Av3yVwoWlL7pTcEBA6AD5jNnjGnEq2rLITWYjipxumRFYa5BH4ntrx4+D6
+	Gov1CjuDKUpo+9KDPXYCKsnyIsG5jW5Qc8Ib+MvhVQA4xAyWjVBFb5fIf36dJLeeRuGSx/mVQxH
+	NxRToxRXV4gpPJwRP3n6bazLMXJzAmvifxSZ6HTlf7xkFFNeb5GGQSC9n0aScAiSN3nrAupKQqt
+	ro1gZBgRQkWGmFImfhtmBVKSbm04RGtYC6kDBqesMJ5F46plTuIXQYDVU4ePmPr2TVGnQIhUTvY
+	OiJ3Uw2fYfv7dEIVgvEMTKjjR9/HTjxjeQDd9rxF66TGX47mMxjEL3o8fLmfjk7t42EVS9f9+xG
+	g3YJ16Ylt2TLjF7Yii7xFTTXOhSDC3l0Kk5wVsptJXLKX3pYonWJODbsOScsFDKn5+ciL6jcnM5
+	x0JJfPEJ2ObdbUcjV4aEvieVqkedMB2zVy/CE
+X-Received: by 2002:a05:7023:c9d4:20b0:1b7:fa6e:d8e8 with SMTP id a92af1059eb24-1c9ace2b73amr15066391c88.0.1798333440208;
+        Sat, 26 Dec 2026 17:04:00 -0800 (PST)
 Received: from MacBookAir.net ([2603:8000:bb00:6468:295c:251:151c:e556])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm13396783eec.18.2026.12.26.17.03.48
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm77334295c88.8.2026.12.26.17.03.59
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 17:03:49 -0800 (PST)
+        Sat, 26 Dec 2026 17:03:59 -0800 (PST)
 From: Mahdi Alizadeh <alizademhdi@gmail.com>
 To: Tejun Heo <tj@kernel.org>,
 	David Vernet <void@manifault.com>,
 	Andrea Righi <arighi@nvidia.com>,
 	Changwoo Min <changwoo@igalia.com>
-Cc: Emil Tsalapatis <emil@etsalapatis.com>,
+Cc: Justin Suess <utilityemal77@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Josh Don <joshdon@google.com>,
 	Barret Rhoden <brho@google.com>,
 	Hao Luo <haoluo@google.com>,
+	Tao Cui <cui.tao@linux.dev>,
 	sched-ext@lists.linux.dev,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] tools/sched_ext: scx_simple, scx_sdt: Document the sync wakeup stall
-Date: Sat, 26 Dec 2026 17:03:45 -0800
-Message-ID: <20261227010345.181-1-alizademhdi@gmail.com>
+Subject: [PATCH v2 0/2] tools/sched_ext: scx_flatcg: Document the sync wakeup stall and fix a cgv_node stash error
+Date: Sat, 26 Dec 2026 17:03:55 -0800
+Message-ID: <20261227010357.231-1-alizademhdi@gmail.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
@@ -105,72 +108,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On an SCX_WAKE_SYNC wakeup, scx_bpf_select_cpu_dfl() can return the
-waker's CPU with @is_idle set while the waker is still running there,
-and simple_select_cpu() and sdt_select_cpu() then insert the wakee into
-that CPU's local DSQ. Two tasks that wake each other through a pipe can
-keep the local DSQ occupied, so the CPU doesn't call ops.dispatch(),
-and a task in SHARED_DSQ that may only run on that CPU can wait until
-the watchdog disables the scheduler. On Linux 7.3:
+Hello,
 
-  sched_ext: BPF scheduler "sdt" disabled (runnable task stall)
-  sched_ext: sdt: kworker/2:0[94407] failed to run for 30.480s
+Patch 1 describes the sync wakeup stall in fcg_select_cpu() in a
+comment instead of fixing it, following Tejun's reply to the same
+change for scx_simple and scx_sdt [1]. Patch 2 frees the stashed
+cgv_node on cgroup exit. Since commit a3a81d247651 ("bpf: Cancel
+special fields on map value recycle"), flatcg otherwise stops with
+"unexpected !NULL cgv_node stash" when a stash element is reused.
 
-These are example schedulers, and they are meant to show sync wakeups,
-so keep the behavior and describe the limitation where
-scx_bpf_select_cpu_dfl() is called.
+Changes in v2:
+- 1/2: keep SCX_WAKE_SYNC and add a comment instead of clearing the
+  flag. This also keeps the idle prev_cpu fast path of the sync branch
+  in scx_select_cpu_dfl(), which v1 dropped without saying so, as the
+  Sashiko review pointed out [3]. New subject; the Fixes tag and Tao's
+  tags from v1 are dropped, since the patch no longer changes code.
+- 2/2: no functional change. The commit message no longer says that the
+  fcg_cgroup_init() change covers every reuse of a stash element, and it
+  adds a faster reproducer: turning the cpu controller off and on, which
+  Tao noted works while flatcg is loaded [2]. A comment in
+  try_pick_next_cgroup() describes the race Tao pointed out there, which
+  predates this patch. The number of mkdir/rmdir cycles until the error
+  is corrected: it varies from run to run. Tao also confirmed that
+  reproducer and the fix on v1.
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Mahdi Alizadeh <alizademhdi@gmail.com>
----
-v2: Keep SCX_WAKE_SYNC and describe the stall in a comment instead of
-    clearing the flag (Tejun). New subject, and no Fixes tags since the
-    code doesn't change.
-v1: https://lore.kernel.org/r/20261216200009.99151-1-alizademhdi@gmail.com
+v1: https://lore.kernel.org/r/20261216200145.99303-1-alizademhdi@gmail.com
 
- tools/sched_ext/scx_sdt.bpf.c    | 9 +++++++++
- tools/sched_ext/scx_simple.bpf.c | 9 +++++++++
- 2 files changed, 18 insertions(+)
+[1] https://lore.kernel.org/r/623c31de3a0cb08bbb168a2a44009b9a@kernel.org
+[2] https://lore.kernel.org/r/6385bf21-cc24-413a-86d5-217580ec8144@linux.dev
+[3] https://lore.kernel.org/r/sashiko-outbox-273807@kernel.org
 
-diff --git a/tools/sched_ext/scx_sdt.bpf.c b/tools/sched_ext/scx_sdt.bpf.c
-index a1e33e6..c487913 100644
---- a/tools/sched_ext/scx_sdt.bpf.c
-+++ b/tools/sched_ext/scx_sdt.bpf.c
-@@ -616,6 +616,15 @@ s32 BPF_STRUCT_OPS(sdt_select_cpu, struct task_struct *p, s32 prev_cpu, u64 wake
- 		return 0;
- 	}
- 
-+	/*
-+	 * On an SCX_WAKE_SYNC wakeup, scx_bpf_select_cpu_dfl() can return the
-+	 * waker's CPU with @is_idle set while the waker is still running
-+	 * there. Two tasks waking each other can then keep that CPU's local
-+	 * DSQ occupied, so that the CPU never calls ops.dispatch(), and a task
-+	 * in SHARED_DSQ that may only run on that CPU, such as a per-CPU
-+	 * kworker, can wait until the watchdog disables the scheduler. A real
-+	 * scheduler that does sync wakeups needs to keep track of such tasks.
-+	 */
- 	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags, &is_idle);
- 	if (is_idle) {
- 		stat_inc_select_idle_cpu(stats);
-diff --git a/tools/sched_ext/scx_simple.bpf.c b/tools/sched_ext/scx_simple.bpf.c
-index cc40552..77fd75f 100644
---- a/tools/sched_ext/scx_simple.bpf.c
-+++ b/tools/sched_ext/scx_simple.bpf.c
-@@ -57,6 +57,15 @@ s32 BPF_STRUCT_OPS(simple_select_cpu, struct task_struct *p, s32 prev_cpu, u64 w
- 	bool is_idle = false;
- 	s32 cpu;
- 
-+	/*
-+	 * On an SCX_WAKE_SYNC wakeup, scx_bpf_select_cpu_dfl() can return the
-+	 * waker's CPU with @is_idle set while the waker is still running
-+	 * there. Two tasks waking each other can then keep that CPU's local
-+	 * DSQ occupied, so that the CPU never calls ops.dispatch(), and a task
-+	 * in SHARED_DSQ that may only run on that CPU, such as a per-CPU
-+	 * kworker, can wait until the watchdog disables the scheduler. A real
-+	 * scheduler that does sync wakeups needs to keep track of such tasks.
-+	 */
- 	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags, &is_idle);
- 	if (is_idle) {
- 		stat_inc(0);	/* count local queueing */
+Mahdi Alizadeh (2):
+  tools/sched_ext: scx_flatcg: Document the sync wakeup stall
+  tools/sched_ext: scx_flatcg: Free the stashed cgv_node on cgroup exit
+
+ tools/sched_ext/scx_flatcg.bpf.c | 44 +++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 7 deletions(-)
 
 base-commit: 94ea9cc2f3c168e53e6eaceeccafd30232a9cb63
