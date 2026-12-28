@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470149;
-	b=lfTnlLAurfnVKDp2hrN/DWvJuN9KOq0ETzIpsH40e2uxJVANJV7m/NDJO0wdzIFgdOvj
-	 y2uIXPJZDiDopYD2PEc/jxKGKQeGfi+OGiUrKvBWl5QFKkeLNCI7NEaVdv1/fBXcPJfVK
-	 cqwWmhqbNIIsSk4mF66qe7uJnUe+zAaEx25jbtjdYYCA26AD28RpEVopS917fvWJaLATU
-	 UrNDdMFTFoH8u/3xtk+if2k7w98rR0LZRIiXYi7LYEbpztt71q3CMfM/hPrFnHAcuhB3Q
-	 XWFMTImd6mvZqN5RqvhKIQyLVSvT46/Mglgs/ewL+b6yBq3aGaIfTB0NcAxtoFKyKHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470149;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ouU6w02t1uszhv1/xSX54SXhHNtw5/2OGcb3QOiv56c=;
-	b=JXr8c0nUX98VV8injj6ofeikVrL9/ecBeYOpCmRAGaU7PAK2/49Iv5QIAj/tuAV5zdZX
-	 Qv6PBp1ZWwrJO/czaFj84it2THGyZUIWeRWB8aUZByTG0FresYOzFqd2RsvB2QuIcKUzI
-	 m2QAGNCgE5/Qgx+hbjhdck2r+xOtkCC//3Z+5gJiNaXaH6IY2KQItIY2AmrNBTzOZ/DQ3
-	 RztZERFLNuDSPYDTlcqBtbmuiolcMDP13f9iHEJYWGggNUqkmITDIEHgPBB8EkGCsjwkA
-	 MxNG7QU+qxKj3jv5XY0F386XGdOrys/1agvk8UmR6+YHJ38/CW7YnU7sDtRHXzxCh4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDZCOTCO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.91
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798471765;
+	b=G4VAEebT4VVLFth+O/DEPABGKn7h3YR8cZsjSDr9uWgh4Q9M9q1B4Tx1kRp0/538I2Lb
+	 DdOw/u5xBgRkg8ixfKy4wm0ari7tV//bYWsUpzei1PtcUefoC3aoDiypx6Vu5cW2BGYil
+	 6j1WnBXazxSOi65r6FS0VrzToLdJBhbJw0dg3QEWyFojmadjphBhRfyuU+rYS+z8Q6Y0f
+	 z9nha6W3jOE0U15UI7ZJtDbgjAjewLKR6MRqkN1bhPGPNj/SIsgmGYBM1MwjLGxund/MI
+	 nGxmMVVC5NLs50bFB2aljWnHJx+Qp5pnPylhE0e60sBSiJdpM2066p+WjeDifQyhcfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471765;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
+	 X-Zoho-CM-AccountID:X-ZohoMailClient;
+	bh=6Gnhv7n0/foI1YtMdmTVlsXRHiyrJvl4UInMz/xlE3I=;
+	b=UF+bLnEAgdT316+TDu4KEfumt9GMPzPEQ245ZFEze5dzvd+AZfZWiZv3T93Cfj/i/rBV
+	 MAOOf4yGjhjvyhAQe3yGeLuycObd8oj8XOHS9BB5CY5ExXIZoWgEx1+XJ2LEAQmyH/Wlu
+	 CGnP2OMUaZR9sPqmLCCv9T+s+DvwOaZaO/NQnTwntm/UB4biLwi8AyYKYz8WTKFtEaI0q
+	 PCoBTaLTcChJyUthq1ne+QifGjXQPWa6gwaX12fSPRRuc+hcEnlaEoD/FZhh7EMMA7cBb
+	 +uUOl7AIcHU0ORIBfk2v1NKpRGrJKRD3ChjkgFc/Yq6rgvG7Hk+aAVagc3tpYgWmmUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zohomail.com;
+	spf=pass smtp.mailfrom=zohomail.com;
+	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=V9S41Nti;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.91
+Received: from sender6-pp-o91.zoho.com (sender6-pp-o91.zoho.com [165.173.180.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2841606A31F
-	for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 15:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A455606A31F;
+	Mon, 28 Dec 2026 15:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A455606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDZCOTCO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F281F000D9;
-	Mon, 28 Dec 2026 15:02:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470149;
-	bh=ouU6w02t1uszhv1/xSX54SXhHNtw5/2OGcb3QOiv56c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DDZCOTCO6DHbmKxclfL4cQqCJ+hQdWADtIYHiFEUgCCKIiTqYX+Fx0hwGDcey1Qb/
-	 4YmI6HmoUXC6AnLg3GTWR4C75zx7tmARbMhiil32gLJEv4twHUtgQTkao3vaFaXKiz
-	 hqzFxWcY7e4S8XrWoOyTBq9C9oR6GllO6AnW0fWNEDCYy1v3UdN2rur0kWvCa1ufsF
-	 u0XM/arTCYfLsc0nJLEBsu4/YdilbDucqgiw74OIBnT+2lwz9FUv+h5a7RghrqLELG
-	 GZmwUTUTVP/ynXbLSfUGLF2g1b/fXJpSNZxJ1Kk7pTa+w1AV1G67MZxprCI0oRdk9y
-	 DZba6Eb4JTpuA==
-Message-ID: <sashiko-outbox-290564@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/2] sched_ext: Check the owner of p->scx.bpf_priv in
- scx_bpf_task_priv()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Changwoo Min" <changwoo@igalia.com>
-Cc: sched-ext@lists.linux.dev
-In-Reply-To: <20261228144751.613288-2-changwoo@igalia.com>
-References: <20261228144751.613288-1-changwoo@igalia.com>
- <20261228144751.613288-2-changwoo@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=V9S41Nti
+ARC-Seal: i=1; a=rsa-sha256; t=1798471763; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=auxD0wHhX9qi/y4N6yibV2wJbvzepU4DdtwBHiAMFhI13BX0CmhJxY6gZ6Jy5mzMXq2WmJsI5AYKcEikvQuHnI+Wj81mIyQZdgOQZJuE0TXuMgWGS2Q1aVS3Q9jwbv/Q6Gw1s7jPsOK6pQcongnMtMWrCbSktjhc5xyPrymM0xU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798471763; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=6Gnhv7n0/foI1YtMdmTVlsXRHiyrJvl4UInMz/xlE3I=; 
+	b=YvZvTLXeoH1nO2rjgii/6eGXSZUIAJjvQCQKe/Hxbz2bcSeixKJCX1j8oTIZAyj2l3vWmCLRRH1K1kUOs8GiMvLZL5Jwp87aM790gKkx7hgZWyjeRF7lxMEbF2yO6AyuCO9xpkhLfXGoId43hig5KTEUIngEzIDnj6hHsActwHs=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=zohomail.com;
+	spf=pass  smtp.mailfrom=kingxukai@zohomail.com;
+	dmarc=pass header.from=<kingxukai@zohomail.com>
+DKIM-Signature: a=rsa-sha256; b=V9S41Nti6N9jA0ccT80CB5PPS+gvg4lB90SjIF9h6XeSekrpj1ap/T7wjKZW9ueW9gIMMtOjiWmpPvxXXyqTVRC0C6scXOn/9sIpOsbQYiOIhtjRYvRIv4POBdUHLCZ4tLg75Qy2RRLaiQeQfpXdn456P8bPe/eA1QaS712EqIg=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=6Gnhv7n0/foI1YtMdmTVlsXRHiyrJvl4UInMz/xlE3I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798471760966236.00418238707528;
+	Mon, 28 Dec 2026 07:29:20 -0800 (PST)
+Message-ID: <2b41eecd-cfd7-4f76-9f0b-5baee8117259@zohomail.com>
+Date: Mon, 28 Dec 2026 23:29:16 +0800
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -61,164 +59,85 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 15:02:29 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
+ commit
+To: sashiko-reviews@lists.linux.dev
+Cc: sched-ext@lists.linux.dev
+References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
+ <sashiko-outbox-289189@kernel.org>
+From: Xukai Wang <kingxukai@zohomail.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-289189@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Feedback-ID: zu08011227a5b2c66dfa095e9b1a577d5500004ed90bb7a1dfd6da685474351a6a43add73da1b6701931ef3e:ZohoMail
+X-Zoho-CM-AccountID: 2ee5dd3c83366259b2ba1e9826250ffebed1ef2dd213857d649ad25aba73b429
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] sched_ext: two full atomic RMWs per lookup in
-  scx_bpf_task_priv()
-- [Medium] sched_ext: scx_bpf_task_priv() calls kfunc on every foreign
-  task lookup
-- [Low] sched_ext: 32-bit sch->id truncation aliases 0 in
-  scx_bpf_task_priv()
-- [Low] sched_ext: unaligned static own_id in scx_bpf_task_priv() risks
-  false sharing
---
 
-commit c25316f72a6bbf4223c164eadfaa95f8d9301fcd
-Author: Changwoo Min <changwoo@igalia.com>
+On 2026/12/27 02:53, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] sched/ext: proxy_resched_idle() skips ops.cpu_release() on
+>   higher-class pick
+> --
+>
+> commit 4d53b419ccd275e75b31178eb7f51825ff5c258a
+> Author: Xukai Wang <kingxukai@zohomail.com>
+>
+> sched/core: Separate task selection from donor commit
+>
+> This commit defers put_prev_set_next_task() and rq_set_donor() from
+> pick_next_task() until after proxy resolution succeeds, and updates
+> sched_ext to scope its proxy-idle handling to proxy_resched_idle().
+>
+>> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+>> index 4d6353082339c..2eb0216de501f 100644
+>> --- a/kernel/sched/core.c
+>> +++ b/kernel/sched/core.c
+> [ ... ]
+>
+>> @@ -6934,32 +6925,45 @@ static inline void proxy_set_task_cpu(struct task_struct *p, int cpu)
+>>  	p->wake_cpu = wake_cpu;
+>>  }
+>>  
+>> -static inline struct task_struct *proxy_resched_idle(struct rq *rq)
+>> +static inline struct task_struct *
+>> +proxy_resched_idle(struct rq *rq, struct task_struct *donor)
+>>  {
+>> -	put_prev_set_next_task(rq, rq->donor, rq->idle);
+>> +	struct task_struct *prev_donor = rq->donor;
+>> +
+>> +	/* Do not attach the candidate's DL server to idle. */
+>> +	rq->dl_server = NULL;
+>> +	scx_set_proxy_idle(rq, prev_donor, donor);
+>> +	put_prev_set_next_task(rq, prev_donor, rq->idle);
+>> +	scx_clear_proxy_idle(rq);
+> [Severity: Medium]
+> Can passing rq->idle here cause sched_ext to miss ops.cpu_release() when a
+> blocked higher-priority donor preempts a sched_ext task?
 
-sched_ext: Check the owner of p->scx.bpf_priv in scx_bpf_task_priv()
+|Yes, this can happen. Thanks for pointing this out. If a
+higher-priority donor is committed on the retry, the previous donor is
+already idle, so sched_ext misses the cpu_release() notification. The
+IMMED reenqueue path doesn't cover non-IMMED tasks left on the local
+DSQ. I'll address this in the next revision. There is also a related
+issue with the pre-patch ordering. put_prev_task_scx() can invoke
+ops.cpu_release() before find_proxy_task() has resolved the selected
+donor. For example, a blocked RT donor may end up being migrated to the
+mutex owner's CPU, and the original SCX task may be picked again on the
+source CPU. By then, ops.cpu_release() may already have called
+scx_bpf_reenqueue_local(), whose effects cannot be undone by a
+subsequent ops.cpu_acquire(). This seems to be another example of a
+provisional pick triggering scheduling class callbacks with irreversible
+side effects, which is one of the motivations for this patch. For the
+sched_ext folks, should a temporary switch to idle during proxy
+resolution be transparent to the cpu_release()/cpu_acquire() pair? In
+other words, should cpu_release() only be invoked if a higher-priority
+donor ultimately takes over the CPU?|
 
-This commit records the low 32 bits of the owning scheduler's id and a
-sequence count alongside p->scx.bpf_priv, updated under the task's rq
-lock.  scx_bpf_task_priv() reads all three with read barriers and
-returns the value only when the count is even and unchanged and the id
-matches the caller.
+-- 
+Thanks,
+Xukai
 
-> diff --git a/kernel/sched/ext/sub.h b/kernel/sched/ext/sub.h
-> index 8de707c416268..b79e24e2ce1af 100644
-> --- a/kernel/sched/ext/sub.h
-> +++ b/kernel/sched/ext/sub.h
-> @@ -12,6 +12,27 @@
-> =20
->  #include "internal.h"
-> =20
-> +/*
-> + * Follows the seqcount write protocol. Writers hold @p's rq lock, or @p=
- isn't
-> + * visible yet. See sched_ext_entity's @bpf_priv for the read side.
-> + */
-> +static inline void scx_set_task_bpf_priv(struct task_struct *p, u64 priv,
-> +					 u64 sched_id)
-> +{
-> +#ifdef CONFIG_64BIT
-> +	u32 seq =3D p->scx.bpf_priv_seq;
-> +
-> +	WRITE_ONCE(p->scx.bpf_priv_seq, seq + 1);
-> +	/* Also orders what ops.init_task() stored to what @priv points to */
-> +	smp_wmb();
-> +	WRITE_ONCE(p->scx.bpf_priv, priv);
-> +	WRITE_ONCE(p->scx.bpf_priv_sched_id, (u32)sched_id);
-
-[Severity: Low]
-Can truncating sched_id to 32 bits alias the 0 sentinel in
-scx_bpf_task_priv()?
-
-scx_alloc_sched() increments scx_sched_id_cursor monotonically without
-skipping multiples of 2^32, so a scheduler with (u32)sch->id =3D=3D 0 stores
-0 in bpf_priv_sched_id while bpf_priv holds a live pointer.  Because
-scx_bpf_task_priv() only checks !id inside id !=3D (u32)own_id, another
-scheduler whose own_id is still 0 (or an unassociated program) sees
-0 =3D=3D 0 and returns the foreign bpf_priv pointer.
-
-A reattached BPF object with a stale non-zero own_id also hits the !id
-return without refreshing own_id, breaking lookups for its own tasks,
-and two live schedulers whose ids differ by a multiple of 2^32 collide.
-Skipping (u32)id =3D=3D 0 in scx_alloc_sched() and checking !id before the
-own_id comparison would prevent the zero-sentinel aliasing.
-
-[ ... ]
-
-> diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/i=
-nclude/scx/compat.bpf.h
-> index 83d37e51572ee..90aa96c9e2bc6 100644
-> --- a/tools/sched_ext/include/scx/compat.bpf.h
-> +++ b/tools/sched_ext/include/scx/compat.bpf.h
-> @@ -524,24 +524,85 @@ scx_exit_task_args_priv(const struct scx_exit_task_=
-args *args)
-
-[ ... ]
-
-> +static __always_inline void __scx_smp_rmb(void)
-> +{
-> +#if defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_s390)
-> +	barrier();
-> +#else
-> +	volatile u64 v =3D 0;
-> +	u64 r;
-> +
-> +	/* Use the result, or clang may emit the unordered non-fetching add */
-> +	r =3D __sync_fetch_and_add(&v, 0);
-> +	asm volatile("" :: "r"(r));
-> +#endif
-> +}
-
-[Severity: Medium]
-Does calling __scx_smp_rmb() twice per scx_bpf_task_priv() lookup add
-heavy atomic barrier overhead on non-x86/s390 architectures?
-
-On architectures other than __TARGET_ARCH_x86 and __TARGET_ARCH_s390 (or
-builds that omit -D__TARGET_ARCH_*), __sync_fetch_and_add(&v, 0) lowers
-to a full-barrier atomic RMW rather than a read barrier: LDADDAL on
-arm64 LSE (or LL/SC with DMB ISH), amoadd.d.aqrl on riscv64, and two
-full sync instructions around ldarx/stdcx. on powerpc64 (four full syncs
-per lookup).
-
-Because scx_bpf_task_priv() runs on hot scheduling paths, including
-callbacks that already hold the task rq lock, this regresses the O(1)
-fast path compared to the single READ_ONCE() it replaces.
-
-[ ... ]
-
->  static __always_inline u64 scx_bpf_task_priv(const struct task_struct *p)
->  {
->  	struct sched_ext_entity___bpf_priv *scx =3D (void *)&p->scx;
-> +	static u64 own_id;
-
-[Severity: Low]
-Can this unaligned static own_id in .bss suffer from false sharing?
-
-Zero-initialized BPF globals are packed into a single .bss array map, so
-linker layout can place this hot read-mostly variable on the same
-cacheline as frequently written scheduler globals (such as vtime_now in
-scx_simple.bpf.c), causing cacheline bouncing on every lookup.  Aligning
-own_id to SCX_CACHELINE_SIZE, as struct cmask_rotor_slot in cid.bpf.h
-does, would isolate it.
-
-[ ... ]
-
-> +	id =3D READ_ONCE(scx->bpf_priv_sched_id);
-> +	if (unlikely(id !=3D (u32)own_id)) {
-> +		u64 cur;
-> +
-> +		if (!id)
-> +			return 0;
-> +		/*
-> +		 * Unset on first use, stale if this object is detached and
-> +		 * attached again
-> +		 */
-> +		cur =3D scx_bpf_sched_id___new();
-> +		if (cur !=3D own_id)
-> +			own_id =3D cur;
-> +		if (id !=3D (u32)cur)
-> +			return 0;
-> +	}
-
-[Severity: Medium]
-Will every foreign task lookup under sub-schedulers pay an out-of-line
-kfunc call to scx_bpf_sched_id___new()?
-
-When own_id is already valid, any task belonging to another scheduler
-has a non-zero id !=3D (u32)own_id and falls into this branch.  Each such
-lookup (for example, a cross-scheduler waker) invokes scx_bpf_sched_id(),
-which takes an RCU read lock and calls scx_prog_sched() (doing two
-bpf_prog_get_assoc_struct_ops() lookups for cid-form schedulers) only to
-confirm cur =3D=3D own_id and return 0.
-
-An unassociated program where scx_bpf_sched_id() returns 0 also leaves
-own_id at 0 and incurs the kfunc call on every task with a non-zero id.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228144751.6132=
-88-1-changwoo@igalia.com?part=3D1
