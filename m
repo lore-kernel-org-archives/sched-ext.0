@@ -1,82 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798432479;
-	b=WuuuOwkGSbyGZ35xaaWPPuUBpyIuihzmWMOoRhSeSrPmMidCT/f0EVNOu8wu9CR8d9sC
-	 juQd9AAwWawKY+zyjRLDWJd/bqOgtXFovd/Gic+AyhCJlWj4Q7J/q7F05JufiRDKTceBK
-	 d6Ss1jeBuBRxny8qLhICV10TYhwnOPaKQQtzqOdc4wuH3H7xKKJ5V7hQ9oiL2xE5uv2b3
-	 n5oinBbcz1uNWRAZQbYMMYwZJX7gTEuGcX1Z7OUfnlXba0IHfMw4+WTa2HqlNAiDp71tp
-	 Z3Q9olOR8UKDRD8RBKwLyDeGKa5eK4W9mtwVWgyOtMmFm3jeJ5uIlIicIIl5y8CrqiQ==
+	t=1798455622;
+	b=UriODcQIJC0wGWhtxaqqB69EzHhmhTCsBXmZwgKS0ksnVGa40tJkFVJ7QpqliFvIRL5a
+	 oIlGZa3xmXLsjy19nXlz5oE18ODy1N5qksaiIXtxE/C0tob6/RXVfU03CT0voK2/+l1DR
+	 W7671n/aPtSV+cNmPgHgclKUI5ga3lOHGzPVKrpPrmRXutiJfjNamOGmc5v7tzer1TUgj
+	 hn8eEnNNpGBt6FuHE2MOE0Mqm4Gv/6jaWltptP0QraDQk/Ec5o2QR6D1um42/6PhPz1D9
+	 +/oTRY0rMEw+gHyMnJNdInnf/wGG7gLBRuoVGHTaF2E1TNFfjyoCaGi15226r0lcspg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798432479;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kHyTYEcqIIU4PCqeefO7pa6jvz4iRAOPOOibrvtfA3o=;
-	b=GpqwXGLVTmPc3KjksPBFJSwLKm4zWxkDfvRUPsaGcKdlPRp8GOKskRzCLj/HZgURhQjF
-	 ZBRJbY/+9X0mIkq+eA08TyRGkX7Oqg2ln95FxH+MLVF70wDoBAfYeb9zjxoWpPqvSrFcw
-	 J3/E/EGHleWPqmy4nBE/uBRBgSdTzLv8lPDPsg9/OWZ+s/L1mLvfJ/AFLjdIEpT3n6T/D
-	 1n5IhEyradOu/AX76ZYqj+17fmAYL5BZCf4yxA50V3UwIe7N7OPBCH0V1W/nWgOAAtIjS
-	 5Mja8vjZdiNtYF2jjya9oF44tvm5qhLHK+UrL7e810JCUZEhj0pmFZQmd5Zan7HCTfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455622;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=B3RAMJZoV5gUnvGDAd5Xg4REmDE+75AEcLHEowqCdbc=;
+	b=d9OgjwGlaGPY+AqMpy0hf+RpBuCFtX0+uqNBdodIGf2G9NC2EQbTigtt9r49+42ndqjL
+	 lECKCSkvaSjK4zAQdVTsO7MWh/PvwDSl4tQfmvUNTbLbzyYYAcWbfXVYEGOH2ZeN0fEqf
+	 QPJtltfIpAaClUZBO/3QciP5jmmQFzlL+3PcxiMDS9yDJYOw4G/SupaZZ6zd1p4v7apVB
+	 PqfQZIT3CSU92LT0FceEbnJh4lHUAGggJSnw/+XShRGs+CnzZ9+qd+oj6rXob6x9F+ZLy
+	 x9IR027FkscKSrL1dGW780pxgjewVAkhvPhm6okxYeP9v3QaIAzfghYmuS/eZZe8ncA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JDXyteGR;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU0gduF5;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB68606A31F
-	for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 04:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB68606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C21606A31F
+	for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 11:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C21606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JDXyteGR
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS40Hh74099297;
-	Mon, 28 Dec 2026 04:34:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=kHyTYE
-	cqIIU4PCqeefO7pa6jvz4iRAOPOOibrvtfA3o=; b=JDXyteGRactfKikoEpitMx
-	MOLLrwt4Q32XxwmheOSZCjEBijJNt5U+RWlTgTuZSH3Hgxtwg20beFNHok3T8GWx
-	+SnoxVunIeaWtTI+auHyxOctGvGzSPz9PcKKgmdWb7G6x+H+pilEc6GpfecMI2wh
-	JQhfH8WlI/dBMc2s4R2palTwaMY7/4uLDj91bmn05QFqoHx9XUh6mCQegQUst1AK
-	ehPqibdVSANnqARomrkwAnA4utURgvXffxPiEPGFLLX+NRf55FxM5EIPxLHhkUZT
-	EbVb1XbD7Hfktn6f6+2DHjl+ScLBAtMRWJ4R5dCO+Rgv0ysv4sPitSXnU4JashrQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30hngwj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 04:34:17 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3nNnl2381323;
-	Mon, 28 Dec 2026 04:34:16 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtrwjk885-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 04:34:16 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS4YElc48562630
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 04:34:14 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 47BA620043;
-	Mon, 28 Dec 2026 04:34:14 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D5EB920040;
-	Mon, 28 Dec 2026 04:34:08 +0000 (GMT)
-Received: from [9.39.24.145] (unknown [9.39.24.145])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 04:34:08 +0000 (GMT)
-Message-ID: <217de249-176a-444e-974b-749c10b8a106@linux.ibm.com>
-Date: Mon, 28 Dec 2026 10:04:08 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU0gduF5
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso46752235e9.3
+        for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 03:00:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798455620; x=1799060420; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B3RAMJZoV5gUnvGDAd5Xg4REmDE+75AEcLHEowqCdbc=;
+        b=CU0gduF56pMaoV0wlZBf0WcTc87YGesdhYw5XBEkpIqwhiHZ9LNZvQ86lM/U2hyoC0
+         1oTljLKqKL1xeRThTfROTmHsbb+IrW6GXXld90nOhehO5d+Z0Ok4ETHe3I7aefn10lOG
+         PQDr26V1RC6NFSC6KVqZes6hJ2iHeK7jD/LN0Yem9LoHzao+WmvavDddVb4UV7zKl3OR
+         qQXARYq7TH/kp2bitRFi77ezcMAgsrbmf0ZFTYOJVA8m5KszzmXFfAkp/bt3MxRbmCS4
+         PddwU6/zYzYilUgmJddm7sOPDi1XRPiYhIcKnz3DzbqFS3h5T63VRXb41XBXkeNHzOJS
+         4Img==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798455620; x=1799060420;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B3RAMJZoV5gUnvGDAd5Xg4REmDE+75AEcLHEowqCdbc=;
+        b=1BTZo7SJ3NcNeE2tvNYwHOl2qRKI+9o3LV63GOVCSq7al+ttg4joJnYPOrJo14bSLU
+         aAncLgr4Jo8K8pylyqp0xRmEOYXynTYLrCESRH3k19XKqSj69HE/Cu5PD/8FpZj3DR/7
+         RwMKUKsxiGskhdPIulJLa/aRAZNo46Dpjpb6MC+K+QfduojX0nMVYayACIOz5sQMxUJG
+         LGHh6eINa74D+sK59DDwa6dq2izfj6hzzO7eQ7oGH1aAqWNvkgNeX6LCyJQMPJ7s83CF
+         jO6xpDsUKFpdZNILpnAHAWjJH6WKBQV8WKKu1EFRw1sYOA74X6we4n/fyv9htuZ0oi+S
+         O+ag==
+X-Forwarded-Encrypted: i=1; AL+hErE1jPvDulI+oGJNJsBPaZtDrAMFq9mYTm3mFcsclFRcFkNnlVGvR+cOenxMI6/pyw0MxFFLj/OO4tY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHnCcupgzvGCwjhlqm/YrdURxxvghiDpkKxPTE2dH/cIPRmoDjP
+	0tLYhUJHseN3tQyszV4BPsGrPtqlq1IxZoyiyazaaaVD/Yv1zXjykhZ6
+X-Gm-Gg: AZFdTZcTUkcBuF8pspl8gG7XBXGSWemDT3C8PYeryeIbUUmhkliCenw3bA5L6qibUK2
+	zrC8RA85IdB4GW4f5KCzrpge1geBZhELyN3i7rLR1t4spO8i0xp90v/R2Rw2P4mF2Zdf9yz7Ev/
+	DwI74e4ZUzjwU5BdLMTf4qG3X9aQ3PnbfOinE3wodQRQZjLWsmNQ8Pn0LoPNSOG7+cikgW5i4DN
+	W7gxKxB7m+2jPe3NB13mV/1FIfoznp0ue74RK4XkQ2wzJgH+0gaMM9QRVX619xj9J3GA5Zc/oT3
+	ctZm9xJ7PKuZRGGR4r45sF+52nqutfPeUACeiG40R/918WC6jghxI0sEQPQcnh0wALzkrVM7Iyi
+	7sSN7IGWXplc/m7b1jGmvFqaLNNL8lxNHBfdmvY79XYMF7ruq5hg+CjAGO08csCiHDJl+ty7d9H
+	auXTmybxNOdC1/wJV8KYsFvI5arCc8HOiD5lL4QGnoDJtlTh4/vcmMqC9OJ1aMWkjZfJnLW5QVs
+	qgoaOa165798zj96IzeGeYaRa2DifshFSmA0Rj4q+7lEYPdWzKXJAOP8fBzx9Nqeowfs747IEuZ
+	ddFZpPQHGg1JYhOtvWSCFXYJgvHr63w6TfOGS+s0cGwq00Gk2imQ1zLVrpaCFK3wHlisl6eN5gq
+	xiv5Q4yVz0PLIRQG4bPoq1BqOq4pN59uA
+X-Received: by 2002:a05:600c:37c3:b0:4bc:1bc8:d17b with SMTP id 5b1f17b1804b1-4bdcf8e856emr343137675e9.29.1798455618527;
+        Mon, 28 Dec 2026 03:00:18 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm590609115e9.6.2026.12.28.03.00.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:00:18 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:00:12 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org,
+ linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com,
+ arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
+ qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev
+Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+Message-ID: <20261228110012.7959bf81@pumpkin>
+In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+	<20261211141119.1442608-12-vincent.guittot@linaro.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -86,181 +107,73 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Subject: Re: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for
- fair
-To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
-        peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
-        rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-        vschneid@redhat.com, kprateek.nayak@amd.com,
-        linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org,
-        linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com,
-        arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev
-Cc: qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
-        kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com,
-        qiliang.yuan@linux.dev
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-16-vincent.guittot@linaro.org>
-Content-Language: en-US
-In-Reply-To: <20261211141119.1442608-16-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAxNiBTYWx0ZWRfX7VmUod49dRbG
- ecN7Dc0vNx0+LGUYNHM5AU1wQ3CfdbeK/MRQS8X+ScPx9gH0rrFuV+bZ/QhEc1arSDxyDtrXQDz
- 3J3iNHKxKGuoH9IwiBTe6w0VK2fVAAY=
-X-Proofpoint-GUID: twcowjYXYMaPxFC88ScJHhBWTZaId_SS
-X-Proofpoint-ORIG-GUID: Bl9OlX6L4VmKpm-_UD0P4K_EC4KQbUzV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAxNiBTYWx0ZWRfX7HyX+3aaefIs
- PkD7mX5sBcbNgB5R+Aclzbz+2bRnswFpJHPrAkiUtKDIt3gt4r74/UKUhI4En8ug716E9/xpuMT
- CNWyByNcaoF6P9EtqTO8yvGEzyaUgAmbcb/8rGQ4syUl/M5HOQ9STbU4Plv21h0XLvEf4PEPB+e
- RQ+WUqmjwyUH1fZvSCWJYOsUjVYQIsnXU2rTs4EzspJ6UFcLlpqs3qPT6bE1u5o30iGshdbAHI9
- Y0/hqdhOfrV9B2bsoLmwQtFFqPkdFCKQURB4YpctVWBbof8mwi0QZVuVA9J129amFAnuPgcwoRM
- +Zpfhgv0SJBxMTfsX+7VdQLJdxDjRW9cBMUpnnca8QrtXyHtjXuH8rgAJIzP1xcW/vuCdhZlBXH
- fe450xud4OILY9rdnciWSDfqBghFWe9uH7kTnYVDwlgASNDWOkXZz6BLdVbX5U+nMTY07Kn58bL
- tNi6hNBdTsy32aKSuNg==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b31e6c9 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=KKAkSRfTAAAA:8
- a=1XKxxAKWpH6yIChcGGQA:9 a=QEXdDO2ut3YA:10 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280016
 
-Hi Vincent.
+On Fri, 11 Dec 2026 15:11:09 +0100
+Vincent Guittot <vincent.guittot@linaro.org> wrote:
 
-On 12/11/26 7:41 PM, Vincent Guittot wrote:
-> When a task is alone on the CPU, it stays on CPU and can't be pushed to
-> a better CPU. In this special case, we use the tick to check and push
-> the running task on a better CPU.
+> Add a push task mechanism that enables fair scheduler to push runnable
+> tasks on a better CPU instead of waiting for a CPU to periodically check
+> the system load balance and pull some tasks. Because the Push mechanism
+> applies to the task instead of the CPU, it allows us to account for task
+> specificities.
 > 
-> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> ---
->   kernel/sched/fair.c | 77 +++++++++++++++++++++++++++++++++++++++++++--
->   1 file changed, 75 insertions(+), 2 deletions(-)
+> Also EAS relies on wakeup events to efficiently place tasks on the system,
+> but there are cases where a task no longer has wakeup events or at too
+> low a pace. In such situations, we can take advantage of the task being
+> put back in the enqueued list to check if it should be pushed to another
+> CPU.
 > 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 312594284855..9599645b8cb5 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -10284,6 +10284,77 @@ static inline void fair_queue_push_tasks(struct rq *rq)
->   	queue_balance_callback(rq, &per_cpu(fair_push_head, rq->cpu), fair_push_tasks);
->   }
->   
-> +static int active_load_balance_cpu_stop(void *data);
+> EAS will be one user but other features like short slice task migration or
+> filling idle CPUs can also take advantage of it.
+...
+> +#define SCHED_NR_PUSH_BREAK 8
 > +
-> +/*
-> + * See if the alone task running on the CPU should migrate on a better than
-> + * the local one.
-> + */
-> +static inline bool tick_push_task(struct task_struct *p, struct rq *rq, struct rq_flags *rf)
-> +	__must_hold(__rq_lockp(rq))
+> +static void fair_push_tasks(struct rq *rq)
 > +{
-> +	int new_cpu, cpu = cpu_of(rq);
-> +
-> +	if (!sched_feat(PUSH_FAIR))
-> +		return false;
+> +	struct list_head *tasks = &rq->cfs_tasks;
+> +	struct sched_entity *se;
+> +	struct task_struct *p;
 
-It may be worth splitting this into two features.
+I'm sure you can think of a better variable name than 'p'.
 
-If a understand, the series does two things.
-1. At wakeup find a CPU where task with short slice better fits instead of staying on
-    current/prev CPU. Which is likely beneficial for all systems.
+> +	int max_loop = min_t(unsigned int, rq->cfs.h_nr_queued, SCHED_NR_PUSH_BREAK);
 
-2. At tick push the task to a higher Capacity CPUs. But that is applicable for
-    systems with EAS only. For other systems there is no benefit of doing.
+Why min_t()? a plain min() should be fine.
+But I'm not even sure h_nr_queued is even a relevant bound.
+It seems to be related to the number of items in the rb tree from code like:
+		cfs_rq->h_nr_queued--;
+		if (!curr)
+			__dequeue_entity(cfs_rq, se);
+which seems unrelated to the cfs_tasks list the code is processing.
 
-Having one feature to accommodate both is tricky.
-So 2 could instead use sched_energy_enabled in addition. No?
+I guess the intent is to avoid processing a task twice.
+
 
 > +
-> +	if (!rf)
-> +		return false;
-> +
-> +	if (WARN_ON(!p))
-> +		return false;
-> +
-> +	if (WARN_ON(!task_current_donor(rq, p)))
-> +		return false;
-> +
-> +	if (p->nr_cpus_allowed <= 1)
-> +		return false;
-> +
-> +	if (is_migration_disabled(p))
-> +		return false;
-> +
+> +	while (!list_empty(tasks)) {
 
-This does checks similar to __check_pushable_fair_task. maybe worth splitting
-these common checks into a helper.
+This entire function seems to rely on the list being locked.
+Since no one else can change the list isn't it enough to only do
+this check once outside the loop?
 
-> +	/* If there are several tasks, wait for being put back */
-> +	if ((rq->nr_running - cfs_h_nr_delayed(rq)) != 1)
-> +		return false;
+David
+
+> +		if (--max_loop <= 0)
+> +			return;
 > +
-> +	if (!fair_check_pushable_task(rq, p))
-> +		return false;
+> +		p = list_first_entry(tasks, struct task_struct, se.group_node);
 > +
-> +	if (!raw_spin_trylock(&p->pi_lock))
-> +		return false;
+> +		se = &p->se;
+> +		list_move_tail(&se->group_node, tasks);
 > +
-> +	new_cpu = select_task_rq_fair(p, cpu, 0);
+> +		if (!__check_pushable_fair_task(rq, p))
+> +			continue;
 > +
-> +	raw_spin_unlock(&p->pi_lock);
+> +		if (!fair_check_pushable_task(rq, p))
+> +			continue;
 > +
-> +	if (new_cpu == cpu)
-> +		return false;
-> +
-> +	/*
-> +	 * ->active_balance synchronizes accesses to
-> +	 * ->active_balance_work.  Once set, it's cleared
-> +	 * only after active load balance is finished.
-> +	 */
-> +	if (!rq->active_balance) {
-> +		rq->active_balance = 1;
-> +		rq->push_cpu = new_cpu;
-> +	} else {
-> +		return false;
+> +		fair_push_task(rq, p);
 > +	}
-> +
-> +	preempt_disable();
-
-We come here interrupts disabled since it is tick handler.
-So disabling preemption is not necessary.
-
-> +	rq_unpin_lock(rq, rf);
-> +	raw_spin_rq_unlock(rq);
-> +	stop_one_cpu_nowait(cpu,
-> +			    active_load_balance_cpu_stop, rq,
-> +			    &rq->active_balance_work);
-> +	preempt_enable();
-> +	raw_spin_rq_lock(rq);
-> +	rq_repin_lock(rq, rf);
-> +
-> +	return true;
 > +}
-> +
->   /*
->    * select_task_rq_fair: Select a target runqueue for the task.
->    * There are 2 ways to select the target runqueue:
-> @@ -15764,8 +15835,10 @@ static void task_tick_fair(struct rq *rq, struct task_struct *curr, struct rq_fl
->   	task_tick_numa(rq, curr);
->   	task_tick_cache(rq, curr);
->   
-> -	update_misfit_status(curr, rq);
-> -	check_update_overutilized_status(task_rq(curr));
-> +	if (!tick_push_task(curr, rq, rf)) {
-> +		update_misfit_status(curr, rq);
-> +		check_update_overutilized_status(task_rq(curr));
-> +	}
->   }
->   
->   /*
-
