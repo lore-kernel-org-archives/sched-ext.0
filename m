@@ -1,55 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469074;
-	b=oGnX877QqcKwfAakz4ev6dpQvCiF/wvzWQQXeS/uy6eNqqi6JNCwPL3XUHhgDZagZn5p
-	 YDI7bw7oSOubpbJHpzgCi+z13CeASH9U287AD7Jz4bL/7PhPr2a22VeXcm0sRFWQOt5k/
-	 NBssCMxXWbWV5k8t816KkOsZbbhaIRb9huSMSaBIN9JoHXFqFtfZmupK9QzeTQyc5dkw2
-	 qWw6rK7Vow4wDHWIuQJSSLb6dN34ktPsko3gbvbBPKUbi1f4oulsRDaKR9dx4sUt7YSfG
-	 PWPKn1HKdBwEGJx+ZFbD3HNPq6/qU5OCpgqHCntul6jHQxtiTgmijIyAC3IikdkuPMA==
+	t=1798469281;
+	b=1NylafwWzLlBXQ4lsQ0UFOu3AHxbqojWTepO0cG9CFdr1z7vGZQdJ3vnw9O28TtvJrFd
+	 XREWf4wdBMfkyXeV3Dq8ST8vWFNwrr3Lb48s7ylE1pWkJWl2PYtLATGVXIRwwOnytL6+Q
+	 v3w/cgxx3YhLQ/MINlsvWkzZduzQ1zLPlZvCiNOoFCOYdVmrds1Wnk5UL1c0MUkljHpTM
+	 7Ku6REWmqWGjOPGktQI3g8UQPLw7b9cd/OoT/dSORBOlLIlJStZV3AdxppcOqMQaOnesN
+	 bMMOvng6dWGFev9mQCvDXUTtQpKixKNpIsKtY/gcXsITnAw333zIvP7f8MRvVnkLdRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469074;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nwz3sll3XL6tllcg5ZqN2kxRvA4EM3cHWi4T0Jbjcjk=;
-	b=4QBC49CypvvkaXY1rDqkrNeKZIcaRmnHhZUl5fWJS1GAEbzyACgM8GiuaKSrRSexK82x
-	 CjMTbezD7yyKlzibfuMJXLcUf/K4eb2U7hwANbjJymLsqZPtLV+JNHhi2HLId3/GVkQCK
-	 XFD6ehZqsfFjwo0+200TPoQU6Lq1l9jM9Of2oTaU3qI76PTwFq/pNV92T7pAf1SeYNLWW
-	 ibhWiyqHv3oE2fwiWkrnF2EKu90Au4RgZzrd8syvGJ1kwnQypvjqLLVKkDcCc88gO+79l
-	 ApTqFMj4xZAthXFA3+kM3pBnnRSzQjGa8CEuG/9SVNS/FYZGXMvxgVV3mvGKmXa9nWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469281;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fQoUD0ZIoxyw9ozffk1Hj+f934y8jrM8U3Ahw/HlM9k=;
+	b=j2vibvcdxYolLdhR1s/HWgq91wH8eQP0YfAMfGafDEEO/rbvCAKcmHoxvgjoLeBOfUZ5
+	 /91/1Z5gJctVdyqmQ41eR31JO2RW42+JknbFI0Q0hoZ2bljWguwP33an4K7dFQ0XMU1yd
+	 Fud/+v4De3CQJfS69jVffCRpUKcZxgfyD2JcwY43IR023xI1iDOfduiRTfD/V0vLv7/LQ
+	 hRDaj8Wev0FnazX9/rtoXelgx4NLnL9UZsg8T3qn4pVL8PwomnJ69X/OTlFYX5p4ye3D9
+	 U/BTLjQHZiAQyJTimz8XsHlOmWsbqhA8GpKXGb6JzpCxwGRBJN3ng5DMxwLSZAPO4Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=OkVdvaYy;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=KOky5Adp;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AD1606A682
-	for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 14:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3AD1606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B722F606A31F
+	for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 14:48:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B722F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=OkVdvaYy
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=KOky5Adp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=nwz3sll3XL6tllcg5ZqN2kxRvA4EM3cHWi4T0Jbjcjk=; t=1798469073; x=2113829073; 
-	b=OkVdvaYy42DlXCY1viw2upQeW0zBXazqy2MYzxn4HLCyGgoGd1XLNjnVzyM3r/pDVBtxLn79358
-	mjlDM743QnLCzAykU26ym+eX40wczAfmFckrHCxLG4NjgZlMjLT3tNX62jlCwB7og4XAMl8EDpsMq
-	yLghrh47XrmyGN2KHhzxNhwks6mvAzZJynjLu4eUpiRxQzHL5WQd52i7KlbYw964vcuLmtZFAIm61
-	FF8f19ErEUGTdi4p6NNVULof+m5ox1AbuS8mTAk+P3smIxOyh/V0lgAXGyIHML2ULTbXpYjfXycoF
-	cp23PftA24jE/WDi1M5ZV2ZkbQEzaUaflO9g==;
-Received: from [58.29.145.179] (helo=[192.168.8.152])
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=fQoUD0ZIoxyw9ozffk1Hj+f934y8jrM8U3Ahw/HlM9k=;
+	t=1798469280; x=2113829280; b=KOky5AdpZ+yFoe1i9npHI7E4Nv9Ozvor0z1iDsnCmZmbvAv
+	freiNVwwlcNOJWN3PhiXvlrjRoPtoqGn+7rh7psPTdUwhqDSBoZ+8n7ZIAdjoMxzj31hNPuDXpGNp
+	bv5CywujgCrW59EMusLBTsr2r6v8NjTy7GYZrFBk5ZwewdmanfAUQ/oIUM1DE6/jNknUx3YFl/Vdp
+	XgC03P/zonHuDR/qjOeKIqLlC+EZh8s7aI/wUbzdt5QdWIaPgZvGjDGes27+Z54QTug8+Gaf46ocK
+	rqPnCPuAW/6QNb3oKeiqpdCszwD1WVTzSTfZhcyFlOQkdpeKIdBMM2KSqD0+IX+A==;
+Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xiBxd-0000000AktB-02wb;
-	Mon, 28 Dec 2026 15:44:29 +0100
-Message-ID: <75c72aeb-b658-4870-8b5e-856ff2cf8205@igalia.com>
-Date: Mon, 28 Dec 2026 23:44:22 +0900
+	id 1xiC0y-0000000AkwR-3fEi;
+	Mon, 28 Dec 2026 15:47:57 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com
+Cc: david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 0/2] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+Date: Mon, 28 Dec 2026 23:47:49 +0900
+Message-ID: <20261228144751.613288-1-changwoo@igalia.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -59,56 +69,62 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-To: Tejun Heo <tj@kernel.org>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev,
- Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
- sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org>
- <20261223130259.311038-1-changwoo@igalia.com>
- <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
-From: Changwoo Min <changwoo@igalia.com>
-Content-Language: en-US, ko-KR, en-US-large, ko
-In-Reply-To: <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello Tejun,
+Patches 1-4, 6 and 7 of v6 are in sched_ext/for-7.6. This resends the
+remaining scx_qmap patch on top of a kernel change that makes the lookup
+safe.
 
-On 12/24/26 7:55 AM, Tejun Heo wrote:
-> Hello, Changwoo.
-> 
-> On Wed, Dec 23, 2026 at 10:02:59PM +0900, Changwoo Min wrote:
-> I'm worried that this is too easy to get wrong, and too subtle and difficult
-> to reproduce to debug easily. I don't want to push it onto each scheduler
-> implementation either. Would it make sense to have the kernel also keep the
-> owning sched's id and a sequence count next to bpf_priv, updated whenever
-> the owner changes, and have scx_bpf_task_priv() do the safe thing? It can
-> read the sequence, the value, the owner id and the sequence again, and
-> return 0 unless the sequence is stable and the id is the caller's, caching
-> its own sched id on first use. A scheduler which knows better is still free
-> to read the field directly.
+With sub-schedulers, a task can move to another scheduler whenever its rq
+lock isn't held. v7 left it to each scheduler to check that
+p->scx.bpf_priv is its own, and qmap_dispatch() missed a case. It could
+write through another scheduler's value for @prev, as the rq lock can be
+dropped before it gets there. Such a check is too easy to get wrong.
 
-I agree. It's worth spending a few extra bytes to rule out a misuse that
-would make a nasty, hard-to-find bug. v8 does what you describe.
-The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
-That squeezes the value, the id and the sequence into 16 bytes, so a
-lookup can read all three from a single cacheline where the layout
-allows.
+Patch 1 makes the kernel keep the owner's id and a sequence count next to
+the value, so that scx_bpf_task_priv() returns the value only to its
+owner, as Tejun suggested. Patch 2 is the qmap example on top of it, which
+no longer needs an owner check of its own.
+
+Two details differ from the suggestion:
+
+ - The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
+   That squeezes the value, the id and the count into 16 bytes, so a
+   lookup can read all three from a single cacheline where the layout
+   allows.
+
+ - The reads use read barriers, not acquire loads. The verifier rejects
+   load_acquire on a task pointer that is trusted on one path and RCU on
+   another, as in qmap's lookup_task_ctx():
+
+     same insn cannot be used with different pointers
+
+The scx side, updated for v8, uses scx_bpf_task_priv() in its shared task
+data library and in scx_lavd:
+
+  https://github.com/multics69/scx/tree/changwoo/taskc-caching
+
+ChangeLog v7 -> v8:
+ - New patch 1 (Tejun).
+ - scx_qmap: Take the value with scx_bpf_task_priv() and drop
+   lookup_own_task_ctx().
+
+v7: https://lore.kernel.org/r/20261223130259.311038-1-changwoo@igalia.com
+v6: https://lore.kernel.org/r/20261221052824.545151-1-changwoo@igalia.com
+
+Changwoo Min (2):
+  sched_ext: Check the owner of p->scx.bpf_priv in scx_bpf_task_priv()
+  sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+
+ include/linux/sched/ext.h                | 22 ++++---
+ kernel/sched/ext/ext.c                   |  2 +-
+ kernel/sched/ext/sub.h                   | 26 ++++++++-
+ tools/sched_ext/include/scx/compat.bpf.h | 73 ++++++++++++++++++++++--
+ tools/sched_ext/scx_qmap.bpf.c           | 27 ++++++---
+ 5 files changed, 123 insertions(+), 27 deletions(-)
 
 
-> 
-> The reads would need to be acquire loads for the weakly ordered archs. An
-> acquire load of a task field written in inline asm loads fine here from the
-> ops' task arguments and from a DSQ iterator's task.
-I used plain loads with read barriers instead of acquire loads. In
-qmap's lookup_task_ctx(), for example, the same load instruction gets a
-trusted task on one call path and an RCU task on the other. The verifier
-accepts that for a plain load but rejects it for load_acquire. The read
-barrier is barrier() on x86 and s390, and a fetching atomic elsewhere.
+base-commit: 1c24a707f9f13aece0e282a38eeff82a5774d7e4
+-- 
+2.98.0
 
-I'll post v8 shortly.
-
-Thanks,
-Changwoo
