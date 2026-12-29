@@ -1,61 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798581161;
-	b=Yf14bzh1OMszf9fL9XOHAkUlGQzVtEQho2NNSlYFJv7haUy03deJ5T0CDnmRcuoPPwoM
-	 V2SdBBxUx5jgBXWCUHFMZCu+Lz2kqrmidX3qz7fNZ6CHlA9hF3OgczubDj/oJBudCP/IG
-	 zdwQiu8yJFqPyjeSbMgSl+pGhTbXEkTC9xAS4EEHlM3yX9zqbICN37UweUfzS4rTCxKzq
-	 9i7rmWHOlmqqBAQGJUA/9TPCvJkgUelotznxcarNIsMBdh2pAMVewkFcKCTAzR71HuZQ6
-	 9WH61E7yBRmbp+zf1vmssH9QOYWxskcuzkRO2tweZz1ftaiY42AqZJNmOy6Mg3fD8hQ==
+	t=1798586421;
+	b=JcCvsvSUpe2TSlwLKym59K8xo8Wi5VICoETEA/2YvHUbvV/Rz0NEvUp/l9eas2jxzZvX
+	 Pm0AfUVjZc/DEveOMdQgf5lTZSOdU6xOmRUkVNpn1EdklwN9zLejFkz2FokZSVxJBWyj1
+	 3i2/8L5dJpdmpm3i6kfDQ8G7EVzkokXJKC+Gx8mEZKcxG5nJwJa/PMOH2I2dsnG2cJhBY
+	 xAYYrCRmO0WA1nvhG6pyA80AEJQi1nkl6kj9c0uw+/lVS7DIVL5Y/xClex/qXtLAm+Vuc
+	 ZiqhMB9ypjGIx4vCspfv4OjzcPRB4wKb5prV/GqvkJ1sxnK+BucHGRXRviU6sgQGzsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798581161;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R6KH09dQ2FsGWU2fDqLNYBw+GyB3RWd0hnX7J+GgSRo=;
-	b=QwueLJhkgaOwarSwgQLsJRk7MsC1RY236Ya0SP/ojHalxSTnpDbgNxWcqGsYrM+H3JQt
-	 UlMVjNYlt9z7hk7BprmXzOM0IVUVly0GwX11qODleXSjrDYMvsCdKOBgwxK/HL57+zm6T
-	 +52GzHblEgNSkl6lw+ZK02V63xElataMdxwgxqb5wYe/bSF5kmVivh3qQNXOkntl3qlXa
-	 glqmdmBhxnNhoQrrKWwAe/PxAALwrAloH+XhcNR4YLqGjTBxEIVqgnAhpfEDDdn25RKEf
-	 Ukyp3coJsE7nyFW6ohqSJrq+ZF7YjtNLEplDhPxq50ICDOqGEDO22ybRcVn74NBPQxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586421;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=EEbVY1Nc+4weQhEpL9C0fxgH+IOo+uYYRbAU3DKmrwA=;
+	b=S4tpiWIUDkpyc5Toxjo2/FcaK0H6p3/wfTpoVhEZWZADnP5RDV0AIfh/eVG/C/oI3RCX
+	 4p1/qji37T26qX9CNn/M4SNQzp/iy5ID4MrT3kxJOa1onhJHeyak7CiwFgg13WkQ7cZiQ
+	 r12+1H1Qdi8zxLBaHd6IFzn4sEo4/B0IYymu9s5xURYfjzLLV/n2+LzURueKSAVc7VIPm
+	 rvmABdQ1xBQ7qh3jS5bMSJCGuUwTWcXdUox1xjhto+mnMxgOBg5ZjkeceUQu4YpOHvNnS
+	 XkYaSXYS0H80lDD5fG5e32HmC/8G3K1RWo25CD+gURbbCSdab8iZW7wdX0aFaiw2+pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqqbl0EL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9A8ynmr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D89606A31F;
-	Tue, 29 Dec 2026 21:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBB3606A682;
+	Tue, 29 Dec 2026 23:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kqqbl0EL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7931F000D9;
-	Tue, 29 Dec 2026 21:52:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9A8ynmr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E718A1F000DA;
+	Tue, 29 Dec 2026 23:20:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798581160;
-	bh=R6KH09dQ2FsGWU2fDqLNYBw+GyB3RWd0hnX7J+GgSRo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kqqbl0ELLA7/dHuLRix0GVbkhQd7K4JBlOVsGjyf+OcTwygCgKqh1gLrZkC+N5dAB
-	 TmbFPBFlJLjC0COkwpFO0/N/p+ez8S11dqaMJIXbZsd0tXSFBqNu41aOlDMWt7bsh3
-	 u5nntOaVY06NmgW+AHwDEt+Z/7sVp2mg3BzSu2FHvnuOpPdzj9EnaK5sceUlQW2ovK
-	 2l12MCio+MMiS4Ej5fUy6r6Kdqv1rmzYYLQooFaU1LjuSKP79QnRMkXXPGDYgoHAbw
-	 jHVnEel6OYyvNgWcaJIq8wcI3pBKuPHd/PH71c2XDt2Hs01pXuqAPGDUaPhyPU4tb5
-	 /AxRGZjF5sPdw==
-Message-ID: <sashiko-outbox-292116@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] cgroup: queue css release work from irq_work
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohamed Bekheira" <moha.bekh.pro@gmail.com>, "Tejun Heo" <tj@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Roman
- Gushchin" <roman.gushchin@linux.dev>
-Cc: "Michal Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Muchun Song" <muchun.song@linux.dev>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Alexei
- Starovoitov" <ast@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev
-In-Reply-To: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
- <20261229214205.389094-1-moha.bekh.pro@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798586421;
+	bh=EEbVY1Nc+4weQhEpL9C0fxgH+IOo+uYYRbAU3DKmrwA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=k9A8ynmrt9x5Tm4DbTRVwonYwIkWmEVQiPt67TvP+Vvz6cB8HaQiizoB6mVnB5JNB
+	 1OP/lA642V+H4SEChGEOVgXjAn3F9GIaHoBQvF9/Ewjk4wixesKr+EA4x0Cuo67AlA
+	 0gn/SVwZdYMBquzKpmRayJlBtw8czEwvua6k5Hjr3qA7gbJQ8Q5XTIQST/lI4UISj3
+	 ls/A5GLCwkm9sMu3ZYHFz5a6CH4kF7jMnX3Zrp7ocTW0VeN6zcwJDgNJs25d41se2p
+	 1+X/6XXSgH1KohqGWMURnyaUVWSKT+Mf6pUGpNhwocnKvLccR8Yc7GYTSKpAbKiY2I
+	 G217VfkQRWhxA==
+Content-Type: multipart/mixed; boundary="===============3688968884939686265=="
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -65,58 +49,85 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 21:52:39 +0000
+Message-Id: <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
+References: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
+Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
+From: bot+bpf-ci@kernel.org
+To: moha.bekh.pro@gmail.com,hannes@cmpxchg.org,mhocko@kernel.org,roman.gushchin@linux.dev,shakeel.butt@linux.dev,akpm@linux-foundation.org
+Cc: muchun.song@linux.dev,vbabka@kernel.org,harry@kernel.org,hao.li@linux.dev,ast@kernel.org,tj@kernel.org,cgroups@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,sched-ext@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue, 29 Dec 2026 23:20:18 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] cgroup: standalone release_node shifts css->parent and
-  doubles slab size
---
+--===============3688968884939686265==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 05c47c2c8ac80d416a4d11b11994b71077671336
-Author: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+> mm: memcg: do not drop stock references from kmalloc_nolock()
 
-cgroup: queue css release work from irq_work
+TL;DR:
+- Possible remaining css_put()/wakeup under runqueue lock via
+  free_pages_nolock(), since page uncharge hardcodes true
+- Design question: defer css_release() to irq_work instead, as Roman
+  suggested; unanswered
 
-This commit defers queueing css->destroy_work from css_release() to an
-irq_work handler using a lockless list, avoiding workqueue pool lock
-acquisition and task wakeups from contexts that cannot wake a worker.
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
 
-> diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-> index 01b7b6ae1a07e..a26aa89d88bfa 100644
-> --- a/include/linux/cgroup-defs.h
-> +++ b/include/linux/cgroup-defs.h
-> @@ -239,6 +239,7 @@ struct cgroup_subsys_state {
->  	/* percpu_ref killing and RCU release */
->  	struct work_struct destroy_work;
->  	struct rcu_work destroy_rwork;
-> +	struct llist_node release_node;
-> =20
->  	/*
->  	 * PI: the parent css.	Placed here for cache proximity to following
+[ ... ]
 
-[Severity: Medium]
-Can release_node share an anonymous union with destroy_work?
+> @@ -3366,7 +3388,7 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
+>  	if (!objcg)
+>  		return;
+>  
+> -	obj_cgroup_uncharge_pages(objcg, nr_pages);
+> +	obj_cgroup_uncharge_pages(objcg, nr_pages, true);
+>  	page->memcg_data = 0;
+>  	obj_cgroup_put(objcg);
+>  }
 
-Adding release_node as a standalone field grows struct cgroup_subsys_state
-from 248 to 256 bytes on 64-bit !CONFIG_LOCKDEP builds and pushes
-read-mostly css->parent from cacheline 2 (offset 184) to cacheline 3
-(offset 192).
+This isn't a regression introduced here, but is the hardcoded true correct
+for every caller?
 
-On cacheline 3, css->parent shares a cacheline with rstat_flush_next
-(written in css_rstat_push_children() during css_rstat_flush()) and
-nr_populated_csets/nr_populated_children (written in
-css_update_populated()), causing false sharing on hierarchy traversals.
+__memcg_kmem_uncharge_page() is also reached from the any-context page free,
+free_pages_nolock():
 
-Growing struct cgroup_subsys_state to 256 bytes also pushes outer structs
-such as struct perf_cgroup from 256 to 264 bytes, doubling their slab
-allocations from kmalloc-256 to kmalloc-512.
+free_pages_nolock()
+  ___free_pages(..., FPI_NOLOCK)
+    __free_frozen_pages()
+      __free_pages_prepare()
+        if (memcg_kmem_online() && PageMemcgKmem(page))
+            __memcg_kmem_uncharge_page(page, order);
+          obj_cgroup_uncharge_pages(objcg, nr_pages, true)
+            refill_stock(memcg, nr_pages)
+              css_put(&cached->css);
 
-Since css->destroy_work is only initialized and queued in
-css_release_irq_workfn() after llist_for_each_entry_safe() has loaded
-release_node.next, the two fields have disjoint lifetimes and can share a
-union to keep the struct at 248 bytes and css->parent on cacheline 2.
+A non-sleepable BPF arena allocation that fails after
+alloc_pages_nolock(__GFP_ACCOUNT) goes through bpf_free_pages() and
+free_pages_nolock(), so it looks like it can still hit the same
+refill_stock() -> css_put() -> css_release() -> queue_work() ->
+try_to_wake_up() sequence with a runqueue lock held.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229214205.3890=
-94-1-moha.bekh.pro@gmail.com?part=3D1
+__free_pages_prepare() has fpi_flags available, but they are not used for
+this call.  Should the FPI_NOLOCK case also pass false, for example by
+handing !(fpi_flags & FPI_NOLOCK) down to the uncharge?  Or should the
+changelog state that the page-level nolock free is out of scope?
+
+Separately, Roman Gushchin replied to this patch with a design concern:
+
+> Good catch! But I believe a better fix would be something like what
+> ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to irq_work")
+> does applied to css_release().
+
+Would deferring the css_release() work to irq_work, as obj_cgroup_release()
+does, be preferable to plumbing allow_spinning through the uncharge and
+stock paths?  I didn't see a reply to that in the thread.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52629158748
+--===============3688968884939686265==--
