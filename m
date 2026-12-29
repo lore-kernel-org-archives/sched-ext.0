@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798560229;
-	b=SzvNsmqM5gFQDwpXEXtJtw8Ljf2acUqQWqeb2G/8Wsj2gXLUFtUZkx5gb8ioWLn/Oiys
-	 VtJEITj/zm0dcTx/Os9EBjKwJfjtmTFjVHBp6u9F1/071Ij0/Wklflksw0457vKJBfXdM
-	 VEc1GmShcc1m0yH5fcGmVNNXDXCJ+T8Wl/37VTiAh6wcnFAhv9G5aUavuVDazoJadXzve
-	 epIJNHSta5qXuqU1M2qv0r1DoWKLPTfj9lPFEreIWg/9rairOwSGffEbGVXNQLTyeykuc
-	 KM6iW1CtsTEU+jucZ/c0cGgoIt0NVvFAS7HT5+GHl9XlaiW9VkyXtyW7o70mmYa1R2g==
+	t=1798565830;
+	b=MZ2hZEIgtvUE0JP3xDbaR7SEpzkWqti8wgJjEqlwmVisBb5y+zR6gz5UPQpgpEWFDJ5C
+	 MbTLw+l35l/VjE9Rd+C0nynvD43qNtRK5EnzA89ZwMXRBcYzxpr8CUJCJ/zIvE6eQAOhP
+	 nHwDk7F6appNjdLen8zLgMrxh7OiaToMrZFugriU19WI53oBAuEukq1aIQFNjEn4Kyais
+	 vr0YYL1FUj8iMDV+a+UsPtDJCEjEtdzIJxRkDJpRwe+bqU0TfKb73FWbwUMxu9JSCzxeS
+	 9/YwdnIeBeHveRc8mBgasV03KemIhXs/rczaBOkvwr2tHokWeUPTxMWE1qe7hS2396g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560229;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VSE6c8/3WWBkCJQdl9MR5uZsqWyYO0B2xTE95K0GS1s=;
-	b=pA3/ER/6X/iG1Zuj/9/jY639ZeY5emxQCWv84q39zasF9+snrZ2xLvxJsMcvhug6LkK7
-	 Rf47uE2QnPtUlgu3V+686PgEPcp5b+HH/VyAwXMpAcBHMVLIsOCaYJQDBluSZzRxG4y3M
-	 8s0UABFCj408hGtNpIVW3ypEaTDeV3KBwdJftz06ARF21Odb0ORZ3doZqP4BDnVoNLd4m
-	 n8EQgGIiq5d7axeN3fe2Dc+tH2AWoZWh97qWonWpf8zm82WN5YJVraXugRH79Fc/fOUfe
-	 UK3R+1yLrABvDGiQzGl80ueXN90WQHY1lipnIrMNKkeVwexC9x8WgjKeXWBZPHkcrpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565830;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Oj4oAYud1wV8cTvarfJaiF7KHGDvrmoKym/NOPXnGDo=;
+	b=pHtHAO+6RhLu9TChm4RFJXizLJLkhZtrLUJOkVcHZdJiJAZaJtekht2SwM1bOmOo/r0e
+	 pxu7r+9oTHcd3SmTDjjwAHlK85GcJnJn663iGqUZIQLiWB8HPFWpqG1bl8hYcR5WnEKKV
+	 xbvDRuwNuW94KkSpOjs9o9ex9Ms1M8yK2/ATQLkM77+pFlPeZQ0MBUWqz9hWA8MQcABwY
+	 K9cHm+up8rYGcHoPBYkykm15B/J+B6tDmd5asOVqrn6G1aygaQcA11K5L0E0lDqTirK8Y
+	 YQn9LYWkBKxbz1+uswHTIOuctjhHIzwD86GCn9gEpGFZd7RdnHprT9qJx95oOhKM6Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWm2qNZs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u5Dy1JrO;
+	arc=none smtp.remote-ip=95.215.58.45
+Received: from out-45.mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09DC606A31F;
-	Tue, 29 Dec 2026 16:03:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EFD7606A31F
+	for <sched-ext@lists.linux.dev>; Tue, 29 Dec 2026 17:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EFD7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWm2qNZs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73E21F000DA;
-	Tue, 29 Dec 2026 16:03:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798560229;
-	bh=VSE6c8/3WWBkCJQdl9MR5uZsqWyYO0B2xTE95K0GS1s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WWm2qNZsvqlkHEZeIDbNai32RG082ejPd5YtfJX04TT4nmndHIMZV87O2sicVTV8i
-	 GlKCflytkhgBgcNaH7nhm4S6gQDBain4ixbuLKxZ3+xnn2QyMK8z7Iq310rTazzsqR
-	 2PAShCRNLI2myCcIXALo7ZI4S+6g8UPuGsNT4YRfUH704udAOKQFzh1k7mypM9Hq/J
-	 78igpNchuLoZ+1uDQDkawPP+XScjAEamndKTk2NOVqQuufUew5M+tr3hnmIfp4vh16
-	 IQoobAyX5/XRy2IHFSu/2cknALFY7KTivtWmIg3Pk7OR+lyMqGxANdLEtJB0gh3W3H
-	 ZI1ahxA65nsqw==
-Message-ID: <sashiko-outbox-291756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from
- kmalloc_nolock()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohamed Bekheira" <moha.bekh.pro@gmail.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Muchun Song" <muchun.song@linux.dev>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Tejun
- Heo" <tj@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev, mkoutny@suse.com
-In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
- <20261229154955.141199-2-moha.bekh.pro@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u5Dy1JrO
+X-Envelope-To: sched-ext@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=LFqJbJnnfD4YXtF23JlIsLl+yef1pDMTszWIfLu6VLs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798565824; v=1; x=1799170624;
+ b=u5Dy1JrOXcwpnndPrsFfbymdY3zWdgGJdSM9Fv1kTKzki4kYSU62spW69/RKkChT5jWffe23
+ fRtHp8MlQ7WmN2d+YPWR4aWT3g8zg+8BQR7JlvVpLfh/Z6paCgvyARSuvOEbh07o8BhEgwmdQGy
+ sUS/0sa5WusJgt+aboqjTHMU=
+X-Envelope-To: sched-ext@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 1ccfe232c9c73b9f;
+	Tue, 29 Dec 2026 17:37:03 +0000
+X-Mizu-Trace-ID: 1ccfe232c9c73b9f
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 01:36:57 +0800
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: sched-ext@lists.linux.dev, Tejun Heo <tj@kernel.org>, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
+Subject: Re: [PATCH sched_ext/for-7.6] sched_ext: Avoid self-IPI for kicks in
+ wakeups
+Message-ID: <20261230011132.f3b7@ccyhp.duckdns.org>
+References: <20261228164716.15516-1-cheng-yang.chou@linux.dev>
+ <azKl11IznqkLmrcY@gpd4>
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -65,148 +66,141 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:03:48 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azKl11IznqkLmrcY@gpd4>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: memcg: skipping obj_stock eviction demotes kmalloc_nolock()
-  to slow path
-- [Medium] mm: memcg: obj_cgroup_uncharge_pages() bypasses memcg_stock
-  unconditionally
-- [Low] mm: memcg: obj_cgroup_uncharge_pages() duplicates
-  memcg_uncharge_kmem()
---
+Hi Andrea,
 
-commit c1e9b140bf6bd5b96bc93328d861eb1d7c3e5b54
-Author: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+On Mon, Dec 28, 2026 at 07:09:27PM +0100, Andrea Righi wrote:
+[...] 
+> > 
+> > scx_bpfland with one CPU hog and one thread waking up every ms per CPU,
+> > in an arm64 VM and a nested x86 VM with 8 vCPUs each, and on a Raspberry
+> > Pi 5 without a VM, average of 4 tests:
+> > 
+> >                          arm64 VM       x86 VM         rpi5
+> >   self-IPIs per wakeup   1.03 -> 0.01   1.02 -> 0.00   1.02 -> 0.00
+> >   VM exits per wakeup    4.67 -> 3.63   9.30 -> 7.12   -
+> >   wakeup p50 (us)        20.6 -> 14.4   54.8 -> 35.8   5.59 -> 5.06
+> >   wakeup p99 (us)        33.5 -> 25.7    119 -> 86.2   7.10 -> 6.46
+> > 
+> > The p99 change on rpi5 is within the noise.
+> 
+> Does this test cover cross-CPU wakeups? With this change the resched IPI
+> is sent while the target rq is still locked, so the target CPU may end
+> up spinning on the rq lock until the enqueue is done.
+> 
+> It shouldn't be a problem, since SCX_ENQ_PREEMPT already does something
+> similar, calling resched_curr() with the rq lock held, but it'd be nice
+> to have some numbers for this, e.g., perf bench sched pipe with the two
+> tasks pinned to different CPUs, plus a CPU hog on each CPU, or something
+> similar.
+> 
 
-mm: memcg: do not drop stock references from kmalloc_nolock()
+Mostly not, nearly all wakeups in that test are local. I measured it
+now with perf - scx_bpfland, a CPU hog on each CPU, and a process on CPU
+1 that wakes one on CPU 2 about every ms. This is the time from the
+wakeup until the process is back in user space, average of 4 tests:
 
-This commit adds an allow_spinning parameter to obj_cgroup_uncharge_pages(),
-__refill_obj_stock(), and the slab free hooks so kmalloc_nolock() and
-kfree_nolock() avoid dropping stock css references from contexts holding raw
-spinlocks.
+                         arm64 VM       x86 VM         rpi5
+  wakeup p50 (us)        22.5 -> 17.2   64.8 -> 37.0   7.48 -> 6.87
+  wakeup p99 (us)        33.9 -> 26.1    166 -> 142    11.6 -> 11.0
 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index d2f747b0c5614..8497675b9f02c 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -3267,12 +3267,34 @@ static inline void account_kmem_nmi_safe(struct m=
-em_cgroup *memcg, int val)
->   * obj_cgroup_uncharge_pages: uncharge a number of kernel pages from a o=
-bjcg
->   * @objcg: object cgroup to uncharge
->   * @nr_pages: number of pages to uncharge
-> + * @allow_spinning: false when called from kmalloc_nolock() or kfree_nol=
-ock()
->   */
->  static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
-> -				      unsigned int nr_pages)
-> +				      unsigned int nr_pages,
-> +				      bool allow_spinning)
->  {
->  	struct mem_cgroup *memcg;
-> =20
-> +	if (!allow_spinning) {
-> +		/*
-> +		 * The caller may hold a raw spinlock such as a runqueue lock
-> +		 * (e.g. a BPF program in a scheduler callback). Refilling the
-> +		 * memcg stock can evict another cached memcg and drop what may
-> +		 * be the last reference of an offline memcg, and css_release()
-> +		 * then queues a work item, which may wake up a worker. Neither
-> +		 * the css reference nor the stock are needed here: uncharge the
-> +		 * page counters directly, under RCU.
-> +		 */
-> +		rcu_read_lock();
-> +		memcg =3D obj_cgroup_memcg(objcg);
-> +		account_kmem_nmi_safe(memcg, -nr_pages);
-> +		memcg1_account_kmem(memcg, -nr_pages);
-> +		if (!mem_cgroup_is_root(memcg))
-> +			memcg_uncharge(memcg, nr_pages);
-> +		rcu_read_unlock();
-> +		return;
-> +	}
-> +
->  	memcg =3D get_mem_cgroup_from_objcg(objcg);
+So cross-CPU wakeups get faster too, only the p99 change on rpi5 is
+within the noise. perf bench sched pipe between CPU 1 and 2, also with
+the hogs, shows no difference. One op takes 1 to 4 ms there, in the VMs
+mostly waiting for the tick.
 
-[Severity: Medium]
-Does bypassing refill_stock() unconditionally here give up per-CPU
-memcg_stock batching even when memcg is already cached?
+I also noticed something in scx_bpfland itself. With "cyclictest -a -t
+--policy=other", 1 ns timer slack and a hog on each CPU, some wakeups
+wait for the next tick. On arm64 with HZ=250 these are 8.7% of all
+wakeups w/o the patch and 13.3% w/ it, but that varies a lot between
+the tests.
 
-On high-rate kmalloc_nolock() or kfree_nolock() workloads across nested
-cgroups, every uncharged page will walk the hierarchy with
-page_counter_uncharge() instead of buffering up to MEMCG_STOCK_HIGH
-pages for local reuse.
+I think this comes from min_granularity. A task that wakes in the first
+100 us after another one starts running does not preempt it, and nothing
+checks again before the next tick. The comment in ops.enqueue() says it
+waits for that long at most.
 
-In refill_stock(), the hit path only takes local_trylock() and updates
-stock->nr_pages[i] without calling css_put() or evicting a slot.
-Passing allow_spinning into refill_stock() and falling back to direct
-memcg_uncharge() only when eviction would be needed avoids the deadlock
-while keeping batching on hits.
+With "scx_bpfland -g 0" it is gone. W/o and w/ the patch, average of 4
+tests:
 
-[Severity: Low]
-Can the four lines under rcu_read_lock() reuse memcg_uncharge_kmem()?
-That helper already exists in mm/memcontrol.c with the exact same body.
+                         arm64 VM       x86 VM
+  default p50 (us)       19.8 -> 13.5   53.6 -> 34.0
+  default p99 (us)       3474 -> 3975   1501 -> 1713
+  -g 0 p50 (us)          19.9 -> 13.4   55.2 -> 33.9
+  -g 0 p99 (us)          28.4 -> 19.0    113 -> 69.4
 
-[ ... ]
+Is that intended? If not, I can look into a fix.
 
-> @@ -3628,6 +3645,13 @@ static void __refill_obj_stock(struct obj_cgroup *=
-objcg,
->  	if (slot =3D=3D -1) {
->  		slot =3D empty_slot;
->  		if (slot =3D=3D -1) {
-> +			/*
-> +			 * Draining a slot may drop the last reference of the
-> +			 * cached objcg or memcg, which cannot be done from a
-> +			 * context that cannot spin.
-> +			 */
-> +			if (!allow_spinning)
-> +				goto direct;
->  			slot =3D stock->drain_idx++;
->  			if (stock->drain_idx =3D=3D NR_OBJ_STOCK)
->  				stock->drain_idx =3D 0;
+[...]
+ > @@ -11046,8 +11057,18 @@ void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags)
+> >  			cpumask_set_cpu(cpu, pcpu->cpus_to_kick);
+> >  	}
+> >  
+> > -	if (list_empty(&pcpu->to_kick_node))
+> > +	if (list_empty(&pcpu->to_kick_node)) {
+> > +		if (can_kick_locked_rq(cpu_rq(cpu), flags)) {
+> > +			if (flags & SCX_KICK_IDLE)
+> > +				kick_one_cpu_if_idle(cpu, pcpu, this_rq);
+> > +			else
+> > +				kick_one_cpu(cpu, pcpu, this_rq, NULL);
+> > +			cpumask_clear_cpu(cpu, pcpu->cpus_to_kick);
+> > +			cpumask_clear_cpu(cpu, pcpu->cpus_to_kick_if_idle);
+> > +			goto out;
+> > +		}
+> 
+> About the Sashiko's report, instead of going through the masks in the
+> direct case, how about passing the kick flags to a common helper that
+> expects the target rq to be locked? Then scx_kick_cpu() can do something
+> like this, before touching the masks (untested):
+> 
+>         if (can_kick_locked_rq(cpu_rq(cpu), flags)) {
+>                 kick_locked_rq(sch, cpu_rq(cpu), flags);
+>                 goto out;
+>         }
+> 
+> And kick_cpus_irq_workfn() can read and clear the mask bits, convert
+> them to flags and call the same helper.
+> 
 
-[ ... ]
+Good idea, I will do it this way in v2. 
 
-> @@ -3657,10 +3681,17 @@ static void __refill_obj_stock(struct obj_cgroup =
-*objcg,
->  		stock_nr_bytes &=3D (PAGE_SIZE - 1);
->  	}
->  	stock->nr_bytes[slot] =3D stock_nr_bytes;
-> +	goto out;
-> =20
-> +direct:
-> +	nr_bytes +=3D atomic_read(&objcg->nr_charged_bytes)
-> +		? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
-> +	nr_pages =3D nr_bytes >> PAGE_SHIFT;
-> +	nr_bytes =3D nr_bytes & (PAGE_SIZE - 1);
-> +	atomic_add(nr_bytes, &objcg->nr_charged_bytes);
->  out:
->  	if (nr_pages)
-> -		obj_cgroup_uncharge_pages(objcg, nr_pages);
-> +		obj_cgroup_uncharge_pages(objcg, nr_pages, allow_spinning);
->  }
+And the check for SCX_KICK_IDLE with PREEMPT or WAIT is in the mask part,
+so I''ll move it up. Otherwise a direct kick would skip it.
 
-[Severity: High]
-Will skipping obj_stock eviction when !allow_spinning permanently demote
-kmalloc_nolock() and kfree_nolock() to the slow path once all
-NR_OBJ_STOCK slots on a CPU are full?
 
-When normal allocations occupy all five slots, a BPF map's objcg can
-never be installed into stock->cached[].  Every sub-page
-kmalloc_nolock() then misses __consume_obj_stock(), charges a single
-page via try_charge_memcg(), and misses __account_obj_stock() batching.
+> This should fix the re-entrancy issue in both paths and keep the
+> SCX_KICK_WAIT / ksyncs logic only in the irq_work path. Moreover, we
+> don't need the list_empty() check for the direct kick anymore and we can
+> avoid the raw_spin_rq_trylock() with SCX_KICK_IDLE, which always fails
+> when we're already holding the rq lock.
+> 
 
-The direct: path also contends on shared objcg->nr_charged_bytes (in the
-same cacheline as refcnt and memcg) and ignores allow_uncharge =3D false.
-Small allocations with a near-PAGE_SIZE remainder then trigger a second
-hierarchical page_counter_uncharge() walk on almost every call.
+Got it.
 
-The comment assumes draining a slot cannot drop the last objcg reference
-without spinning, but obj_cgroup_put() already defers release locklessly
-via irq_work in obj_cgroup_release().  Using an RCU obj_cgroup_memcg()
-lookup in drain_obj_stock_slot() would make slot eviction safe here.
+> Note that a plain kick and a SCX_KICK_PREEMPT_LAZY can be accumulated in
+> the masks for the same CPU, in this case the conversion should give
+> SCX_KICK_PREEMPT, to preserve the current behavior (clear the slice and
+> reschedule immediately).
+> 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229154955.1411=
-99-1-moha.bekh.pro@gmail.com?part=3D1
+Ack, will do.
+
+> Since the irq_work part is a pre-existing issue, this could be addressed
+> in a separate patch.
+> 
+
+Yes, it will be patch 1 in v2!
+
+> For this patch, feel free to add my:
+> 
+> Reviewed-by: Andrea Righi <arighi@nvidia.com>
+> 
+
+Thanks for the review.
+
+-- 
+Cheers,
+Cheng-Yang
