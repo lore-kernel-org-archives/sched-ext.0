@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.92
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798531516;
-	b=GoCOkt4JRbcaAVKqD5mKNNqxg8aR3xC7EK4OMDaNKQKoCgwxsulS+KNx3tgbCMwaj4BA
-	 yqpKBUliFCKHZ+zaaEQRBPnNJEubz1Wt7EgVLwaoeU7yCDmv1YFfTaMNBd6ut+7DRAPlp
-	 vqWByCmKRon5HttiBQ4MsXXMAqredCbNC2X3ceOTiBb331XNGyqYmirBt2D3+B84+SQIn
-	 yBSLCU2Te7dj98/QcHcGVt+g2kapPWYBIIstBB6HWONXq0+9ahwq19aammKvKJrEPlE0+
-	 RcmI0XYYbcVelW0RXmcSeiOcUlCqf98uIAH28NEuniIMEPlqhbh/2yxQmOUHjfOQoMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531516;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798555446;
+	b=Xnzfk+SlHaDLJoTbOrb3RcvaEpDZu9YB6MF/7/zaFYoX+lYgYMvGVod1BxXXBGllvH3P
+	 UdPjg1v4kxijwECwu8qxxuI9SzlxLmRtXXTeq3kgHCpvGpi0z4WLIiW0yZJHcyDPKJxq9
+	 aYIa3YUa6CB/Xgf/ycyaBV4ZfLabeHk7Jf8OVsRlH3l0HtRokx6JgiUeI5owPexTm1C3S
+	 YFtoCOK5dV1TVHdQPvxolIHc2+QxAHvusjd1ZOHGKeAkogvfjEYg4hecQErP38+brxnoj
+	 wJA/GV0AMcgew6BoewvNXSLEqZ7NFbJbKuu1HO44Wtf091S9ajZbt71Y02RdNtTBMgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555446;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
-	 X-Zoho-CM-AccountID:X-ZohoMailClient;
-	bh=knapUfSwQDgcrC40HvBslT5sU92pUSh10H3n52Cb1Uc=;
-	b=gqWiS9PcTmrFISbc7+cspqzk3fxb4E0eGpBctma+ol9dtsxF+lnEFGKE7jxLfLHSKxwi
-	 IKeB78TBJ+a1C0NkwCnkGwao/dmx3w0BhQZ1Dgzrpox88cCoHybLPRYj9ELtSE+WuqRuo
-	 tVowsmn8w6dlmU+60hCzd/h7Q+N2Iq70DgqKyumdOvRagXAANvscLTDpy0oya8AW873r7
-	 fqjChr/iTcXbDfUbQXG7hrcD51aD662mTu8unzDbQ88+i69yH62UPSKL6fkRvLN+zIbJF
-	 SsKMHmSFUl+R+q8kz/fAbx4qJTYVW+m6CWSMCn8G4kHAhtx6v6bZrm9RtMagPVy7IXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zohomail.com;
-	spf=pass smtp.mailfrom=zohomail.com;
-	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=D2zlGHXN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.92
-Received: from sender6-pp-o92.zoho.com (sender6-pp-o92.zoho.com [165.173.180.92])
+	 Content-Type:Content-Transfer-Encoding;
+	bh=h6oOz17MiLLLNVgEhFnptOSZq2yKq1c4q19pQapwnlY=;
+	b=BuCwonzODIJrFf3+s0uK/3LlXPRge3e57/M5ilPb/La3Ykde0/dwo7lxWp2otYxELkuf
+	 xsn1Y+4S3bfTcMyz8SJfrDWx697hL7sF2b00P3I0R8OVURPrDluTUo2a2uJ4FhHmzxZvP
+	 /2+WibVRdN3J5SPKRR55dqeLchP6apw/NmXmADQjO18AMvkur1uZ+ukU19bAhvR5wo1DJ
+	 wuKZ6heR9ZHlcZcILNhYQn9LTFVShufGeKy//ea9YTDhPikxMHZ8QzAu5s4MKx8Vbphg5
+	 T9RroXRIgdgOPkPTpysAR+IfWu/a5Bbwxe6C3A5PZkcLatfFO6k+UH4PI3yP+EJ9l8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=lzF6hO6r;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FC5606A31F
-	for <sched-ext@lists.linux.dev>; Tue, 29 Dec 2026 08:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36FC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFC6606A31F
+	for <sched-ext@lists.linux.dev>; Tue, 29 Dec 2026 14:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=D2zlGHXN
-ARC-Seal: i=1; a=rsa-sha256; t=1798531493; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KVXsKYegDIwG4U4BrJjGXjyN7Z5s2s16vbImo6ld3fSDiFYFXv7I0Yz0GPhq6x4mYVzPRewGydnPmmvfZTCxPtBauztdUnRnZFtIKQgENxWlSiVCpXo9YOtB7YgV7V1sh1Y34VaBfaE1YD6OP6yv2NEC2FVCtxbsBijNmG/19Jk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798531493; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=knapUfSwQDgcrC40HvBslT5sU92pUSh10H3n52Cb1Uc=; 
-	b=fstaMSL4ekA2St2bkb7m1ZO/EHlReaWtyxrUQkU5q58ufsdj17GZxKfgKnVL5WCUfkMnWYbduhg1oFCg+rtDyv41Bn2aj06ersZc6isNPsguvzRh750XzxGzCwAi08rR8woxGB/dpPhrkE02r4q1aQQOTPijqv5gEIBAgyXWcTk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=zohomail.com;
-	spf=pass  smtp.mailfrom=kingxukai@zohomail.com;
-	dmarc=pass header.from=<kingxukai@zohomail.com>
-DKIM-Signature: a=rsa-sha256; b=D2zlGHXNwODifZZZIq+2WMK63YZic9l71z5u+dsM/098qW0FkzwW+mYPlVURUifQR9k7m4W5wweysE1BELzIDiLcBGYyW6ly5Is6Na39ZPnNbPdXkHRHTJVZosOvlbqTy9noC2wZyzTMrN4p5Th60BEpUydGrg8OyYEr4B/MFqE=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=knapUfSwQDgcrC40HvBslT5sU92pUSh10H3n52Cb1Uc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798531492378115.83353660589648;
-	Tue, 29 Dec 2026 00:04:52 -0800 (PST)
-Message-ID: <5f100271-4cea-493c-8182-2d377df58a9c@zohomail.com>
-Date: Tue, 29 Dec 2026 16:04:44 +0800
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=lzF6hO6r
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=h6oOz17MiLLLNVgEhFnptOSZq2yKq1c4q19pQapwnlY=; t=1798555444; x=2113915444; 
+	b=lzF6hO6r+wxxw5VSDVn+7u4NYXEyTtYGuetGhY3T4VyYPCa7VDGaWh7nme6MwyYqVRwr45JWoc5
+	v8Y8jrGDgxxTtXbzUrryqSheeGffRfI8tshYaSFB9yauZ0InsxKP3u+UVArcjIpD+xvJQ6xxQy15a
+	DljIu3L5cVt4bkBllGYhws4pIZxZ3LHXxLXVLzTeL2Jt2e0jGuTcP1yukx8grD4clpvYg2eZqJVoy
+	35rUaF0LvjxirHQyQr4dkjT3cBYj/dQ9Gw84X4+mrfcsgFnSrbVDo5YAQ0uJjvPjPc/m6GGeQxVip
+	mGZcO5gXjHlLguYT1qtVy9QHDia+ec4118kA==;
+Received: from [58.29.145.179] (helo=[192.168.8.152])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xiYQc-0000000B4Cj-3EgS;
+	Tue, 29 Dec 2026 15:43:55 +0100
+Message-ID: <0b93096f-f958-40a5-b200-a4080caadb78@igalia.com>
+Date: Tue, 29 Dec 2026 23:43:47 +0900
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -60,70 +60,49 @@ List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
-To: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
-Cc: Ingo Molnar <mingo@redhat.com>, John Stultz <jstultz@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org,
- Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
- Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>,
- sched-ext@lists.linux.dev
-References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
- <20261229031240.2368545-2-soolaugust@gmail.com>
- <e2826dcb-ef0b-4553-849e-90856939b6c8@zohomail.com>
- <20261229060353.2437824-2-soolaugust@gmail.com>
-From: Xukai Wang <kingxukai@zohomail.com>
-Content-Language: en-US
-In-Reply-To: <20261229060353.2437824-2-soolaugust@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Feedback-ID: zu08011227cf651b61384dc1666ab253e10000261c63ba5fe96aa4ce8424a9c456f4a17ecef87e3b86a7b9b4:ZohoMail
-X-Zoho-CM-AccountID: 2ee5dd3c83366259b2ba1e9826250ffebed1ef2dd213857d649ad25aba73b429
-X-ZohoMailClient: External
+Subject: Re: [PATCH v8 1/2] sched_ext: Check the owner of p->scx.bpf_priv in
+ scx_bpf_task_priv()
+To: Andrea Righi <arighi@nvidia.com>
+Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
+ Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
+ sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261228144751.613288-1-changwoo@igalia.com>
+ <20261228144751.613288-2-changwoo@igalia.com> <azK5oxjfPBXWoO75@gpd4>
+From: Changwoo Min <changwoo@igalia.com>
+Content-Language: en-US, ko-KR, en-US-large, ko
+In-Reply-To: <azK5oxjfPBXWoO75@gpd4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 2026/12/29 14:03, zhidao su (Xiaomi) wrote:
+Hi Andrea,
 
-> On Mon, 29 Dec 2026, Xukai Wang wrote:
->
->> idle in those 12 cases? Did the RT donor always take over, or
->> did some of the retries end up back in SCX?
-> Both. I traced the next __schedule calls after proxy_resched_idle() on
-> 7.4-rc6 + scx_simple: 10 hits in 240 iterations.
->
-> 7 with why=resched_idle: the retry picked the blocked RT donor as rq->donor
-> (next_class=rt_sched_class, execution task the ext owner) with
-> released=0, and the CPU saw no cpu_release()/cpu_acquire(). Later
-> rq->donor returned to ext, still with neither callback.
->
-> 3 with why=migrate: pick_again re-picked the original ext task (donor=ext);
-> the next ext -> RT switch did call cpu_release(), then cpu_acquire().
->
->> resolution be transparent to the cpu_release()/cpu_acquire() pair?
-> Yes. Skip both callbacks when SCX resumes; emit one cpu_release() with the
-> final donor as args->task when a higher-priority class takes over. That
-> matches the trace and avoids the pre-patch provisional-pick callback.
->
-> I might be missing another case. One correction: deduplicating dmesg
-> replay, my earlier number was 8/240 hits, all 8 missing cpu_release().
+On 12/29/26 4:33 AM, Andrea Righi wrote:
+> As Sashiko already pointed out, on arm64 each successful lookup now does
+> two fully ordered atomics, just to order a few loads.
+> 
+> As a potential follow-up, I think we can make load_acquire work here:
+> check_atomic_load() can pass allow_trust_mismatch=false to
+> check_load_mem(), while plain loads pass true. Pointers that may fault
+> are already rejected by is_load_acq_unsafe(), so it should be safe to
+> pass true there as well.
+> 
+> But this would need to go through bpf-next as a follow-up, so it's not a
+> blocker for this series.
 
-Thanks for following up and tracing both cases.
+I agree. Once this series lands, I will send the verifier changes to
+bpf-next and switch __scx_smp_rmb() over to load_acquire.
 
-The migration case is exactly what I was concerned about, and
-it's particularly helpful to see that both scenarios occur in
-practice.
+> scx_bpf_sched_id() is not KF_SPINLOCK_SAFE, so scx_bpf_task_priv() can't
+> be used while holding a BPF spin lock anymore. I tried to call it with a
+> bpf_res_spin_lock held and the verifier rejects the program:
+> 
+>    function calls are not allowed while holding a lock
+> 
+> The previous version was a plain load, so it didn't have this
+> restriction. Should we mark scx_bpf_sched_id() as KF_SPINLOCK_SAFE? It
+> only does an RCU lookup and returns the id, so it should be safe.
+Good catch, thank you. I reproduced it here as well. v9 marks the kfunc
+KF_SPINLOCK_SAFE, as you suggested.
 
-I'll make the temporary switch to idle transparent to the
-cpu_release()/cpu_acquire() pair in the next revision, with
-cpu_release() reporting the final donor if a higher-priority
-class ultimately takes over.
-
-I'll verify those paths before posting v5.
-
--- 
 Thanks,
-Xukai
-
+Changwoo
