@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798513969;
-	b=AHNTROA7jrfNurdcRgQa7jo3CycbLfSdzUUGUVTYvI+mUCvCyb13zUxfaXIn5FuevtQ1
-	 Gmu9RFjHI90N13i8O/Qj4Ad4LEcNrhFK/uyzkldm/kLyH/nkKcCeybNSIE5JIAxlmFEyG
-	 ywWXhKA+66HOB7qU84imJmnBUhbdnEJVSW053yUrTgHXGrq9rtBzj4uaixxgYXsvytnRX
-	 szk1I6w260B95yPoWHWVDhHbSIztMiLEsbz6mXeIFZK4LH2bAIgXmc/qKuSNshc2nwQf5
-	 ct0GMjWrncLVlWLVxDT/69XfGnNE4H8zq+7r8sNzXR/xHQZDC98M2JwZfvfrxXU9/eg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513969;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Status:X-Comparison:X-Evidence-File:
-	 Content-Transfer-Encoding;
-	bh=lLdZoxujkfDpAo2JynOo2CQVrHOJrpEQvRqkrMlVVfs=;
-	b=iJeqvUvS0j1Yje0Z3Thq0i4tCm7Jiwd98afGuFrPVkcoCOLl/4XQhRWHzJPxFvwO69Rm
-	 fc/ADkhV55aaiCHtndns6eoLuDKEwcciKtgb/uNSgVayPnw6DCxNIIW51zFQYPvfxvPRQ
-	 W+vxKq+ztO7wJP9s9zQvnV4Rv3dDQNk6qibzYC9eO7nVEB2EjQuiMRojD//E2HoVsKgk+
-	 PEwJyzahMzarsULRjd+BVaLgYsK+wffx2BFo+FwuyvvVZ4LTCnICninYzSfXOlAr3MLKQ
-	 LLn99gpq9yOhRPSaJU/wYrBvSSLCx1G1wgypE7f1uZw+EGNvB60IgZPDaTCJVTJDDtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoTtPQ6t;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.92
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798522414;
+	b=V74aO6FkKaR3h/vkVUJF2+qAUvOC8434k/ZuBFlKKochxacmQt5v/Vhph7wKq7CANIL2
+	 pXSSsVma1A+w+PMVKyuJPLI8LC8SwB37Z4m60ibcFwuYdbB0rLHd8/ZwReEmwycR1/Jus
+	 gGXyyyZYJ7+KTHlRNTXb8j94HTo+qb0rrxuzDeloptO35BzsA+0AxiPDuDxJ37Th6aAlZ
+	 nO6IUmZdw4C9PkJiUGC4RMtg8igAPJESabDMzyrAw5TOWkTQ/9T00L+pbDGuNN0g4HrIQ
+	 h8qmTxUyke3kajfNEsP9icVmmfun3SZAFMPcXOp806CjZKu79dxRJurzahBY3KErZug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798522414;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
+	 X-Zoho-CM-AccountID:X-ZohoMailClient;
+	bh=JT9QViNuRFc6MPMfxLjfW8FAZX5K20/i+lTkHKLa82I=;
+	b=WwCV/tnvMZd2IknDasFBG5a1iFtBNr2wTtxcdf7oUsjrxXEauZta1ZGjuJ9BKjf3nsw+
+	 g5SE9WmSnAji4b6wbsfOMbPSrHQdXBGDLuEkGAbO5eSvmGIDnwyvkUHWTpnZRK6BkGUzu
+	 lmwwzC1onCf/uItc6YKuxZ2dsKwaUnX8tHae3WB/cUDlRt3biAdOCs5fmV1i8jTMv16VQ
+	 cg4UIfN+CJeaCHu99usx9CJQEYTH4VdPlHJLzzNJzeGpoD2DJYWRumlNwOiSezQ1CS/w3
+	 /eC9oqLKqx6abglmKq69ypK7UIkUjmwXZRzArrkJxyYzIgk3WR/X4DqJ9qau+q0R/CA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zohomail.com;
+	spf=pass smtp.mailfrom=zohomail.com;
+	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=O3atAEIN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.92
+Received: from sender5-pp-o92.zoho.com (sender5-pp-o92.zoho.com [165.173.182.92])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1C59F606A335
-	for <sched-ext@lists.linux.dev>; Tue, 29 Dec 2026 03:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C59F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3702606A330
+	for <sched-ext@lists.linux.dev>; Tue, 29 Dec 2026 05:33:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3702606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoTtPQ6t
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7a7d28898so34353995ad.0
-        for <sched-ext@lists.linux.dev>; Mon, 28 Dec 2026 19:12:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798513968; x=1799118768; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lLdZoxujkfDpAo2JynOo2CQVrHOJrpEQvRqkrMlVVfs=;
-        b=VoTtPQ6tpVsXmfq8iYZwnIuno+8GHUiZUYE8H5Oe7Uz+RpzvBEYGnSg+7QQPfP8Bjt
-         1xeAICu4yh4CoSoOlXbZ1H/wI8HQE4jaLGozzLmyMa4qVoMk5Hxac9+JFn1VkVSEqPTB
-         pT8UeagfBBb+aNwXbFit9Q1MHx+yEO6/G2yEp/n0gVJxDmN5kCu6lNnCvtbBfxXNwNII
-         xKVc/4O6+D8GNLR1LLbg9/ytbMWHcDLqqUC2Ua717iSv1EFU1piVxpHMMG3N6p0fH1gE
-         LIFG7CQrOOfJ2K2gcv0lcACbpb/PiEhNeG2iW2nSOfVXukACB8S3cxKMje9xNFi24pCh
-         hxSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798513968; x=1799118768;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lLdZoxujkfDpAo2JynOo2CQVrHOJrpEQvRqkrMlVVfs=;
-        b=ZjTrJqNH4Ahk+auPiiIQRCnMrZ3BkTAOfCbO8W+QeAJ++g2wFBSF7alTXuxocScHWk
-         O8yBJ3Mk/Ye42tj0+WpjRaNw2XLOF13zt/Tw6k+C77qBWUbmokHQTAIza2bQIV1J/2qi
-         ztW0Rv4CO2Tj1IZJ+jQjNXAXOlmvTPXFSPs3Mm/jKMqfl9JV40ODKSqM+gU3BPTXxB9p
-         rVqg6+vSbO5vT/3C8aN22BeXkD24cOODNtrnrqgJL2FbirfIEZHbw0FE6XCh9GF9QwO7
-         n0VFKvLYtOMzv28lY8tJNd+rRWh83VMCgC8ADonGEehVs5QvuG2BDtA+qaYJ2H0bTe+R
-         hP/g==
-X-Forwarded-Encrypted: i=1; AL+hErEW7fvfKEJsdQoPTw/dM0s2cGhyRQY+Q5LwTaQItZJJHJAXUD5aE5bYntoR3FAG3NQVUYEdsFxYVEA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEF/Nhip9+GK+L/aBMGD3yHRuy9JYXGTyHR0tVbWtUJRVg0BheY
-	FZyn7UUOYTO0mJjHJoXk5D5LCCt1dk2O1l9/R6MG7M+Gen0416DqT4TX
-X-Gm-Gg: AZFdTZcf21O1PUG5nXSyo9NDLo4Pwpo6UrSG0ehfZMF57O+TyCMApdx9mHImWNy/o9X
-	zrlUbrDVOw8whA3hqOTWPHddn2SRUo5aih9ZljEReW1EJ7ltN6EthyjjYQ50uY5cLS0HKuuLo4n
-	ftAfoDWD4qpwV3+aeRE6Aq9U1p9V+7KrZ9W2sqPJsFWUtY26mMwhsy48MYN9yqIVftaBd2HkOD0
-	HBsd/tjZxU9Rd1EZ1vyVA0HWWJQyZul/GIITdkjOBbuJjXiQrhG72XEkNN+kiX30U/1LgaViN7D
-	56vF0W2Mi8xUOoPuTWaUDrSRdV9nErbiBLA6cFkaXTDg7pCip77MPZUll2n0J475UBnGa/W5iJ/
-	28DS1b019Yt+/pXkWK4pnVD4w0PRdLbs9W1xYL7WEtfHKR0swJkkVhqWoj8HIStGgtAxM9kp6BE
-	bowADzJCSJhVme6315y/THEilIJk5RQ2b+1Um8T62Ch6DHQsioR6NQWoM8T++wVxlqmEfm2jb6r
-	Y8lWgr0285sStyuUzBLPbuTIyVRAMufgW/PKod9en9c6Kp1JdXmEkzu8ll5xE44HhzRBbWgMnVH
-	5UkYFdG8l7MxoUkIz/WU4x/dyzgcXRqcxA7qHqD/VETrfpXu7GugZNw3FvWbD3F4dRT5Ttij1MX
-	axUqZaGUXrVc5DXZfu9XIkVAF7eRl
-X-Received: by 2002:a17:90b:1c8b:b0:3bb:b6bb:5c9b with SMTP id 98e67ed59e1d1-3bbbaebaee0mr17621216a91.2.1798513968428;
-        Mon, 28 Dec 2026 19:12:48 -0800 (PST)
-Received: from mi-HP-ProDesk-680-G6-PCI-Microtower-PC.mioffice.cn ([43.224.245.226])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm44499931a91.14.2026.12.28.19.12.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:12:48 -0800 (PST)
-From: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
-To: Xukai Wang <kingxukai@zohomail.com>
-Cc: zhidao su <soolaugust@gmail.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	John Stultz <jstultz@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	sched-ext@lists.linux.dev
-Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor commit
-Date: Tue, 29 Dec 2026 11:12:41 +0800
-Message-ID: <20261229031240.2368545-2-soolaugust@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
-References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=O3atAEIN
+ARC-Seal: i=1; a=rsa-sha256; t=1798522392; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UGbOrgwvUy4Me8AGWLaG/Jtxj/pM/xfqKwbnXwOH0K4OI6xkqprDYf6am0MEXxKtG4Li4s9YqnLJQSk05S92YVbowcOekJ4teCTZOUaE6pr3OjDFfvQ2OLY6dArt9x5NBvirSmkvjHMAHgQ62qK/7BVVsaKb0tU+XL+FoeHKduo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798522392; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=JT9QViNuRFc6MPMfxLjfW8FAZX5K20/i+lTkHKLa82I=; 
+	b=Nr4TDK/PQagBwoejZMenMhdEf7bkQG215jDSm7Lb/xb19v8LQevesfbQS6FteTcJEzSvr4x4OL7dsrr87aCCWPwSH8hWG5YO9ENRdwLFY3hrS1IxSZNbjgYKVurAPf44IWt/C0SG9w2x8Y3V+LqnlFdtwY3Vg5gnVn8Urr0LfrU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=zohomail.com;
+	spf=pass  smtp.mailfrom=kingxukai@zohomail.com;
+	dmarc=pass header.from=<kingxukai@zohomail.com>
+DKIM-Signature: a=rsa-sha256; b=O3atAEIN2nvRdebuoB0mrIESu8TxmWq+IGx2154g20wa+QEYIN+cJZuOj9NLKuDNKDEJnrAseSI1U0Ycewc6ClWIiJkfZeH+onyAcsQOE3+tf3liSJG25BK7uaP6fxuQIe63R+7wxIChbQlBIU+v5/KQlPE5xIXmUAPljLG0d2s=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=JT9QViNuRFc6MPMfxLjfW8FAZX5K20/i+lTkHKLa82I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798522388597194.3419634597517;
+	Mon, 28 Dec 2026 21:33:08 -0800 (PST)
+Message-ID: <e2826dcb-ef0b-4553-849e-90856939b6c8@zohomail.com>
+Date: Tue, 29 Dec 2026 13:32:59 +0800
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -115,36 +59,97 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Comparison: old pick path switch_class(prev ext -> RT/DL donor) emitting cpu_release vs new proxy_resched_idle() path with next=rq->idle skipping it — same blocked higher-class donor case, so whether cpu_release still fires adjudicates the regression
-X-Evidence-File: analysis/proxy-separate-v4-cpu-callback-evidence-20261228.md
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
+ commit
+To: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>, John Stultz <jstultz@google.com>,
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org,
+ Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+ Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>,
+ sched-ext@lists.linux.dev
+References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
+ <20261229031240.2368545-2-soolaugust@gmail.com>
+From: Xukai Wang <kingxukai@zohomail.com>
+Content-Language: en-US
+In-Reply-To: <20261229031240.2368545-2-soolaugust@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Feedback-ID: zu08011227caa84ad2113c9bfb3ff02b2d000000da4a0bd4d5e4a9332e00b9616e532eaa2248f1aff035b2c1:ZohoMail
+X-Zoho-CM-AccountID: 2ee5dd3c83366259b2ba1e9826250ffebed1ef2dd213857d649ad25aba73b429
+X-ZohoMailClient: External
 
-On Sun, 27 Dec 2026, Xukai Wang wrote:
+Hi zhidao,
 
-> +	scx_set_proxy_idle(rq, prev_donor, donor);
-> +	put_prev_set_next_task(rq, prev_donor, rq->idle);
-> +	scx_clear_proxy_idle(rq);
+Thanks for the detailed review and for testing this.
 
-This drops ops.cpu_release() when the picked donor is a blocked RT/DL task.
+On 2026/12/29 11:12, zhidao su (Xiaomi) wrote:
+> On Sun, 27 Dec 2026, Xukai Wang wrote:
+>
+>> +	scx_set_proxy_idle(rq, prev_donor, donor);
+>> +	put_prev_set_next_task(rq, prev_donor, rq->idle);
+>> +	scx_clear_proxy_idle(rq);
+> This drops ops.cpu_release() when the picked donor is a blocked RT/DL task.
+>
+> Before this series, pick_next_task() called put_prev_set_next_task(prev_donor,
+> donor) before find_proxy_task(); with prev_donor on ext and a blocked RT/DL
+> donor, put_prev_task_scx() -> switch_class() invoked ops.cpu_release().
+>
+> Now proxy_resched_idle() puts prev_donor with next == rq->idle. switch_class()
+> returns early for idle, so ops.cpu_release() is skipped and cpu_released stays
+> false. The retry starts from rq->donor == idle, so
+> put_prev_set_next_task(idle, donor) runs put_prev_task_idle(), not
+> put_prev_task_scx(); the cpu_acquire check in dispatch_one() is skipped too.
+>
+> A non-IMMED ext prev_donor with slice left gets proxy_put false
+> (prev_donor != donor clears SCX_RQ_PROXY_IDLE_SAME_DONOR), is reinserted on the
+> local DSQ, and scx_proxy_reenqueue_retry() only reenqueues on nr_immed.
+>
+> I might be missing a path that re-issues it; please keep the class transition
+> visible to switch_class()/cpu_release in proxy_resched_idle() for a
+> higher-class donor.
 
-Before this series, pick_next_task() called put_prev_set_next_task(prev_donor,
-donor) before find_proxy_task(); with prev_donor on ext and a blocked RT/DL
-donor, put_prev_task_scx() -> switch_class() invoked ops.cpu_release().
+You're right. If a higher-priority donor takes over on the retry,
+we miss the cpu_release() notification. I'll address this in the
+next revision.
 
-Now proxy_resched_idle() puts prev_donor with next == rq->idle. switch_class()
-returns early for idle, so ops.cpu_release() is skipped and cpu_released stays
-false. The retry starts from rq->donor == idle, so
-put_prev_set_next_task(idle, donor) runs put_prev_task_idle(), not
-put_prev_task_scx(); the cpu_acquire check in dispatch_one() is skipped too.
+> Checked against tip/sched/core 1cbf1dad77b3 and ran 7.4-rc6 + this series +
+> scx_simple: 12/240 iterations hit this proxy_resched_idle() case with prev
+> ext / donor RT, and all 12 skipped ops.cpu_release() on that CPU.
 
-A non-IMMED ext prev_donor with slice left gets proxy_put false
-(prev_donor != donor clears SCX_RQ_PROXY_IDLE_SAME_DONOR), is reinserted on the
-local DSQ, and scx_proxy_reenqueue_retry() only reenqueues on nr_immed.
+Do your traces show what happened after the temporary switch to
+idle in those 12 cases? Did the RT donor always take over, or
+did some of the retries end up back in SCX?
 
-I might be missing a path that re-issues it; please keep the class transition
-visible to switch_class()/cpu_release in proxy_resched_idle() for a
-higher-class donor.
+I ask because proxy_migrate_task() also calls proxy_resched_idle()
+before migrating the blocked donor to the mutex owner's CPU.
+The source CPU may then end up picking the original SCX task
+again.
 
-Checked against tip/sched/core 1cbf1dad77b3 and ran 7.4-rc6 + this series +
-scx_simple: 12/240 iterations hit this proxy_resched_idle() case with prev
-ext / donor RT, and all 12 skipped ops.cpu_release() on that CPU.
+If we pass the selected donor to switch_class() in
+proxy_resched_idle(), we may have already triggered
+ops.cpu_release() in this case. Any re-enqueues performed by
+scx_bpf_reenqueue_local() cannot be undone by a subsequent
+ops.cpu_acquire().
+
+The same concern applies to the pre-patch ordering, where
+cpu_release() can be invoked before proxy resolution even starts.
+
+So I'm wondering, should a temporary switch to idle during proxy
+resolution be transparent to the cpu_release()/cpu_acquire() pair?
+
+I'd lean towards skipping both callbacks if SCX resumes, and
+reporting a single release with the final donor as args->task
+if a higher-priority class takes over.
+
+What do you think?
+
+-- 
+Thanks,
+Xukai
+
