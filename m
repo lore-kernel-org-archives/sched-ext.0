@@ -1,60 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798588112;
-	b=YHvXXxl5Whe6c/KA7WlQIqbZ6Eyw9cLdrtIFzu6n7MpER2087sR06ZQZrOCoCPTxzDW7
-	 WPxtyx9Z9yExmsexIbMefdhPMq3H1gyLFfuP1AXMutyuDE9mZuLrMXhwoMK/RZwry3cVM
-	 D7ywRNJn/yxsGTMAUOf8eb6teKjeITHWxh/9OQL2etve4igbNDWHuWR0NAPwoj29G5nqs
-	 bA4FOTPc+tLvFe7/801QmMTal5oVEqqFopVMQCcw6dJmPOeu1WYKW2EfDabJkQXeOzzs8
-	 kQhPAEBOzW8K26eUOCpqg5/V6l3x4iLdZq3dkfTI/te9ns2wE5jpQerVyrRTYCZWI0Q==
+	t=1798590720;
+	b=QBOb0pRgS0F4PjhOSeztPUzjD9/0SD2jQHPZisS7spLCJ5cf3hMQjzDQsChzgXd/IN+S
+	 K5sp9BTfgEm95xEtIbH8U/i7YQ4pE0KXMIu6E7ou3cW0ieniOxEuOLEDWa79RwNbmmFtM
+	 vcBsg/S47igvoFo1nj/8Q7hDwpCNAS9a6BHQ0ddz6Y0HjUX8nPciPaYTzmPg7pCNSmA9E
+	 BtNV3rmg81c7o5nGzkxzkdhVjkEzbIzPJWC7q3vjcqwCd7+GdIDHQNOSCHBWpO7528cpI
+	 WbdTw408MmQkfydx7XLKBaAKFp9Qryv0go277E9m+hIgrtqz/LpQsrYPU6OgQmySXew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588112;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G8S7Oznklk+6Doq4gbhywxnWDF2mD5+pghWmqc8xYlE=;
-	b=YS1wxI61HS5i2FZ5gYVq/Bg1cOCLI7DjsrqCW+0NnfmAtsCNnw7/0O8rehogZgs3qyKI
-	 S129fD3RbrmWQX/nO3abH36Lpyh6vDaUs4b3S5iQ1ZSirrbV2quzE2A9GcHFRx1CUkTI/
-	 Pp/w9RUQLNbxdad9Jhn6WRBa8ZoC0PbRLoBQQAorbzR1S6iR+osCq/dPHTqythXzbN9nt
-	 gmIpeddTPSoFxu99qrsNoueLF2ezN/J1KDuj5IGhETh2ZUNPh4z4dUmHKRnid5RM7v8h5
-	 q4g/mGdyMyjPQXCW+mIQol6H2pyyOm2A6/mmChOLuzkjqApy8LvGn1wYbBQFWkl9YLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590720;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kfzfYbQxlHoMPbvLrs32J6cL2mOjvEnEgfRa5Q69+Q8=;
+	b=sfdga+B1BANO/pVB/Jljlz3l3GvjYJfQhQrUoc5LJeNaC165urSDB+beU1larnQRCN5c
+	 d1aqzBrC946Yup3DsKTKzSE1r91ADmPYBp9bCl12s6Husoz3Mbwvlz9wRK324RMxPUgzx
+	 XFczvVYmEgcwRoHajShmDLETXpvhi9+thpDBmb6H11VL40jWywBLu7NSqXiDafVnuQvJo
+	 Z5qpfIvokH6/Cx8StUMeaBD4y6Emd+pWQ9n1mE3Bxq+ZtNNoNaMfOKmMSdqM5QA2dkZ4O
+	 3lxwjF1kUqgqFUwID5dXiuSMpAAX9Lf82aVM2+Xy3CztZbEGyqpaXpocdGaHpTI3eSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxj0M81v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=A9OFBaP+;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B2606A31F;
-	Tue, 29 Dec 2026 23:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEE4606A31F
+	for <sched-ext@lists.linux.dev>; Wed, 30 Dec 2026 00:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEE4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxj0M81v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE8EF1F000DA;
-	Tue, 29 Dec 2026 23:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798588112;
-	bh=G8S7Oznklk+6Doq4gbhywxnWDF2mD5+pghWmqc8xYlE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xxj0M81vP6qHiIQxbhVLw/CW4utR3oDRL5gVZPzUrSLJdC8LCsR7vBy+YpATGPF4N
-	 5OIIwbKtNdYEbJ5sB9ib6tXoVKXu9igpaz3MWOgvco4VtGFjY0ETbXAfs10xDs35g7
-	 oETiUR4xuattQQ+3t4niBH0HkBx6k4lY9fBIwMwSCfE3F4N8dQCAEMTEdtZ5jGbHX2
-	 RtIXn6AIgqjJ85/6z6JlpWtEQg9ltxaWjBlS+kVKALGmjUsBysnwqigMVnZikMe3PW
-	 baEPZ2BhyALantKW+/ixNVtKZee7R9/Cy2WmEMq4yT7MmIMCP0akO9KynvUbbWNXag
-	 YV9VVcp79mnVg==
-Date: Tue, 29 Dec 2026 23:48:30 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Roman Gushchin <roman@kernel.org>
-Cc: Mohamed Bekheira <moha.bekh.pro@gmail.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
-	Tejun Heo <tj@kernel.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from
- kmalloc_nolock()
-Message-ID: <azRFy6hiKdhv5LKI@kernel.org>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
- <20261229154955.141199-2-moha.bekh.pro@gmail.com>
- <7ia48q17stqa.fsf@castle.c.googlers.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=A9OFBaP+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=kfzfYbQxlHoMPbvLrs32J6cL2mOjvEnEgfRa5Q69+Q8=;
+	t=1798590719; x=2113950719; b=A9OFBaP+jTUb/qvmDukjebkiMTkVaJPotBk3SazSXWh7qRk
+	mXkr5eiCL4QcZUp3EoBWLx6ceJ1q4vXnJlhoKh8Y7fXpAp2/XjpfFzRVTDXH2M1ZoVuGG0GKdbLAR
+	dZ/wBVsPk12Snyw/J5LdlxigCkVBLo4FOQZOVxsK/95x4lTwFT+hRLh7VIpoBVnWKQ8lKEZfHoHJ7
+	VhCxBrnSBSvTmTSYo5VoyZhWMjpCgrttGFM3uj/y3sV+fyG70tVO90qSJlW6Rg72dHH1jcL4lnUTl
+	896e/qKceqarrhpgwvwEr4a/BVoxGaXkMAeW3dYh+GKkpAH/9a58oXIBDBX1hxsg==;
+Received: from [58.29.145.179] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xihbe-0000000BC8r-3inE;
+	Wed, 30 Dec 2026 01:31:55 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com
+Cc: david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 0/2] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+Date: Wed, 30 Dec 2026 09:31:47 +0900
+Message-ID: <20261230003149.1272512-1-changwoo@igalia.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -64,125 +69,69 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7ia48q17stqa.fsf@castle.c.googlers.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 08:43:41PM +0000, Roman Gushchin wrote:
-> Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
-> 
-> > kmalloc_nolock() is meant to be callable from any context, including
-> > with a raw spinlock held. BPF uses it for local storage, so it runs from
-> > sched_ext callbacks and from tracepoints with a runqueue lock held, and
-> > charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
-> >
-> > That charge can end up dropping a css reference that is the last one of
-> > an offline memcg. When the per-CPU objcg stock gets a new slot,
-> > __refill_obj_stock() may uncharge whole pages, and
-> > obj_cgroup_uncharge_pages() hands them to refill_stock(). If the memcg
-> > is not cached in the per-CPU memcg stock and there is no free slot,
-> > refill_stock() evicts another memcg from its slot and drops the stock's
-> > css reference to it. A memcg that went offline while it still had live
-> > sockets (a container that exits) can be pinned only by that stock slot,
-> > since its socket memory is charged and uncharged through the stock after
-> > rmdir. The css_put() then releases it, and css_release() queues
-> > css->destroy_work, which wakes up a worker: try_to_wake_up() takes the
-> > runqueue lock of another CPU while this CPU holds its own.
-> >
-> > This deadlocked a 24-CPU host (v7.3.7, where the eviction goes through
-> > drain_stock()) running a sched_ext scheduler whose ops.running() creates
-> > task local storage, with Docker containers being started and stopped.
-> > CPU 16 holds its rq lock:
-> >
-> >   raw_spin_rq_lock_nested+0x27/0xb0
-> >   try_to_wake_up+0x261/0x860
-> >   __queue_work+0x191/0x5c0
-> >   queue_work_on+0x91/0xb0
-> >   drain_stock+0xaa/0xb0
-> >   refill_stock+0xb3/0x1d0
-> >   obj_cgroup_uncharge_pages+0x47/0xe0
-> >   __memcg_slab_post_alloc_hook+0x405/0x540
-> >   __kmalloc_nolock_noprof+0x473/0x4c0
-> >   _kmalloc_nolock_noprof+0x4b/0x70
-> >   bpf_map_kmalloc_nolock+0x46/0x80
-> >   bpf_selem_alloc+0x6e/0x250
-> >   bpf_local_storage_update+0x3d0/0x6a0
-> >   bpf_task_storage_get+0xb8/0xd0
-> >   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
-> >   bpf__sched_ext_ops_running+0x4c/0xac
-> >   scx_start_task_running+0x10a/0x130
-> >   set_next_task_scx+0x189/0x230
-> >   __pick_next_task+0x1b1/0x230
-> >   __schedule+0x155/0x17c0
-> >
-> > while CPU 15, holding its own rq lock, waits for CPU 16's in
-> > ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
-> > other CPUs pile up behind both.
-> >
-> > The same path can be hit without sched_ext: a tp_btf/sched_switch
-> > program that creates task storage, with offline memcgs pinned by
-> > sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM running
-> > mainline, this gives on the first trigger:
-> >
-> >   WARNING: possible circular locking dependency detected
-> >   memcg_nolock/119 is trying to acquire lock:
-> >    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x10e/0x800
-> >   but task is already holding lock:
-> >    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
-> >   [...]
-> >    __queue_work+0x10e/0x800
-> >    queue_work_on+0x61/0xc0
-> >    css_put+0x11d/0x130
-> >    __refill_obj_stock+0xec/0x3e0
-> >    __memcg_slab_post_alloc_hook+0x4a8/0x6f0
-> >    __kmalloc_nolock_noprof+0x5bc/0x660
-> >    [...]
-> >    bpf_task_storage_get+0xaf/0xc0
-> >    bpf_prog_2d1adad092bd89be_mnl_switch+0x81/0xa8
-> >    bpf_trace_run4+0x205/0x4d0
-> >    __schedule+0x921/0x1d60
-> >
-> > (refill_stock() is inlined into __refill_obj_stock() and tail-calls
-> > css_put() on the evicted memcg), and the CPU then hangs in
-> > try_to_wake_up() (RCU stall).
-> >
-> > try_charge_memcg() already avoids refilling the memcg stock when
-> > spinning is not allowed. Do the same on the uncharge side:
-> >
-> > - obj_cgroup_uncharge_pages() gets an allow_spinning argument. When
-> >   spinning is not allowed, it does not touch the memcg stock and
-> >   uncharges the page counters directly, and it looks up the memcg under
-> >   RCU instead of taking and dropping a css reference.
-> >
-> > - __refill_obj_stock() does not evict another objcg from the objcg stock
-> >   when spinning is not allowed, because drain_obj_stock_slot() drops an
-> >   objcg reference and a css reference of its own. It falls back to
-> >   objcg->nr_charged_bytes, as when the stock lock cannot be taken.
-> >
-> > - The flag comes from the slab allocation flags in
-> >   __memcg_slab_post_alloc_hook() and from kfree_nolock() through
-> >   memcg_slab_free_hook().
-> >
-> > The deadlock was found while developing a sched_ext scheduler, and the
-> > analysis, the reproducer and this patch were prepared with the help of
-> > Claude (Anthropic's AI coding assistant). I reviewed the change and the
-> > test results myself.
-> >
-> > Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> > Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-> 
-> Thank you for the report and reproducer!
-> 
-> Good catch! But I believe a better fix would be something like
-> what ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to
-> irq_work") does applied to css_release().
+Patches 1-4, 6 and 7 of v6 are in sched_ext/for-7.6. This resends the
+remaining scx_qmap patch on top of a kernel change that makes the lookup
+safe.
 
-Agreed, teaching the code 'is it okay to drop reference' complicates
-things a bit too much and that was why I switched the approach from
-the RFC.
+With sub-schedulers, a task can move to another scheduler whenever its rq
+lock isn't held. v7 left it to each scheduler to check that
+p->scx.bpf_priv is its own, and qmap_dispatch() missed a case. It could
+write through another scheduler's value for @prev, as the rq lock can be
+dropped before it gets there. Such a check is too easy to get wrong.
 
-> Thanks!
+Patch 1 makes the kernel keep the owner's id and a sequence count next to
+the value, so that scx_bpf_task_priv() returns the value only to its
+owner, as Tejun suggested. Patch 2 is the qmap example on top of it, which
+no longer needs an owner check of its own.
 
+Two details differ from the suggestion:
+
+ - The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
+   That squeezes the value, the id and the count into 16 bytes, so a
+   lookup can read all three from a single cacheline where the layout
+   allows.
+
+ - The reads use read barriers, not acquire loads. The verifier rejects
+   load_acquire on a task pointer that is trusted on one path and RCU on
+   another, as in qmap's lookup_task_ctx():
+
+     same insn cannot be used with different pointers
+
+The scx side, updated for v9, uses scx_bpf_task_priv() in its shared task
+data library and in scx_lavd:
+
+  https://github.com/multics69/scx/tree/changwoo/taskc-caching
+
+ChangeLog v8 -> v9:
+ - Mark scx_bpf_sched_id() KF_SPINLOCK_SAFE, so that scx_bpf_task_priv()
+   stays usable with a BPF spin lock held (Andrea).
+ - Add __scx_read_mostly and cache the caller's id in it, so that a write
+   to another global doesn't bounce its cacheline (Sashiko).
+
+ChangeLog v7 -> v8:
+ - New patch 1 (Tejun).
+ - scx_qmap: Take the value with scx_bpf_task_priv() and drop
+   lookup_own_task_ctx().
+
+v8: https://lore.kernel.org/r/20261228144751.613288-1-changwoo@igalia.com
+v7: https://lore.kernel.org/r/20261223130259.311038-1-changwoo@igalia.com
+
+Changwoo Min (2):
+  sched_ext: Check the owner of p->scx.bpf_priv in scx_bpf_task_priv()
+  sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+
+ include/linux/sched/ext.h                | 22 ++++---
+ kernel/sched/ext/ext.c                   |  4 +-
+ kernel/sched/ext/sub.h                   | 26 ++++++++-
+ tools/sched_ext/include/scx/common.bpf.h |  6 ++
+ tools/sched_ext/include/scx/compat.bpf.h | 73 ++++++++++++++++++++++--
+ tools/sched_ext/scx_qmap.bpf.c           | 27 ++++++---
+ 6 files changed, 130 insertions(+), 28 deletions(-)
+
+
+base-commit: 1c24a707f9f13aece0e282a38eeff82a5774d7e4
 -- 
-Cheers,
-Harry / Hyeonggon
+2.98.0
+
