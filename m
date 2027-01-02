@@ -1,104 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807159;
-	b=K2wmHsEzaaPC7LtCJ5+qLE8pSOHW1iY3S0WPDexzvDwnSeib1iAinII+cP8KewNB6cHR
-	 At4SjUfMVdPd86ZePfmmrgpozs396JMZlCnlO8pL+B8GYTubeUh8t+UyC72gBdKrFegcd
-	 ANlL9tb73m6dCXuABRjD2+LWqBCBJEZrw4AxWtjMCjmU81D2wbefd24VRGwBvSXE9Gygc
-	 QhDXDFaYyRl+cpRNzyZAxqMl1rDQpbdvr62T1pyDxskzvCIGMcZj6UXnUeouD2pmVlI0u
-	 dJSGNrU5/jKyHk+GtqXDFZEg+UxdkdLZDPDotjfgLmf9N+Yfh+gtNf9aaCP5p+7KNPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0ZK+IlszHrzCauCpwLVrzaBF9XV3IHG/vDI787jpPf4=;
-	b=r3ygL0qoy113CwUubZws8/uktjVBuUJZZP6/vRoOTvqXw4tUJyvkBgy/pGEMkxVSpEgZ
-	 IEPpz6johpFUdnA4VE2Mkz8V8VUZPs1RJqjTNgcVKvs3yN4jbHndLBgI6Oj6ZPvdQJoJc
-	 CW6PBA0iKF0VohV7vnHwJ2r2vzak2rprMQcQ5swM2rIlKhzXY+lCHRPhtN0E9fMLLGVKR
-	 +/pKYjhEJ34RkfUGkmejD+11/LFYocFPiBNZMdJ4in7Bwi1j+FjKVj3bGYfoqNKvC1gqs
-	 W7eNKwAffDeJeqYexFbfDWvh8sQO9jpEFQG+vBc0JUxWKRxn0pfybpF8u7NLwMMhuow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iyw6UyVo;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798885669;
+	b=wl+2FXAVdclVdtVeslraiZ/SfO4+x5ICSxNl0mGbCqMUftyUTQnxpJ3xCpY9YfkBWqOW
+	 I8T/ECTWZ2mixiL9kaIAjDmvOUIPsY6WEIg9RQr0PGUkAmGYVlE89lCNPPuqe8fUkQDwy
+	 hXZM9ozFDOKWGLMJFN22mgVCYSTC1B4ZHf/CTN2FRktjM6p3rBHiHLZ3NSN59kEyj0Quf
+	 OcIRhYdQP3K8krE8paH6+LXEGUXMR72w3rK+oKyCdvHQtHiGd/ueE66ey6C9rP81Fo++B
+	 6rp9RKCIxRrwjQyJhJVgKgSzBxRurJVLITdj0D0Kkh4IetCAsfptVsMvsYTBGnnvzXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885669;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:User-Agent:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1elPM7Q3ymlK5alYe/11bf2XOp0d0rZQjgchUoQDrBM=;
+	b=tWVwushDI9tKaNZZc5veAVhIGWdM2jf2u3v2qiklBwO+uU2yXqZu5d3kQgbd8IxElexX
+	 JZP/qCYyPxNlqz+7Ef0Q8ee8Q3RHFWX0aPK8PJoYV+cokusWqAOPK9wiD+LAWik+11Fv1
+	 XJrJQNTB5PKLPZhqGOFTPpj6TxlGxq7aV/IPbOk3kE9n13cLD4VI74HE0vcHdSLz4mVA8
+	 y+30uwoZiF+i2mjKkKjYVW3Hl7Qsf/gbYohxvT/INE5Ce9gTARCOAsA3YEWhPWcXlsYrp
+	 Tl19de37DWj5hgX9G0wDAcar79J/hQZ2EG28RRSQntNNxEJTViVzQZXNwv+ETQfCkdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uZLZqwFo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.63
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010063.outbound.protection.outlook.com [52.101.46.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEAE606A684
-	for <sched-ext@lists.linux.dev>; Fri,  1 Jan 2027 12:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CEAE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45EE606A31F
+	for <sched-ext@lists.linux.dev>; Sat,  2 Jan 2027 10:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45EE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iyw6UyVo
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bf39370c4cso4557945e9.2
-        for <sched-ext@lists.linux.dev>; Fri, 01 Jan 2027 04:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798807158; x=1799411958; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0ZK+IlszHrzCauCpwLVrzaBF9XV3IHG/vDI787jpPf4=;
-        b=iyw6UyVoaibR/nw3G0502fTmZfIdcS/+VxjRpfoJbM2eOnOaplk6ry+aWP1b3JMy6F
-         UNw1+L4kFRQCSIph3Fz5rOxpF+Z5dqqFdvjqux05Yo2pJ0L9tBdsQFX0oQ5apWdSgc2q
-         1Z4zzKLu/77f3id8KlgOdYgawa1eNPhThnWAsSjWIBrqL9wYajH0nGXs1hYxLQWpASTc
-         5eEYtU3WiYrHx3j2mzWLKEOqcAuwOg/DXq9tnnCo/VUdMUIiJL0NZduJX3XwiqluWffV
-         O8JUmCuxCWfv7AaPpuexEyl/kW34NJoXQDBlkZKCkbeqFDNKGnyrH404mGisamolpPlQ
-         BalQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798807158; x=1799411958;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0ZK+IlszHrzCauCpwLVrzaBF9XV3IHG/vDI787jpPf4=;
-        b=sxNSvCHBf9aFY/8aGtegYpuHGfHY8A+QOQH2aK9H0sBQ2bpkY7Gdz8PQpEiii0q7Hf
-         qUQY+RkHLdwPaGaSdPw4j+fBtjOomW/NaElGI3z5ujpho6t/OQpkOfrrXktwOvtg0/ie
-         +4pGt/vZckNkeR7inVEQvhu0E1I6sE12q5V86vd3a8xOPBhrJW+k/0H92whgN8hHstud
-         VsOakPsXbu4JlcFUW3MBwLfDKRgRy+DFwQTq7uFtpecRPVJhWf6QXUtzosWWjn4eeK1G
-         qVxvYgQTg2mAjYs4XNOuNmn134sadqlpX+XRwU1oxzWSP5bf5BJlHVOJvg4BxVZ+OwQa
-         72sA==
-X-Forwarded-Encrypted: i=1; AL+hErHLEx/X+biiqy+M/uEbKao7FWsJTDgiFCri5dbP7KIiwvHgOsiySm2+zcrXMHiPnZ3CByeMBN38CGc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFvmxpZtBDZ0LIWrMmDoaa2qJARhH3ixBQrVeiGCcEnS1U/LIKK
-	15sfaxZTWfssbic6B8p3LVwIMGPQccUIUhdvG/jkmHfmw4W4ZQN4OpaD
-X-Gm-Gg: AZFdTZdJ4RXqzpMNcLJuzXAiia3UUp6C7cs9JUbS+QTCTGlOaR1pL3JFSjLysUWsidu
-	/Kh9Ckf92RG7t64BoLMkXlEb9+ESMWcVOkX3C1jN5eI1HeyPpDsW21zl4QEWKHyDmi2EiTkxMaT
-	cXWypBEHJJbOQnAqaRItNLhTwpACqOy6nsHXiF1K2Srz519Ntr5FVzMSGMLfTXY6T0K5VHzq/xO
-	PSVugp9F9qSH6w8/WPOk7Q4f+hbO7g0wzsOAl0inGaoX5M9foT2zMBtaUf6H1CZ4mTX+kqeiFLc
-	o7rnWoeclWtuuC2t50FMRkMLY49qctEOg+bwJC0XvNKNnufDtvaMzqX+Ppad0Rldyshhb31Miuw
-	ACPNpjegvppisfQ3QZRfpzMCFmgFqLwwqnqvmHqemVsNJ5Dh9EjjKJWl2Yy2ksuvQVHKCLNyGdE
-	e98abJASSbwsnGFhmC/t+g89rHqatcbi5vIF1Y2GqtzU0K+TCpzMw/Qu5WVFpi7YxzlfV41897Y
-	j6fTLuF/shN7IW4l5zvyvBeX4IU9XEVjhrGp79KNmwqzA/YBxLtFoa1qnif522MkOhom8rg5YFq
-	hCQdCBFS61xXSQqTH2NzmYQqz1TFKQjWbCwd1splWbtlGDLZ2p54E2hm3wU1fhqP2ea4IdvNk04
-	=
-X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr370814745e9.1.1798807157646;
-        Fri, 01 Jan 2027 04:39:17 -0800 (PST)
-Received: from scheduler.schedules ([85.100.64.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb3sm118587545e9.1.2027.01.01.04.39.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 04:39:17 -0800 (PST)
-Date: Fri, 1 Jan 2027 15:39:13 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
-	peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
-	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
-	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
-Message-ID: <azeBqIjZb9N1pz8U@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-12-vincent.guittot@linaro.org>
- <20261228110012.7959bf81@pumpkin>
- <azayLaKWcRtLXs_N@scheduler.schedules>
- <20270101101451.7674fc35@pumpkin>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uZLZqwFo
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ba1rF4EYb9f8Cd4X7Ljao57AHo15rgLKa577XnzkFzo45dLHso0YIS9Xpgw2TraP8fjz8+1h9ES/raZ41rEyPfbOG8SmILiWCawswwHKaK+C47F5bd7pAuH9qKRF9KfIBGbefbHLmfcW5L4sTXG6zMS8qGld+Pj5HFuggDTI/94RI55QOngrj4BJgd6SkFjPybUgMIHQKgACUU4HqHcODZSdSdzrD12Ka9s7/thyFWdEXi4j+I4VA3QO7ojG9xgjSSIKWdM7fkkZNYeAMOkl3HYGL27FKCGk6XDM3d4yXJL+7QZfnGgiggltFh9jXpQiIVrXu3ihwhTmE7Gq0VbhKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1elPM7Q3ymlK5alYe/11bf2XOp0d0rZQjgchUoQDrBM=;
+ b=O7TYQMp9P/EdauqWWC/aaWcgabtHbhmKehrueZChaVZXnL+BeU+SB9TDUsWMlaYzjiERwZ+WJNfhcASt/kNshdYZDXoYI6jkxDeCHeYCsisBZTS4Xe3L2CBDqmJs+0AN3OoWVKCmtIVLiJ6ZADz9xvZRPVUl/0+UPjWwzzMgbdfwoaGt8ggYbHX5MCZp3Z/BwYM/rN/wPu8dYwOekfni1Wvknf6TGtrvV1HyeocLC7tsXAMissrb1AL+R+9zZUJx4DeVb2yCNgZ64P2csmXXErzYNbStGxi+6rrbp0QRpFM6XgrtCIU50IiXwdfVuYXoF+CQGMDD5+FLkgse/aLyWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1elPM7Q3ymlK5alYe/11bf2XOp0d0rZQjgchUoQDrBM=;
+ b=uZLZqwFoGIsdm9uXgt30PUjEoNFYcSuaX5em2OuPPm0X3VgYJRX7sV5TnruFsW6GkEo5W+1iGoy0sOQT9LMTSMNRaK0c2rNWzdAh/3d5H2CulvvkRgAKhz57buXPbdoM4ldRnIEF3Yat1LMaK181IqB1bUHsNX1lfxPMVcEqSiUtLuhNEyrg9tkx8YoGB66COvkM3KHjb1er91iKDm6d++pS/5VQEeLsmXz4V6jYqRk0B+vdJAXoIDOxRp8QYs5OK9WnhzPHS7qd+QU0JaROYGsOgsqO+nSq+Khdw1m8CJ4xj9V31uGy0sgmNsEwYpFTkXubHSw6b2oOb6APn61/bA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by CH3PR12MB8281.namprd12.prod.outlook.com (2603:10b6:610:128::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Sat, 2 Jan 2027
+ 10:27:41 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0779.010; Sat, 2 Jan 2027
+ 10:27:40 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	yphbchou0911@gmail.com
+Subject: Re: [PATCH sched_ext/for-7.6] sched_ext: Avoid self-IPI for kicks in wakeups
+Date: Sat, 02 Jan 2027 11:27:21 +0100
+Message-ID: <179888564144.427632.6833035065465479532@nvidia.com>
+In-Reply-To: <20261230011132.f3b7@ccyhp.duckdns.org>
+References: <20261228164716.15516-1-cheng-yang.chou@linux.dev>
+	<azKl11IznqkLmrcY@gpd4>
+	<20261230011132.f3b7@ccyhp.duckdns.org>
+User-Agent: kpq
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MI1P293CA0010.ITAP293.PROD.OUTLOOK.COM (2603:10a6:290:2::7)
+ To BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
 X-Mailing-List: sched-ext@lists.linux.dev
 List-Id: <sched-ext.lists.linux.dev>
 List-Post: <mailto:sched-ext@lists.linux.dev>
@@ -108,130 +102,183 @@ List-Unsubscribe: <mailto:sched-ext+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sched-ext+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20270101101451.7674fc35@pumpkin>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CH3PR12MB8281:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8aafd2b7-b3ce-445e-2cf2-08df68bb0792
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|1800799024|366016|23010399003|5023799004|11063799006|56012099006|4143699003|6133799003|22082099003|18002099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261021135927099003|261022075727099003|261102123227099003|261021123027099003|261026140227099003|261022113327099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	NF+J/5J+e3osBPUrRDJxSvc/VOyRWFK4grUcqxY4eJ84MaXTE4vt1x+2ql6RD3Goee5Y4vfuTg2PMbbGM/V2aIDYxCarwfnO0beoCCqE5Z28emtmaK0frGIgFhm4aY4uR0fofdX/g/Jjfpm+026uXlcLhpQ3Uu3NZnM6jkVgGX0b4xFiz4/fwQ5D0tpLaMG9177NhxlsUiP0rE6HWCkLzshGcrxFXVZKsvoJjQ7QLDYr+lHiraVwJLBdE2JUUAyUIzUvrporqNxKJ7i453Olkd4Kch4Q5UCCyPIaQ9PPEdlFVGdfoqyJDfGLwtUER4+zOttPhdoZvJLNRdVkRzJOzbXHELug59OcSh0703ophK7rpUmphbNv+cwTYNby2tu2Iv4jfu6x8r2aZjnh0wTpQBooCw18wikeAknjorK5zZlyNyQrUccop8ouOqpOV1zBgA6wzIv0jT/UbDty+V0sgoFBwVZUOqZot83UuAJMZX6JZ0hZXAcOoymS8AcqJTEzoeuVzSY1I/j00s6VCJDrUKB6YM7b8IChk2w50uSafyavcF/5KH/W/VZ4p8obKU5TTgHwPbCiVEkY0fLC5q6aGhrElAgBCRhhEiaIP9klwB7fYm9QpJdzmQCX38wjOgnKmzPGGlmJaFY0IerijAUOZ+/PxeKjagWoCxczoPXI+v8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(56012099006)(4143699003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261021135927099003)(261022075727099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NGdQcE0yRkkzQ1VLR1p0QTVLNkxkMWkxL2QvSjluTGlMekFORFY3b2NTZ3VR?=
+ =?utf-8?B?Z2lmMXRPblpTdUg3aHBNTTlEUEZVd1F3SzgxOEpDTVphTXkwVERqeFFHdUNt?=
+ =?utf-8?B?bTBqZFhISlJQUDIzUzVrblpFa3JGUmJxNDZiajJHOVYwRzBvUnU4c1NSZ0VJ?=
+ =?utf-8?B?RmZaSHFtaCt3RjR3N1VUVEhHak8wN0ROVE85ZnJYTWxpRHlSUUhTKzY2UldE?=
+ =?utf-8?B?SVVIaThLbXpmamNhZXdoa2pXUm01Q2prUk1lUWpTa29SbWdCMFI3d2NySGFG?=
+ =?utf-8?B?YTI1N1hlZlVGMi9XV3V2bzlETHdqcUZWNUpicnFPTDBPdk5kMHUyK0h4Q2dQ?=
+ =?utf-8?B?ZFZRekQ1K2p6bC95OHM4VE9tNlBIVUtGaXlMTGZyZWNucUU0VWI0TkdZVjNP?=
+ =?utf-8?B?VUN5TkNnU3BMdGl4cWhTZUZyU0crZU84T1ptaXRlMTllS1JLVjFuRnhrU3NF?=
+ =?utf-8?B?QXg0ZDVsLzZCdFVRRlIvdGo0NGdKVVFDdkx3ZDgvUWd0VVdFQXNsT1hna3dB?=
+ =?utf-8?B?cjRSdnFrVXBmY3JucmZBb0hSM0xxUWtUbTlTaTQwQUpZczRoZ0FrZUdLdURj?=
+ =?utf-8?B?Q0JJZ2dXNk9yNUkzTVNmcGgxTkxscm0yWldHckpqM2VIdzdrTnUwYVlqbXRG?=
+ =?utf-8?B?OXJYT2Q3WlZlRVo2MUtpd2hCV0lBTnVSTENsNTMvK3dSYUpNWG9zVFFNQWxa?=
+ =?utf-8?B?MmphWklRSVNFRkQyYU84VmdzL3hSd0tVRFFHTklNcHd3RCswMVdJVTBuZzFL?=
+ =?utf-8?B?TTBvbmVKZmFkWk9YTEo1cVVBVGdPVVZuNUhvR2RVYkhGTllhYjVDNmNvZHo2?=
+ =?utf-8?B?bXBuWTdUc0txekpkUzlnbGI4UlBGSGRVbW5oSy9mRWJ3RFI1aVZkRmlodHhh?=
+ =?utf-8?B?YmhXTTFsODhjQ3BJclJiRkJJQnFMUGVCbjJhNDM1TmFhNWZvSUsxeWpEcm9x?=
+ =?utf-8?B?ZWRueWhkUkRZUmZxaEt2d245aHJ4aENvNzhjSWJmM0F2aUZiaHNtVW51THlv?=
+ =?utf-8?B?b1NkZVFmbjlxWUg0Q1RFWFp1Qy8xV211YUJIZnJld05HWXB6L3ZLaUZxdnlM?=
+ =?utf-8?B?L21LZ3RldWYybXFxSWNTVldpemJuWThVVmF3M0pkeXlRYVRnWjlheDhDRTA5?=
+ =?utf-8?B?di9FenBZdzlHNURiYW51eXZocXdpdWlnL0kxcXFCMkZGazI2SE1oSXRtVjRm?=
+ =?utf-8?B?MjVCNDNYT2NJSlNMUnRTSHVZOXJQeW5Qa2lXZUlQZjl0aFFtWjRmcHkvbU5L?=
+ =?utf-8?B?dHN5V0Y0RldSTUVpeE5FZnpERXVmaVZzeDBqN25GVU1FY3lOSml5bEdOR2lN?=
+ =?utf-8?B?UDZlNXhQVkRUVWJKMFg3QnpDR1NJeDZQYWFCUysxUXRPdmEwQVk4VWRhNmh5?=
+ =?utf-8?B?T2tWTmdYbWE1N1NMQ3ZVNWtuZ2FvanVOZXpKOGpjellGeWs2a0Nmd3kyaWha?=
+ =?utf-8?B?aVBjOGFOQldJcmorN0FJS1NlUlFpNlkyQ0dPcXR1bjNMb3V6Ulk4Q2RyOEZv?=
+ =?utf-8?B?a1NvQmNTRm1rNWpJZTB4WVNiekZOUTF6VkpsbVRKZkZKOGw3ZmlHWTBJTVFC?=
+ =?utf-8?B?R2pVaGgxTGRNRXZ2M2tLZlJ5QnkyTnZ4b0RQSElZWVNpVDNhL2hpRWs0cTRm?=
+ =?utf-8?B?ZVFtQnNLN1VvL3M3UjZlUkJJakhFQUp0SElONTh2aGlsRkRyejFZVDh0TDRm?=
+ =?utf-8?B?WnNzR0daRUpUVi9vUWJJNHVNTWZrUXYzTC9ibWZrRUFXb29qTTIrdFV5eUFE?=
+ =?utf-8?B?N3h5eng1bDhuL2hGRWVUNlV4SFdVaXZBRG5HTVpGUm55NWtVWlhlN2ZlR0Fk?=
+ =?utf-8?B?SVdWZXpMNnF3bUZoZXJ2NDc1anpncUFsR3ZmVFZGTkVnRlNDaXU3OEN3b0Ur?=
+ =?utf-8?B?bFJwZFYrTjA5aGJ3ZEM1SHN2c2xNSUJlSGVYK2VzSWo1ZEYwZjVHdi9oMEtT?=
+ =?utf-8?B?ZTZZbHhmZmdDTmxBVTVtSHZQNjFUaEtjRnkxMlNncFNwV241WVVBWWl5aHJM?=
+ =?utf-8?B?aWpjS3pNQzJ5cjMxZnlQM1dMaUdCRW9XSFNKNnZjVmd4SGpSY0xGMStOaEFZ?=
+ =?utf-8?B?VW9CeXFJM3Y4N2tqR2U1RmVwdHVnMzJMY1VFWjlEMk5SSVl1dHlIekE4RUdK?=
+ =?utf-8?B?Z3ArZ2N0YWx0U2tFN2pLS3VQdXJFV3R1OVB0eEtIWFM2emJsell3SXBwZnVm?=
+ =?utf-8?B?dlBnVXdkdHo4TStTUmNLT1NiWGlQZC8zejI4MkpDVEhjZFNmOFdibFRTbHBC?=
+ =?utf-8?B?TzBRRngvTWhHOXljMnRSK3NMWCsvSm5BdWZEWkF5eTlpYjN1RDArbm5mNkdE?=
+ =?utf-8?B?Y1JPMGpFSDg1bDRwY21ib2hRM2srbW10UVE5MmxKNmZLUkw1dWJRZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8aafd2b7-b3ce-445e-2cf2-08df68bb0792
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 10:27:40.8134
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oAWKFm6uiofDAynYmn9Iyfm/cl6G0w/NRB2lCW1orIgArAoAcACDDpmgJI0OCCBGgTO1I8G7WGbgfHIAo+Qc6w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8281
 
-On Fri, Jan 01, 2027 at 10:14:51AM +0000, David Laight wrote:
-> On Fri, 1 Jan 2027 00:33:09 +0300
-> Kayra Cizmeci <kayracizmeci@gmail.com> wrote:
-> 
-> > Hello David,
-> > 
-> > On Mon, Dec 28, 2026 at 11:00:12AM +0000, David Laight wrote:
-> > > On Fri, 11 Dec 2026 15:11:09 +0100
-> > > Vincent Guittot <vincent.guittot@linaro.org> wrote:
-> > >   
-> > > > Add a push task mechanism that enables fair scheduler to push runnable
-> > > > tasks on a better CPU instead of waiting for a CPU to periodically check
-> > > > the system load balance and pull some tasks. Because the Push mechanism
-> > > > applies to the task instead of the CPU, it allows us to account for task
-> > > > specificities.
-> > > > 
-> > > > Also EAS relies on wakeup events to efficiently place tasks on the system,
-> > > > but there are cases where a task no longer has wakeup events or at too
-> > > > low a pace. In such situations, we can take advantage of the task being
-> > > > put back in the enqueued list to check if it should be pushed to another
-> > > > CPU.
-> > > > 
-> > > > EAS will be one user but other features like short slice task migration or
-> > > > filling idle CPUs can also take advantage of it.  
-> > > ...  
-> > > > +#define SCHED_NR_PUSH_BREAK 8
-> > > > +
-> > > > +static void fair_push_tasks(struct rq *rq)
-> > > > +{
-> > > > +	struct list_head *tasks = &rq->cfs_tasks;
-> > > > +	struct sched_entity *se;
-> > > > +	struct task_struct *p;  
+Hi Cheng-Yang,
+
+On Wed, 30 Dec 2026 01:36:57 +0800, Cheng-Yang Chou wrote:
+> Hi Andrea,
+>
+> On Mon, Dec 28, 2026 at 07:09:27PM +0100, Andrea Righi wrote:
+> [...] 
 > > > 
-> > > I'm sure you can think of a better variable name than 'p'.  
-> > 
-> > Nah, I'd say 'p' is alright :-).
-> 
-> Hmm p for process?
-
-Probably. Although, I can't read what Vincent wanted to mean with that. Maybe he
-wanted to say Professional-Ultra-Mega-Multithreadful-Task or
-something. Sadly we can't know. I hope he meant the second one tho.
-> 
-> > >   
-> > > > +	int max_loop = min_t(unsigned int, rq->cfs.h_nr_queued, SCHED_NR_PUSH_BREAK);  
+> > > scx_bpfland with one CPU hog and one thread waking up every ms per CPU,
+> > > in an arm64 VM and a nested x86 VM with 8 vCPUs each, and on a Raspberry
+> > > Pi 5 without a VM, average of 4 tests:
 > > > 
-> > > Why min_t()? a plain min() should be fine.
-> > > But I'm not even sure h_nr_queued is even a relevant bound.
-> > > It seems to be related to the number of items in the rb tree from code like:
-> > > 		cfs_rq->h_nr_queued--;
-> > > 		if (!curr)
-> > > 			__dequeue_entity(cfs_rq, se);
-> > > which seems unrelated to the cfs_tasks list the code is processing.  
-> > 
-> > Right, cfs_tasks is the list of the tasks in the cfs_rq and
-> > h_nr_queued is the number of tasks in the cfs_rq. So they *are*
-> > related. This is all correct if my brain didn't melt while not reading
-> > code for 1.5 weeks tho...
-> 
-> My brain is hurting from reading this code again.
-> 
-
-:-(.
-
-> cfs_rq->nr_queued counts items linked on cfs_tasks through group_node
-> by account_entity_{en|de}dueue()
-> But includes non-tasks so can be high.
-> 
-> cfs_rq->h_nr_queued counts items added to a rb list by
-> __{en|de}dequeue_entity()
-> Again the counting doesn't exactly match the number of
-> items in the rb tree.
-
-I mixed up __dequeue_task() and __dequeue_entity() while writing this.
-Ugh.
-
-Look at __dequeue_task() (Series Applied):
-
-	dequeue_hierarchy(p, flags);
-	account_task_dequeue(rq, p);
-
-account_task_dequeue() removes the task from cfs_tasks list. While
-dequeue_hierarchy() just goes around p's parents and lets them know
-that p is gone by decreasing some really complicated counters one of
-them being h_nr_queued.
-
-So h_nr_queued stays equal with the number of tasks in the cfs_tasks list.
-The same thing happens on the enqueue side too.
-
-> 
-> > > I guess the intent is to avoid processing a task twice.
+> > >                          arm64 VM       x86 VM         rpi5
+> > >   self-IPIs per wakeup   1.03 -> 0.01   1.02 -> 0.00   1.02 -> 0.00
+> > >   VM exits per wakeup    4.67 -> 3.63   9.30 -> 7.12   -
+> > >   wakeup p50 (us)        20.6 -> 14.4   54.8 -> 35.8   5.59 -> 5.06
+> > >   wakeup p99 (us)        33.5 -> 25.7    119 -> 86.2   7.10 -> 6.46
 > > > 
-> > >   
-> > > > +
-> > > > +	while (!list_empty(tasks)) {  
-> > > 
-> > > This entire function seems to rely on the list being locked.
-> > > Since no one else can change the list isn't it enough to only do
-> > > this check once outside the loop?  
+> > > The p99 change on rpi5 is within the noise.
 > > 
-> > Hmm. Well look here, fair_push_task():
+> > Does this test cover cross-CPU wakeups? With this change the resched IPI
+> > is sent while the target rq is still locked, so the target CPU may end
+> > up spinning on the rq lock until the enqueue is done.
 > > 
-> > 	deactivate_task(rq, next_task, 0);
-> > 	set_task_cpu(next_task, new_cpu);
-> > 	raw_spin_rq_unlock(rq);
+> > It shouldn't be a problem, since SCX_ENQ_PREEMPT already does something
+> > similar, calling resched_curr() with the rq lock held, but it'd be nice
+> > to have some numbers for this, e.g., perf bench sched pipe with the two
+> > tasks pinned to different CPUs, plus a CPU hog on each CPU, or something
+> > similar.
 > > 
-> > 
-> > We unlock the lock first before taking the other rq's lock below.
-> > So in that period another CPU could get the rq's lock that we just
-> > unlocked and could remove another task from the list. It can't remove
-> > the task we are looking at tho.
-> > 
-> > So AFAICT someone else could change the list, no?
-> 
-> Unlocking way down the call stack is a recipe for disaster :-)
-> 
+>
+> Mostly not, nearly all wakeups in that test are local. I measured it
+> now with perf - scx_bpfland, a CPU hog on each CPU, and a process on CPU
+> 1 that wakes one on CPU 2 about every ms. This is the time from the
+> wakeup until the process is back in user space, average of 4 tests:
+>
+>                          arm64 VM       x86 VM         rpi5
+>   wakeup p50 (us)        22.5 -> 17.2   64.8 -> 37.0   7.48 -> 6.87
+>   wakeup p99 (us)        33.9 -> 26.1    166 -> 142    11.6 -> 11.0
+>
+> So cross-CPU wakeups get faster too, only the p99 change on rpi5 is
+> within the noise. perf bench sched pipe between CPU 1 and 2, also with
+> the hogs, shows no difference. One op takes 1 to 4 ms there, in the VMs
+> mostly waiting for the tick.
 
-Well IDK about any of that. I don't have a brain big enough...
+Great, thanks for testing this. This addresses my concern about the
+cross-CPU case.
 
+>
+> I also noticed something in scx_bpfland itself. With "cyclictest -a -t
+> --policy=other", 1 ns timer slack and a hog on each CPU, some wakeups
+> wait for the next tick. On arm64 with HZ=250 these are 8.7% of all
+> wakeups w/o the patch and 13.3% w/ it, but that varies a lot between
+> the tests.
+>
+> I think this comes from min_granularity. A task that wakes in the first
+> 100 us after another one starts running does not preempt it, and nothing
+> checks again before the next tick. The comment in ops.enqueue() says it
+> waits for that long at most.
+>
+> With "scx_bpfland -g 0" it is gone. W/o and w/ the patch, average of 4
+> tests:
+>
+>                          arm64 VM       x86 VM
+>   default p50 (us)       19.8 -> 13.5   53.6 -> 34.0
+>   default p99 (us)       3474 -> 3975   1501 -> 1713
+>   -g 0 p50 (us)          19.9 -> 13.4   55.2 -> 33.9
+>   -g 0 p99 (us)          28.4 -> 19.0    113 -> 69.4
+>
+> Is that intended? If not, I can look into a fix.
 
-Cheers,
+No, that's not intended and your analysis looks correct. The 100 us
+protection is intentional, but the wakeup should be delayed only until
+the end of that window, as the comment says.
 
-Kayra
+It can be even worse than waiting for the next tick: if the running task
+still has some slice left at that point, the tick doesn't resched it, so
+the wait can be up to about a slice + a tick.
+
+The min granularity is there to prevent a burst of wakeups from turning
+into a burst of context switches. An older version of scx_bpfland had
+wakeup preemption without any protection but I dropped it, because it
+could trigger a storm of context switches when the system was
+overloaded, see commit cc76100db ("scx_bpfland: Rework preemption
+behavior") in the scx repo.
+
+With -g 0 we'd be exposed to the same problem again: a CPU hog could be
+preempted at every wakeup of a short-running task, so the context switch
+rate would be limited only by the wakeup rate. So I'd keep the min
+granularity and fix the missing re-check instead.
+
+I think the safest approach is to do something similar to the hrtick in
+scx_eevdf (see preempt.bpf.c), using a per-CPU bpf_timer to re-check when
+the window expires:
+
+ - in ops.enqueue(), if preempt_after is the only reason why we don't
+   preempt, arm the timer for the remaining time (if it's not already
+   armed),
+
+ - in the callback, if the CPU still has tasks queued, kick it with
+   SCX_KICK_PREEMPT and let ops.dispatch() decide, since keep_running()
+   already compares prev with the head of the queue. If a new task
+   started running in the meantime, preempt_after has moved forward, so
+   re-arm the timer instead.
+
+Note that bpf_timer_start() from ops.enqueue() goes through an irq_work,
+because irqs are disabled, so we'd pay a self-IPI again, but only for the
+wakeups that hit the window. It'd be nice to see the self-IPIs / VM exits
+and context switches per wakeup with this, compared to the current
+default and -g 0, along with the cyclictest numbers.
+
+This is independent of the kernel patch, so it shouldn't block your v2.
+If you want to look into it, a PR for scx would be very welcome!
+
+Thanks,
+-Andrea
